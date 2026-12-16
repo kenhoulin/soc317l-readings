@@ -18,10 +18,42 @@ quarto preview             # live preview while writing
 broken internal links and anchors, unresolved `{{< var >}}` shortcodes, and the
 strings "TODO" or "coming soon" on any page that is not a stub chapter.
 
+## Start from what students care about
+
+This is the first rule of the site. Do not start from a statistics outline and look for an
+example to fit. Start from something a UT student already cares about, then find the statistics
+inside it.
+
+**Where to look first**
+
+- **Longhorn football and game days:** tickets, tailgates, attendance, scores, the walk to the stadium.
+- **Other sports:** volleyball, basketball, baseball, softball, intramurals, the gym.
+- **West Campus and housing:** rent, roommates, distance to class, moving every August.
+- **Going out:** parties, Sixth Street, Rainey, what a night costs, how late people stay out.
+- **Live music:** festivals, small venues, who actually goes, what a ticket costs.
+- **Spotify and listening:** minutes a day, top artists, the end-of-year summary.
+- **Influencers and social media:** followers, screen time, what goes viral, sponsored posts.
+- **Austin:** traffic, heat, tacos, Barton Springs, the cost of living.
+- **Everyday student life:** sleep, jobs, money, dating, group chats, registration.
+
+**Make the whole chapter local,** not only the opening. The story, the worked example, the
+check-yourself questions and the practice set should all live in the same place and sound like
+this campus.
+
+**Keep it true.** Local color must never become invented fact.
+
+- Numbers about the class come from the class survey through `{{{< var >}}}`.
+- Any real-world number (a rent figure, an attendance count, a streaming total) must come from
+  a file in `data/` with its source and date recorded in `data/README.md`. Never write one from
+  memory.
+- When there is no data, say so and make it a scenario: "Suppose a venue on Red River sells...".
+- Public teams, places and artists are fine to name. Do not write about private individuals,
+  and do not attribute made-up facts to real people.
+
 ## Add a chapter
 
 1. Copy `chapters/_template.qmd` to `chapters/NN-short-name.qmd`. The number matches the lecture order.
-2. Keep the seven sections in the template order.
+2. Keep the eight sections in the template order.
 3. Add the file to the sidebar in `_quarto.yml`. Stubs already exist for every topic: replace the stub's content instead of creating a new file, and remove its `.stub-note` block.
 4. Copy `exercises/_template.qmd` for the practice set and link it in section 7.
 5. Run `quarto render` and `python tools/check_site.py`.

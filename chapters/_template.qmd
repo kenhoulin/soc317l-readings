@@ -10,7 +10,10 @@ description: "One sentence: what the student will be able to do."
 ## 1. A story to start
 
 ::: {.story}
-Two or three sentences about a real situation in which the question matters.
+Two or three sentences about a situation a UT student is already in: a game day, a West Campus
+lease, a concert, a Spotify habit, an influencer's post, an Austin commute. Start from what the
+student cares about, then let the statistical question come out of it. See "Start from what
+students care about" in the README. Keep the same setting for the rest of the chapter.
 :::
 
 ## 2. The idea
@@ -51,8 +54,9 @@ why that makes sense.
 
 ## 4. Worked example on real data
 
-Walk through one example. Take every number from `{{< var ... >}}` shortcodes
-(add new values to `tools/compute.py`).
+Walk through one example in the same local setting as the story. Take every number from
+`{{< var ... >}}` shortcodes (add new values to `tools/compute.py`). Real-world numbers about UT
+or Austin need a source file in `data/`; never write one from memory.
 
 ## 5. Try it yourself: interactive
 

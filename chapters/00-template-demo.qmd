@@ -1,6 +1,6 @@
 ---
 title: "Template demo: how a chapter is built"
-description: "A complete example chapter showing the fixed seven-part order, numbers computed from data, an interactive, and check-yourself questions."
+description: "A complete example chapter showing the fixed eight-part order, numbers computed from data, an interactive, and check-yourself questions."
 ---
 
 ::: {.callout-note}
@@ -11,7 +11,7 @@ This page demonstrates every required element of a chapter. The data are synthet
 ## 1. A story to start
 
 ::: {.story}
-A friend tells you that students who work long hours sleep less. You have heard it before, and it sounds right. But how would you know? You would need some data, a way to summarize it, and a way to tell a real pattern from a lucky guess.
+It is Sunday morning in West Campus, the day after a home game. Your roommate, who closes at a coffee shop on the Drag four nights a week, says nobody with a job at UT gets enough sleep. It sounds right. But how would you know? You would need to ask some students, find a way to summarize what they say, and find a way to tell a real pattern from a lucky guess.
 :::
 
 ## 2. The idea

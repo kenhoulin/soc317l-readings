@@ -18,7 +18,7 @@ Start with the first chapter in the sidebar. Chapters that are not yet published
 
 ## What is in each chapter
 
-Every chapter follows the same seven steps: a short story, the idea, a worked example on real data, one interactive, check-yourself questions, an Excel how-to, and a link to a practice set.
+Every chapter follows the same eight steps: a short story from life at UT and in Austin, the idea, the formula explained piece by piece, a worked example, one interactive, check-yourself questions, an Excel how-to, and a link to a practice set.
 
 ## Privacy
 

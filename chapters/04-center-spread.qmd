@@ -1,0 +1,10 @@
+---
+title: "Center and spread"
+description: "Compute the mean, median and standard deviation in Excel and judge which one describes a variable best."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Compute the mean, median and standard deviation in Excel and judge which one describes a variable best.
+
+**Coming soon.** This chapter has not been published yet.
+:::

@@ -1,0 +1,10 @@
+---
+title: "Statistical significance"
+description: "Interpret a p-value and a significance level without overstating what they mean."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Interpret a p-value and a significance level without overstating what they mean.
+
+**Coming soon.** This chapter has not been published yet.
+:::

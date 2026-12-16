@@ -1,0 +1,10 @@
+---
+title: "Correlation: testing a relationship"
+description: "Test whether a correlation in a sample is likely to exist in the population."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Test whether a correlation in a sample is likely to exist in the population.
+
+**Coming soon.** This chapter has not been published yet.
+:::

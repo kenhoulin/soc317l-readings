@@ -1,0 +1,10 @@
+---
+title: "Regression I"
+description: "Fit a simple regression and interpret the slope and intercept."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Fit a simple regression and interpret the slope and intercept.
+
+**Coming soon.** This chapter has not been published yet.
+:::

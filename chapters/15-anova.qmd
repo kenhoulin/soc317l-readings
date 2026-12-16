@@ -1,0 +1,10 @@
+---
+title: "ANOVA"
+description: "Use ANOVA to compare several group means and read the output."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Use ANOVA to compare several group means and read the output.
+
+**Coming soon.** This chapter has not been published yet.
+:::

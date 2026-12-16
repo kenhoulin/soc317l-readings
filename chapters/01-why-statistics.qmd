@@ -1,0 +1,10 @@
+---
+title: "Why statistics when AI exists"
+description: "Explain why a statistical claim still has to be checked by a person when software or an AI produced it."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Explain why a statistical claim still has to be checked by a person when software or an AI produced it.
+
+**Coming soon.** This chapter has not been published yet.
+:::

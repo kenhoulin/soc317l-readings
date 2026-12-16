@@ -1,0 +1,10 @@
+---
+title: "Variables and measurement"
+description: "Classify a variable by its level of measurement and pick summaries that fit it."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Classify a variable by its level of measurement and pick summaries that fit it.
+
+**Coming soon.** This chapter has not been published yet.
+:::

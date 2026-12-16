@@ -1,0 +1,25 @@
+---
+title: "SOC 317L Readings"
+description: "Course readings, interactive simulations and practice questions for Introduction to Social Statistics."
+toc: false
+---
+
+These are the readings for **SOC 317L, Introduction to Social Statistics**. Each chapter is short, works through an example with data, and ends with questions that check your understanding right away.
+
+You do not need to be good at math to use them. The course asks you to choose a method, read the output, spot what is wrong, and explain it in words. Excel does the arithmetic.
+
+## How the course is organized
+
+1. **Unit 1: Describing data.** What data are, how variables are measured, and how to summarize them with numbers and charts.
+2. **Unit 2: Foundations of inference.** How a sample lets you say something about a population, and how sure you can be.
+3. **Unit 3: Comparing and explaining.** Comparing groups, measuring the size of an effect, and explaining one variable with another.
+
+Start with the first chapter in the sidebar. Chapters that are not yet published say so on their page, and more will appear as the semester goes on.
+
+## What is in each chapter
+
+Every chapter follows the same seven steps: a short story, the idea, a worked example on real data, one interactive, check-yourself questions, an Excel how-to, and a link to a practice set.
+
+## Privacy
+
+This site is public. It stores nothing about you and sends no answers anywhere. Your answers to the check-yourself questions stay in your browser and are forgotten when you close the page.

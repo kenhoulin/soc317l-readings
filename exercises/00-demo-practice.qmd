@@ -1,0 +1,45 @@
+---
+title: "Demo practice set"
+description: "An example practice set using the check-yourself component and showing how to link a blank workbook."
+---
+
+This demo shows the pattern for a practice set. It belongs to the [template demo chapter](../chapters/00-template-demo.qmd).
+
+## Before you start
+
+Download the blank workbook and keep your work in it. A real practice set links its workbook with a line like the one below. The demo does not include a workbook, so the pattern is shown as code rather than as a live link.
+
+```
+[Download the blank workbook](../downloads/00-demo-blank.xlsx)
+```
+
+## Questions
+
+::: {.check type="num" answer="4" tolerance="0.001"}
+Three students worked 2, 4 and 6 hours. What is the mean number of hours worked?
+
+::: {.explain}
+Add 2 + 4 + 6 = 12 and divide by 3 to get 4. Excel: `=AVERAGE(2,4,6)`.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+Which Excel function gives the sample standard deviation?
+
+- STDEV.S
+- AVERAGE
+- CORREL
+- MEDIAN
+
+::: {.explain}
+`STDEV.S` is the sample standard deviation. It also works in Google Sheets.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: the median is less affected by one extreme value than the mean is.
+
+::: {.explain}
+True. The median depends on the middle position, not on how far away the largest value is.
+:::
+:::

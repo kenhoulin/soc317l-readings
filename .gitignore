@@ -1,0 +1,6 @@
+_site/
+.quarto/
+/.quarto/
+__pycache__/
+
+**/*.quarto_ipynb

@@ -1,0 +1,10 @@
+---
+title: "Correlation: describing a relationship"
+description: "Compute and interpret a correlation coefficient, and say what it does not show."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Compute and interpret a correlation coefficient, and say what it does not show.
+
+**Coming soon.** This chapter has not been published yet.
+:::

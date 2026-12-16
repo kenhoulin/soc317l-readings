@@ -1,0 +1,10 @@
+---
+title: "Reading and making charts"
+description: "Read a chart critically, spot a misleading one, and build a clear chart in Excel."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Read a chart critically, spot a misleading one, and build a clear chart in Excel.
+
+**Coming soon.** This chapter has not been published yet.
+:::

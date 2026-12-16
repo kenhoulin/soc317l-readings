@@ -1,0 +1,10 @@
+---
+title: "The two-sample t test"
+description: "Choose and run a two-sample t test and read the output."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Choose and run a two-sample t test and read the output.
+
+**Coming soon.** This chapter has not been published yet.
+:::

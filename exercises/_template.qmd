@@ -1,0 +1,28 @@
+---
+title: "PRACTICE SET TITLE"
+description: "Practice for chapter NN."
+---
+
+<!-- Copy to exercises/NN-name.qmd and add to _quarto.yml.
+     Answer keys for GRADED work never go on this public site. -->
+
+## Before you start
+
+Read [the chapter](../chapters/NN-name.qmd). Download the blank workbook and
+keep your answers in it.
+
+Blank workbook: put the file in `downloads/` and link it like this:
+
+```
+[Download the blank workbook](../downloads/NN-name-blank.xlsx)
+```
+
+## Questions
+
+::: {.check type="num" answer="0" tolerance="0.01"}
+Question text?
+
+::: {.explain}
+Explanation.
+:::
+:::

@@ -1,0 +1,10 @@
+---
+title: "Data, unit of analysis, population and sample"
+description: "Name the unit of analysis, the population and the sample in a study."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Name the unit of analysis, the population and the sample in a study.
+
+**Coming soon.** This chapter has not been published yet.
+:::

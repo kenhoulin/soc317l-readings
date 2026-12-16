@@ -1,0 +1,10 @@
+---
+title: "Regression II"
+description: "Judge a regression's fit and significance and spot problems in its output."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Judge a regression's fit and significance and spot problems in its output.
+
+**Coming soon.** This chapter has not been published yet.
+:::

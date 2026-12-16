@@ -1,0 +1,87 @@
+---
+title: "CHAPTER TITLE"
+description: "One sentence: what the student will be able to do."
+---
+
+<!-- Fixed order. Do not skip or reorder sections. Copy this file to
+     chapters/NN-short-name.qmd, then add it to _quarto.yml (sidebar).
+     Every statistic in prose must come from {{< var ... >}}, never typed. -->
+
+## 1. A story to start
+
+::: {.story}
+Two or three sentences about a real situation in which the question matters.
+:::
+
+## 2. The idea
+
+Plain-language explanation. Define each term once, in bold, where it first appears.
+
+## 3. The formula, piece by piece
+
+Every formula in the course gets this treatment. Students who are anxious about math should
+be able to read it without help. Follow these five steps in order.
+
+**Step 1. Say it in words first.** One sentence, no symbols.
+
+**Step 2. Show the formula with each piece in its own color.** Wrap each piece in
+`\term{a}{...}`, using the keys a, b, c, d, e for up to five pieces.
+
+::: {.formula}
+$$\term{a}{RESULT} = \frac{\term{b}{TOP}}{\term{c}{BOTTOM}}$$
+
+- [RESULT]{.term .term-a} is ... (name it in bold, then say what it measures in plain words).
+- [TOP]{.term .term-b} is ... (say what happens to the result when this piece gets bigger).
+- [BOTTOM]{.term .term-c} is ... (say why it sits where it does in the formula).
+:::
+
+**Step 3. Read the formula aloud**, left to right, as one sentence.
+
+**Step 4. Put in the numbers, one line at a time.** Take every number from
+`{{{< var ... >}}}` shortcodes and keep each piece in its color.
+
+::: {.formula-steps}
+1. [TOP]{.term .term-b} = ...
+2. [BOTTOM]{.term .term-c} = ...
+3. [RESULT]{.term .term-a} = ... ÷ ... = ...
+:::
+
+**Step 5. Say what the formula is telling you.** What makes the result bigger or smaller, and
+why that makes sense.
+
+## 4. Worked example on real data
+
+Walk through one example. Take every number from `{{< var ... >}}` shortcodes
+(add new values to `tools/compute.py`).
+
+## 5. Try it yourself: interactive
+
+<link rel="stylesheet" href="../widgets/WIDGET.css">
+<div class="WIDGET-class"></div>
+<script src="../widgets/WIDGET.js" defer></script>
+
+Text description of what the interactive shows and what to try.
+
+## 6. Check yourself
+
+::: {.check type="mc" answer="1"}
+Question text?
+
+- Right answer
+- Wrong answer
+
+::: {.explain}
+Why the right answer is right and the tempting one is wrong.
+:::
+:::
+
+## 7. How to do it in Excel
+
+1. Step with the formula, for example `=AVERAGE(B2:B61)`.
+2. How to read the result.
+
+Use only functions that also exist in Google Sheets where possible.
+
+## 8. Practice set
+
+Continue with the [practice set for this chapter](../exercises/NN-name.qmd).

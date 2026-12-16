@@ -1,0 +1,10 @@
+---
+title: "Chi-square tests"
+description: "Test whether a distribution or a relationship between two categorical variables departs from chance."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Test whether a distribution or a relationship between two categorical variables departs from chance.
+
+**Coming soon.** This chapter has not been published yet.
+:::

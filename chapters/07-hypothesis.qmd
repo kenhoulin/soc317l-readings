@@ -1,0 +1,10 @@
+---
+title: "Hypotheses"
+description: "Write a null and an alternative hypothesis for a research question."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Write a null and an alternative hypothesis for a research question.
+
+**Coming soon.** This chapter has not been published yet.
+:::

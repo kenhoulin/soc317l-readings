@@ -1,0 +1,10 @@
+---
+title: "Confidence intervals and margin of error"
+description: "Build and interpret a confidence interval for a mean."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Build and interpret a confidence interval for a mean.
+
+**Coming soon.** This chapter has not been published yet.
+:::

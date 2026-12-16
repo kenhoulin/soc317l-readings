@@ -1,0 +1,126 @@
+---
+title: "Template demo: how a chapter is built"
+description: "A complete example chapter showing the fixed seven-part order, numbers computed from data, an interactive, and check-yourself questions."
+---
+
+::: {.callout-note}
+## For authors
+This page demonstrates every required element of a chapter. The data are synthetic placeholders (see `data/README.md`), so the numbers mean nothing in themselves. Their purpose is to show that every number below is computed from `data/sample.csv` when the site is built.
+:::
+
+## 1. A story to start
+
+::: {.story}
+A friend tells you that students who work long hours sleep less. You have heard it before, and it sounds right. But how would you know? You would need some data, a way to summarize it, and a way to tell a real pattern from a lucky guess.
+:::
+
+## 2. The idea
+
+A **sample mean** is the average of the values in your sample. Because a sample is only part of the population, the mean you get is a little different every time you collect a new sample. The **standard error** measures how much sample means typically vary. It is the standard deviation divided by the square root of the sample size.
+
+A larger sample gives a smaller standard error, so a better estimate. The simulator below lets you see this happen.
+
+## 3. The formula, piece by piece
+
+In words first: the standard error is the spread of your sample, divided by the square root of how many people are in it.
+
+Here is the same sentence as a formula. Each piece has its own color, and the list below explains the pieces one at a time.
+
+::: {.formula}
+$$\term{a}{SE} = \frac{\term{b}{s}}{\sqrt{\term{c}{n}}}$$
+
+- [SE]{.term .term-a} is the **standard error**. It tells you how far a sample mean typically lands from the true mean of the population. This is the number we are after.
+- [s]{.term .term-b} is the **standard deviation** of the sample. It measures how spread out the individual values are. It is on top of the fraction, so more spread among people gives a larger standard error.
+- [n]{.term .term-c} is the **sample size**, the number of people in the sample. It is on the bottom of the fraction, so a bigger sample gives a smaller standard error. It sits under a square root sign, which means the improvement is slow.
+:::
+
+Read aloud, the formula says: "the standard error equals the standard deviation divided by the square root of the sample size."
+
+Now put in the numbers for hours of sleep, one line at a time. There is nothing to memorize here. Excel does the arithmetic, and section 7 shows how.
+
+::: {.formula-steps}
+1. [s]{.term .term-b} = {{< var sleep.sd >}} hours. This is the standard deviation of sleep.
+2. [n]{.term .term-c} = {{< var n >}} students. The square root of {{< var n >}} is {{< var sqrt_n >}}.
+3. [SE]{.term .term-a} = {{< var sleep.sd >}} ÷ {{< var sqrt_n >}} = {{< var sleep.se >}} hours.
+:::
+
+What is the formula telling you? Two things make an estimate shaky: people who differ a lot from one another, and a small sample. You cannot change how much people differ, but you can ask more of them. Because of the square root, cutting the standard error in half takes four times as many people, not twice as many.
+
+## 4. Worked example on real data
+
+The example uses a table of {{< var n >}} students. Each row is one student. We look at nightly sleep.
+
+- The mean is **{{< var sleep.mean >}} hours**.
+- The median is **{{< var sleep.median >}} hours**.
+- The standard deviation is **{{< var sleep.sd >}} hours**.
+- The standard error of the mean is **{{< var sleep.se >}} hours** ({{< var sleep.sd >}} divided by the square root of {{< var n >}}).
+- Hours of sleep and hours of paid work have a correlation of **{{< var r_sleep_work >}}**.
+- The most common housing type is {{< var housing_top >}}, at {{< var housing_top_pct >}} percent of students.
+
+Compare the mean with the median. When the two are close, no extreme values are pulling the mean away from the middle. The sign of the correlation tells you whether students who work more tend to sleep more or less. A correlation describes a pattern in these students. It does not say that working causes a change in sleep.
+
+## 5. Try it yourself: interactive
+
+<link rel="stylesheet" href="../widgets/sampling-sim.css">
+<div class="sampling-sim"></div>
+<script src="../widgets/sampling-sim.js" defer></script>
+
+**What this shows.** The top chart is a population: every value in it. Each time you draw a sample, the simulator averages the sample and adds that mean to the lower chart. After many samples, the lower chart shows the distribution of sample means. The table beneath the charts gives the mean of those sample means and the standard error.
+
+**What to try.**
+
+1. Keep the population normal and draw 100 samples with n = 10. Note the standard error.
+2. Move the sample size to 50 and draw 100 more (the samples clear when you change n). The standard error should shrink.
+3. Choose the right-skewed population. The population is lopsided, but the sample means still pile up in a bell shape, especially at larger n.
+
+The sliders and buttons work with the keyboard: Tab to move between controls, arrow keys on the slider and the shape menu, Enter or Space on buttons. The results are also written out in the table and announced after each action.
+
+## 6. Check yourself
+
+::: {.check type="mc" answer="2"}
+You double the sample size from 50 to 100. What happens to the standard error?
+
+- It doubles.
+- It gets smaller, but not by half.
+- It stays the same.
+- It cannot be known.
+
+::: {.explain}
+The standard error divides by the square root of n. Doubling n divides the standard error by about 1.41, not by 2. Bigger samples help, with diminishing returns.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: a correlation of -0.5 between work hours and sleep proves that working causes people to sleep less.
+
+::: {.explain}
+False. A correlation describes how two variables move together. Something else, such as course load or family duties, could drive both.
+:::
+:::
+
+::: {.check type="num" answer="2" tolerance="0.01"}
+A sample of 25 people has a standard deviation of 10. What is the standard error of the mean?
+
+::: {.explain}
+10 divided by the square root of 25 is 10 / 5 = 2.
+:::
+:::
+
+## 7. How to do it in Excel
+
+Suppose the sleep hours are in column {{< var sleep.col >}}, rows 2 to {{< var last_row >}}, as in `data/sample.csv`. Type each formula into an empty cell and press Enter.
+
+| You want | Type this |
+|---|---|
+| Sample size | <code>{{< var formula.n >}}</code> |
+| Mean | <code>{{< var formula.mean >}}</code> |
+| Median | <code>{{< var formula.median >}}</code> |
+| Standard deviation | <code>{{< var formula.sd >}}</code> |
+| Standard error | <code>{{< var formula.se >}}</code> |
+| Correlation of sleep and work | <code>{{< var formula.correl >}}</code> |
+
+These functions work the same way in Google Sheets. Check your answer against the worked example above. If the numbers do not match, look for a range that starts or stops in the wrong row.
+
+## 8. Practice set
+
+Continue with the [practice set for this chapter](../exercises/00-demo-practice.qmd).

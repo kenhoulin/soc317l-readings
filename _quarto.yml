@@ -1,0 +1,75 @@
+project:
+  type: website
+  pre-render: python tools/compute.py
+  render:
+    - index.qmd
+    - chapters/*.qmd
+    - exercises/*.qmd
+  resources:
+    - widgets/*.js
+    - widgets/*.css
+
+website:
+  title: "SOC 317L Readings"
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Chapters"
+        href: chapters/01-why-statistics.qmd
+      - text: "Practice sets"
+        href: exercises/00-demo-practice.qmd
+      - text: "For authors"
+        menu:
+          - text: "Template demo chapter"
+            href: chapters/00-template-demo.qmd
+          - text: "Demo practice set"
+            href: exercises/00-demo-practice.qmd
+  sidebar:
+    style: docked
+    search: false
+    contents:
+      - index.qmd
+      - section: "Unit 1: Describing data"
+        contents:
+          - chapters/01-why-statistics.qmd
+          - chapters/02-data-and-samples.qmd
+          - chapters/03-variables-measurement.qmd
+          - chapters/04-center-spread.qmd
+          - chapters/05-charts.qmd
+          - chapters/06-correlation-describing.qmd
+      - section: "Unit 2: Foundations of inference"
+        contents:
+          - chapters/07-hypothesis.qmd
+          - chapters/08-normal-distribution.qmd
+          - chapters/09-clt-standard-error.qmd
+          - chapters/10-statistical-significance.qmd
+          - chapters/11-z-test.qmd
+          - chapters/12-confidence-intervals.qmd
+      - section: "Unit 3: Comparing and explaining"
+        contents:
+          - chapters/13-t-test.qmd
+          - chapters/14-effect-size.qmd
+          - chapters/15-anova.qmd
+          - chapters/16-correlation-inference.qmd
+          - chapters/17-regression-1.qmd
+          - chapters/18-regression-2.qmd
+          - chapters/19-chi-square.qmd
+      - section: "For authors"
+        contents:
+          - chapters/00-template-demo.qmd
+          - exercises/00-demo-practice.qmd
+  page-footer: "SOC 317L Introduction to Social Statistics. Course reading site. Public; contains no student data."
+
+lang: en
+
+format:
+  html:
+    theme: custom.scss
+    toc: true
+    toc-title: "On this page"
+    code-copy: false
+    html-math-method: mathml
+    filters:
+      - filters/check.lua
+      - filters/formula.lua

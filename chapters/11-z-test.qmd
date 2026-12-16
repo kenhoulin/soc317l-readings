@@ -1,0 +1,10 @@
+---
+title: "The one-sample Z test"
+description: "Carry out and interpret a one-sample Z test."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Carry out and interpret a one-sample Z test.
+
+**Coming soon.** This chapter has not been published yet.
+:::

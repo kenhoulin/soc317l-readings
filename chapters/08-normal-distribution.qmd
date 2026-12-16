@@ -1,0 +1,10 @@
+---
+title: "The normal distribution"
+description: "Use the normal distribution and Excel functions to find the share of cases above or below a value."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Use the normal distribution and Excel functions to find the share of cases above or below a value.
+
+**Coming soon.** This chapter has not been published yet.
+:::

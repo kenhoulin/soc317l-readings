@@ -1,0 +1,10 @@
+---
+title: "Effect size and practical significance"
+description: "Tell a statistically significant result from an important one."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Tell a statistically significant result from an important one.
+
+**Coming soon.** This chapter has not been published yet.
+:::

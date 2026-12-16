@@ -1,0 +1,10 @@
+---
+title: "The Central Limit Theorem and standard error"
+description: "Explain why sample means vary and compute a standard error."
+---
+
+::: {.stub-note}
+**What you will be able to do:** Explain why sample means vary and compute a standard error.
+
+**Coming soon.** This chapter has not been published yet.
+:::

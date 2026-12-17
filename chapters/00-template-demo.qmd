@@ -1,6 +1,6 @@
 ---
 title: "Template demo: how a chapter is built"
-description: "A complete example chapter showing the fixed eight-part order, numbers computed from data, an interactive, and check-yourself questions."
+description: "A complete example chapter showing the fixed ten-part order, numbers computed from data, an interactive, and check-yourself questions."
 ---
 
 ::: {.callout-note}
@@ -8,7 +8,7 @@ description: "A complete example chapter showing the fixed eight-part order, num
 This page demonstrates every required element of a chapter. The data are synthetic placeholders (see `data/README.md`), so the numbers mean nothing in themselves. Their purpose is to show that every number below is computed from `data/sample.csv` when the site is built.
 :::
 
-## 1. A story to start
+## 1. The morning after a home game
 
 ::: {.story}
 It is Sunday morning in West Campus, the day after a home game. Your roommate, who closes at a coffee shop on the Drag four nights a week, says nobody with a job at UT gets enough sleep. It sounds right. But how would you know? You would need to ask some students, find a way to summarize what they say, and find a way to tell a real pattern from a lucky guess.
@@ -34,9 +34,9 @@ $$\term{a}{SE} = \frac{\term{b}{s}}{\sqrt{\term{c}{n}}}$$
 - [n]{.term .term-c} is the **sample size**, the number of people in the sample. It is on the bottom of the fraction, so a bigger sample gives a smaller standard error. It sits under a square root sign, which means the improvement is slow.
 :::
 
-Read aloud, the formula says: "the standard error equals the standard deviation divided by the square root of the sample size."
+How do the pieces work together? Start with the top. If students differ a lot in how long they sleep, s is large, and any one sample could easily land far from the truth. Now the bottom. Every extra student steadies the average, so a larger n makes the answer smaller. But n sits under a square root, so the help comes slowly. Try two sizes with a standard deviation of 10 hours: with n = 25 the bottom is 5 and the standard error is 2, and with n = 100 the bottom is 10 and the standard error is 1. Four times the students bought only half the uncertainty. The answer is in the same units as the data, here hours.
 
-Now put in the numbers for hours of sleep, one line at a time. There is nothing to memorize here. Excel does the arithmetic, and section 7 shows how.
+Now put in the numbers for hours of sleep, one line at a time. There is nothing to memorize here. Excel does the arithmetic, and section 5 shows how.
 
 ::: {.formula-steps}
 1. [s]{.term .term-b} = {{< var sleep.sd >}} hours. This is the standard deviation of sleep.
@@ -59,11 +59,24 @@ The example uses a table of {{< var n >}} students. Each row is one student. We 
 
 Compare the mean with the median. When the two are close, no extreme values are pulling the mean away from the middle. The sign of the correlation tells you whether students who work more tend to sleep more or less. A correlation describes a pattern in these students. It does not say that working causes a change in sleep.
 
-## 5. Try it yourself: interactive
+## 5. How to do it in Excel
 
-<link rel="stylesheet" href="../widgets/sampling-sim.css">
-<div class="sampling-sim"></div>
-<script src="../widgets/sampling-sim.js" defer></script>
+Suppose the sleep hours are in column {{< var sleep.col >}}, rows 2 to {{< var last_row >}}, as in `data/sample.csv`. Type each formula into an empty cell and press Enter.
+
+| You want | Type this |
+|---|---|
+| Sample size | <code>{{< var formula.n >}}</code> |
+| Mean | <code>{{< var formula.mean >}}</code> |
+| Median | <code>{{< var formula.median >}}</code> |
+| Standard deviation | <code>{{< var formula.sd >}}</code> |
+| Standard error | <code>{{< var formula.se >}}</code> |
+| Correlation of sleep and work | <code>{{< var formula.correl >}}</code> |
+
+These functions work the same way in Google Sheets. Check your answer against the worked example above. If the numbers do not match, look for a range that starts or stops in the wrong row.
+
+## 6. Try it yourself: interactive
+
+In a moment you will see a simulator that draws samples from a population, over and over, and keeps track of each sample's mean. The point is to watch how much the means vary, and how that changes with the sample size.
 
 **What this shows.** The top chart is a population: every value in it. Each time you draw a sample, the simulator averages the sample and adds that mean to the lower chart. After many samples, the lower chart shows the distribution of sample means. The table beneath the charts gives the mean of those sample means and the standard error.
 
@@ -75,7 +88,52 @@ Compare the mean with the median. When the two are close, no extreme values are 
 
 The sliders and buttons work with the keyboard: Tab to move between controls, arrow keys on the slider and the shape menu, Enter or Space on buttons. The results are also written out in the table and announced after each action.
 
-## 6. Check yourself
+<link rel="stylesheet" href="../widgets/sampling-sim.css">
+<div class="sampling-sim"></div>
+<script src="../widgets/sampling-sim.js" defer></script>
+
+**What you should have noticed.** Sample means vary less when the samples are larger, and they pile up in a bell shape even when the population is lopsided.
+
+## 7. Key ideas in review
+
+Before you test yourself, here is the page in one screen.
+
+- A **sample mean** changes from sample to sample. (Section 2)
+- The **standard error** says how much sample means typically vary. It is the standard deviation divided by the square root of the sample size. (Section 3)
+- A larger sample gives a smaller standard error, but slowly: four times the sample halves it. (Sections 3 and 6)
+- A **correlation** describes how two variables move together. It does not show that one causes the other. (Section 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make. Decide what went wrong, then select "Show the mistake" to check. The numbers are invented for practice.
+
+::: {.spot}
+**Mistake 1. Twice the sample**
+
+A sample of 25 students has a standard error of 2 hours. A student writes: "If we survey 50 students, the standard error will drop to 1 hour." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The standard error divides by the square root of n, not by n. Doubling the sample divides the standard error by about 1.41, giving about 1.41 hours. Halving it takes four times the sample, 100 students. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Spread of what?**
+
+A sample of 100 students has a standard deviation of 10 hours of paid work and a standard error of 1 hour. A student writes: "Most students are within about 1 hour of the mean." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The student mixed up the two numbers. The standard deviation, 10 hours, describes how far individual students fall from the mean. The standard error, 1 hour, describes how far the sample mean is likely to be from the true mean. (Sections 2 and 3)
+
+</details>
+:::
+
+## 9. Check yourself
 
 ::: {.check type="mc" answer="2"}
 You double the sample size from 50 to 100. What happens to the standard error?
@@ -106,21 +164,6 @@ A sample of 25 people has a standard deviation of 10. What is the standard error
 :::
 :::
 
-## 7. How to do it in Excel
-
-Suppose the sleep hours are in column {{< var sleep.col >}}, rows 2 to {{< var last_row >}}, as in `data/sample.csv`. Type each formula into an empty cell and press Enter.
-
-| You want | Type this |
-|---|---|
-| Sample size | <code>{{< var formula.n >}}</code> |
-| Mean | <code>{{< var formula.mean >}}</code> |
-| Median | <code>{{< var formula.median >}}</code> |
-| Standard deviation | <code>{{< var formula.sd >}}</code> |
-| Standard error | <code>{{< var formula.se >}}</code> |
-| Correlation of sleep and work | <code>{{< var formula.correl >}}</code> |
-
-These functions work the same way in Google Sheets. Check your answer against the worked example above. If the numbers do not match, look for a range that starts or stops in the wrong row.
-
-## 8. Practice set
+## 10. Practice set
 
 Continue with the [practice set for this chapter](../exercises/00-demo-practice.qmd).

@@ -1,14 +1,14 @@
-.check-yourself { border: 2px solid #5b6770; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; background: #f7f7f5; }
+.check-yourself { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
 .check-yourself .cy-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .check-yourself .cy-question { font-size: 1.05rem; font-weight: 600; float: none; width: auto; margin-bottom: .5rem; }
 .check-yourself .cy-question .cy-p { display: block; margin-bottom: .25rem; }
 .check-yourself .cy-option { display: block; padding: .3rem 0; cursor: pointer; }
 .check-yourself .cy-option input { margin-right: .5rem; transform: scale(1.2); }
-.check-yourself .cy-input { width: 10rem; padding: .25rem .5rem; border: 1px solid #5b6770; border-radius: 4px; }
+.check-yourself .cy-input { width: 10rem; padding: .25rem .5rem; border: 1px solid var(--c-border, #5b6770); border-radius: 4px; background: var(--c-bg, #fff); color: var(--c-text, #1f2933); }
 .check-yourself .cy-button { margin-top: .75rem; }
-.check-yourself input:focus-visible, .check-yourself button:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px; }
+.check-yourself input:focus-visible, .check-yourself button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
 .check-yourself .cy-feedback { margin-top: .75rem; font-weight: 700; padding: 0; }
 .check-yourself .cy-feedback:not(:empty) { padding: .4rem .6rem; border-radius: 4px; }
-.check-yourself .cy-correct { color: #0b5a27; background: #e3f3e8; }
-.check-yourself .cy-wrong { color: #8a1c1c; background: #fbe9e9; }
+.check-yourself .cy-correct { color: var(--cy-ok-fg, #0b5a27); background: var(--cy-ok-bg, #e3f3e8); }
+.check-yourself .cy-wrong { color: var(--cy-bad-fg, #8a1c1c); background: var(--cy-bad-bg, #fbe9e9); }
 .check-yourself .cy-explain { margin-top: .5rem; }

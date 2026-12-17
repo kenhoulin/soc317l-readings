@@ -16,7 +16,32 @@ quarto preview             # live preview while writing
 
 `check_site.py` reports: images without alt text, pages without a language,
 broken internal links and anchors, unresolved `{{< var >}}` shortcodes, and the
-strings "TODO" or "coming soon" on any page that is not a stub chapter.
+strings "TODO" or "coming soon" on any page that is not a stub chapter, and any
+`.csv`, `.tsv`, `.xls` or `.xlsx` file in `_site/` that is not listed in
+`ALLOWED_DATA_FILES` at the top of the script (the list is empty), and missing or blank PDFs (see below).
+
+## Explain before you show
+
+Never present a figure, table, widget, formula or term before the sentence that says what it is and what to look for.
+
+In section 6 of a chapter (Try it yourself) the order is fixed: what you will see, what to try, the widget, what you should have noticed (see `chapters/_template.qmd`).
+
+## PDF download of every page
+
+Every chapter and practice-set page has a "Download this page as PDF" icon at the top right. Authors do nothing per page.
+
+- `filters/pdf-link.lua` adds the link to the HTML.
+- `tools/make_pdfs.py` runs automatically after `quarto render` (see `post-render` in `_quarto.yml`). It prints each page in
+  `_site/chapters` and `_site/exercises` with headless Chrome, Chromium or Edge to `<name>.pdf` beside the page,
+  using the `@media print` rules in `print.css` (Letter size, one column, no navigation, page numbers and chapter title in the footer).
+- `tools/print-prepare.js` runs in the browser copy only: each interactive widget becomes a boxed note with the page URL, and all
+  check-yourself answers and explanations are collected under "Answers to Check yourself" at the end of the PDF.
+- Browser lookup: environment variable `SOC317_BROWSER` (path), then PATH, then the usual install folders. With no browser a
+  local render prints a warning and builds the site without PDFs (and `check_site.py` then skips the PDF checks); when the
+  environment variable `CI` is set (GitHub Actions sets it) a missing browser or a failed PDF fails the build.
+- A page is reprinted only when its HTML, `print.css`, `print-prepare.js` or `make_pdfs.py` is newer than its PDF.
+- To put the real site address on the printed widget notes, add `site-url:` under `website:` in `_quarto.yml`.
+- `check_site.py` fails if a chapter or exercise page has no PDF link, or (when PDFs were built) no PDF of at least 10 KB.
 
 ## Start from what students care about
 
@@ -53,9 +78,9 @@ this campus.
 ## Add a chapter
 
 1. Copy `chapters/_template.qmd` to `chapters/NN-short-name.qmd`. The number matches the lecture order.
-2. Keep the eight sections in the template order.
+2. Keep the ten sections in the template order.
 3. Add the file to the sidebar in `_quarto.yml`. Stubs already exist for every topic: replace the stub's content instead of creating a new file, and remove its `.stub-note` block.
-4. Copy `exercises/_template.qmd` for the practice set and link it in section 7.
+4. Copy `exercises/_template.qmd` for the practice set and link it in section 10.
 5. Run `quarto render` and `python tools/check_site.py`.
 
 See `chapters/00-template-demo.qmd` for a complete example.
@@ -111,15 +136,34 @@ copied to the site automatically (see `resources` in `_quarto.yml`). Every
 widget needs keyboard operation and a text description. Do not load scripts
 from a CDN.
 
-## Data
+## Data and privacy
 
-`data/sample.csv` is synthetic placeholder data (see `data/README.md`). Replace
-it with the anonymized class survey and update `tools/compute.py`.
+Row-level data never goes in this repository or in the built site.
+
+- `data/sample.csv` is small synthetic data for the demo chapter (see `data/README.md`).
+- The class survey lives OUTSIDE this repository, in `../survey/data/` (next to this folder):
+  `class_survey.csv` (the real, anonymous responses) if it exists, otherwise
+  `class_survey_placeholder.csv` (made up).
+- `tools/compute.py` reads those files and writes only summaries (counts, means, medians,
+  standard deviations, minimum, maximum, percentages) to `_variables.yml`, under the name `cls`,
+  for example `{{< var cls.shows.mean >}}`. It never writes a row or a list of answers.
+- `cls.placeholder` is `yes` or `no`, and `cls.notice` is a sentence to show at the top of any
+  section that uses class numbers. It says the numbers are made up until the class survey
+  closes (or that they come from the survey).
+- `_variables.yml` is committed. On GitHub's build server the class files do not exist, so
+  `compute.py` prints a notice, leaves `_variables.yml` as committed and exits 0. To update the
+  public numbers, run `quarto render` on your own computer, look at `_variables.yml`, then commit it.
+- To test the build-server case, point the script at an empty folder with the environment
+  variable `SOC317_SURVEY_DIR` (for example `SOC317_SURVEY_DIR=/some/empty/folder quarto render`).
+- `check_site.py` fails if any data file appears in `_site/`.
 
 ## Formulas: colored and explained piece by piece
 
 Every formula follows the five steps in `chapters/_template.qmd`, section 3: say it in words,
-show it in color, read it aloud, put in the numbers one line at a time, say what it tells you.
+show it in color, explain how the pieces work together, put in the numbers one line at a time,
+say what it tells you. Never "read it aloud" symbol by symbol. Explain generously: the order of
+the operations and why each is there, a tiny example by hand, what happens when one piece
+changes, and the units of the answer.
 
 Color a piece of a formula with `\term{a}{...}` (keys a to e, five palette colors), and show the
 same piece in the text with `[s]{.term .term-a}`:
@@ -137,6 +181,85 @@ $$\term{a}{SE} = \frac{\term{b}{s}}{\sqrt{\term{c}{n}}}$$
 `filters/formula.lua` turns this into native MathML with colored pieces. Nothing is loaded from
 outside the site. Rules: always explain every colored piece in the list (color must never be the
 only cue); do not use `\boxed` in a formula that uses `\term`; take numbers from `{{{< var >}}}`.
+
+## Boxes: Why, History, Fun fact, Watch out, Remember
+
+Five box styles break up the text. Write them as fenced divs and start each with a `###`
+heading that names the box type in words ("Why ...?", "History: ...", "Fun fact: ...",
+"Watch out: ...", "Remember: ..."), so the type is never shown by color alone. Because the title
+is a real heading, the box is listed in "On this page" and can be linked to.
+
+**Boxes go at the end of the section.** Never put a box in the middle of a numbered (`##`)
+section. The section's own text runs without interruption, and its boxes follow after the last
+paragraph, just before the next `##` heading, in the order their topics came up. A box must
+make sense where it sits: name the table or subsection it refers to instead of writing "above"
+or "below". If the text needs a point to be understood, put that point in the text, not in a box.
+
+**One story per section.** A numbered section holds at most one History or Fun fact box. A second
+one moves to another section where it fits, or is cut. Order at the end of a section: Remember
+first, then Why and Watch out, and the History or Fun fact box last.
+
+**Say why it matters.** Every chapter motivates its topic before teaching it. Section 2 opens
+with a short subsection on why a student would want to know this: two or three situations they
+are already in where the idea changes a decision, and what later topics it makes possible. The
+review section repeats the point in one bullet. The lecture deck does the same near the start.
+
+**Section 1 sets the scene.** Its heading is never a generic label such as "A story to start".
+Give it a short title that places the reader in this chapter's story: a time and a place, or
+the moment itself ("Sunday night in West Campus"). The other sections keep their fixed titles.
+
+**Section order.** Fixed for every chapter: 1 story, 2 idea, 3 formula, 4 worked example,
+5 how to do it in Excel, 6 try it yourself, 7 key ideas in review, 8 spot the mistake,
+9 check yourself, 10 practice set. Excel comes right after the worked example, so the review,
+the mistakes and Check yourself may all use it. If an earlier section must name an Excel
+function, point ahead to section 5.
+
+**Key ideas in review.** Every chapter has a section 7, "Key ideas in review", directly before
+Check yourself: one screen of short bullets with the key terms in bold, each pointing back to
+its section. No new material.
+
+**Spot the mistake.** Every chapter has a section 8, "Spot the mistake", between the review and
+Check yourself: four to six mistakes students are likely to make, each a short wrong answer by a
+made-up student, ending "Can you spot the mistake?", with the explanation hidden in a
+`<details>` element inside a `::: {.spot}` div (click or press Enter to reveal). In the PDF the
+explanations are collected under "Spot the mistake: answers" at the end.
+
+```
+::: {.box .why}
+### Why is the mean a balance point?
+
+Plain-language answer.
+:::
+```
+
+Use `.box .history`, `.box .funfact`, `.box .watchout` or `.box .remember` for the others.
+
+**Boxes earn their place.** Before writing a box, ask whether a college student would find it
+interesting. Fewer boxes, each told properly: a History box is a real story of 150 to 220 words
+with people, a setting and a point that connects to the concept, never a two-line fact.
+One-line trivia is cut or folded into a sentence of the text. Aim for no more than about eight
+boxes in a chapter.
+
+- **Why:** answers a question a curious student would really ask about a formula detail.
+- **History** and **Fun fact:** a story, not a fact. Every claim needs a source recorded in
+  `data/sources-NN-short-name.md` as a table of claim, source URL and PRIMARY or SECONDARY.
+  Word the claim no more strongly than the source, and say so when figures differ.
+- **Watch out:** a common mistake and its correct reading.
+- **Remember:** a callback to earlier material (see the next rule).
+- Numbers inside boxes follow the same rule as everywhere: anything computed from the class data or a data file uses `{{{< var >}}}`. Small hand-worked examples that the reader can check by eye (such as the list 1, 2, 3, 6, 8) may be typed.
+
+**Call back to earlier material.** From the second chapter on, each chapter and practice set
+reminds students of earlier concepts it builds on, with a short "Remember" box or sentence and a
+link back.
+
+See `chapters/_template.qmd` for one example of each, and `chapters/04-center-spread.qmd` for use in a chapter.
+
+## Themes and layout
+
+- **Light and dark.** `_quarto.yml` lists two themes: light is `custom.scss` + `custom-components.scss`, dark is `custom-dark.scss` + `custom-components.scss`. Dark is the default (it is listed first, and `respect-user-color-scheme` is false). The navbar has a labelled switch ("Light mode" / "Dark mode"; the label is added in `site-ui-body.html`) and the choice is remembered. PDFs are always light: `tools/print-prepare.js` switches the page to light before printing.
+- **Colors are variables.** Every component color (boxes, term colors `.term-a` to `.term-e`, formulas, quiz, widgets) is a CSS custom property such as `--box-why-bg` or `--term-a`. Light values are in `custom.scss`, dark values in `custom-dark.scss`. When you add a component, add its colors to both files, and use `var(--name, light-fallback)` in any other css file. Aim for 7:1 contrast for text (never below 4.5:1) and 3:1 for borders.
+- **Hide the menu.** A "Hide menu" button (in the top bar, desktop widths only) hides the left sidebar and the choice is remembered. The code is in `site-ui-head.html` (restores the choice before the page paints) and `site-ui-body.html` (button and reading-progress bar).
+- **PDFs stay light.** `tools/make_pdfs.py` forces the light theme, and `print.css` hides the buttons and the progress bar.
 
 ## Publishing
 

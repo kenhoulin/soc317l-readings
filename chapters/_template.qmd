@@ -7,7 +7,12 @@ description: "One sentence: what the student will be able to do."
      chapters/NN-short-name.qmd, then add it to _quarto.yml (sidebar).
      Every statistic in prose must come from {{< var ... >}}, never typed. -->
 
-## 1. A story to start
+<!-- Section 1 heading: never a generic label such as "A story to start". Write a short title
+     that sets the scene of this chapter's story: a time and a place, or the moment itself
+     ("Sunday night in West Campus", "The morning after a home game"). Sections 2 to 10 keep
+     their fixed titles. -->
+
+## 1. A SCENE-SETTING TITLE
 
 ::: {.story}
 Two or three sentences about a situation a UT student is already in: a game day, a West Campus
@@ -17,6 +22,12 @@ students care about" in the README. Keep the same setting for the rest of the ch
 :::
 
 ## 2. The idea
+
+<!-- Open section 2 with the motivation: why would a student want to know this? Give two or
+     three situations they are already in where the idea changes a decision (a grade, rent, a
+     commute, a game, a playlist), and one sentence on what later topics it makes possible.
+     Give the subsection a title that names the stakes, not "Why learn this". Hypothetical
+     numbers only, unless sourced. -->
 
 Plain-language explanation. Define each term once, in bold, where it first appears.
 
@@ -38,7 +49,11 @@ $$\term{a}{RESULT} = \frac{\term{b}{TOP}}{\term{c}{BOTTOM}}$$
 - [BOTTOM]{.term .term-c} is ... (say why it sits where it does in the formula).
 :::
 
-**Step 3. Read the formula aloud**, left to right, as one sentence.
+**Step 3. How the pieces work together.** Do not read the formula aloud symbol by symbol. Explain
+it: walk through the operations in the order they are done (inside out), say why each one is
+there, run a tiny example by hand, and show what happens to the result when one piece changes.
+Mention the units of the answer. Err on the side of more explanation, in short paragraphs or a
+numbered list of moves.
 
 **Step 4. Put in the numbers, one line at a time.** Take every number from
 `{{{< var ... >}}}` shortcodes and keep each piece in its color.
@@ -52,21 +67,127 @@ $$\term{a}{RESULT} = \frac{\term{b}{TOP}}{\term{c}{BOTTOM}}$$
 **Step 5. Say what the formula is telling you.** What makes the result bigger or smaller, and
 why that makes sense.
 
+### Boxes: Why, History, Fun fact, Watch out, Remember
+
+Boxes earn their place. Before writing a box ask whether a college student would find it
+interesting. Fewer boxes, each told properly: a History box is a real story of 150 to 220 words
+with people, a setting and a point that connects to the concept, never a two-line fact. One-line
+trivia is cut or folded into a sentence of the text. Each box starts with a `###` heading
+that names the box type ("Why ...?", "History: ...", "Fun fact: ...", "Watch out: ...",
+"Remember: ..."), so it is listed in "On this page". Boxes always go at the end of their numbered
+(`##`) section, after its last paragraph, never in the middle (they are shown together here only
+as examples). At most one History or Fun fact box per numbered section (move a second one to
+another section where it fits, or cut it). Order at the end of a section: Remember first, then
+Why and Watch out, and the History or Fun fact box last.
+
+::: {.box .why}
+### Why is the bottom of the formula n?
+
+A short, plain answer to a question a curious student would really ask about this piece.
+:::
+
+::: {.box .history}
+### History: A title that promises a story
+
+A story of 150 to 220 words: who, where, when, what they tried, what happened, and a last sentence
+that ties it back to the statistics. Every claim needs a source in `data/sources-NN-*.md`
+(claim, URL, PRIMARY or SECONDARY).
+:::
+
+::: {.box .funfact}
+### Fun fact: a surprising true thing
+
+Told properly, sourced and worded no more strongly than the source.
+:::
+
+::: {.box .watchout}
+### Watch out: a common mistake
+
+Name the mistake and show the correct reading.
+:::
+
+::: {.box .remember}
+### Remember: an earlier concept
+
+From the second chapter on: one or two sentences reminding students of a concept from an earlier
+chapter that this one builds on, with a [link back](03-variables-measurement.qmd).
+:::
+
+Standing rule: call back to earlier material. From the second chapter on, each chapter and
+practice set reminds students of earlier concepts it builds on, with a short Remember box or
+sentence and a link back.
+
 ## 4. Worked example on real data
 
 Walk through one example in the same local setting as the story. Take every number from
 `{{< var ... >}}` shortcodes (add new values to `tools/compute.py`). Real-world numbers about UT
 or Austin need a source file in `data/`; never write one from memory.
 
-## 5. Try it yourself: interactive
+## 5. How to do it in Excel
+
+1. Step with the formula, for example `=AVERAGE(B2:B61)`.
+2. How to read the result.
+
+Use only functions that also exist in Google Sheets where possible.
+
+## 6. Try it yourself: interactive
+
+<!-- Explain before you show. Order is fixed: what you will see, what to try, the widget,
+     what you should have noticed. Nothing appears before the sentence that says what it is. -->
+
+One or two sentences: what the student is about to see and why it is worth their time.
+
+**What this shows.** Say what each part of the interactive is (the chart, the markers, the table).
+
+**What to try.**
+
+1. A first thing to do, and a question to answer from it.
+2. A second thing to do.
+
+Keyboard: say how to operate the controls (Tab, arrow keys).
 
 <link rel="stylesheet" href="../widgets/WIDGET.css">
 <div class="WIDGET-class"></div>
 <script src="../widgets/WIDGET.js" defer></script>
 
-Text description of what the interactive shows and what to try.
+**What you should have noticed.** One or two sentences that answer the questions above.
 
-## 6. Check yourself
+## 7. Key ideas in review
+
+<!-- A quick review, always directly before Check yourself. One screen: short bullets grouped
+     under three or four bold labels, each key term in bold, each bullet ending with the section
+     to reread. No new material and no new numbers. -->
+
+Before you test yourself, here is the chapter in one screen.
+
+**First group of ideas**
+
+- The **key term** in one plain sentence. (Section 2)
+
+## 8. Spot the mistake
+
+<!-- Always directly before Check yourself. Four to six mistakes students are likely to make in
+     this chapter. Each is a short wrong answer by a made-up student, ends with "Can you spot the
+     mistake?", and hides the explanation in <details>. Keep blank lines around the HTML tags.
+     The explanation names the mistake, gives the right answer and points to a section. -->
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went
+wrong, then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. A short title**
+
+The situation and the wrong answer, in two or three sentences. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+What went wrong, the right answer, and why. (Section 2)
+
+</details>
+:::
+
+## 9. Check yourself
 
 ::: {.check type="mc" answer="1"}
 Question text?
@@ -79,13 +200,6 @@ Why the right answer is right and the tempting one is wrong.
 :::
 :::
 
-## 7. How to do it in Excel
-
-1. Step with the formula, for example `=AVERAGE(B2:B61)`.
-2. How to read the result.
-
-Use only functions that also exist in Google Sheets where possible.
-
-## 8. Practice set
+## 10. Practice set
 
 Continue with the [practice set for this chapter](../exercises/NN-name.qmd).

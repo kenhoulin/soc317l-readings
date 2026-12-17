@@ -1,14 +1,16 @@
-.sampling-sim { border: 2px solid #5b6770; border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; background: #f7f7f5; }
+.sampling-sim { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
 .sampling-sim .ss-controls { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: .75rem; }
 .sampling-sim .ss-field label { display: block; font-weight: 600; }
 .sampling-sim .ss-field select { padding: .25rem; }
 .sampling-sim .ss-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
 .sampling-sim .ss-title { font-weight: 600; margin: .75rem 0 .25rem; }
-.sampling-sim .ss-svg { width: 100%; height: auto; background: #ffffff; border: 1px solid #5b6770; }
+.sampling-sim .ss-svg { width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
 .sampling-sim .ss-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
 .sampling-sim .ss-table th { text-align: left; font-weight: 400; padding-right: 1rem; }
 .sampling-sim .ss-table td { font-weight: 700; white-space: nowrap; }
-.sampling-sim .ss-table caption { caption-side: top; font-weight: 600; color: #1f2933; }
+.sampling-sim .ss-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
 .sampling-sim .ss-status { margin-top: .5rem; min-height: 1.5em; }
-.sampling-sim .btn-outline-secondary { color: #1f2933; border-color: #1f2933; }
-.sampling-sim select:focus-visible, .sampling-sim input:focus-visible, .sampling-sim button:focus-visible { outline: 3px solid #0b4f8a; outline-offset: 2px; }
+.sampling-sim .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
+.sampling-sim select:focus-visible, .sampling-sim input:focus-visible, .sampling-sim button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+
+.sampling-sim input[type=number], .sampling-sim select { background: var(--c-bg, #fff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }

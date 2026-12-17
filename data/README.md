@@ -9,3 +9,11 @@ been collected. When you replace it, keep the column names, or update
 
 Columns: `id`, `sleep_hours`, `work_hours`, `commute_min`, `class_year`
 (categorical), `housing` (categorical).
+
+## Class survey data is not here
+
+The class survey is anonymous but row-level, so it is kept outside this repository, in
+`../survey/data/` (`class_survey.csv`, or `class_survey_placeholder.csv` while the survey is
+open; the placeholder is made up). `tools/compute.py` reads it and writes only summary numbers
+to `_variables.yml`. Never copy a class data file into this folder. See "Data and privacy" in
+the main `README.md`.

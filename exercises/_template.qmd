@@ -17,6 +17,14 @@ Blank workbook: put the file in `downloads/` and link it like this:
 [Download the blank workbook](../downloads/NN-name-blank.xlsx)
 ```
 
+<!-- Tone: light and local. Explanations say WHY, not only what the answer is. Where a question
+     turns on a detail students doubt (n or n - 1?), say the rule in the explanation. One sourced
+     fun fact or bit of history per practice set is welcome (boxes: see README). -->
+
+<!-- Standing rule: from the second chapter on, start with one sentence or a Remember box
+     (::: {.box .remember} with a bold "Remember: ..." title) that points back to earlier
+     material this practice set builds on, with a link to that chapter. -->
+
 ## Questions
 
 ::: {.check type="num" answer="0" tolerance="0.01"}

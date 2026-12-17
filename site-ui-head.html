@@ -1,0 +1,11 @@
+<script>
+/* Runs before the page paints: restores the hidden-sidebar choice so the sidebar never flashes.
+   The matching button and logic are in site-ui-body.html. */
+(function () {
+  try {
+    if (window.localStorage.getItem("soc317-sidebar") === "hidden") {
+      document.documentElement.classList.add("sidebar-hidden");
+    }
+  } catch (e) { /* storage blocked: sidebar simply stays visible */ }
+})();
+</script>

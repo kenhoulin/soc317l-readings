@@ -22,7 +22,7 @@
       var ok;
       if (type === "num") {
         var input = root.querySelector(".cy-input");
-        var raw = input.value.replace(/[,\s]/g, "");
+        var raw = input.value.replace(/[,\s$%]/g, "");
         var value = parseFloat(raw);
         if (raw === "" || isNaN(value) || !isFinite(Number(raw))) {
           feedback.className = "cy-feedback cy-wrong";

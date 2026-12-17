@@ -1,0 +1,17 @@
+.outlier-explorer { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.outlier-explorer .ox-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
+.outlier-explorer .ox-field label { display: block; font-weight: 600; }
+.outlier-explorer .ox-field { min-width: 0; max-width: 100%; }
+.outlier-explorer .ox-field input[type=range] { width: 18rem; max-width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
+.outlier-explorer .ox-field input[type=number] { width: 6rem; padding: .25rem; }
+.outlier-explorer .ox-svg { width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.outlier-explorer .ox-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
+.outlier-explorer .ox-table th { text-align: left; font-weight: 400; padding-right: 1rem; }
+.outlier-explorer .ox-table td { font-weight: 700; }
+.outlier-explorer .ox-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
+.outlier-explorer .ox-desc { margin-top: .75rem; }
+.outlier-explorer .ox-status { min-height: 1.5em; }
+.outlier-explorer .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
+.outlier-explorer input:focus-visible, .outlier-explorer button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+
+.outlier-explorer input[type=number], .outlier-explorer select { background: var(--c-bg, #fff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }

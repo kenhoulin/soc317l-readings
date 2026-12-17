@@ -1,0 +1,79 @@
+<button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-controls="quarto-sidebar" aria-expanded="true" hidden>
+  <span class="stb-icon" aria-hidden="true">&#9776;</span><span class="stb-label">Hide menu</span>
+</button>
+<div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+<script>
+/* Sidebar hide/show button and reading-progress bar. No network access. Print/PDF hides both (print.css). */
+(function () {
+  "use strict";
+  var KEY = "soc317-sidebar";
+  var root = document.documentElement;
+  var btn = document.getElementById("sidebar-toggle-btn");
+  var bar = document.getElementById("reading-progress");
+  var hasSidebar = !!document.getElementById("quarto-sidebar");
+
+  function update() {
+    var hidden = root.classList.contains("sidebar-hidden");
+    btn.setAttribute("aria-expanded", hidden ? "false" : "true");
+    btn.querySelector(".stb-label").textContent = hidden ? "Show menu" : "Hide menu";
+    btn.setAttribute("aria-label", hidden ? "Show menu" : "Hide menu");
+  }
+  if (btn) {
+    if (!hasSidebar) {
+      btn.remove();
+      root.classList.remove("sidebar-hidden");
+    } else {
+      // The button lives in the top bar, before the light/dark switch.
+      var tools = document.querySelector(".quarto-navbar-tools");
+      if (tools) { tools.insertBefore(btn, tools.firstChild); }
+      btn.hidden = false;   // CSS still shows it only at desktop widths
+      update();
+      btn.addEventListener("click", function () {
+        root.classList.toggle("sidebar-hidden");
+        try {
+          window.localStorage.setItem(KEY, root.classList.contains("sidebar-hidden") ? "hidden" : "shown");
+        } catch (e) { /* ignore */ }
+        update();
+        window.dispatchEvent(new Event("resize"));
+      });
+    }
+  }
+
+  // Light/dark switch: add a visible text label that says what selecting it will do.
+  var toggles = document.querySelectorAll(".quarto-color-scheme-toggle");
+  function labelTheme() {
+    var dark = document.body.classList.contains("quarto-dark");
+    var text = dark ? "Light mode" : "Dark mode";
+    Array.prototype.forEach.call(toggles, function (t) {
+      var lab = t.querySelector(".theme-label");
+      if (!lab) {
+        lab = document.createElement("span");
+        lab.className = "theme-label";
+        t.appendChild(lab);
+      }
+      lab.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (dark ? "\u2600" : "\u263E") + "</span> " + text;
+      t.setAttribute("aria-label", "Switch to " + text.toLowerCase());
+      t.setAttribute("title", "Switch to " + text.toLowerCase());
+    });
+  }
+  if (toggles.length) {
+    labelTheme();
+    new MutationObserver(labelTheme).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  if (bar) {
+    var ticking = false;
+    var draw = function () {
+      ticking = false;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var f = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      bar.style.transform = "scaleX(" + f + ")";
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(draw); }
+    }, { passive: true });
+    window.addEventListener("resize", draw);
+    draw();
+  }
+})();
+</script>

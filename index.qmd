@@ -1,5 +1,5 @@
 ---
-title: "SOC 317L Readings"
+title: "Introduction to Social Statistics"
 description: "Course readings, interactive simulations and practice questions for Introduction to Social Statistics."
 toc: false
 ---

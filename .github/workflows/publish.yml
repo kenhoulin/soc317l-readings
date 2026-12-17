@@ -34,10 +34,16 @@ jobs:
         with:
           version: 1.9.38
 
-      - name: Render
+      - name: Check that a browser is available for the PDF step
+        run: google-chrome --version
+
+      # quarto render runs tools/make_pdfs.py (post-render), which prints every chapter and
+      # practice-set page to PDF with headless Chrome. CI is set on GitHub runners, so a missing
+      # browser or a failed PDF fails the build.
+      - name: Render (HTML and PDFs)
         run: quarto render
 
-      - name: Check the rendered site
+      - name: Check the rendered site (includes the PDFs)
         run: python tools/check_site.py
 
       - name: Upload site

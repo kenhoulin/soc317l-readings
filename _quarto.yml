@@ -1,6 +1,7 @@
 project:
   type: website
   pre-render: python tools/compute.py
+  post-render: python tools/make_pdfs.py
   render:
     - index.qmd
     - chapters/*.qmd
@@ -10,7 +11,10 @@ project:
     - widgets/*.css
 
 website:
-  title: "SOC 317L Readings"
+  page-navigation: true
+  back-to-top-navigation: true
+  site-url: https://kenhoulin.github.io/soc317l-readings/
+  title: "Introduction to Social Statistics"
   navbar:
     left:
       - text: "Home"
@@ -18,7 +22,9 @@ website:
       - text: "Chapters"
         href: chapters/01-why-statistics.qmd
       - text: "Practice sets"
-        href: exercises/00-demo-practice.qmd
+        menu:
+          - text: "Center and spread"
+            href: exercises/04-center-spread.qmd
       - text: "For authors"
         menu:
           - text: "Template demo chapter"
@@ -36,6 +42,7 @@ website:
           - chapters/02-data-and-samples.qmd
           - chapters/03-variables-measurement.qmd
           - chapters/04-center-spread.qmd
+          - exercises/04-center-spread.qmd
           - chapters/05-charts.qmd
           - chapters/06-correlation-describing.qmd
       - section: "Unit 2: Foundations of inference"
@@ -65,11 +72,18 @@ lang: en
 
 format:
   html:
-    theme: custom.scss
+    theme:
+      dark: [custom-dark.scss, custom-components.scss]
+      light: [custom.scss, custom-components.scss]
+    respect-user-color-scheme: false
+    include-in-header: site-ui-head.html
+    include-after-body: site-ui-body.html
     toc: true
     toc-title: "On this page"
     code-copy: false
     html-math-method: mathml
+    css: print.css
     filters:
       - filters/check.lua
       - filters/formula.lua
+      - filters/pdf-link.lua

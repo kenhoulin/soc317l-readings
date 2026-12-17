@@ -2,9 +2,15 @@
 
 Checks: images without alt, pages without lang, broken internal links (files
 and #anchors), unresolved {{< var shortcodes, and "TODO" / "coming soon"
-outside stub chapters (pages containing a .stub-note element).
+outside stub chapters (pages containing a .stub-note element), and data files:
+the site must not contain any .csv/.tsv/.xls/.xlsx file except those listed in
+ALLOWED_DATA_FILES (privacy: no row-level class data on the public site).
+PDFs: every page in chapters/ and exercises/ must carry its "Download PDF" link
+(a.pdf-download) and the light/dark switch and the hide/show menu button, and when PDFs were built (any .pdf under chapters/ or exercises/, or the
+CI environment variable is set) every such page must have a PDF of at least 10 KB and one page.
 Standard library only. Usage: python tools/check_site.py [site_dir]
 """
+import os
 import re
 import sys
 from html.parser import HTMLParser
@@ -13,6 +19,12 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site"
+
+# Data files allowed in the built site, as paths relative to _site (posix style).
+# Keep this empty unless a file is a blank template with NO student data in it,
+# for example "downloads/04-center-spread-blank.xlsx".
+ALLOWED_DATA_FILES = set()
+DATA_SUFFIXES = {".csv", ".tsv", ".xls", ".xlsx"}
 
 
 class Page(HTMLParser):
@@ -24,6 +36,10 @@ class Page(HTMLParser):
         self.imgs_no_alt = []
         self.text = []
         self.stub = False
+        self.pdf_link = None
+        self.pdf_link_bad = False
+        self.color_toggle = False
+        self.sidebar_btn = False
         self._skip = 0
 
     def handle_starttag(self, tag, attrs):
@@ -35,6 +51,14 @@ class Page(HTMLParser):
         if tag == "a" and a.get("name"):
             self.ids.add(a["name"])
         cls = (a.get("class") or "").split()
+        if tag == "a" and "pdf-download" in cls:
+            self.pdf_link = a.get("href")
+            if "download" not in a or not a.get("aria-label"):
+                self.pdf_link_bad = True
+        if "quarto-color-scheme-toggle" in cls:
+            self.color_toggle = True
+        if tag == "button" and a.get("id") == "sidebar-toggle-btn" and a.get("aria-controls") and "aria-expanded" in a:
+            self.sidebar_btn = True
         if "stub-note" in cls:
             self.stub = True
         if tag == "img" and a.get("alt") is None:
@@ -62,6 +86,10 @@ def parse(path):
     return p
 
 
+def pdf_pages(path):
+    return len(re.findall(rb"/Type\s*/Page[^s]", path.read_bytes()))
+
+
 def main():
     if not SITE.is_dir():
         print(f"ERROR: {SITE} not found. Run quarto render first.")
@@ -69,6 +97,38 @@ def main():
     files = sorted(SITE.rglob("*.html"))
     pages = {f: parse(f) for f in files}
     problems = []
+
+    for f in sorted(SITE.rglob("*")):
+        if f.is_file() and f.suffix.lower() in DATA_SUFFIXES:
+            rel = f.relative_to(SITE).as_posix()
+            if rel not in ALLOWED_DATA_FILES:
+                problems.append(f"{rel}: data file in the built site (not in ALLOWED_DATA_FILES)")
+
+    pdf_sections = ("chapters", "exercises")
+    pdfs_built = bool(os.environ.get("CI")) or any(
+        SITE.joinpath(sec).glob("*.pdf") for sec in pdf_sections if SITE.joinpath(sec).is_dir())
+    pdf_pages_seen = [f for f in files if f.parent.name in pdf_sections and f.parent.parent == SITE
+                      and not f.name.startswith("_")]
+    for f in pdf_pages_seen:
+        rel = f.relative_to(SITE).as_posix()
+        p = pages[f]
+        want = f.stem + ".pdf"
+        if p.pdf_link != want:
+            problems.append(f"{rel}: missing the Download PDF link (a.pdf-download href={want}); found {p.pdf_link!r}")
+        elif p.pdf_link_bad:
+            problems.append(f"{rel}: Download PDF link needs the download attribute and an aria-label")
+        if not p.color_toggle:
+            problems.append(f"{rel}: missing the light/dark switch (.quarto-color-scheme-toggle)")
+        if not p.sidebar_btn:
+            problems.append(f"{rel}: missing the hide/show menu button (#sidebar-toggle-btn)")
+        pdf = f.with_suffix(".pdf")
+        if pdfs_built:
+            if not pdf.exists():
+                problems.append(f"{rel}: PDF not built ({pdf.name} is missing)")
+            elif pdf.stat().st_size < 10_000:
+                problems.append(f"{pdf.relative_to(SITE).as_posix()}: PDF is only {pdf.stat().st_size} bytes (blank?)")
+            elif pdf_pages(pdf) < 1 or not pdf.read_bytes().startswith(b"%PDF"):
+                problems.append(f"{pdf.relative_to(SITE).as_posix()}: PDF has no pages or is not a PDF")
 
     for f, p in pages.items():
         rel = f.relative_to(SITE).as_posix()
@@ -99,6 +159,8 @@ def main():
                 if target.is_dir():
                     target = target / "index.html"
                 if not target.exists():
+                    if target.suffix == ".pdf" and not pdfs_built:
+                        continue            # PDFs were skipped on this local build (no browser)
                     problems.append(f"{rel}: broken link ({tag}) -> {url}")
                     continue
             if parts.fragment and target.suffix == ".html":

@@ -258,7 +258,7 @@ See `chapters/_template.qmd` for one example of each, and `chapters/04-center-sp
 
 - **Light and dark.** `_quarto.yml` lists two themes: light is `custom.scss` + `custom-components.scss`, dark is `custom-dark.scss` + `custom-components.scss`. Dark is the default (it is listed first, and `respect-user-color-scheme` is false). The navbar has a labelled switch ("Light mode" / "Dark mode"; the label is added in `site-ui-body.html`) and the choice is remembered. PDFs are always light: `tools/print-prepare.js` switches the page to light before printing.
 - **Colors are variables.** Every component color (boxes, term colors `.term-a` to `.term-e`, formulas, quiz, widgets) is a CSS custom property such as `--box-why-bg` or `--term-a`. Light values are in `custom.scss`, dark values in `custom-dark.scss`. When you add a component, add its colors to both files, and use `var(--name, light-fallback)` in any other css file. Aim for 7:1 contrast for text (never below 4.5:1) and 3:1 for borders.
-- **Hide the menu.** A "Hide menu" button (in the top bar, desktop widths only) hides the left sidebar and the choice is remembered. The code is in `site-ui-head.html` (restores the choice before the page paints) and `site-ui-body.html` (button and reading-progress bar).
+- **Hide the menu.** A "Hide menu" button (in the top bar, desktop widths only) shows or hides the left sidebar. The menu is hidden by default (the button then reads "Show menu") and the reader's choice is remembered. The code is in `site-ui-head.html` (restores the choice before the page paints) and `site-ui-body.html` (button and reading-progress bar).
 - **PDFs stay light.** `tools/make_pdfs.py` forces the light theme, and `print.css` hides the buttons and the progress bar.
 
 ## Publishing

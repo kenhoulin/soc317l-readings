@@ -1,11 +1,11 @@
 <script>
-/* Runs before the page paints: restores the hidden-sidebar choice so the sidebar never flashes.
+/* Runs before the page paints: the left menu is hidden by default; it shows only if the reader chose "Show menu".
    The matching button and logic are in site-ui-body.html. */
 (function () {
   try {
-    if (window.localStorage.getItem("soc317-sidebar") === "hidden") {
+    if (window.localStorage.getItem("soc317-sidebar") !== "shown") {
       document.documentElement.classList.add("sidebar-hidden");
     }
-  } catch (e) { /* storage blocked: sidebar simply stays visible */ }
+  } catch (e) { document.documentElement.classList.add("sidebar-hidden"); /* storage blocked: default applies */ }
 })();
 </script>

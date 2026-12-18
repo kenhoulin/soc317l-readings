@@ -13,6 +13,8 @@ section.level2 > h2 { font-size: 1.6rem; font-weight: 750; margin-top: 3rem; mar
 section.level3 > h3 { font-size: 1.28rem; font-weight: 700; margin-top: 2rem; margin-bottom: .6rem; }
 section.level4 > h4 { font-size: 1.1rem; font-weight: 700; margin-top: 1.5rem; }
 .quarto-title-block .description, .quarto-title .description { color: var(--c-muted); }
+.quarto-title-block .description, .quarto-title .description { margin-bottom: 1.2rem; }
+#title-block-header { margin-bottom: 1.2rem; }
 main.content p, main.content li { line-height: 1.7; }
 }
 

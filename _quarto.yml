@@ -23,8 +23,18 @@ website:
         href: chapters/01-why-statistics.qmd
       - text: "Practice sets"
         menu:
-          - text: "Center and spread"
+          - text: "1. Why statistics"
+            href: exercises/01-why-statistics.qmd
+          - text: "2. Data and samples"
+            href: exercises/02-data-and-samples.qmd
+          - text: "3. Variables and measurement"
+            href: exercises/03-variables-measurement.qmd
+          - text: "4. Center and spread"
             href: exercises/04-center-spread.qmd
+          - text: "5. Charts"
+            href: exercises/05-charts.qmd
+          - text: "6. Correlation"
+            href: exercises/06-correlation-describing.qmd
       - text: "For authors"
         menu:
           - text: "Template demo chapter"
@@ -39,12 +49,17 @@ website:
       - section: "Unit 1: Describing data"
         contents:
           - chapters/01-why-statistics.qmd
+          - exercises/01-why-statistics.qmd
           - chapters/02-data-and-samples.qmd
+          - exercises/02-data-and-samples.qmd
           - chapters/03-variables-measurement.qmd
+          - exercises/03-variables-measurement.qmd
           - chapters/04-center-spread.qmd
           - exercises/04-center-spread.qmd
           - chapters/05-charts.qmd
+          - exercises/05-charts.qmd
           - chapters/06-correlation-describing.qmd
+          - exercises/06-correlation-describing.qmd
       - section: "Unit 2: Foundations of inference"
         contents:
           - chapters/07-hypothesis.qmd

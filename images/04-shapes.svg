@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Four shapes of a distribution: symmetric, skewed right, skewed left, two peaks</title>
+<rect width="760" height="520" fill="#ffffff"/>
+<text x="195.0" y="36.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">Symmetric</text>
+<rect x="31.0" y="191.5" width="28.0" height="8.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="61.0" y="174.4" width="28.0" height="25.6" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="91.0" y="148.9" width="28.0" height="51.1" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="121.0" y="114.8" width="28.0" height="85.2" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="151.0" y="80.7" width="28.0" height="119.3" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="181.0" y="63.6" width="28.0" height="136.4" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="211.0" y="80.7" width="28.0" height="119.3" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="241.0" y="114.8" width="28.0" height="85.2" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="271.0" y="148.9" width="28.0" height="51.1" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="301.0" y="174.4" width="28.0" height="25.6" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="331.0" y="191.5" width="28.0" height="8.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<line x1="30" y1="200" x2="360" y2="200" stroke="#1f2933" stroke-width="2"/>
+<text x="45.0" y="217.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<text x="195.0" y="217.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">5</text>
+<text x="345.0" y="217.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">10</text>
+<text x="195.0" y="236.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">Live shows attended</text>
+<line x1="195.0" y1="46" x2="195.0" y2="200" stroke="#8a1c4f" stroke-width="3"/>
+<line x1="195.0" y1="46" x2="195.0" y2="200" stroke="#1b6e3a" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="565.0" y="36.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">Skewed right</text>
+<rect x="401.0" y="63.6" width="28.0" height="136.4" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="431.0" y="72.2" width="28.0" height="127.8" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="461.0" y="97.7" width="28.0" height="102.3" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="491.0" y="123.3" width="28.0" height="76.7" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="521.0" y="148.9" width="28.0" height="51.1" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="551.0" y="165.9" width="28.0" height="34.1" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="581.0" y="174.4" width="28.0" height="25.6" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="611.0" y="183.0" width="28.0" height="17.0" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="641.0" y="191.5" width="28.0" height="8.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="671.0" y="191.5" width="28.0" height="8.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="701.0" y="191.5" width="28.0" height="8.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<line x1="400" y1="200" x2="730" y2="200" stroke="#1f2933" stroke-width="2"/>
+<text x="415.0" y="217.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<text x="565.0" y="217.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">5</text>
+<text x="715.0" y="217.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">10</text>
+<text x="565.0" y="236.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">Live shows attended</text>
+<line x1="487.4" y1="46" x2="487.4" y2="200" stroke="#8a1c4f" stroke-width="3"/>
+<line x1="475.0" y1="46" x2="475.0" y2="200" stroke="#1b6e3a" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="195.0" y="276.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">Skewed left</text>
+<rect x="31.0" y="431.5" width="28.0" height="8.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="61.0" y="431.5" width="28.0" height="8.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="91.0" y="431.5" width="28.0" height="8.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="121.0" y="423.0" width="28.0" height="17.0" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="151.0" y="414.4" width="28.0" height="25.6" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="181.0" y="405.9" width="28.0" height="34.1" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="211.0" y="388.9" width="28.0" height="51.1" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="241.0" y="363.3" width="28.0" height="76.7" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="271.0" y="337.7" width="28.0" height="102.3" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="301.0" y="312.2" width="28.0" height="127.8" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="331.0" y="303.6" width="28.0" height="136.4" fill="#1f6f8b" fill-opacity="0.75"/>
+<line x1="30" y1="440" x2="360" y2="440" stroke="#1f2933" stroke-width="2"/>
+<text x="45.0" y="457.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<text x="195.0" y="457.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">5</text>
+<text x="345.0" y="457.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">10</text>
+<text x="195.0" y="476.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">Live shows attended</text>
+<line x1="272.6" y1="286" x2="272.6" y2="440" stroke="#8a1c4f" stroke-width="3"/>
+<line x1="285.0" y1="286" x2="285.0" y2="440" stroke="#1b6e3a" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="565.0" y="276.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">Two peaks</text>
+<rect x="401.0" y="362.1" width="28.0" height="77.9" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="431.0" y="313.4" width="28.0" height="126.6" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="461.0" y="352.3" width="28.0" height="87.7" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="491.0" y="410.8" width="28.0" height="29.2" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="521.0" y="430.3" width="28.0" height="9.7" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="551.0" y="430.3" width="28.0" height="9.7" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="581.0" y="420.5" width="28.0" height="19.5" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="611.0" y="401.0" width="28.0" height="39.0" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="641.0" y="342.6" width="28.0" height="97.4" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="671.0" y="303.6" width="28.0" height="136.4" fill="#1f6f8b" fill-opacity="0.75"/>
+<rect x="701.0" y="371.8" width="28.0" height="68.2" fill="#1f6f8b" fill-opacity="0.75"/>
+<line x1="400" y1="440" x2="730" y2="440" stroke="#1f2933" stroke-width="2"/>
+<text x="415.0" y="457.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<text x="565.0" y="457.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">5</text>
+<text x="715.0" y="457.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">10</text>
+<text x="565.0" y="476.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">Live shows attended</text>
+<line x1="567.1" y1="286" x2="567.1" y2="440" stroke="#8a1c4f" stroke-width="3"/>
+<line x1="595.0" y1="286" x2="595.0" y2="440" stroke="#1b6e3a" stroke-width="3" stroke-dasharray="7 5"/>
+<line x1="250" y1="500" x2="290" y2="500" stroke="#8a1c4f" stroke-width="3"/>
+<text x="298.0" y="505.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Mean</text>
+<line x1="380" y1="500" x2="420" y2="500" stroke="#1b6e3a" stroke-width="3" stroke-dasharray="7 5"/>
+<text x="428.0" y="505.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Median</text>
+</svg>

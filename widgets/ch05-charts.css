@@ -1,0 +1,35 @@
+/* Chapter 05 (Reading and making charts): static figures and the axis explorer widget.
+   Chart panels stay white in both themes (--c-paper), like the chapter 04 widget. */
+.ch05-fig { margin: 1.5rem 0; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+.ch05-fig p { margin: 0; }
+.story + p { margin-top: 1rem; }
+.ch05-fig .ch05-svg { display: block; height: auto; margin: 0 auto; background: #ffffff;
+  border: 1px solid var(--c-border, #7b8791); border-radius: 4px; }
+.ch05-fig .ch05-cap { margin-top: .4rem; font-size: .92rem; color: var(--c-muted, #4a5560); text-align: left; }
+
+.ch05-axis { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0;
+  background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.ch05-axis .ax-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
+.ch05-axis .ax-field { min-width: 0; max-width: 100%; }
+.ch05-axis .ax-field label { display: block; font-weight: 600; }
+.ch05-axis .ax-field input[type=range] { width: 18rem; max-width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
+.ch05-axis .ax-field input[type=number] { width: 6rem; padding: .25rem; background: var(--c-bg, #fff); color: var(--c-text, #1f2933);
+  border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.ch05-axis .ax-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; background: var(--c-paper, #ffffff);
+  border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.ch05-axis .ax-results { margin: 1rem 0 0; }
+.ch05-axis .ax-results div { display: flex; flex-wrap: wrap; gap: .25rem 1rem; padding: .2rem 0; border-bottom: 1px solid var(--c-border-soft, #d5dbe1); }
+.ch05-axis .ax-results dt { font-weight: 400; flex: 1 1 16rem; }
+.ch05-axis .ax-results dd { font-weight: 700; margin: 0; flex: 1 1 16rem; }
+.ch05-axis .ax-desc { margin-top: .75rem; }
+.ch05-axis .ax-status { min-height: 1.5em; }
+.ch05-axis .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
+.ch05-axis input:focus-visible, .ch05-axis button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+
+/* PDF: the widget is replaced by a note (print-prepare.js only knows the older widgets). */
+.ch05-print-note { display: none; }
+@media print {
+  .ch05-axis { display: none !important; }
+  .ch05-print-note { display: block; border: 1.5px dashed #5b6770; border-radius: 4px; padding: .6rem 1rem; margin: 1rem 0;
+    background: #f7f7f5; font-size: 10pt; break-inside: avoid; }
+}

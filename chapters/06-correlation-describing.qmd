@@ -1,10 +1,599 @@
 ---
 title: "Correlation: describing a relationship"
-description: "Compute and interpret a correlation coefficient, and say what it does not show."
+description: "Read a scatterplot, compute and interpret the correlation coefficient r, and say what it does not show."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Compute and interpret a correlation coefficient, and say what it does not show.
+## 1. Monday morning at Jester, when the Venmo requests arrive
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+It is Monday morning at a table in Jester, and the Venmo requests from the weekend are still landing one after another. Five friends start comparing the damage. One stayed in all of last week and spent \$30 over the weekend, mostly on tacos. One went out four nights and is looking at \$140. The other three are somewhere in between.
+
+Somebody says the obvious thing: "The more you go out, the more you spend." Everybody nods. But is it true for this group? How closely does spending follow nights out? And could one number say how closely? That number exists. It is called the correlation, and this chapter builds it from the five friends at that table.
 :::
+
+## 2. The idea
+
+### Questions about two things at once
+
+So far in this course, every question has been about one variable at a time: how many shows, how much rent. The questions you actually care about usually involve two.
+
+- **You are deciding how much to study.** Does more study time go with better exam scores? You would expect so. But how reliably? If the link is tight, an extra five hours is a safe investment. If it is loose, plenty of people study a lot and still do badly, and something else matters too.
+- **You are apartment hunting.** You suspect that places farther from campus are cheaper. If that pattern is real and tight, you can plan on it: ten more minutes on the bus buys a predictable discount. If it is loose, the bargain you are counting on may not be there, and you have to check each listing.
+- **Your feed says "students who eat breakfast have higher GPAs."** Should you start eating breakfast? Maybe, but not because of that sentence. Two things can move together without one causing the other, and telling those cases apart is one of the most useful habits this course can give you.
+
+All three are the same question: **when one variable is higher, does the other tend to be higher, lower, or neither, and how dependable is that?** A relationship between two variables is called a **correlation**. Two variables are correlated if they change together.
+
+This chapter only describes the relationship in the data you have. Two later chapters build on it. The chapter on [testing a correlation](16-correlation-inference.qmd) asks whether a pattern in a sample is strong enough to believe in the larger group. The chapter on [regression](17-regression-1.qmd) uses the correlation to predict one variable from the other.
+
+### Start with the picture
+
+Before any number, draw the picture. A **scatterplot** shows two numeric variables for the same people. Each person is one dot. The dot's position left to right is the person's value on the first variable (x), and its height is the value on the second (y). You met the scatterplot in the [chapter on charts](05-charts.qmd).
+
+The first figure is the scatterplot of the five friends from the Jester table. Nights out last week runs along the bottom, and dollars spent over the weekend runs up the side. Each dot is one friend, labeled with what that friend spent. Look for the overall drift of the dots as you move from left to right, and for the one friend who breaks the pattern.
+
+![The five friends. Made-up numbers.](../images/06-friends-scatter.svg){fig-alt="Scatterplot with nights out last week on the horizontal axis, from 0 to 4, and dollars spent over the weekend on the vertical axis, from 0 to 160. Five dots: 0 nights and 30 dollars, 1 night and 40 dollars, 2 nights and 80 dollars, 3 nights and 60 dollars, 4 nights and 140 dollars. The dots rise from lower left to upper right, except that the friend with 3 nights spent less than the friend with 2."}
+
+The dots climb from lower left to upper right. The friend with three nights out spent less than the friend with two, so the pattern is not perfect. A scatterplot lets you judge two things about a relationship, its direction and its strength.
+
+### Direction: which way the dots drift
+
+- In a **positive** correlation, the two variables move in the same direction. People who are higher on one tend to be higher on the other. The dots drift upward from left to right.
+- In a **negative** correlation, they move in opposite directions. People who are higher on one tend to be lower on the other. The dots drift downward from left to right.
+- When there is **no relationship**, knowing one variable tells you nothing about the other. The dots form a shapeless cloud.
+
+"Negative" here does not mean bad. It only names the direction.
+
+The next figure shows three small scatterplots side by side, each drawn from the real Sleep Study (described in section 4), one dot per student. From left to right they show a positive relationship, a negative one, and almost none. In each, follow the dots from left to right and ask whether they rise, fall, or do neither.
+
+![Direction of a relationship, Sleep Study.](../images/06-direction.svg){fig-alt="Three scatterplots of Sleep Study students, {{< var ch06.main.n >}} dots each. Left, labeled Positive: stress score on the horizontal axis and anxiety score on the vertical axis, dots rising from lower left to upper right, r equals {{< var ch06.stress_anx.r >}}. Middle, labeled Negative: bedtime and hours of sleep, dots falling from upper left to lower right, r equals {{< var ch06.main.r >}}. Right, labeled No relationship: hours of sleep and GPA, a shapeless cloud, r equals {{< var ch06.sleep_gpa.r >}}."}
+
+You can often guess the direction before you see any data. You would expect study time and exam scores, or years of education and income, to be positively related. You would expect neighborhood poverty rate and high school graduation rate, or afternoon temperature and hot coffee sales, to be negatively related. A guess is only a guess, though. The scatterplot is the check.
+
+### Strength: how tightly the dots follow a line
+
+Direction is half the story. The other half is **strength**: how closely the dots follow a straight line. In a strong relationship the dots hug a line, and knowing one variable tells you a lot about the other. In a weak relationship the dots are spread in a wide band around the line, and knowing one variable tells you only a little.
+
+Strength is about how tight the pattern is, not how steep it is. A gently sloped line with every dot on it is a perfect relationship. A steep line with dots scattered far around it is a weak one.
+
+### One number for both: r
+
+The **correlation coefficient**, written **r**, puts direction and strength into one number. It is always between −1 and 1.
+
+- The **sign** gives the direction. A positive r means a positive relationship, and a negative r means a negative one.
+- The **distance from 0** gives the strength. The closer r is to 1 or to −1, the tighter the dots follow a line. At exactly 1 or −1, every dot is on the line. At 0, there is no straight-line pattern at all.
+
+The next figure shows six scatterplots of made-up numbers, each with its r printed above it. The top row runs from r = 0.20 to r = 0.90, and the bottom row shows the same strengths with a negative sign. As you read across a row, watch the cloud of dots narrow toward a line. Then compare each plot with the one under it: same tightness, opposite direction.
+
+![What different values of r look like. Made-up numbers.](../images/06-strength.svg){fig-alt="Six scatterplots in two rows. Top row: r equals 0.20, labeled weak or none, a wide cloud with a slight upward tilt; r equals 0.50, labeled moderate, a narrower upward band; r equals 0.90, labeled strong, dots close to a rising line. Bottom row: r equals minus 0.20, minus 0.50, and minus 0.90, the same three levels of tightness tilted downward."}
+
+This course uses the following rule of thumb to put r into words, in lecture, in lab, and here. Round r to two decimals first, and ignore the sign, because the sign is direction, not strength.
+
+| Size of r, ignoring the sign | Strength in words |
+|---|---|
+| Below 0.40 | Weak or none |
+| 0.40 to 0.60 | Moderate |
+| Above 0.60 | Strong |
+
+So r = −0.82 is a strong negative relationship, and it is stronger than r = 0.60, which is moderate. These are rule-of-thumb words, not sharp lines, and a value sitting on a boundary, such as 0.40 or 0.60, can fairly take either word. When you report a correlation, give the number and then the words.
+
+### What r cannot see: curves and far-out points
+
+The correlation coefficient measures one kind of pattern only: how closely the dots follow a **straight line**. Two situations fool it, and both are easy to catch if you look at the scatterplot first.
+
+The next figure has two scatterplots of made-up numbers. On the left, five students rate their focus after different amounts of coffee. On the right, twelve students and one superfan are plotted by home games attended and burnt-orange shirts owned. Each plot has its r in the title. In each, decide whether r describes what you see.
+
+![Two ways r can mislead. Made-up numbers.](../images/06-traps.svg){fig-alt="Two scatterplots. Left: cups of coffee from 0 to 4 against focus; the five dots rise from 2 to a peak of 6 at two cups and fall back to 2, an upside-down U, and the title says r equals 0.00. Right: home games attended against burnt-orange shirts owned; twelve dots form a shapeless cluster near 3 games and 4 shirts, one diamond labeled one superfan sits far away at 9 games and 13 shirts, and the title says r equals 0.84."}
+
+**A curve.** On the left, focus rises with the first two cups and falls after that. Coffee and focus are clearly related: if you know the cups, you know the focus. But the rise and the fall cancel, and r is exactly 0. An r near 0 means "no straight-line relationship." It does not mean "no relationship."
+
+**A far-out point.** On the right, the twelve students in the cluster show no pattern at all: among them, r is {{< var ch06.trap.r_without >}}. Add the one superfan and r jumps to {{< var ch06.trap.r_with >}}, which the rule of thumb calls {{< var ch06.trap.strength_with >}}. One person created the whole "relationship." A point far from the rest is called an **outlier**, and you already know from the [chapter on center and spread](04-center-spread.qmd) how hard one outlier can pull a mean. It pulls r the same way. An outlier can also work in the other direction and hide a real pattern.
+
+Neither problem shows up in the number. Both are obvious in the picture. So the rule is: **plot first, compute second.**
+
+### Correlation is not causation
+
+Here is the idea from this chapter that you will use most outside this course. **Just because two variables are correlated, it does not mean one causes the other.**
+
+The classic classroom example is ice cream and crime. Picture a city where the months with the highest ice cream sales are also the months with the most crime. Nobody would say that ice cream causes crime. Both go up in hot weather, when more people are outside. Heat is a **third variable** (also called a lurking variable or a confounder) that drives both.
+
+When you see a correlation between A and B, there are four possible stories.
+
+1. **A causes B.** Going out more nights really does make you spend more.
+2. **B causes A.** The arrow points the other way. Suppose students who sleep less have more screen time. Does the phone keep them up, or do people who cannot sleep pick up the phone?
+3. **A third variable causes both.** Suppose students who go to more football games have more burnt-orange shirts. Buying shirts does not get you into games. Being a fan drives both.
+4. **Coincidence.** Compare enough pairs of variables and some will line up by chance. The [chapter on testing a correlation](16-correlation-inference.qmd) deals with this one.
+
+A correlation is where a causal question starts, never where it ends. To show cause, researchers need more than a pattern: usually an experiment, or a careful argument that rules out stories 2, 3, and 4.
+
+::: {.box .remember}
+### Remember: the scatterplot, the mean and the standard deviation
+
+Three earlier ideas carry this chapter. From the [chapter on charts](05-charts.qmd): a scatterplot shows two numeric variables, one dot per person. From the [chapter on center and spread](04-center-spread.qmd): the **mean** is the balance point of a list, and the **standard deviation** says how far values tend to fall from the mean. The correlation coefficient is built from distances from the mean, the same distances you squared to get a standard deviation.
+:::
+
+::: {.box .history}
+### History: Arms, legs and the word "co-relation"
+
+In 1884 Francis Galton, a half-cousin of Charles Darwin, opened an "anthropometric laboratory" at the International Health Exhibition in London. Visitors paid a fee to be measured: height, weight, eyesight, grip. More than nine thousand came.
+
+In December 1888 he sent the Royal Society a paper called "Co-relations and their Measurement, chiefly from Anthropometric Data." It used measurements of about 350 adult men from his laboratory, among them stature, head length, middle finger and forearm (the "cubit"). He defined his word like this: two body parts are co-related "when the variation of the one is accompanied on the average by more or less variation of the other, and in the same direction." A person with a very long arm, he wrote, "would usually have a very long leg."
+
+His problem was units: a finger and a whole body cannot be compared in inches. So he restated every measurement in units of its own spread, which he called "a universal unit applicable to the most varied measurements," and got one number, r, that "measures the closeness of correlation." For stature and forearm it was about 0.8.
+
+Karl Pearson later developed the idea into the formula in this chapter, which is why r is called Pearson's r. The name is a little unfair: Auguste Bravais had published the formula in the 1840s.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** For each person, find how far they are from the mean on the first variable and how far they are from the mean on the second. Multiply those two distances. Add up the products for everyone. Then divide by three things: one less than the number of people, and the standard deviation of each variable.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{r} = \frac{\term{b}{\sum (x - \bar{x})(y - \bar{y})}}{\term{c}{(n - 1)} \times \term{d}{s_x} \times \term{e}{s_y}}$$
+
+- [r]{.term .term-a} is the **correlation coefficient**. It says which way two variables move together and how tightly. This is the number we want.
+- [Σ(x − x̄)(y − ȳ)]{.term .term-b} is the **sum of products**. For each person, multiply their distance from the mean of x by their distance from the mean of y, then add up. It is positive when people tend to be on the same side of both means, and negative when they tend to be on opposite sides.
+- [(n − 1)]{.term .term-c} is **one less than the number of people**. It turns the total into an amount per person, as it did for the standard deviation.
+- [s~x~]{.term .term-d} is the **standard deviation of x**, the first variable.
+- [s~y~]{.term .term-e} is the **standard deviation of y**, the second variable. Dividing by the two standard deviations removes the units and keeps r between −1 and 1.
+:::
+
+**Step 3. How the pieces work together.** The formula is five small moves. The first three build the top, and the last two are the bottom.
+
+1. **x − x̄ and y − ȳ: find two distances for each person.** One says how far the person is from the mean of x, the other how far from the mean of y. Each is negative below the mean and positive above it. These are the same distances you used for the standard deviation.
+2. **Multiply the two distances.** This is the heart of the formula. If a person is above the mean on both variables, the product is positive times positive, which is positive. If they are below the mean on both, it is negative times negative, which is also positive. If they are above on one and below on the other, the product is negative. So each person casts a vote: a positive product says "these two variables go together," and a negative product says "they go opposite ways." People far from both means cast big votes. A person sitting at either mean casts a vote of 0.
+3. **Σ: add up the products.** If most votes are positive, the total is positive. If most are negative, it is negative. If they are mixed, they cancel and the total is near 0.
+4. **÷ (n − 1): share the total out.** A bigger group has a bigger total only because it has more people. Dividing gives an amount per person, called the **covariance**. The covariance has the right sign, but its size is hard to read, because its units are the two units multiplied together, such as "night-dollars."
+5. **÷ s~x~ and ÷ s~y~: remove the units.** Dividing by the standard deviation of x cancels the units of x, and dividing by the standard deviation of y cancels the units of y. What is left is a pure number between −1 and 1 that means the same thing for any pair of variables.
+
+The next figure shows moves 1 and 2 for the five friends. It is their scatterplot again, with two dashed lines added: a vertical one at the mean number of nights out, 2, and a horizontal one at the mean spending, \$70. The lines cut the plot into four quarters. In the two green quarters a friend is on the same side of both means, so the product is positive. In the two orange quarters the product is negative. The number beside each dot is that friend's product.
+
+![The five friends and their two means. Made-up numbers.](../images/06-quadrants.svg){fig-alt="The scatterplot of the five friends with a dashed vertical line at the mean of 2 nights and a dashed horizontal line at the mean of 70 dollars. The upper right and lower left quarters are shaded green and marked plus. The upper left and lower right quarters are shaded orange and marked minus. Products beside the dots: plus 80 for the friend at 0 nights, plus 30 at 1 night, 0 at 2 nights, minus 10 at 3 nights, and plus 140 at 4 nights."}
+
+Four of the five friends are in a green quarter or on a line, and only one is in an orange quarter, with a small product. The positive votes win easily, so r will be positive and fairly large.
+
+**Step 4. Put in the numbers.** First the five friends, by hand. The mean of x is (0 + 1 + 2 + 3 + 4) ÷ 5 = 2 nights. The mean of y is (30 + 40 + 80 + 60 + 140) ÷ 5 = 350 ÷ 5 = 70 dollars. The table follows the moves: the third and fourth columns are move 1, the fifth is move 2, and the Total row is move 3. The last two columns are the squared distances, which we need for the two standard deviations.
+
+| Nights (x) | Dollars (y) | x − 2 | y − 70 | Product | (x − 2)² | (y − 70)² |
+|---|---|---|---|---|---|---|
+| 0 | 30 | −2 | −40 | 80 | 4 | 1,600 |
+| 1 | 40 | −1 | −30 | 30 | 1 | 900 |
+| 2 | 80 | 0 | 10 | 0 | 0 | 100 |
+| 3 | 60 | 1 | −10 | −10 | 1 | 100 |
+| 4 | 140 | 2 | 70 | 140 | 4 | 4,900 |
+| **Total** | | **0** | **0** | **240** | **10** | **7,600** |
+
+Now the pieces.
+
+::: {.formula-steps}
+1. [Σ(x − x̄)(y − ȳ)]{.term .term-b} = 80 + 30 + 0 − 10 + 140 = 240.
+2. [(n − 1)]{.term .term-c} = 5 − 1 = 4.
+3. [s~x~]{.term .term-d} = the square root of 10 ÷ 4 = the square root of 2.5 = 1.58 nights.
+4. [s~y~]{.term .term-e} = the square root of 7,600 ÷ 4 = the square root of 1,900 = 43.59 dollars.
+5. The bottom: 4 × 1.58 × 43.59 = 275.49.
+6. [r]{.term .term-a} = 240 ÷ 275.49 = 0.87.
+:::
+
+So r = 0.87 for the five friends: a strong positive relationship. You can see move 4 on its own, too. The covariance is 240 ÷ 4 = 60 night-dollars, a number nobody can interpret. Dividing it by 1.58 × 43.59 = 68.87 gives the same 0.87.
+
+Now real students, one line at a time. The numbers come from the Sleep Study, described in section 4. The two variables are `WeekdayBed`, the hour a student goes to bed on a weeknight, and `AverageSleep`, the hours of sleep the student gets on an average night. Bedtime is stored as hours since midnight at the start of that evening, so 23 is 11:00 p.m. and 24.85 is 12:51 a.m. Excel does the arithmetic (section 5), and section 4 reads the result.
+
+::: {.formula-steps}
+1. [Σ(x − x̄)(y − ȳ)]{.term .term-b} = {{< var ch06.main.sp >}}, added across {{< var ch06.main.n >}} students.
+2. [(n − 1)]{.term .term-c} = {{< var ch06.main.n >}} − 1 = {{< var ch06.main.n_minus_1 >}}.
+3. [s~x~]{.term .term-d} = {{< var ch06.main.sd_x >}} hours of bedtime.
+4. [s~y~]{.term .term-e} = {{< var ch06.main.sd_y >}} hours of sleep.
+5. The bottom: {{< var ch06.main.n_minus_1 >}} × s~x~ × s~y~ = {{< var ch06.main.bottom >}}. (Excel multiplies the unrounded standard deviations, so the rounded ones shown here give a slightly different product.)
+6. [r]{.term .term-a} = {{< var ch06.main.sp >}} ÷ {{< var ch06.main.bottom >}} = {{< var ch06.main.r >}}.
+:::
+
+**Step 5. What it tells you.** The top of the formula decides the sign: r is positive when people tend to be on the same side of both means, and negative when they tend to be on opposite sides. The bottom sets the scale, so that the largest possible answer is 1 and the smallest is −1. The closer the dots are to a straight line, the closer r gets to one of those ends.
+
+### r has no units
+
+The mean of the friends' spending is 70 dollars. The standard deviation is 43.59 dollars. The correlation is 0.87, and that is all: not dollars, not nights, not a percent. Move 5 cancelled the units.
+
+That has three useful consequences, and each is easy to check on the five friends.
+
+- **Changing the units changes nothing.** Record the spending in cents: 3,000, 4,000, 8,000, 6,000, and 14,000. Every distance from the mean is 100 times bigger, so the sum of products is 100 times bigger. But s~y~ is 100 times bigger too, 4,359 cents, and the two cancel. r is still 0.87.
+- **Adding the same amount to everyone changes nothing.** If every friend also paid a \$25 cover charge, every y and the mean of y go up by 25, so the distances from the mean stay the same. r is still 0.87.
+- **It does not matter which variable is x.** The product of two distances is the same in either order, so the correlation of nights with dollars equals the correlation of dollars with nights.
+
+Because r has no units, you can compare correlations across completely different pairs of variables. That is what makes it more useful than the covariance.
+
+<details>
+<summary>Matching the lecture slides: the computational formula for r</summary>
+
+Lecture uses a second version of the formula that always gives the same answer. It skips the means and works from five totals: $\sum x$, $\sum y$, $\sum x^2$, $\sum y^2$, and $\sum xy$.
+
+$$r = \frac{n\sum xy - \sum x \sum y}{\sqrt{\left[n\sum x^2 - (\sum x)^2\right]\left[n\sum y^2 - (\sum y)^2\right]}}$$
+
+For the five friends, the totals are Σx = 10, Σy = 350, Σx² = 30, Σy² = 32,100, and Σxy = 940, with n = 5.
+
+- The top is 5 × 940 − 10 × 350 = 4,700 − 3,500 = 1,200.
+- The first bracket is 5 × 30 − 10² = 150 − 100 = 50.
+- The second bracket is 5 × 32,100 − 350² = 160,500 − 122,500 = 38,000.
+- The bottom is the square root of 50 × 38,000 = the square root of 1,900,000 = 1,378.40.
+- r = 1,200 ÷ 1,378.40 = 0.87.
+
+This version is quicker on a calculator because there are no distances to work out. The version in color is better for understanding what each piece does. In practice, Excel has a function for it (section 5).
+
+</details>
+
+::: {.box .remember}
+### Remember: distances from the mean
+
+In the [chapter on center and spread](04-center-spread.qmd) you found each value's distance from the mean, squared it, added the squares, divided by n − 1 and took the square root. That was the standard deviation. The correlation starts from the same distances. The only new move is that each distance on x is multiplied by the same person's distance on y, where before a distance was multiplied by itself. Both standard deviations then appear on the bottom of the formula, so everything you learned there is used here.
+:::
+
+::: {.box .why}
+### Why can r never go past 1 or −1?
+
+Measure each person's distance from the mean in standard deviations. The friend with 4 nights out is 2 nights above the mean, and 2 ÷ 1.58 is 1.27 standard deviations. The same friend's \$140 is \$70 above the mean, and 70 ÷ 43.59 is 1.61 standard deviations. Dividing by s~x~ and s~y~ in the formula does this for everyone. So r is nearly the average of "standard deviations from the mean on x" times "standard deviations from the mean on y."
+
+Now suppose the dots fall exactly on a rising line, as with x = 1, 2, 3 and y = 2, 4, 6. Then each person is the same number of standard deviations from the mean on both variables: −1, 0 and 1 here. Each product is a number times itself: 1, 0 and 1. They add to 2, and 2 ÷ (n − 1) = 2 ÷ 2 = 1. That is as well matched as two variables can be. Any scatter means some people are further out on one variable than on the other, the products shrink, and r falls below 1. On a falling line every product is negative or zero, and the answer is −1.
+
+So if you ever compute r = 1.3 or r = −2, there is an arithmetic mistake somewhere.
+:::
+
+::: {.box .watchout}
+### Watch out: r is not a percent, and not a slope
+
+Two tempting readings of r = 0.60 are wrong.
+
+It does not mean "60 percent." It is not the share of students who fit the pattern, and it is not the chance that a student who goes out more spends more. It is a position on a scale from −1 to 1.
+
+It also does not say how much y changes when x goes up by one. An r of 0.60 between nights out and spending does not tell you what one more night costs. That is a slope, and it comes later, in the [chapter on regression](17-regression-1.qmd). Remember the consequence of having no units: the same r fits spending in dollars and in cents, so r cannot be telling you an amount of money.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** the students in {{< var src.sleep.short >}}, not a random draw of any known population, so any claim about college students in general is shaky, and they are not a sample of UT. The sources we have do not say which school they attended. **What:** the students reported when they go to bed, how much they sleep, their grades, their mood, and their drinking. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}), and section 5 uses it. Two side examples below come from other public files. The Music & Mental Health survey ({{< var src.mxmh.n >}} people) was filled in online by volunteers of any age, so it is self-selected and is not a sample of students. The speed-dating file ({{< var src.dating.n >}} date rows) comes from an experiment at Columbia University in 2002 to 2004. Blank answers are left out of each calculation, and every number below is computed from those files.
+:::
+
+The Jester table was about going out late. The Sleep Study records the matching facts about a weeknight: the hour a student usually goes to bed (`WeekdayBed`) and the hours of sleep the student averages (`AverageSleep`). Do later bedtimes go with less sleep? {{< var ch06.main.n >}} students answered both.
+
+**Plot first.** The scatterplot below has one dot per student: bedtime across the bottom, hours of sleep up the side. The two dashed lines mark the mean bedtime and the mean sleep, the same two means that the quadrant figure in section 3 drew for the five friends. Look for which quarters hold most of the dots.
+
+![Bedtime and hours of sleep, Sleep Study.](../images/06-main-scatter.svg){fig-alt="Scatterplot of {{< var ch06.main.n >}} Sleep Study students. Usual weeknight bedtime runs along the bottom from before 10 p.m. to after 4 a.m.; hours of sleep on an average night run up the side from 5 to 10. The dots drift from upper left to lower right. Dashed lines mark the mean bedtime, {{< var ch06.main.mean_x_clock >}}, and the mean sleep, {{< var ch06.main.mean_y >}} hours. r equals {{< var ch06.main.r >}}."}
+
+Most dots sit in the upper-left and lower-right quarters, where the product is negative, so the sum of products is negative. The table gives the same picture in numbers. It splits the students into three groups by bedtime and gives the mean hours of sleep in each. If the relationship is negative, the mean should fall as you read down.
+
+| Usual weeknight bedtime | Students | Mean hours of sleep |
+|---|---|---|
+| {{< var ch06.main.g1.label >}} | {{< var ch06.main.g1.n >}} | {{< var ch06.main.g1.mean >}} |
+| {{< var ch06.main.g2.label >}} | {{< var ch06.main.g2.n >}} | {{< var ch06.main.g2.mean >}} |
+| {{< var ch06.main.g3.label >}} | {{< var ch06.main.g3.n >}} | {{< var ch06.main.g3.mean >}} |
+
+**Compute second.** The average bedtime is {{< var ch06.main.mean_x >}} on the hours-since-midnight scale described in section 4, which is {{< var ch06.main.mean_x_clock >}}, with a standard deviation of {{< var ch06.main.sd_x >}} hours. Sleep averages {{< var ch06.main.mean_y >}} hours a night, with a standard deviation of {{< var ch06.main.sd_y >}} hours. The sum of products is {{< var ch06.main.sp >}}, and step 4 of section 3 turned those numbers into
+
+**r = {{< var ch06.main.r >}}.**
+
+**Say it in words.** By the rule of thumb in section 2, that is {{< var ch06.main.reading >}}. A full sentence for a report would be: "Among the {{< var ch06.main.n >}} students in the Sleep Study, bedtime and average nightly sleep have {{< var ch06.main.reading >}} (r = {{< var ch06.main.r >}})." Notice what the sentence contains: who was measured, both variables, the direction, the strength, and the number.
+
+**Say what it does not show.** The correlation describes the students as a whole. It does not say that every student who goes to bed later sleeps less. It does not say how many minutes one later hour costs. And on its own it does not prove that the late bedtime is what causes the shorter sleep. Here story 1 from section 2 is believable, because an early class or a morning job ends the night at the same hour no matter when you fell asleep. But a third variable is easy to imagine too: a heavy course load or a late shift could both delay bedtime and cut sleep short.
+
+**More pairs.** The table below gives r for five more pairs, so you can practice reading the sign and the size. For each row, say the direction and the strength to yourself before you read the last column. The first four are from the Sleep Study. The last is from the Music & Mental Health survey: hours of music listened to per day, against a 0 to 10 anxiety score, from volunteers of any age.
+
+| Pair of variables | People | r | In words |
+|---|---|---|---|
+| Stress score and anxiety score (Sleep Study) | {{< var ch06.stress_anx.n >}} | {{< var ch06.stress_anx.r >}} | {{< var ch06.stress_anx.reading >}} |
+| Happiness score and depression score (Sleep Study) | {{< var ch06.happy_dep.n >}} | {{< var ch06.happy_dep.r >}} | {{< var ch06.happy_dep.reading >}} |
+| Average nightly sleep and GPA (Sleep Study) | {{< var ch06.sleep_gpa.n >}} | {{< var ch06.sleep_gpa.r >}} | {{< var ch06.sleep_gpa.reading >}} |
+| Drinks per week and GPA (Sleep Study) | {{< var ch06.drinks_gpa.n >}} | {{< var ch06.drinks_gpa.r >}} | {{< var ch06.drinks_gpa.reading >}} |
+| Hours of music per day and anxiety score (Music & Mental Health) | {{< var ch06.hours_anx.n >}} | {{< var ch06.hours_anx.r >}} | {{< var ch06.hours_anx.reading >}} |
+
+The next figure draws three of these pairs, again one dot per person: happiness and depression, drinks and GPA, and, from the self-selected music survey, hours of music and anxiety. Many dots land on the same spot because the scores are whole numbers, so darker spots mean more people.
+
+![Three more real pairs.](../images/06-pairs.svg){fig-alt="Three scatterplots. Left: happiness score and depression score for {{< var ch06.happy_dep.n >}} Sleep Study students, dots falling from upper left to lower right, r equals {{< var ch06.happy_dep.r >}}. Middle: drinks per week and GPA for {{< var ch06.drinks_gpa.n >}} students, a loose downward tilt, r equals {{< var ch06.drinks_gpa.r >}}. Right: hours of music per day and anxiety from 0 to 10 for {{< var ch06.hours_anx.n >}} volunteer survey respondents of any age, no pattern, r equals {{< var ch06.hours_anx.r >}}."}
+
+Two of these deserve a second look. Sleep and GPA is the one many students expect to be strong, and it is close to 0 in this sample. And the happiness and depression scores are both mood questionnaires, so it is no surprise that they move in opposite directions. Each of these describes straight-line patterns only, so each one deserves a scatterplot before you believe it. A value near 0 could be a shapeless cloud, or it could be a curve.
+
+**A livelier pair: do looks predict liking?** In the Columbia speed-dating experiment, people met a string of partners for a few minutes each. After every date, each person rated the partner from 1 to 10 on several things, including attractiveness (`attr`) and "how much did you like this person overall?" (`like`). Across {{< var ch06.dating.n >}} date rows where both ratings were filled in, r = {{< var ch06.dating.r >}}, which is {{< var ch06.dating.reading >}}. The table groups the dates by the attractiveness rating and shows the mean liking in each group, again so that no individual rating is printed.
+
+| Attractiveness rating of the partner | Dates | Mean liking |
+|---|---|---|
+| {{< var ch06.dating.b1.label >}} | {{< var ch06.dating.b1.n >}} | {{< var ch06.dating.b1.mean >}} |
+| {{< var ch06.dating.b2.label >}} | {{< var ch06.dating.b2.n >}} | {{< var ch06.dating.b2.mean >}} |
+| {{< var ch06.dating.b3.label >}} | {{< var ch06.dating.b3.n >}} | {{< var ch06.dating.b3.mean >}} |
+| {{< var ch06.dating.b4.label >}} | {{< var ch06.dating.b4.n >}} | {{< var ch06.dating.b4.mean >}} |
+
+Before you read this as "looks cause liking," go through the four stories. The same person gave both ratings after the same few minutes, so a good mood or a good conversation could lift both (story 3), and liking someone may make them look better (story 2). The date rows are also not independent: each person appears in many rows, so this describes the pattern across dates and says nothing about any one person.
+
+::: {.box .funfact}
+### Fun fact: chocolate and Nobel prizes
+
+In 2012 the *New England Journal of Medicine* published a short note by Franz Messerli. He had compared 23 countries on two numbers: how much chocolate the country eats per person, and how many Nobel laureates it has produced per 10 million people. The correlation was r = 0.791, strong by this chapter's rule of thumb. Switzerland was at the top on both. Sweden had more than twice as many laureates as its chocolate eating would predict, and with Sweden left out, r rose to 0.862.
+
+So should you eat chocolate before the final? Go through the four stories from section 2. Chocolate might make people smarter (story 1). Messerli himself pointed out story 2, that clever people may simply eat more chocolate. For Sweden, one explanation offered is that the committee that awards the prizes sits in Stockholm. And story 3 needs no help: one guess, ours and not the paper's, is that a rich country can afford both a lot of chocolate and a lot of research laboratories.
+
+Notice also what the dots are. They are countries, not people. Even a strong correlation between countries says nothing about whether the chocolate eaters inside a country are the ones winning the prizes.
+:::
+
+## 5. How to do it in Excel
+
+Download `SleepStudy.csv` yourself from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. This site does not host the file. Excel computes r with one function, `CORREL`. It takes two ranges, one for each variable, and the order of the two does not matter.
+
+In the file, `WeekdayBed` is in column {{< var ch06.col_x >}} and `AverageSleep` is in column {{< var ch06.col_y >}}, with the names in row 1 and the {{< var src.sleep.n >}} students in rows 2 to {{< var ch06.last_row >}}. If you use a different file, check the column letters first. Type the formula into an empty cell to the right of the data and press Enter.
+
+| You want | Type this |
+|---|---|
+| The correlation coefficient r | <code>{{< var ch06.formula_html.correl >}}</code> |
+| A check on how many answers there are | <code>{{< var ch06.formula_html.count >}}</code> |
+| The standard deviation of each variable | <code>{{< var ch06.formula_html.sd_x >}}</code> and <code>{{< var ch06.formula_html.sd_y >}}</code> |
+
+With the Sleep Study file, the first formula returns {{< var ch06.main.r >}}, the value from section 4. `CORREL` works the same way in Google Sheets.
+
+A few things to know:
+
+- The two ranges must be the same size and must line up, so that row 2 of one is the same student as row 2 of the other. If the two ranges have different numbers of cells, Excel shows #N/A.
+- A blank cell is skipped. A cell with 0 in it is not blank, and it counts. So never type 0 into a blank answer.
+- If every value in one column is the same, that column's standard deviation is 0, and Excel shows #DIV/0!. There is no correlation to compute when one variable never changes.
+- If Excel returns a number above 1 or below −1, it did not come from `CORREL`. Check what you typed.
+
+**Draw the scatterplot.** Do this before you trust the number.
+
+1. Select the two columns of data, including the names in row 1 (here <code>{{< var ch06.formula_html.both >}}</code>).
+2. On the **Insert** tab, select **Insert Scatter (X, Y) or Bubble Chart**, and choose the plain type under **Scatter**, the one with dots and no connecting lines. Hover over a type to see its name.
+3. Excel puts the left-hand column on the horizontal axis as x and the right-hand column on the vertical axis as y.
+4. Add axis titles: on the **Chart Design** tab, select **Add Chart Element**, then **Axis Titles**. A scatterplot without axis titles cannot be read by anyone but you.
+
+Then look. Do the dots drift up, down or neither? Do they follow a line or a curve? Is any dot far from the rest? Only after that, report r.
+
+## 6. Try it yourself: interactive
+
+Place a sixth friend anywhere on the scatterplot of our five friends and watch how a single dot can strengthen, weaken, or flip r.
+
+**What this shows.** The five round dots are fixed (0 nights/\$30 through 4 nights/\$140); the diamond is the sixth friend. Dashed lines mark the two means, the current r appears in the lower right, and the table below compares r with and without the sixth friend.
+
+**What to try.**
+
+1. The sixth friend starts at 5 nights and \$150, continuing the pattern. Is r higher or lower than the 0.87 for the five friends alone?
+2. Click "One huge night: 1 night, \$400." What happens to r, and what strength word fits now?
+3. Move her to 2 nights and \$70 (both means). How much does r change, and why?
+4. Uncheck and re-check "Count the sixth friend in r" from different spots to compare with and without her.
+5. Find a spot that turns r negative. What do all such spots have in common?
+
+<link rel="stylesheet" href="../widgets/06-corr-explorer.css">
+<div class="corr-explorer"></div>
+<script src="../widgets/06-corr-explorer.js" defer></script>
+
+*Controls: drag the diamond, click anywhere on the chart, or use Tab and the arrow keys on the sliders (one night or \$10 per step).*
+
+**What you should have noticed.** A sixth friend on the pattern nudges r up to {{< var ch06.t.sixth_on_r >}}, while one outlier at 1 night and \$400 drops it from {{< var ch06.t.friends_r >}} to {{< var ch06.t.sixth_out_r >}} ({{< var ch06.t.sixth_out_reading >}}), even though the other five friends never moved. A dot sitting on both means adds 0 to the sum of products. And r turns negative only when she sits far out in an orange quarter—with a small group, always check whether one dot is doing the work.
+
+::: {.box .funfact}
+### Fun fact: four datasets, one r
+
+In 1973 the statistician Francis Anscombe published a short paper called "Graphs in Statistical Analysis" in *The American Statistician*. He was arguing against a belief that he summed up as "numerical calculations are exact, but graphs are rough." His weapon was four tiny datasets of eleven points each, now known as Anscombe's quartet.
+
+By the numbers, the four are twins. In each one the mean of x is 9, the mean of y is 7.50, and the correlation is 0.816. Then you plot them. The first is an ordinary upward drift with some scatter, the kind of picture r was made for. The second is a smooth curve, with no straight line in it. The third is a perfect straight line, apart from one point that sits well off it. In the fourth, the other ten points all share the same x value, and a single far-out point produces the whole correlation.
+
+You have met all three problems in this chapter: the curve in the coffee figure, the single point that creates a correlation in the superfan figure, and the single point that damages one in the interactive. Same r, four different stories, and only the picture tells them apart.
+:::
+
+## 7. Key ideas in review
+
+Before you test yourself, here is the chapter in one screen. If a line does not ring a bell, go back to the section named at its end.
+
+**Why it matters**
+
+- Most real questions involve two variables at once: when one is higher, is the other higher, lower, or neither, and how dependably? Correlation answers that, and it is the starting point for prediction later in the course. (Section 2)
+
+**Reading the picture**
+
+- A **scatterplot** shows two numeric variables, one dot per person. Plot first, compute second. (Sections 2 and 5)
+- **Direction:** in a **positive** correlation the variables move the same way, and in a **negative** correlation they move opposite ways. (Section 2)
+- **Strength** is how tightly the dots follow a straight line. It is not how steep the line is. (Section 2)
+
+**The number r**
+
+- The **correlation coefficient r** is always between −1 and 1. The sign is the direction, and the distance from 0 is the strength. (Section 2)
+- Rule of thumb, ignoring the sign: below 0.40 weak or none, 0.40 to 0.60 moderate, above 0.60 strong. The words are not sharp lines. (Section 2)
+- To compute it: for each person multiply the distance from the mean of x by the distance from the mean of y, add up the products, and divide by n − 1 and by both standard deviations. (Section 3)
+- The **sum of products** decides the sign. Dividing by n − 1 gives the **covariance**, and dividing by the two standard deviations removes the units. (Section 3)
+- **r has no units.** Changing units, adding a constant, or swapping x and y leaves it the same. It is not a percent and not a slope. (Section 3)
+- In Excel, use `CORREL` with two ranges of the same size. Blank cells are skipped, and zeros count. (Section 5)
+
+**What r does not show**
+
+- r measures **straight-line** relationships only. A clear curve can have r = 0. (Section 2)
+- One **outlier** can create a correlation or hide one. (Sections 2 and 6)
+- **Correlation is not causation.** A and B may be correlated because A causes B, because B causes A, because a **third variable** drives both, or by coincidence. (Sections 2 and 4)
+
+## 8. Spot the mistake
+
+Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+
+::: {.spot}
+**Mistake 1. The minus sign**
+
+In one survey, hours worked and hours of sleep have r = −0.75. Football games attended and other sports events attended have r = 0.40. A student writes: "Games and other sports are more strongly related, because 0.40 is bigger than −0.75." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The sign is the direction, not the strength. To compare strength, ignore the sign: 0.75 is further from 0 than 0.40. So work and sleep have the stronger relationship (strong and negative), and games and other sports the weaker one (moderate and positive). (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Breakfast and GPA**
+
+A made-up campus survey finds that students who eat breakfast more days a week have higher GPAs, r = 0.35. A student writes: "This shows that eating breakfast raises your GPA, so everyone should eat breakfast." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+A correlation alone cannot show cause. A third variable could drive both: students with regular schedules and enough sleep may be more likely to eat breakfast and also more likely to keep up with classes. The arrow could even point the other way. The honest sentence is: "Breakfast and GPA have a weak positive relationship at most (r = 0.35). This does not show that breakfast causes higher grades." (Sections 2 and 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Nothing to see**
+
+Five students drink 0, 1, 2, 3, and 4 cups of coffee and rate their focus 2, 5, 6, 5, and 2. A student computes r = 0 and writes: "Coffee and focus are not related at all." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+r measures straight-line relationships only. Here focus rises up to two cups and then falls, a clear curve. The rise and the fall cancel in the sum of products (4 − 1 + 0 + 1 − 4 = 0), so r is 0 even though the two variables are closely related. The student should have looked at the scatterplot first. The right sentence is: "There is no straight-line relationship (r = 0), but the scatterplot shows a curved one." (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. Sixty percent**
+
+Nights out and weekend spending have r = 0.60. A student writes: "So 60 percent of students who go out more also spend more." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+r is not a percent of anything. It is a position on a scale from −1 to 1 that describes how tightly the dots follow a line. The right reading is: "There is a moderate positive relationship between nights out and weekend spending (r = 0.60)." (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. Stopping two moves early**
+
+For the five friends, a student adds up the products, gets 240, divides by n − 1 = 4, and writes: "r = 60." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The student stopped at the covariance, 60 night-dollars. The last move is to divide by both standard deviations: 60 ÷ (1.58 × 43.59) = 60 ÷ 68.87 = 0.87. A quick check would have caught it, because r can never be larger than 1. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 6. Zeros for blanks**
+
+A student wants the correlation between rent and commute time. Seven students left rent blank, so the student types 0 in those cells "to make the columns the same length" and then uses `CORREL`. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+A blank is not a zero. Nobody said they pay \$0. `CORREL` skips blank cells on its own, but a typed 0 counts as a real answer, and seven fake rents of \$0 are seven outliers that can drag r a long way. Leave the blanks blank. (Section 5, and the [chapter on center and spread](04-center-spread.qmd))
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="mc" answer="3"}
+Which of these correlations shows the strongest relationship?
+
+- r = 0.60
+- r = 0.05
+- r = −0.82
+- r = 0.75
+
+::: {.explain}
+Strength is the distance from 0, ignoring the sign. 0.82 is the furthest from 0, so r = −0.82 is the strongest. It is a strong negative relationship.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+On a scatterplot of hours worked per week (x) and hours of sleep (y), the dots drift downward from left to right in a wide, loose band. Which value of r fits best?
+
+- r = 0.90
+- r = −0.30
+- r = −0.95
+- r = 0.30
+
+::: {.explain}
+Downward drift means r is negative. A wide, loose band means the relationship is weak (below 0.40 in size), so r is not far from 0. That is r = −0.30. An r of −0.95 would have the dots almost on a line.
+:::
+:::
+
+::: {.check type="num" answer="-10" tolerance="0.01"}
+Three students went out 0, 2 and 4 nights last week and slept 9, 5 and 4 hours on Sunday night. The means are 2 nights and 6 hours. What is the sum of products, Σ(x − x̄)(y − ȳ)?
+
+::: {.explain}
+The distances from the mean of x are −2, 0 and 2. The distances from the mean of y are 3, −1 and −2. The products are −6, 0 and −4, which add to −10. It is negative because the students above the mean on nights out are below the mean on sleep. (The correlation works out to −0.94.)
+:::
+:::
+
+::: {.check type="num" answer="0.75" tolerance="0.01"}
+For a group of n = 3 students, the sum of products is 12, the standard deviation of x is 2 and the standard deviation of y is 4. What is r?
+
+::: {.explain}
+Divide the sum of products by (n − 1) × s~x~ × s~y~: 12 ÷ (2 × 2 × 4) = 12 ÷ 16 = 0.75.
+:::
+:::
+
+::: {.check type="num" answer="0.5" tolerance="0.01"}
+Three friends have x values 1, 2 and 3 and y values 1, 3 and 2. What is r?
+
+::: {.explain}
+Both means are 2. The distances are −1, 0, 1 for x and −1, 1, 0 for y. The products are 1, 0 and 0, which add to 1. Each list has squared distances that add to 2, so each standard deviation is the square root of 2 ÷ 2, which is 1. r = 1 ÷ (2 × 1 × 1) = 0.5.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: if weekend spending is recorded in cents and not in dollars, its correlation with nights out becomes 100 times larger.
+
+::: {.explain}
+False. r has no units. In cents, the sum of products is 100 times larger, but so is the standard deviation of spending on the bottom, and the two cancel. r stays the same.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+In a made-up survey, students who go to more home football games have higher GPAs (r = 0.30). What can you conclude?
+
+- Going to games raises your GPA.
+- A high GPA makes students go to games.
+- 30 percent of students who go to games have a high GPA.
+- Games and GPA have a weak positive relationship at most, and the survey alone cannot say why.
+
+::: {.explain}
+A correlation describes a pattern and does not show cause. Either variable might affect the other, or a third variable, such as living close to campus or having fewer work hours, might drive both. And r is not a percent.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+Daily screen time and daily listening minutes have r = 0.02 in a made-up survey. What is the best next step before you write "these two are unrelated"?
+
+- Look at the scatterplot, because r only measures straight-line patterns.
+- Nothing. An r near 0 proves there is no relationship of any kind.
+- Multiply r by 100 to turn it into a percent.
+- Swap x and y and compute r again.
+
+::: {.explain}
+An r near 0 means no straight-line relationship. The scatterplot shows whether the dots form a shapeless cloud or a curve. Swapping x and y cannot help, because r is the same either way.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+Ten students follow a clear upward pattern on a scatterplot. An eleventh student sits far below the pattern at the right-hand edge. If you remove the eleventh student, what happens to r?
+
+- It stays exactly the same.
+- It moves closer to 1.
+- It moves closer to 0.
+- It changes sign.
+
+::: {.explain}
+The eleventh student is an outlier that does not fit the straight-line pattern, so it loosens the pattern and pulls r toward 0. Without that student, the remaining dots follow the line more tightly, so r moves toward 1. Whether to remove a point is a separate question: you may only drop a point with a good reason, and you must say that you did.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/06-correlation-describing.qmd).
+
+### Sources
+
+- Galton's 1888 paper, "Co-relations and their Measurement, chiefly from Anthropometric Data": [full text at galton.org](https://galton.org/essays/1880-1889/galton-1888-co-relations-royal-soc/galton_corr.html). The 1884 laboratory and Galton's relation to Darwin: [Wikipedia, Francis Galton](https://en.wikipedia.org/wiki/Francis_Galton).
+- Pearson's development of r, its range and its lack of units: [Wikipedia, Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient).
+- Chocolate and Nobel laureates (Messerli, 2012, *New England Journal of Medicine*): summarized in [an open-access commentary at PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC3544694).
+- Anscombe's quartet (Anscombe, 1973, *The American Statistician*): [Wikipedia](https://en.wikipedia.org/wiki/Anscombe%27s_quartet).
+- Excel: [CORREL](https://support.microsoft.com/en-us/office/correl-function-995dcef7-0c0a-4bed-a3fb-239d7b68ca92) and [scatter charts](https://support.microsoft.com/en-us/office/present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e). Google Sheets: [CORREL](https://support.google.com/docs/answer/3093990).
+- Ice cream and crime is a standard classroom illustration of a third variable. It is used here as an illustration, with no figures claimed.

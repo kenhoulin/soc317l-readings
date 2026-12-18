@@ -1,0 +1,151 @@
+---
+title: "Correlation: practice set"
+description: "Twelve practice questions on scatterplots, the correlation coefficient r, and what it does not show, all about Longhorn game days."
+---
+
+## Before you start
+
+This practice set belongs to the [Correlation chapter](../chapters/06-correlation-describing.qmd). It is for practice only and is not graded. Every number below is made up. You can use paper, a calculator, or a spreadsheet.
+
+Remember from the [chapter on center and spread](../chapters/04-center-spread.qmd): the standard deviation starts from each value's distance from the mean and divides by n − 1. Questions 1 to 4 use those distances again. And remember from the [chapter on charts](../chapters/05-charts.qmd): a scatterplot shows two numeric variables, one dot per person.
+
+Questions 1 to 5 use one small group. Four students were asked how many Longhorn home football games they went to this season (x) and how many other UT sports events they went to this year (y).
+
+| Student | Home football games (x) | Other UT sports events (y) |
+|---|---|---|
+| A | 1 | 2 |
+| B | 2 | 1 |
+| C | 3 | 4 |
+| D | 6 | 5 |
+
+## Questions
+
+::: {.check type="num" answer="10" tolerance="0.01"}
+**1.** The mean of x is 3 games and the mean of y is 3 events. What is the sum of products, Σ(x − x̄)(y − ȳ)?
+
+::: {.explain}
+The distances from the mean of x are −2, −1, 0, and 3. The distances from the mean of y are −1, −2, 1, and 2. Multiply them student by student: 2, 2, 0, and 6. They add to 10. Three of the four products are positive and none is negative, so r will be positive.
+:::
+:::
+
+::: {.check type="num" answer="2.16" tolerance="0.01"}
+**2.** What is the sample standard deviation of x, the number of home football games?
+
+::: {.explain}
+The squared distances are 4, 1, 0, and 9, which add to 14. Divide by n − 1 = 3 to get 4.67, and take the square root: about 2.16 games. Excel: `=STDEV.S(1,2,3,6)`. (For y, the squared distances 1, 4, 1, and 4 add to 10, so the standard deviation is the square root of 10 ÷ 3, about 1.83 events.)
+:::
+:::
+
+::: {.check type="num" answer="3.33" tolerance="0.01"}
+**3.** What is the covariance of x and y? It is the sum of products divided by n − 1.
+
+::: {.explain}
+10 ÷ 3 is about 3.33. Its units are "game-events," which is why nobody reports it. The next question turns it into something readable.
+:::
+:::
+
+::: {.check type="num" answer="0.85" tolerance="0.015"}
+**4.** What is the correlation coefficient r for the four students? The standard deviations are 2.16 games and 1.83 events.
+
+::: {.explain}
+r = 10 ÷ (3 × 2.16 × 1.83) = 10 ÷ 11.86, about 0.84. With unrounded standard deviations the answer is 0.85, and either is accepted here. That small gap is why you let Excel carry the decimals: `=CORREL` on the two columns gives 0.85.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**5.** Which sentence describes the result in question 4 best?
+
+- Going to football games causes students to go to other sports events.
+- 85 percent of football fans also go to other sports events.
+- Among these four students, football games and other sports events have a strong positive relationship.
+- There is no relationship, because student B went to more games than student A but fewer other events.
+
+::: {.explain}
+An r of 0.85 is positive and, by the chapter's rule of thumb, strong (above 0.60). It is not a percent, and it does not show cause: being a sports fan could drive both. One pair of students who break the pattern does not cancel a relationship. It only keeps r below 1.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**6.** Put these correlations in order from the weakest relationship to the strongest: 0.45, −0.90, 0.10, −0.60.
+
+- −0.90, −0.60, 0.10, 0.45
+- 0.10, 0.45, −0.60, −0.90
+- 0.10, −0.60, 0.45, −0.90
+- 0.45, 0.10, −0.60, −0.90
+
+::: {.explain}
+Strength is the distance from 0, so ignore the signs: 0.10, 0.45, 0.60, 0.90. The first option sorts the numbers by value, which mixes up direction with strength.
+:::
+:::
+
+::: {.check type="num" answer="-1" tolerance="0.01"}
+**7.** Three fans leave for the stadium 1, 2, and 3 hours before kickoff and wait 10, 8, and 6 minutes at the gate. What is r between hours before kickoff and minutes waiting?
+
+::: {.explain}
+Every extra hour takes exactly 2 minutes off the wait, so the three dots sit exactly on a falling straight line. That is a perfect negative relationship: r = −1. You can check it: the distances are −1, 0, 1 and 2, 0, −2, the products add to −4, and the bottom is 2 × 1 × 2 = 4.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+**8.** True or false: if the wait in question 7 were recorded in seconds, r would stay the same.
+
+::: {.explain}
+True. r has no units. In seconds, every distance on y is 60 times larger, so the sum of products is 60 times larger, but the standard deviation of y on the bottom is 60 times larger too. They cancel.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**9.** Suppose that, across home games, a stadium sells more bottled water on the days when it also treats more fans for heat problems. Which explanation is the most reasonable?
+
+- Bottled water causes heat problems.
+- Heat problems make fans buy water for other people.
+- It must be a coincidence.
+- A third variable, the temperature at kickoff, drives both.
+
+::: {.explain}
+On hot days fans buy more water and more fans need help. The two move together because heat drives both, not because one causes the other. This is the ice cream and crime pattern from the chapter in burnt orange.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**10.** True or false: if r = 0 for two variables, then knowing one of them can never help you guess the other.
+
+::: {.explain}
+False. r measures straight-line relationships only. In the chapter, focus rose with the first two cups of coffee and then fell, and r was exactly 0, yet knowing the cups told you the focus. Always look at the scatterplot.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**11.** Twelve students show no pattern between games attended and shirts owned. Then one superfan with 9 games and 13 shirts is added, and r becomes 0.84. What should you report?
+
+- Both: the r with and without the superfan, and a note that one student produces the relationship.
+- Only r = 0.84, because it uses all the data.
+- Only the r without the superfan, without mentioning the superfan.
+- Nothing, because outliers make correlation impossible.
+
+::: {.explain}
+One point is doing all the work, and the reader needs to know that. Giving both numbers and saying why they differ is the honest report. Dropping a point silently hides information, and reporting only 0.84 suggests a pattern that the other twelve students do not show.
+:::
+:::
+
+::: {.check type="num" answer="-0.92" tolerance="0.01"}
+**12.** Use a spreadsheet for this one. Seven students report their distance from the stadium in blocks (x) and the number of home games they attended (y). Type the two columns into Excel or Google Sheets and use `CORREL`. What is r?
+
+| x | y |
+|---|---|
+| 8 | 7 |
+| 4 | 18 |
+| 6 | 12 |
+| 15 | 4 |
+| 17 | 5 |
+| 1 | 20 |
+| 13 | 6 |
+
+::: {.explain}
+With x in A2:A8 and y in B2:B8, `=CORREL(A2:A8,B2:B8)` returns −0.92. That is a strong negative relationship: among these seven made-up students, the further away they live, the fewer games they attend. It is still only a description. It does not show that distance is the reason.
+:::
+:::
+
+## Next
+
+When you finish, go on to the lab and do these calculations on the Sleep Study file in Excel (download `SleepStudy.csv` from [lock5stat.com]({{< var src.sleep.url >}})): draw the scatterplot first, then use `CORREL`.

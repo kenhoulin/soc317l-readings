@@ -23,6 +23,8 @@
   /* Headings */
   h1.title { font-size: 22pt; margin: 0 0 .3rem; padding: 0; }
   header#title-block-header { margin-bottom: 1rem; }
+  .quarto-title-block .description, .quarto-title .description { display: block; margin-bottom: 0.9rem !important; }
+  .quarto-title-block .description p, .quarto-title .description p { margin-bottom: 0.9rem !important; }
   h2 { font-size: 15pt; margin: 1.4rem 0 .5rem; }
   h3 { font-size: 12.5pt; margin: 1.1rem 0 .4rem; }
   h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; }

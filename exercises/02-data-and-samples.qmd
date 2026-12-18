@@ -1,0 +1,156 @@
+---
+title: "Data, unit of analysis, population and sample: practice set"
+description: "Twelve practice questions on the unit of analysis, population and sample, statistic and parameter, and the sample proportion, set around Austin shows and Longhorn sports."
+---
+
+## Before you start
+
+This practice set belongs to the [Data, unit of analysis, population and sample chapter](../chapters/02-data-and-samples.qmd). It is for practice only and is not graded. Every study and every number below is made up. You need paper, or a calculator for three of the questions.
+
+Remember from [chapter 1](../chapters/01-why-statistics.qmd): a statistical claim has to be checked by a person. Every question here is a version of the first check, which is to ask who was counted and who the claim is about.
+
+Questions 1 to 6 use one study. A student organization wants to know what share of UT undergraduates have been to a live show in Austin this semester. On a Friday night, two members survey 80 people standing in line outside a venue on Red River. 60 of them say yes.
+
+## Questions
+
+::: {.check type="mc" answer="1"}
+**1.** What is the unit of analysis?
+
+- The person who was asked
+- The venue
+- The show
+- The student organization
+
+::: {.explain}
+Each row of their data is one person and one answer, and the conclusion is about people (what share have been to a show). The venue is only where the data were collected.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**2.** What is the population?
+
+- The 80 people in line
+- Everyone who goes to shows on Red River
+- All UT undergraduates
+- Everyone in Austin
+
+::: {.explain}
+The population is who the question is about. The organization asked about UT undergraduates, so that is the population. The 80 people in line are the sample.
+:::
+:::
+
+::: {.check type="num" answer="0.75" tolerance="0.005"}
+**3.** What is the sample proportion who have been to a live show this semester? Give a decimal.
+
+::: {.explain}
+The count is 60 and the sample size is 80. 60 ÷ 80 = 0.75, or 75 percent. The bottom is everyone asked, not the 20 who said no.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**4.** The number you found in question 3 is:
+
+- A parameter, because it is about UT undergraduates
+- A statistic, because it was computed from the sample
+- A parameter, because 80 people is a large group
+- Neither, because it is a decimal
+
+::: {.explain}
+It describes the 80 people who were asked, so it is a statistic. The parameter is the proportion among all UT undergraduates. Nobody knows it, and this study does not tell us.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**5.** Why is this sample a poor guide to the population?
+
+- 80 people is too few for any survey.
+- The survey was done at night.
+- The question was about music.
+- Everyone asked was in line for a show, and standing in that line is connected to the thing being measured.
+
+::: {.explain}
+Ask how people got into the sample. They were in line for a show, so the sample leans heavily toward people who go to shows. Students who never go were not there to be asked. Also, some people in the line may not be UT undergraduates at all. The size of the sample is not the problem.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**6.** Which change would improve the study most?
+
+- Draw 80 names at random from the list of all UT undergraduates and ask them.
+- Survey 800 people in the same line.
+- Survey people in line at three venues.
+- Ask the same 80 people a second time.
+
+::: {.explain}
+A random draw gives every undergraduate the same chance of being asked, whether or not they go to shows. More people in line, or more lines, gives a bigger sample with the same lean.
+:::
+:::
+
+Questions 7 and 8 use a second study. A volleyball fan looks up the attendance at every one of the 14 home matches this season and works out the average attendance per match.
+
+::: {.check type="mc" answer="2"}
+**7.** What is the unit of analysis?
+
+- The fan
+- The match
+- The person in a seat
+- The season
+
+::: {.explain}
+Her table has 14 rows, one per match, and her conclusion is about a typical match. Tickets are scanned one person at a time, but attendance is a fact about a match. The unit you collect from and the unit you analyze can differ.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**8.** She wants to describe this season's home matches only. Her average is:
+
+- A statistic, because 14 is a small number
+- A statistic, because it is an average
+- A parameter, because her data cover every home match of the season
+- A parameter, because it came from official records
+
+::: {.explain}
+Her question is about this season's home matches, and she has all 14. That is population data, so the average is a parameter. Small is not the same as sample. If she used these 14 matches to guess at future seasons, they would become a sample.
+:::
+:::
+
+::: {.check type="num" answer="0.3" tolerance="0.005"}
+**9.** In a lab section of 30 students, 9 live in West Campus. What proportion of the section lives in West Campus? Give a decimal.
+
+::: {.explain}
+9 ÷ 30 = 0.30, or 30 percent.
+:::
+:::
+
+::: {.check type="num" answer="30" tolerance="0.5"}
+**10.** In a sample of 120 students, the proportion who went to at least one home football game is 0.25. How many students in the sample went to at least one?
+
+::: {.explain}
+The proportion is the count divided by the sample size, so the count is the proportion times the sample size: 0.25 × 120 = 30 students.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**11.** Which sentence is inferential statistics?
+
+- "Of the 30 students in our lab section, 9 live in West Campus."
+- "Since 30 percent of our section lives in West Campus, about 30 percent of UT undergraduates probably do."
+- "The attendance at the 14 home matches averaged out to one number."
+- "60 of the 80 people in line had been to a show."
+
+::: {.explain}
+Inference goes from a sample to a population. Only the second sentence makes a claim beyond the data in hand. The other three describe the data and stop.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**12.** True or false: a convenience sample of 5,000 people is always a better guide to a population than a random sample of 500.
+
+::: {.explain}
+False. A random sample of 500 misses only by the luck of the draw. A convenience sample can lean toward one answer, and more people do not remove the lean. The chapter's interactive shows this: bigger tailgate samples pile up more tightly around the wrong answer.
+:::
+:::
+
+## Next
+
+When you finish, go on to [chapter 3](../chapters/03-variables-measurement.qmd), which is about the columns of a data table: variables and how they are measured.

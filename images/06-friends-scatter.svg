@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Scatterplot of five friends: nights out and weekend spending</title>
+<rect width="640" height="330" fill="#ffffff"/>
+<line x1="78.0" y1="272.0" x2="626.0" y2="272.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="78.0" y1="272.0" x2="78.0" y2="40.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="132.8" y1="272.0" x2="132.8" y2="277.0" stroke="#1f2933"/>
+<text x="132.8" y="291.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<line x1="242.4" y1="272.0" x2="242.4" y2="277.0" stroke="#1f2933"/>
+<text x="242.4" y="291.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">1</text>
+<line x1="352.0" y1="272.0" x2="352.0" y2="277.0" stroke="#1f2933"/>
+<text x="352.0" y="291.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">2</text>
+<line x1="461.6" y1="272.0" x2="461.6" y2="277.0" stroke="#1f2933"/>
+<text x="461.6" y="291.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">3</text>
+<line x1="571.2" y1="272.0" x2="571.2" y2="277.0" stroke="#1f2933"/>
+<text x="571.2" y="291.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">4</text>
+<line x1="73.0" y1="272.0" x2="78.0" y2="272.0" stroke="#1f2933"/>
+<text x="70.0" y="276.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$0</text>
+<line x1="73.0" y1="214.0" x2="78.0" y2="214.0" stroke="#1f2933"/>
+<text x="70.0" y="218.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$40</text>
+<line x1="73.0" y1="156.0" x2="78.0" y2="156.0" stroke="#1f2933"/>
+<text x="70.0" y="160.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$80</text>
+<line x1="73.0" y1="98.0" x2="78.0" y2="98.0" stroke="#1f2933"/>
+<text x="70.0" y="102.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$120</text>
+<line x1="73.0" y1="40.0" x2="78.0" y2="40.0" stroke="#1f2933"/>
+<text x="70.0" y="44.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$160</text>
+<text x="352.0" y="310.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Nights out last week</text>
+<text x="34.0" y="156.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933" transform="rotate(-90 34.0 156.0)">Dollars spent over the weekend</text>
+<text x="352.0" y="20.0" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933">Five friends, one dot each</text>
+<circle cx="132.8" cy="228.5" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="242.4" cy="214.0" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="352.0" cy="156.0" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="461.6" cy="185.0" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="571.2" cy="69.0" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="145.8" y="233.5" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">$30</text>
+<text x="255.4" y="219.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">$40</text>
+<text x="365.0" y="161.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">$80</text>
+<text x="474.6" y="190.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">$60</text>
+<text x="584.2" y="74.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">$140</text>
+</svg>

@@ -1,10 +1,10 @@
 ---
 title: "Introduction to Social Statistics"
-description: "Course readings, interactive simulations and practice questions for Introduction to Social Statistics."
+description: "Course readings, interactive simulations, and practice questions for Introduction to Social Statistics."
 toc: false
 ---
 
-These are the readings for **SOC 317L, Introduction to Social Statistics**. Each chapter is short, works through an example with data, and ends with questions that check your understanding right away.
+These are the readings for **SOC 317L, Introduction to Social Statistics**. Each chapter takes about 15 to 20 minutes to read, works through an example with public data about college students, and ends with questions that check your understanding right away. (History and Fun fact boxes are optional enrichment.)
 
 You do not need to be good at math to use them. The course asks you to choose a method, read the output, spot what is wrong, and explain it in words. Excel does the arithmetic.
 
@@ -18,7 +18,7 @@ Start with the first chapter in the sidebar. Chapters that are not yet published
 
 ## What is in each chapter
 
-Every chapter follows the same eight steps: a short story from life at UT and in Austin, the idea, the formula explained piece by piece, a worked example, one interactive, check-yourself questions, an Excel how-to, and a link to a practice set.
+Every chapter follows the same ten numbered sections in order: a short story from life at UT and in Austin, the idea, the formula or method explained piece by piece, a worked example, an Excel how-to, an interactive to try yourself, a one-screen review, "Spot the mistake," check-yourself questions, and a link to a practice set.
 
 ## Privacy
 

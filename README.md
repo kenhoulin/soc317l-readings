@@ -67,7 +67,7 @@ this campus.
 
 **Keep it true.** Local color must never become invented fact.
 
-- Numbers about the class come from the class survey through `{{{< var >}}}`.
+- Numbers about students come from the public datasets in `external-data/` (see Data and privacy) through `{{{< var >}}}`. The site never uses class data.
 - Any real-world number (a rent figure, an attendance count, a streaming total) must come from
   a file in `data/` with its source and date recorded in `data/README.md`. Never write one from
   memory.
@@ -88,7 +88,7 @@ See `chapters/00-template-demo.qmd` for a complete example.
 ## Numbers come from code
 
 No statistic may be typed into prose. `tools/compute.py` reads `data/sample.csv`
-and writes `_variables.yml` (generated, do not edit) before every render.
+and the external datasets (see Data and privacy) and writes `_variables.yml` (generated, do not edit) before every render.
 Insert values with a shortcode:
 
 ```
@@ -138,23 +138,30 @@ from a CDN.
 
 ## Data and privacy
 
-Row-level data never goes in this repository or in the built site.
+No class data, ever. No data file is re-hosted in this repository or on the built site. Figures may plot
+individual points from public datasets whose terms allow it (the Sleep Study: GPL-2, students download it themselves;
+Music & Mental Health: CC0). Speed dating and Healthyhorns are summaries only.
 
 - `data/sample.csv` is small synthetic data for the demo chapter (see `data/README.md`).
-- The class survey lives OUTSIDE this repository, in `../survey/data/` (next to this folder):
-  `class_survey.csv` (the real, anonymous responses) if it exists, otherwise
-  `class_survey_placeholder.csv` (made up).
-- `tools/compute.py` reads those files and writes only summaries (counts, means, medians,
-  standard deviations, minimum, maximum, percentages) to `_variables.yml`, under the name `cls`,
-  for example `{{< var cls.shows.mean >}}`. It never writes a row or a list of answers.
-- `cls.placeholder` is `yes` or `no`, and `cls.notice` is a sentence to show at the top of any
-  section that uses class numbers. It says the numbers are made up until the class survey
-  closes (or that they come from the survey).
-- `_variables.yml` is committed. On GitHub's build server the class files do not exist, so
-  `compute.py` prints a notice, leaves `_variables.yml` as committed and exits 0. To update the
-  public numbers, run `quarto render` on your own computer, look at `_variables.yml`, then commit it.
-- To test the build-server case, point the script at an empty folder with the environment
-  variable `SOC317_SURVEY_DIR` (for example `SOC317_SURVEY_DIR=/some/empty/folder quarto render`).
+- The site never uses class data. Public datasets live OUTSIDE this repository, in `../external-data/`
+  (next to this folder), or in the folder named by the environment variable `SOC317_EXTERNAL_DIR`.
+  That folder's `README.md` records each source, its terms and its citation.
+  - **Running thread:** the Sleep Study, 253 college students (`sleep-study/SleepStudy.csv`, Lock5 data from
+    Onyper et al., 2012). Students download the file themselves from lock5stat.com; the site links there and never re-hosts it.
+  - **Side examples:** the Music & Mental Health survey (`mxmh/mxmh.arff`, CC0, self-selected, any age), the
+    Columbia speed-dating experiment (`speed-dating/`, summaries only, no license) and the UT Healthyhorns
+    Issues Briefs (published percentages, quoted with a citation only).
+- `tools/compute.py` loads these files (`load_external`, which parses the ARFF file and reads the speed-dating
+  file as Windows-1252), and writes only summaries (counts, means, medians, standard deviations, minimum, maximum,
+  percentages) to `_variables.yml`. Chapter numbers live in `tools/chapters/chNN.py` (see its README). It never
+  writes a row or a list of answers.
+- `src.NAME.cite`, `.n`, `.url` and `.short` (NAME is `sleep`, `mxmh`, `dating` or `healthyhorns`) hold the citation,
+  size and link of each dataset. A chapter's "About the data" callout uses them.
+- `_variables.yml` is committed. On GitHub's build server the external folder does not exist, so `compute.py` prints a
+  notice, leaves `_variables.yml` as committed and exits 0. To update the public numbers, run `quarto render` on your own
+  computer, look at `_variables.yml`, then commit it.
+- To test the build-server case, point the script at an empty folder with the environment variable
+  `SOC317_EXTERNAL_DIR` (for example `SOC317_EXTERNAL_DIR=/some/empty/folder quarto render`).
 - `check_site.py` fails if any data file appears in `_site/`.
 
 ## Formulas: colored and explained piece by piece
@@ -246,7 +253,7 @@ boxes in a chapter.
   Word the claim no more strongly than the source, and say so when figures differ.
 - **Watch out:** a common mistake and its correct reading.
 - **Remember:** a callback to earlier material (see the next rule).
-- Numbers inside boxes follow the same rule as everywhere: anything computed from the class data or a data file uses `{{{< var >}}}`. Small hand-worked examples that the reader can check by eye (such as the list 1, 2, 3, 6, 8) may be typed.
+- Numbers inside boxes follow the same rule as everywhere: anything computed from a dataset or a data file uses `{{{< var >}}}`. Small hand-worked examples that the reader can check by eye (such as the list 1, 2, 3, 6, 8) may be typed.
 
 **Call back to earlier material.** From the second chapter on, each chapter and practice set
 reminds students of earlier concepts it builds on, with a short "Remember" box or sentence and a

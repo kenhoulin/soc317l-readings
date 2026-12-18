@@ -24,3 +24,10 @@ Re-verify a figure before relying on it elsewhere.
 - Deleted from the chapter (no longer claimed): Pearson 1894 "standard deviation", Fisher 1918 "variance".
 - The n versus n - 1 simulation (population 0, 2, 4; nine samples of two with replacement) is
   arithmetic, not a historical claim. It is computed and asserted in `tools/compute.py`.
+
+## Datasets used (summaries only; see `external-data/README.md`)
+
+Computed in `tools/chapters/ch04.py`; only summaries are published.
+- Sleep Study: Onyper, S. V., Thacher, P. V., Gilbert, J. W., & Gradess, S. G. (2012). Class start times, sleep, and academic performance in college. *Chronobiology International*, 29(3), 318-335. Data via Lock, Lock, Lock Morgan, Lock & Lock, *Statistics: Unlocking the Power of Data* (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students, 27 variables. Terms: Lock5Data package license GPL-2, no separate terms on the rows; students download it themselves, the site links and never re-hosts. Only the authors' affiliation is confirmed (Department of Psychology, St. Lawrence University); where the students were enrolled and the collection years are not, so the site does not state them. PRIMARY. (Drinks, and the other numbers in sections 4 and 5)
+- Music & Mental Health: Rasgaitis, C. (2022). Music & Mental Health Survey Results. Kaggle (https://www.kaggle.com/datasets/catherinerasgaitis/mxmh-survey-results; OpenML dataset 46348 is a copy). 736 respondents, 33 variables. Terms: CC0 Public Domain. Self-selected online sample (Reddit, Discord, posters), not students, any age. PRIMARY. (the BPM example)
+

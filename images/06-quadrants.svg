@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>The five friends with the two means drawn as dashed lines and each product labelled</title>
+<rect width="640" height="360" fill="#ffffff"/>
+<rect x="352.0" y="40.0" width="274.0" height="147.4" fill="#e3f3e8"/>
+<rect x="78.0" y="187.4" width="274.0" height="114.6" fill="#e3f3e8"/>
+<rect x="78.0" y="40.0" width="274.0" height="147.4" fill="#fdf1e6"/>
+<rect x="352.0" y="187.4" width="274.0" height="114.6" fill="#fdf1e6"/>
+<line x1="78.0" y1="302.0" x2="626.0" y2="302.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="78.0" y1="302.0" x2="78.0" y2="40.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="132.8" y1="302.0" x2="132.8" y2="307.0" stroke="#1f2933"/>
+<text x="132.8" y="321.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<line x1="242.4" y1="302.0" x2="242.4" y2="307.0" stroke="#1f2933"/>
+<text x="242.4" y="321.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">1</text>
+<line x1="352.0" y1="302.0" x2="352.0" y2="307.0" stroke="#1f2933"/>
+<text x="352.0" y="321.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">2</text>
+<line x1="461.6" y1="302.0" x2="461.6" y2="307.0" stroke="#1f2933"/>
+<text x="461.6" y="321.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">3</text>
+<line x1="571.2" y1="302.0" x2="571.2" y2="307.0" stroke="#1f2933"/>
+<text x="571.2" y="321.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">4</text>
+<line x1="73.0" y1="302.0" x2="78.0" y2="302.0" stroke="#1f2933"/>
+<text x="70.0" y="306.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$0</text>
+<line x1="73.0" y1="236.5" x2="78.0" y2="236.5" stroke="#1f2933"/>
+<text x="70.0" y="241.0" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$40</text>
+<line x1="73.0" y1="171.0" x2="78.0" y2="171.0" stroke="#1f2933"/>
+<text x="70.0" y="175.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$80</text>
+<line x1="73.0" y1="105.5" x2="78.0" y2="105.5" stroke="#1f2933"/>
+<text x="70.0" y="110.0" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$120</text>
+<line x1="73.0" y1="40.0" x2="78.0" y2="40.0" stroke="#1f2933"/>
+<text x="70.0" y="44.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$160</text>
+<text x="352.0" y="340.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Nights out last week</text>
+<text x="34.0" y="171.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933" transform="rotate(-90 34.0 171.0)">Dollars spent over the weekend</text>
+<text x="352.0" y="20.0" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933">Which side of each mean is every friend on?</text>
+<line x1="352.0" y1="302.0" x2="352.0" y2="40.0" stroke="#1f2933" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="78.0" y1="187.4" x2="626.0" y2="187.4" stroke="#1f2933" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="358.0" y="54.0" font-size="13" text-anchor="start" font-weight="700" fill="#1f2933">mean: 2 nights</text>
+<text x="622.0" y="180.4" font-size="13" text-anchor="end" font-weight="700" fill="#1f2933">mean: $70</text>
+<text x="527.4" y="56.4" font-size="14" text-anchor="middle" font-weight="700" fill="#1b6e3a">above, above: +</text>
+<text x="187.6" y="288.9" font-size="14" text-anchor="middle" font-weight="700" fill="#1b6e3a">below, below: +</text>
+<text x="187.6" y="56.4" font-size="14" text-anchor="middle" font-weight="700" fill="#8a3d00">below, above: −</text>
+<text x="527.4" y="288.9" font-size="14" text-anchor="middle" font-weight="700" fill="#8a3d00">above, below: −</text>
+<circle cx="132.8" cy="252.9" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="242.4" cy="236.5" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="352.0" cy="171.0" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="461.6" cy="203.8" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="571.2" cy="72.8" r="8" fill="#1f6f8b" stroke="#ffffff" stroke-width="1.2"/>
+<text x="145.8" y="257.9" font-size="14" text-anchor="start" font-weight="700" fill="#1f2933">+80</text>
+<text x="255.4" y="241.5" font-size="14" text-anchor="start" font-weight="700" fill="#1f2933">+30</text>
+<text x="365.0" y="159.0" font-size="14" text-anchor="start" font-weight="700" fill="#1f2933">0</text>
+<text x="474.6" y="208.8" font-size="14" text-anchor="start" font-weight="700" fill="#1f2933">−10</text>
+<text x="558.2" y="77.8" font-size="14" text-anchor="end" font-weight="700" fill="#1f2933">+140</text>
+</svg>

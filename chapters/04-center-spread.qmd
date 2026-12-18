@@ -1,27 +1,27 @@
 ---
 title: "Center and spread"
-description: "Compute the mean, median and standard deviation in Excel and judge which one describes a variable best."
+description: "Compute the mean, median, and standard deviation in Excel and judge which one describes a variable best."
 ---
 
-## 1. Sunday night in West Campus
+## 1. Friday afternoon on Speedway
 
 ::: {.story}
-It is Sunday night in West Campus and seven friends are in a group chat, arguing about whether anyone here actually goes out to hear music. Someone asks, "How many live shows have you been to in Austin since August?" Six of you answer 0, 1, 1, 2, 2 and 3. The seventh friend spends most weekends at shows on Red River and has not typed a number yet.
+It is Friday afternoon on Speedway, and seven friends in a group chat are arguing about whether anyone here actually goes out to hear music. Someone asks, "How many live shows have you been to in Austin since August?" Six of you answer 0, 1, 1, 2, 2, and 3. The seventh friend spends most weekends at shows on Red River and has not typed a number yet.
 
-Before she answers, a new question: what one number would describe how many shows this group goes to? And how much do the answers differ from friend to friend? Those are the two questions of this chapter, and we will answer them with live music from start to finish.
+Before she answers, a new question: what one number would describe how many shows this group goes to? And how much do the answers differ from friend to friend? Those are the two questions of this chapter, and we will answer them first with show counts and then with a real survey of college students.
 :::
 
 ## 2. The idea
 
 ### Two questions you already ask
 
-Why spend a whole chapter on this? Because nobody can read a list of raw answers and see what it says. Seventy students each tell you how many shows they went to. That is seventy numbers, and by the tenth one you have lost track. To say anything about the group, you have to boil the list down. Almost always you boil it down to two things: what is **typical**, and how much people **differ**.
+Nobody can read a list of seventy raw numbers and see what it says—by the tenth one, you have lost track. To say anything about a group, you have to boil the list down to two things: what is **typical**, and how much people **differ**.
 
 You do this already, without the vocabulary.
 
 - **You got a 78 on an exam.** Your first question is "what was the average?" Your second, if you think about it, is "how spread out were the scores?" A 78 when the average is 70 and nearly everyone scored between 65 and 75 is one of the best grades in the room. A 78 when scores ran from 30 to 100 is ordinary. The same grade and the same average mean different things, and only the spread tells you which.
 - **You are choosing between two bus routes to campus.** Both take 20 minutes on average. One always takes 18 to 22. The other takes 10 on a good day and 45 on a bad one. If you have an exam at 9:00, you do not care about the average. You care about the spread.
-- **A leasing office tells you the "average rent" in its building.** A few penthouses can pull that average far above what most tenants pay. Whether the number describes your likely rent depends on which kind of average it is, which is the first thing this chapter teaches.
+- **A city report cites Austin's "average household income."** A small number of very high earners can pull that average far above what most Austin households actually make. Whether the number describes a typical family depends on which kind of average it is—which is the first thing this chapter teaches.
 
 So the center answers "what should I expect?" and the spread answers "how far can I trust that expectation?" One without the other can mislead you, and people who want to mislead you often give only one.
 
@@ -41,7 +41,35 @@ Suppose the seventh friend answers 3. The seven answers are 0, 1, 1, 2, 2, 3, 3.
 
 The mean is **sensitive** to extreme values, because it uses every value's size. The median is **resistant**, because it only uses the middle position. Notice that six of the seven friends are below a mean of 4.14. It does not describe the typical friend. It describes the group total shared out equally.
 
-One more warning. If the mean and the median are close, that does not prove the list is symmetric, with one side a mirror image of the other. Two numbers cannot show the shape of a list.
+One more warning. If the mean and the median are close, that does not prove the list is symmetric, with one side a mirror image of the other. Two numbers cannot show the shape of a list. The next part shows what the shape is.
+
+### The shape of a distribution
+
+Go back to the group chat. Suppose that instead of seven friends, you asked everyone on your floor how many live shows they have been to. Before you work out any center, you could ask what the pile of answers looks like. Where do most people sit? Does anyone sit far away? That picture is the **shape** of the distribution, and it tells you which center to trust.
+
+There are four shapes to know. For each one, look at where the tall part is and which way the values trail off.
+
+- **Symmetric.** One side mirrors the other. Most people sit in the middle, and the answers thin out the same way on both sides. The mean and the median come out about the same.
+- **Skewed right** (also called **positive**). Most people sit on the low side, and a **tail** of a few high values stretches out to the right. The tail pulls the mean above the median. Show counts look like this: most friends go to a few, and a few go to many.
+- **Skewed left** (also called **negative**). Most people sit on the high side, and a tail of a few low values stretches out to the left. The mean falls below the median. An easy exam looks like this: most students score high, and a few score very low. Notice that the name follows the **tail**, not the tall part.
+- **Two peaks** (**bimodal**). There are two separate humps, as if there were two kinds of people in one group. The mean and the median can fall between the peaks, where few values sit, so no single center describes a typical case. This is not always true. If one peak holds more than half of the values, the median sits on that peak.
+
+The figure draws one example of each. Look at the tail first, and then at the two lines. The solid line is the mean and the dashed line is the median. In the skewed panels, find the line that sits closer to the tail. In the two-peaks panel, see whether either line lands on a peak.
+
+![The four shapes, with the mean and median marked. Made-up numbers.](../images/04-shapes.svg){fig-alt="Four small histograms of made-up live-show counts from 0 to 10, in a two-by-two grid, each with a solid mean line and a dashed median line. Symmetric: a single hump centered at 5, with the mean and median both at 5. Skewed right: the tallest bars at 0 and 1 with a tail stretching right to 10; the mean, about 2.4, is to the right of the median, 2. Skewed left: the mirror image, with the tallest bars at 9 and 10 and a tail stretching left to 0; the mean, about 7.6, is to the left of the median, 8. Two peaks: one hump near 1 and another near 9, with few values between them; the mean, about 5.1, and the median, 6, both fall in the gap between the peaks."}
+
+Why does the tail pull the mean and not the median? The mean is a balance point, as you saw with one far-out value: it uses how far every value sits, so a few values far out on one side act like a long lever and drag it that way. The median only counts how many values sit on each side, so a far-out value counts no more than a nearby one.
+
+This is why the shape decides which center to report.
+
+| Shape | Mean compared with median | What to report |
+|---|---|---|
+| Symmetric | About the same | Either one |
+| Skewed right | Mean above median | The median |
+| Skewed left | Mean below median | The median |
+| Two peaks | Can fall between the peaks | Each group on its own |
+
+This also connects to the warning above. If a picture is symmetric, the mean and the median agree. The reverse does not follow: equal numbers can come from a lopsided list. So always look at the picture, and do not rely on two numbers alone.
 
 ### Which measure fits which variable
 
@@ -49,11 +77,11 @@ The level of measurement of a variable, from the [previous chapter](03-variables
 
 | Level of measurement | Example | Mode | Median | Mean |
 |---|---|---|---|---|
-| Nominal | Where you live | Yes | No | No |
-| Ordinal | How much you care about football | Yes | Yes | No |
-| Interval or ratio | Shows attended, monthly rent | Yes | Yes | Yes |
+| Nominal | Lark, owl, or neither | Yes | No | No |
+| Ordinal | How much you drink (abstain, light, moderate, heavy) | Yes | Yes | No |
+| Interval or ratio | Drinks per week, shows attended | Yes | Yes | Yes |
 
-You cannot put "West Campus" in order, so there is no median. You can put "a little" before "somewhat", but you do not know how far apart the answers are, so adding them up is shaky. For now, use the median and mode for ordinal variables.
+You cannot put "lark" and "owl" in order, so there is no median. You can put "light" before "moderate" before "heavy," but you do not know how far apart the answers are, so adding them up is shaky. For now, use the median and mode for ordinal variables.
 
 ### Measures of spread
 
@@ -87,13 +115,13 @@ Galton treated the contest as a test of popular judgment "in these democratic da
 $$\term{a}{\bar{x}} = \frac{\term{b}{\sum x}}{\term{c}{n}}$$
 
 - [x̄]{.term .term-a} ("x-bar") is the **mean**. It is the balance point of the list. This is the number we want.
-- [Σx]{.term .term-b} is the **sum** of all the values. The symbol Σ means "add up". A larger total makes a larger mean.
+- [Σx]{.term .term-b} is the **sum** of all the values. The symbol Σ means "add up." A larger total makes a larger mean.
 - [n]{.term .term-c} is the **number of values**. It sits on the bottom, so splitting the same total among more values gives a smaller mean.
 :::
 
-**Step 3. How the pieces work together.** Start on the top. The symbol Σ is an instruction: add up every value in the list. So the top is nothing more than the group's total. The line under it means "divided by", and n is how many values have to share that total. The whole formula does one thing: it takes a total and deals it out in equal shares.
+**Step 3. How the pieces work together.** Start on the top. The symbol Σ is an instruction: add up every value in the list. So the top is nothing more than the group's total. The line under it means "divided by," and n is how many values have to share that total. The whole formula does one thing: it takes a total and deals it out in equal shares.
 
-Try it on five friends who went to 1, 2, 3, 6 and 8 shows. The top is 1 + 2 + 3 + 6 + 8 = 20. The bottom is 5. The mean is 20 ÷ 5 = 4 shows each.
+Try it on five friends who went to 1, 2, 3, 6, and 8 shows. The top is 1 + 2 + 3 + 6 + 8 = 20. The bottom is 5. The mean is 20 ÷ 5 = 4 shows each.
 
 Now change one piece at a time and watch what happens.
 
@@ -102,15 +130,15 @@ Now change one piece at a time and watch what happens.
 
 Two details are easy to miss. The mean is in the same units as the values, here shows. And the mean does not have to be a value anyone really has: a group can average 1.71 shows even though nobody can attend 1.71 of them. The bar over the x is only a label. It marks the mean of a sample.
 
-**Step 4. Put in the numbers.** {{< var cls.notice >}} Here is the mean for `shows`, the number of live shows in Austin each student has been to since August.
+**Step 4. Put in the numbers.** Here is the mean for `Drinks`, the number of alcoholic drinks a student says they have in a typical week, from the sleep study of {{< var ch04.drinks.n >}} college students described in section 4.
 
 ::: {.formula-steps}
-1. [Σx]{.term .term-b} = {{< var cls.shows.sum >}} shows, added across all students who answered.
-2. [n]{.term .term-c} = {{< var cls.shows.n >}} students.
-3. [x̄]{.term .term-a} = {{< var cls.shows.sum >}} ÷ {{< var cls.shows.n >}} = {{< var cls.shows.mean >}} shows.
+1. [Σx]{.term .term-b} = {{< var ch04.drinks.sum >}} drinks, added across all {{< var ch04.drinks.n >}} students.
+2. [n]{.term .term-c} = {{< var ch04.drinks.n >}} students.
+3. [x̄]{.term .term-a} = {{< var ch04.drinks.sum >}} ÷ {{< var ch04.drinks.n >}} = {{< var ch04.drinks.mean >}} drinks per week.
 :::
 
-**Step 5. What it tells you.** If every student had been to exactly {{< var cls.shows.mean >}} shows, the class would have the same total. A few students with many shows raise the total, so they raise the mean.
+**Step 5. What it tells you.** If every student in the study had exactly {{< var ch04.drinks.mean >}} drinks a week, the group would have the same total. A few students with many drinks raise the total, so they raise the mean.
 
 ### The standard deviation
 
@@ -132,11 +160,11 @@ $$\term{a}{s} = \sqrt{\frac{\term{b}{\sum (x - \bar{x})^2}}{\term{c}{n - 1}}}$$
 2. **(&nbsp;)²: square each distance.** Squaring removes the minus signs, so a value 3 below the mean counts the same as a value 3 above. It also makes far-off values count for more.
 3. **Σ: add them up.** Now there is one total for the whole list, the sum of squared distances.
 4. **÷ (n − 1): share the total out.** A long list has a bigger total just because it has more values. Dividing turns the total into an amount per value, so lists of different lengths can be compared. The answer at this point has a name, the **variance**. Why we divide by n − 1 and not n gets its own part of this section.
-5. **√: take the square root.** Squaring in move 2 changed the units to "shows squared". The square root changes them back to shows.
+5. **√: take the square root.** Squaring in move 2 changed the units to "shows squared." The square root changes them back to shows.
 
 So the standard deviation starts from every value's distance from the mean and boils those distances down to one number in the original units.
 
-**Step 4. Put in the numbers.** First a tiny made-up list: five friends went to 1, 2, 3, 6 and 8 shows. The mean is 4. The table follows the moves in order: the second column is move 1, the third column is move 2, and the Total row is move 3.
+**Step 4. Put in the numbers.** First a tiny made-up list: five friends went to 1, 2, 3, 6, and 8 shows. The mean is 4. The table follows the moves in order: the second column is move 1, the third column is move 2, and the Total row is move 3.
 
 | Shows (x) | Distance from the mean (x − 4) | Squared distance |
 |---|---|---|
@@ -149,26 +177,32 @@ So the standard deviation starts from every value's distance from the mean and b
 
 The squared distances add to 34. Move 4: with n = 5, divide by n − 1 = 4 to get 8.5. Move 5: the square root of 8.5 is about 2.92, so s is about 2.92 shows. Compare that with the list. The values sit 1 to 4 shows away from the mean, and 2.92 is in the middle of those distances. That is a quick way to check that a standard deviation is believable.
 
-Now the class, one line at a time. Excel does the arithmetic (section 5).
+Now the sleep study, one line at a time. Excel does the arithmetic (section 5).
 
 ::: {.formula-steps}
-1. [Σ(x − x̄)²]{.term .term-b} = {{< var cls.shows.ss >}}, the sum of squared distances from the mean of {{< var cls.shows.mean >}}.
-2. [n − 1]{.term .term-c} = {{< var cls.shows.n >}} − 1 = {{< var cls.shows.n_minus_1 >}}.
-3. Divide: {{< var cls.shows.ss >}} ÷ {{< var cls.shows.n_minus_1 >}} = {{< var cls.shows.var >}}.
-4. [s]{.term .term-a} = the square root of {{< var cls.shows.var >}} = {{< var cls.shows.sd >}} shows.
+1. [Σ(x − x̄)²]{.term .term-b} = {{< var ch04.drinks.ss >}}, the sum of squared distances from the mean of {{< var ch04.drinks.mean >}}.
+2. [n − 1]{.term .term-c} = {{< var ch04.drinks.n >}} − 1 = {{< var ch04.drinks.n_minus_1 >}}.
+3. Divide: {{< var ch04.drinks.ss >}} ÷ {{< var ch04.drinks.n_minus_1 >}} = {{< var ch04.drinks.var >}}.
+4. [s]{.term .term-a} = the square root of {{< var ch04.drinks.var >}} = {{< var ch04.drinks.sd >}} drinks per week.
 :::
 
 **Step 5. What it tells you.** If every value were the same, every distance would be 0 and s would be 0. The further values scatter from the mean, the larger s gets. A far-out value is squared, so it adds a great deal.
 
 ### Why n − 1, and not n?
 
-Almost everyone asks this the first time they see the formula. Here is the whole story.
+Almost everyone asks this the first time they see the formula. Here is the intuition in two steps:
 
-**1. The problem.** We almost never have everyone. We have a sample, and we want to know the spread of the larger group it came from. So the honest worry is this: if we compute a spread from a sample, does it come out right on average, or does it tend to be too high or too low? We will check this for the **variance**, which is the standard deviation before the square root is taken (more on it below).
+1. **The catch.** We measure distances from the *sample's own mean*, because we do not know the population's true mean. Because the sample mean is computed from those exact values, it sits closer to them than the true population mean would. That makes the squared distances slightly too small on average.
+2. **The fix.** Dividing by a slightly smaller number, **n − 1**, pushes the variance back up by just the right amount so it lands on target across many samples. (Another way to see it: because distances from the mean always add to 0, once you know n − 1 of them, the last one is forced—statisticians call this **n − 1 degrees of freedom**, a term that returns in Unit 2.)
 
-**2. The catch.** We measure distances from the sample's own mean, because we do not know the group's true mean. But the sample's mean is always the one point closest to the sample's values, because it is computed from those same values. No other point has a smaller sum of squared distances. So the squared distances measured from the true group mean would be the same or larger, never smaller. Our distances come out a little too small. If we then divide by n, the answer runs low on average. Dividing by a slightly smaller number, n − 1, pushes the answer back up by just the right amount.
+This fix is known as Bessel's correction. According to MathWorld, Gauss was already using it by 1823.
 
-**3. See it with a group small enough to check by hand.** Three friends went to {{< var nm1.r1.a >}}, {{< var nm1.r2.b >}} and {{< var nm1.r3.b >}} shows. They are the whole group, so the true mean is {{< var nm1.pop_mean >}}. Now take every possible sample of two friends, picking with replacement (the same friend can be picked twice). There are {{< var nm1.n_samples >}} samples. For each one we find its own mean, add up the squared distances from that mean, and divide two ways: by n = 2 and by n − 1 = 1.
+<details>
+<summary>Want to see the proof with 3 friends? (All 9 possible samples)</summary>
+
+Three friends went to {{< var nm1.r1.a >}}, {{< var nm1.r2.b >}}, and {{< var nm1.r3.b >}} shows. They are the whole group, so the true mean is {{< var nm1.pop_mean >}}. Their distances from {{< var nm1.pop_mean >}} are −2, 0, and +2; the squares add to 8, and 8 ÷ 3 = **{{< var nm1.pop_var >}}** is the true variance.
+
+Now take every possible sample of two friends, picking with replacement (the same friend can be picked twice). There are {{< var nm1.n_samples >}} samples. For each one we find its own mean, add up the squared distances from that mean, and divide two ways: by n = 2 and by n − 1 = 1.
 
 | Sample | Sample mean | Sum of squared distances | Divide by n = 2 | Divide by n − 1 = 1 |
 |---|---|---|---|---|
@@ -183,25 +217,16 @@ Almost everyone asks this the first time they see the formula. Here is the whole
 | {{< var nm1.r9.a >}}, {{< var nm1.r9.b >}} | {{< var nm1.r9.mean >}} | {{< var nm1.r9.ss >}} | {{< var nm1.r9.vn >}} | {{< var nm1.r9.vn1 >}} |
 | **Average of the 9 samples** | | **{{< var nm1.avg_ss >}}** | **{{< var nm1.avg_vn >}}** | **{{< var nm1.avg_vn1 >}}** |
 
-Look at the sample {{< var nm1.r2.a >}}, {{< var nm1.r2.b >}}. Its own mean is {{< var nm1.r2.mean >}}, and the squared distances from it add to {{< var nm1.r2.ss >}}. From the true mean of {{< var nm1.pop_mean >}} they would add to {{< var nm1.r2.ss_true >}}. That is the catch from step 2, in numbers.
+Look at the sample {{< var nm1.r2.a >}}, {{< var nm1.r2.b >}}: its own mean is {{< var nm1.r2.mean >}}, giving a sum of squares of {{< var nm1.r2.ss >}}, whereas from the true mean of {{< var nm1.pop_mean >}} it would be {{< var nm1.r2.ss_true >}}. Across all 9 samples, dividing by n averages **{{< var nm1.avg_vn >}}** (too low), while dividing by n − 1 averages **{{< var nm1.avg_vn1 >}}**—matching the true variance of {{< var nm1.pop_var >}}. (After the square root, s still runs a touch low, but far less than with n.)
 
-Now the real spread of the three friends. Their distances from the true mean of {{< var nm1.pop_mean >}} are −2, 0 and +2. The squares add to 8, and 8 ÷ 3 is {{< var nm1.pop_var >}}. So the true variance of the group is **{{< var nm1.pop_var >}}**.
-
-- Dividing by n gives {{< var nm1.avg_vn >}} on average. That is too small.
-- Dividing by n − 1 gives {{< var nm1.avg_vn1 >}} on average. That matches the true {{< var nm1.pop_var >}}.
-
-Some single samples land far from the truth either way. The claim is about the average over many samples: for the variance, n − 1 is right on average, and n is too low. (A small footnote for the curious: after the square root, the standard deviation s still runs a touch low, but far less than it would with n. Statisticians accept that.)
-
-**4. A second way to see it: one value is not free.** The distances from the mean always add to 0. So once you know all but one of them, the last is forced. In 1, 2, 3, 6, 8 suppose you know −3, −2, −1 and +2. The last distance must be +4, because nothing else makes the total 0. Only n − 1 of the distances carry real information. The last one is just along for the ride. Statisticians call this **n − 1 degrees of freedom**, and the term returns later in the course.
-
-This fix is known as Bessel's correction. According to MathWorld, Gauss was already using it by 1823.
+</details>
 
 ### When do I use n, and when n − 1?
 
 It depends on whether your data are everyone you care about, or a sample standing in for a bigger group. With everyone, there is nothing to guess about: the true mean is the mean you computed, so no distance runs low.
 
 - **Use n** when your data are **everyone you care about** and you only want to describe them. That is a **population**. Examples: all seven friends in the group chat, or every home game in one season. The spread symbol is σ ("sigma"). In Excel, use `STDEV.P` for the standard deviation and `VAR.P` for the variance (section 5 shows how to type an Excel formula).
-- **Use n − 1** when your data are a **sample** standing in for a larger group. Examples: the 70 students in this class standing in for UT undergraduates, or ten shows out of everything on the Austin calendar. The spread symbol is s. In Excel, use `STDEV.S` and `VAR.S`.
+- **Use n − 1** when your data are a **sample** standing in for a larger group. Examples: the students in a survey standing in for all UT undergraduates, or ten shows out of everything on the Austin calendar. The spread symbol is s. In Excel, use `STDEV.S` and `VAR.S`.
 
 Here are the two formulas side by side. The population one is written with N for the size of the group and μ ("mu") for its true mean.
 
@@ -210,7 +235,7 @@ $$\term{a}{\sigma} = \sqrt{\frac{\term{b}{\sum (x - \mu)^2}}{\term{c}{N}}}$$
 
 - [σ]{.term .term-a} is the **population standard deviation**. It describes the spread of a group you have in full.
 - [Σ(x − μ)²]{.term .term-b} is the **sum of squared distances** from the group's true mean μ.
-- [N]{.term .term-c} is the **number of values in the whole group**. There is no "minus 1", because nothing is being guessed.
+- [N]{.term .term-c} is the **number of values in the whole group**. There is no "minus 1," because nothing is being guessed.
 :::
 
 Put this next to the sample formula and only two things differ. The mean is written μ in place of x̄, and the bottom is N in place of n − 1. The five moves are the same: find each distance, square it, add them up, share the total out, take the square root. The change of letters follows a habit you will see all course long. Greek letters (μ, σ) stand for the true values of a whole population. Ordinary letters (x̄, s) stand for the same things computed from a sample.
@@ -220,9 +245,9 @@ It matters less and less as the data grow. Here are both versions for two lists.
 | List | Number of values | SD dividing by n − 1 (s) | SD dividing by n (σ) |
 |---|---|---|---|
 | 1, 2, 3, 6, 8 | {{< var nm1.list.n >}} | {{< var nm1.list.sd_s >}} | {{< var nm1.list.sd_p >}} |
-| Class `shows` | {{< var nm1.shows.n >}} | {{< var nm1.shows.sd_s >}} | {{< var nm1.shows.sd_p >}} |
+| Sleep study `Drinks` | {{< var nm1.drinks.n >}} | {{< var nm1.drinks.sd_s >}} | {{< var nm1.drinks.sd_p >}} |
 
-With five values the two answers differ a lot. With {{< var nm1.shows.n >}} values they are nearly the same. (The class numbers carry the notice at the top of section 4.)
+With five values the two answers differ a lot. With {{< var nm1.drinks.n >}} values they are nearly the same.
 
 **The course rule:** this course uses n − 1 unless a question says the data are the whole population.
 
@@ -238,22 +263,20 @@ $$\term{a}{s^2} = \frac{\term{b}{\sum (x - \bar{x})^2}}{\term{c}{n - 1}}$$
 - [n − 1]{.term .term-c} is the same bottom as before.
 :::
 
-The two formulas are the same except for the square root. If you know one, you know the other: the standard deviation is the square root of the variance, and the variance is the standard deviation times itself. In the tiny list the variance is 8.5, and the square root of 8.5 is the standard deviation, 2.92. The units of the variance are squared: shows squared, or dollars squared. That is hard to picture, so we report the standard deviation, which is back in ordinary units. For the class, the variance of `shows` is {{< var cls.shows.var >}} and the standard deviation is {{< var cls.shows.sd >}} shows.
+The two formulas are the same except for the square root. If you know one, you know the other: the standard deviation is the square root of the variance, and the variance is the standard deviation times itself. In the tiny list the variance is 8.5, and the square root of 8.5 is the standard deviation, 2.92. The units of the variance are squared: shows squared, or dollars squared. That is hard to picture, so we report the standard deviation, which is back in ordinary units. For the sleep study, the variance of `Drinks` is {{< var ch04.drinks.var >}} and the standard deviation is {{< var ch04.drinks.sd >}} drinks per week.
 
 ::: {.box .why}
 ### Why is the mean a balance point?
 
-Picture a seesaw with the values sitting on it. Take the list 1, 2, 3, 6, 8, which has a mean of 4. The distances from 4 are −3, −2, −1, +2 and +4. The three below the mean add to −6. The two above add to +6. Together they make 0: −3 − 2 − 1 + 2 + 4 = 0.
+Picture a seesaw with the values sitting on it. Take the list 1, 2, 3, 6, 8, which has a mean of 4. The distances from 4 are −3, −2, −1, +2, and +4. The three below the mean add to −6. The two above add to +6. Together they make 0: −3 − 2 − 1 + 2 + 4 = 0.
 
 That is what "balance point" means. The pull from the low side exactly cancels the pull from the high side. Move the pivot anywhere else and the seesaw tips. The same idea gives the "share the total out equally" reading: 1 + 2 + 3 + 6 + 8 = 20, and 20 shared among 5 friends is 4 each.
 :::
 
 ::: {.box .why}
-### Why square the distances, and then take the square root?
+### Why square the distances instead of just dropping the minus signs?
 
-The distances above the mean and below the mean always cancel to exactly 0, as the Total row of the table under "The standard deviation" shows. If we just added them, every list would give 0 and we would learn nothing. After squaring, no distance is negative, so they can no longer cancel. Squaring also makes big distances count extra: a distance of 4 adds 16, but a distance of 1 adds only 1.
-
-Squaring also changed the units. If the values are shows, the squared distances are in "shows squared", which is hard to picture. The square root takes us back to ordinary units. A standard deviation of 2.92 is 2.92 shows, not 2.92 shows squared.
+The plain distances above and below the mean always cancel to 0, so you have to remove the minus signs somehow. Squaring is one way, and the square root at the end brings the units back from "shows squared" to shows. You could instead take absolute values (average distance from the mean)—the Watch out box below explains why statisticians still prefer squaring.
 :::
 
 ::: {.box .watchout}
@@ -265,7 +288,7 @@ So why not just use the average distance? It is a real measure of spread, it is 
 
 - **It belongs with the mean.** The mean is the one point with the smallest sum of *squared* distances, as the part on n − 1 explains. So a spread built from squared distances is the natural partner of the mean. The point with the smallest sum of plain distances is a different one, the median.
 - **It notices far-out values.** Take two lists with a mean of 4: the list 2, 2, 6, 6 and the list 1, 3, 4, 8. In both, the average distance is 2. But the second list has a value 4 away from the mean, and the first has none more than 2 away. The standard deviation tells them apart: 2.31 for the first and 2.94 for the second.
-- **The rest of the course is built on it.** Squared distances follow simple rules that plain distances do not. Those rules are what make the normal curve, the standard error and regression work, and each of them uses the standard deviation.
+- **The rest of the course is built on it.** Squared distances follow simple rules that plain distances do not. Those rules are what make the normal curve, the standard error, and regression work, and each of them uses the standard deviation.
 
 The price is that the standard deviation is more sensitive to extreme values than the average distance, for the same reason the mean is.
 :::
@@ -281,26 +304,24 @@ To test his mathematics, he ran a simulation by hand. He wrote the height and fi
 ## 4. Worked example on real data
 
 ::: {.callout-note}
-## About the class numbers
-{{< var cls.notice >}}
+## About the data
+**Who:** {{< var src.sleep.n >}} college students, not a random draw of any known population, so any claim about college students in general is shaky, and they are not a sample of UT. The sources we have do not say which school they attended. **What:** the Sleep Study, in which students reported their sleep, their grades, their mood, and their drinking. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}), and section 5 uses it. Blank answers are left out of each calculation, and every number below is computed from that file.
 :::
 
-We asked the class how many live shows in Austin they have been to since August. {{< var cls.shows.n >}} students answered.
+The `Drinks` variable is the number of alcoholic drinks a student says they have in a typical week. {{< var ch04.drinks.n >}} students answered.
 
-- Mode: **{{< var cls.shows.mode >}}** (it appears {{< var cls.shows.mode_n >}} times).
-- Median: **{{< var cls.shows.median >}}**.
-- Mean: **{{< var cls.shows.mean >}}**.
-- Range: from {{< var cls.shows.min >}} to {{< var cls.shows.max >}}, which is **{{< var cls.shows.range >}}**.
-- Standard deviation: **{{< var cls.shows.sd >}}**.
+- Mode: **{{< var ch04.drinks.mode >}}** (it appears {{< var ch04.drinks.mode_n >}} times).
+- Median: **{{< var ch04.drinks.median >}}**.
+- Mean: **{{< var ch04.drinks.mean >}}**.
+- Range: from {{< var ch04.drinks.min >}} to {{< var ch04.drinks.max >}}, which is **{{< var ch04.drinks.range >}}**.
+- Standard deviation: **{{< var ch04.drinks.sd >}}**.
 
-The mean is {{< var cls.shows.compare >}} the median. If the mean is well above the median, a few students with many shows are pulling it up. Count the students above the mean: {{< var cls.shows.n_above_mean >}} of {{< var cls.shows.n >}}. If that is much less than half, the mean is not describing a typical student: report the median, give the mean too, and say why they differ. If the two are close, either one will do.
-
-Monthly rent (`rent`) works the same way, with one new problem. {{< var cls.rent.n >}} students gave an amount and {{< var cls.rent.n_blank >}} left it blank. A blank is not a zero. It means "no answer", so it is left out. The mean is \${{< var cls.rent.mean >}} and the median is \${{< var cls.rent.median >}}. Rents run from \${{< var cls.rent.min >}} to \${{< var cls.rent.max >}}, a range of \${{< var cls.rent.range >}}, and the standard deviation is \${{< var cls.rent.sd >}}. Compare the mean and median again, and look at the highest rent. A few high rents can pull the mean up.
+The mean is {{< var ch04.drinks.compare >}} the median. Drinks is **skewed to the right**, the same description the next chapter gives it: most students are at low values and a thin tail of a few students runs out to {{< var ch04.drinks.max >}} drinks. The tail is thin, so the pull on the mean is small (mean {{< var ch04.drinks.mean >}}, median {{< var ch04.drinks.median >}}). If the mean is well above the median, a few students with many drinks are pulling it up. Count the students above the mean: {{< var ch04.drinks.n_above_mean >}} of {{< var ch04.drinks.n >}}. If that is much less than half, the mean is not describing a typical student: report the median, give the mean too, and say why they differ. If the two are close, either one will do. Here the two are close but not equal, and the mode is a surprise: the most common answer, **{{< var ch04.drinks.mode >}}**, is the answer of the {{< var ch04.drinks.n_zero >}} students who report no drinks in a typical week, a different group from the ones who push the mean up. Three measures of center give three different answers, and each is correct for its own question.
 
 Now the variables that are not numbers.
 
-- `area` is **nominal**, so the mode is the only choice. The most common answer is **{{< var cls.area.mode >}}**: {{< var cls.area.mode_n >}} of {{< var cls.area.n >}} students, or {{< var cls.area.mode_pct >}} percent.
-- `football_care` is **ordinal**, so use the median and mode. The median answer is **{{< var cls.football.median >}}**, and the mode is **{{< var cls.football.mode >}}** ({{< var cls.football.mode_n >}} of {{< var cls.football.n >}} students).
+- `LarkOwl` is **nominal**: students say whether they are a lark (a morning person), an owl (a night person), or neither. The mode is the only choice, and the most common answer is **{{< var ch04.larkowl.mode >}}**: {{< var ch04.larkowl.mode_n >}} of {{< var ch04.larkowl.n >}} students, or {{< var ch04.larkowl.mode_pct >}} percent. Notice that the mode is the answer that sounds least like a type. Larks and owls are the stories people tell, and "neither" is what most people are.
+- `AlcoholUse` is **ordinal**: Abstain, Light, Moderate, or Heavy, in that order. Use the median and the mode. Line the {{< var ch04.alcohol.n >}} answers up in order: the first {{< var ch04.alcohol.abstain_n >}} are Abstain, the next {{< var ch04.alcohol.light_n >}} are Light, and the middle answer, number {{< var ch04.alcohol.mid >}}, falls in the next group. The median answer is **{{< var ch04.alcohol.median >}}**, and the mode is **{{< var ch04.alcohol.mode >}}** ({{< var ch04.alcohol.mode_n >}} of {{< var ch04.alcohol.n >}} students).
 
 ::: {.box .history}
 ### History: The average man who did not exist
@@ -314,46 +335,51 @@ The lesson for this chapter: an average describes a group. It can describe nobod
 
 ## 5. How to do it in Excel
 
-{{< var cls.notice >}}
-
-These formulas match the Lab 3 workbook. Its class data are on a sheet named **Data**, with live shows in column {{< var cls.shows.col >}} and rent in column {{< var cls.rent.col >}}, in rows 2 to {{< var cls.last_row >}}. Type each formula into an empty cell on another sheet and press Enter. In a different file, check your own sheet name and column letters first.
+Download `SleepStudy.csv` yourself from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. This site does not host the file. The first row holds the variable names, and the {{< var src.sleep.n >}} students are in rows 2 to {{< var ch04.drinks.last_row >}}, so `Drinks` is in column {{< var ch04.drinks.col >}}. Type each formula into an empty cell to the right of the data and press Enter. If you use a different file, check its column letters first.
 
 | You want | Type this |
 |---|---|
-| Count of answers | <code>{{< var cls.formula_html.n >}}</code> |
-| Mean | <code>{{< var cls.formula_html.mean >}}</code> |
-| Median | <code>{{< var cls.formula_html.median >}}</code> |
-| Mode | <code>{{< var cls.formula_html.mode >}}</code> |
-| Range | <code>{{< var cls.formula_html.range >}}</code> |
-| Standard deviation (sample) | <code>{{< var cls.formula_html.sd >}}</code> |
-| Variance (sample) | <code>{{< var cls.formula_html.var >}}</code> |
+| Count of answers | <code>{{< var ch04.formula.n >}}</code> |
+| Mean | <code>{{< var ch04.formula.mean >}}</code> |
+| Median | <code>{{< var ch04.formula.median >}}</code> |
+| Mode | <code>{{< var ch04.formula.mode >}}</code> |
+| Range | <code>{{< var ch04.formula.range >}}</code> |
+| Standard deviation (sample) | <code>{{< var ch04.formula.sd >}}</code> |
+| Variance (sample) | <code>{{< var ch04.formula.var >}}</code> |
 
 These all work in Google Sheets too. A few things to know:
 
 - `MODE.SNGL` returns one mode. If several values tie, it gives the first one it meets. If no value repeats, it shows an error (#N/A).
 - Use `STDEV.S` for a sample. The `.S` is for sample and divides by n − 1. Use `STDEV.P` (and `VAR.P`) only when your data are the whole population, such as every member of a small club you want to describe. `.P` is for population and divides by n. When a question does not say, use `STDEV.S`.
-- Blank cells are skipped. For rent, <code>{{< var cls.formula_html.rent_count >}}</code> gives {{< var cls.rent.n >}} answers but <code>{{< var cls.formula_html.rent_rows >}}</code> counts {{< var cls.n >}} rows, so {{< var cls.rent.n_blank >}} are blank. A cell with 0 in it is not blank, and it counts.
 - Compare your answers with section 4. If they differ, look for a range that starts or stops in the wrong row.
+
+### Blank cells, and check before you trust a mean
+
+Blank cells are skipped by these functions. To see it, use a second public file, the Music & Mental Health Survey ({{< var src.mxmh.cite >}} Get it from [Kaggle]({{< var src.mxmh.url >}}); this site does not host it). Its respondents joined online and are of any age, so they are not a sample of students. Column {{< var ch04.bpm.col >}} is `BPM`, the beats per minute of the respondent's favorite music, in rows 2 to {{< var ch04.bpm.last_row >}}.
+
+- <code>{{< var ch04.formula.bpm_count >}}</code> gives {{< var ch04.bpm.n >}} answers, but <code>{{< var ch04.formula.bpm_rows >}}</code> counts {{< var ch04.bpm.rows >}} rows, so {{< var ch04.bpm.n_blank >}} are blank. <code>{{< var ch04.formula.bpm_blank >}}</code> counts the blanks directly. A cell with 0 in it is not blank, and it counts.
+
+Now ask for the mean. <code>{{< var ch04.formula.bpm_mean >}}</code> returns **{{< var ch04.bpm.mean >}}**. No music, and no heart, runs at a million beats per minute, so something is wrong. Compare <code>{{< var ch04.formula.bpm_median >}}</code>, which is **{{< var ch04.bpm.median >}}**, and ask for <code>{{< var ch04.formula.bpm_max >}}</code>. The maximum is **{{< var ch04.bpm.max >}}**, a data-entry error. One impossible value is enough to drag the mean from about {{< var ch04.bpm.mean_clean >}} (without it) to {{< var ch04.bpm.mean >}}, and the median barely noticed. Excel did exactly what you asked, and it cannot tell a typo from a real answer. Look at the minimum and maximum, or sort the column, before you trust any mean. That is the "check" in choose, check, and explain.
 
 ## 6. Try it yourself: interactive
 
-In a moment you will see a small chart of the seven friends' answers, and you will move the seventh friend's answer yourself. The point is to watch the mean and the median react, so you can see which of the two an extreme answer pulls around.
+Move the seventh friend's show count yourself to see how one extreme value pulls the mean, range, and standard deviation while leaving the median almost untouched.
 
-**What this shows.** These are the seven friends from the story. Six answers are fixed: 0, 1, 1, 2, 2 and 3. The seventh, the diamond, is the one you move. The brown triangle marks the mean and the dashed line marks the median. The table below the chart gives the mean, median, range and standard deviation, and the numbers are written out in a sentence and announced after each change.
+**What this shows.** Six friends are fixed at 0, 1, 1, 2, 2, and 3; the diamond is the seventh friend. The brown triangle marks the mean, the dashed line marks the median, and the table below updates all four summaries live.
 
 **What to try.**
 
-1. Start with the seventh friend at 3, then slide to 40. Which of the four numbers change? Which one stays put?
-2. Move the seventh friend to 0, then up one step at a time. The median changes only when she crosses the middle of the other values. Where does it change, and does it change again after that?
-3. Set her to 40. How many of the seven friends are below the mean? Is the mean a good description of those friends?
-
-Use Tab to move between controls. On the slider, the arrow keys move one step. You can also type a number in the box.
+1. Start at 3, then slide the seventh friend to 40. Which of the four numbers move, and which one stays put?
+2. Move her to 0, then step up one at a time. Where does the median shift, and does it move again after that?
+3. Leave her at 40. How many of the seven friends sit below the mean? Is the mean a fair summary of this group?
 
 <link rel="stylesheet" href="../widgets/outlier-explorer.css">
 <div class="outlier-explorer"></div>
 <script src="../widgets/outlier-explorer.js" defer></script>
 
-**What you should have noticed.** One extreme answer drags the mean and the range a long way, and it inflates the standard deviation, while the median barely moves. That is why the median is the safer summary when a few people are far from everyone else.
+*Keyboard: Tab moves between controls, arrow keys step the slider, or type a number directly in the box.*
+
+**What you should have noticed.** One extreme answer drags the mean and the range a long way and inflates the standard deviation, while the median barely moves. That is why the median is the safer summary when a few values sit far from the rest.
 
 ::: {.box .funfact}
 ### Fun fact: the bar joke
@@ -378,6 +404,11 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 - The **mean** is the total shared out equally, and the balance point of the list. It needs real numbers. It is **sensitive**: one far-out value can pull it a long way. (Sections 2 and 3)
 - When the mean and the median disagree, a few extreme values are usually the reason. Report the median, give the mean too, and say why they differ. (Section 4)
 
+**Shape: the picture decides which center to report**
+
+- A tail names the skew. A long tail to the right is **skewed right**, and the mean is above the median. A long tail to the left is **skewed left**, and the mean is below the median. Report the median for either. (Section 2)
+- With **two peaks**, the mean and median can fall between the peaks, where few values sit. Look at each group on its own. If the picture is symmetric the mean and median agree, but equal values do not prove symmetry, so always look. (Section 2)
+
 **Measures of spread: one number for how much the values differ**
 
 - The **range** is the largest value minus the smallest. It is quick, but it depends on only two values. (Section 2)
@@ -401,7 +432,7 @@ Each answer below was written by a made-up student, and each one contains a mist
 ::: {.spot}
 **Mistake 1. The middle of the list**
 
-Five friends went to 3, 0, 8, 1 and 2 shows. A student writes: "The median is the middle value, so the median is 8." **Can you spot the mistake?**
+Five friends went to 3, 0, 8, 1, and 2 shows. A student writes: "The median is the middle value, so the median is 8." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -414,7 +445,7 @@ The list was never sorted. The median is the middle value **after sorting**. In 
 ::: {.spot}
 **Mistake 2. The average neighborhood**
 
-A survey codes where students live as 1 = West Campus, 2 = North Campus, 3 = Riverside and 4 = somewhere else. A student averages the codes, gets 1.8, and writes: "The average student lives between West Campus and North Campus." **Can you spot the mistake?**
+A survey codes where students live as 1 = West Campus, 2 = North Campus, 3 = Riverside, and 4 = somewhere else. A student averages the codes, gets 1.8, and writes: "The average student lives between West Campus and North Campus." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -427,12 +458,12 @@ Where you live is a **nominal** variable. The codes are only labels, so adding a
 ::: {.spot}
 **Mistake 3. The missing rent**
 
-Four students were asked their monthly rent. Three answered \$900, \$1,100 and \$1,000. One left it blank. A student types 0 for the blank and reports a mean rent of \$750. **Can you spot the mistake?**
+Four students were asked their monthly rent. Three answered \$900, \$1,100, and \$1,000. One left it blank. A student types 0 for the blank and reports a mean rent of \$750. **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-A blank is not a zero. It means "no answer", and nobody said they pay \$0. Leave the blank out: the total is \$3,000 across 3 students, so the mean is \$1,000. Treating blanks as zeros drags the mean down. (Section 4)
+A blank is not a zero. It means "no answer," and nobody said they pay \$0. Leave the blank out: the total is \$3,000 across 3 students, so the mean is \$1,000. Treating blanks as zeros drags the mean down. (Section 5)
 
 </details>
 :::
@@ -440,7 +471,7 @@ A blank is not a zero. It means "no answer", and nobody said they pay \$0. Leave
 ::: {.spot}
 **Mistake 4. The typical friend**
 
-Seven friends went to 0, 1, 1, 2, 2, 3 and 20 shows. The mean is 4.14. A student writes: "The typical friend in this group has been to about 4 shows." **Can you spot the mistake?**
+Seven friends went to 0, 1, 1, 2, 2, 3, and 20 shows. The mean is 4.14. A student writes: "The typical friend in this group has been to about 4 shows." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -466,12 +497,25 @@ The student stopped one move early. 8.5 is the **variance**, and its units are s
 ::: {.spot}
 **Mistake 6. The wrong Excel function**
 
-A student has the survey answers of 70 classmates and wants to describe the spread of show-going among UT undergraduates. They type `=STDEV.P(B2:B71)`. **Can you spot the mistake?**
+A student surveys 70 students on her dorm floor and wants to describe the spread of show-going among UT undergraduates. She types `=STDEV.P(B2:B71)`. **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-The 70 classmates are a **sample** standing in for a larger group, so the formula should divide by n − 1. That is `STDEV.S`. `STDEV.P` divides by n and is only for data that are the whole population. With 70 values the two answers are close, but the course rule is n − 1 unless a question says the data are everyone. (Sections 3 and 5)
+The 70 students on the floor are a **sample** standing in for a larger group, so the formula should divide by n − 1. That is `STDEV.S`. `STDEV.P` divides by n and is only for data that are the whole population. With 70 values the two answers are close, but the course rule is n − 1 unless a question says the data are everyone. (Sections 3 and 5)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 7. Equal, so symmetric**
+
+Two lists of weekly hours worked have a mean of 12 and a median of 12. A student writes: "The mean and median are equal, so the distribution is symmetric, and the mean describes a typical student." One list is a single hump. The other has ten students at 0 hours and ten at 24. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Equal values do not prove symmetry, and they do not prove the mean is typical. In the second list, nobody works 12 hours. The mean and median fall in the gap between the two peaks, where almost no one sits. The student never looked at the picture. With two peaks, describe each group on its own: those who do not work, and those who work part time. (Section 2)
 
 </details>
 :::
@@ -479,7 +523,7 @@ The 70 classmates are a **sample** standing in for a larger group, so the formul
 ## 9. Check yourself
 
 ::: {.check type="num" answer="3" tolerance="0.01"}
-Six students have been to 0, 1, 2, 4, 5 and 20 live shows. What is the median?
+Six students have been to 0, 1, 2, 4, 5, and 20 live shows. What is the median?
 
 ::: {.explain}
 The list is already sorted. With six values, the median is the midpoint of the middle two: (2 + 4) ÷ 2 = 3. The 20 does not change it. The mean would be 32 ÷ 6, about 5.33.
@@ -487,7 +531,7 @@ The list is already sorted. With six values, the median is the midpoint of the m
 :::
 
 ::: {.check type="mc" answer="1"}
-Students are asked how much they care about football: not at all, a little, somewhat or a lot. Which summaries fit this variable?
+Students are asked how much they care about football: not at all, a little, somewhat, or a lot. Which summaries fit this variable?
 
 - The median and the mode
 - The mean only
@@ -508,10 +552,10 @@ False. The list 2, 4, 4, 5, 5 has a mean of 4 and a median of 4. It runs 2 below
 :::
 
 ::: {.check type="num" answer="2" tolerance="0.01"}
-Three students went to 2, 4 and 6 shows. What is the sample standard deviation?
+Three students went to 2, 4, and 6 shows. What is the sample standard deviation?
 
 ::: {.explain}
-The mean is 4. The distances are −2, 0 and 2, and their squares are 4, 0 and 4. The sum is 8. Divide by n − 1 = 2 to get 4, and the square root of 4 is 2. Dividing by n instead of n − 1 would give about 1.63, which is the wrong answer for a sample.
+The mean is 4. The distances are −2, 0, and 2, and their squares are 4, 0, and 4. The sum is 8. Divide by n − 1 = 2 to get 4, and the square root of 4 is 2. Dividing by n instead of n − 1 would give about 1.63, which is the wrong answer for a sample.
 :::
 :::
 
@@ -529,10 +573,10 @@ The 12 members are everyone you care about, so this is a population. Divide by n
 :::
 
 ::: {.check type="num" answer="1.63" tolerance="0.01"}
-Three friends, the whole group, went to 2, 4 and 6 shows. What is the population standard deviation?
+Three friends, the whole group, went to 2, 4, and 6 shows. What is the population standard deviation?
 
 ::: {.explain}
-The mean is 4 and the squared distances are 4, 0 and 4, which add to 8. For a population, divide by N = 3 to get 2.67, then take the square root: about 1.63. Excel: `=STDEV.P(2,4,6)`.
+The mean is 4 and the squared distances are 4, 0, and 4, which add to 8. For a population, divide by N = 3 to get 2.67, then take the square root: about 1.63. Excel: `=STDEV.P(2,4,6)`.
 :::
 :::
 
@@ -567,6 +611,19 @@ The standard deviation of a set of rents is \$300. What is the variance, in doll
 
 ::: {.explain}
 The variance is the standard deviation squared: 300 × 300 = 90,000 dollars squared.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+A histogram of the number of live shows has a long tail stretching to the right. Which statement fits?
+
+- The distribution is skewed right, and the mean is above the median.
+- The distribution is skewed left, and the mean is above the median.
+- The distribution is skewed right, and the mean is below the median.
+- The distribution is symmetric, and the mean equals the median.
+
+::: {.explain}
+The name follows the tail, so a tail to the right is skewed right. The tail holds a few large values, and they pull the mean toward them, above the median. The median only counts how many values sit on each side, so it barely moves.
 :::
 :::
 

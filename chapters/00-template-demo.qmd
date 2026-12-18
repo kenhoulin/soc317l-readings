@@ -5,7 +5,7 @@ description: "A complete example chapter showing the fixed ten-part order, numbe
 
 ::: {.callout-note}
 ## For authors
-This page demonstrates every required element of a chapter. The data are synthetic placeholders (see `data/README.md`), so the numbers mean nothing in themselves. Their purpose is to show that every number below is computed from `data/sample.csv` when the site is built.
+This page demonstrates every required element of a chapter. The data are synthetic (see `data/README.md`), so the numbers mean nothing in themselves. Their purpose is to show that every number below is computed from `data/sample.csv` when the site is built.
 :::
 
 ## 1. The morning after a home game

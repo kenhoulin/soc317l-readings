@@ -3,8 +3,500 @@ title: "Why statistics when AI exists"
 description: "Explain why a statistical claim still has to be checked by a person when software or an AI produced it."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Explain why a statistical claim still has to be checked by a person when software or an AI produced it.
+## 1. Lease season in West Campus
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+It is a weeknight in West Campus, and the renewal email from your leasing office has been sitting unread for three days. Your bed costs \${{< var ch01.bld.yours >}} a month. Your roommate does what anyone would do: she opens an AI chatbot and types, "Is \${{< var ch01.bld.yours >}} a month a good deal for West Campus?" Two seconds later she reads the answer to the room. "Yes. The average rent is about \${{< var ch01.bld.mean >}}, so you are paying less than average." She is already reaching for the pen.
+
+You have questions. Average of what? Whose rents went into that number, and when? Is "average" the rent most people pay, or something else? Nobody in the room can say, and neither can the chatbot's answer. The arithmetic took two seconds. The questions are the hard part, and they are what this course teaches. (The building, the rents, and the chatbot's answer in this chapter are made up. The questions are real.)
 :::
+
+## 2. The idea
+
+### Three moments when a number is not enough
+
+Why take a statistics course when a spreadsheet or an AI can do the arithmetic for you? Because the arithmetic was never the hard part. Here are three situations you are already in, or soon will be.
+
+- **You are about to sign a lease.** A chatbot, a leasing agent, or a website gives you an "average rent." If that number comes from the wrong buildings, or is the wrong kind of average, you can sign a bad deal and feel good about it. By the end of this chapter you will see how one made-up building can honestly produce an average of \${{< var ch01.bld.mean >}} when almost nobody in it pays that much.
+- **An influencer tells you that "9 out of 10 students" love a study app.** Nine out of which ten? Who was asked, and who did the asking? The number can be perfectly true and still tell you nothing about whether the app will work for you.
+- **Your team has a report due.** In this course you will work with real answers from real students in Excel. Excel will give you a number for anything you ask, including things that make no sense. Your grade depends on asking for the right thing, noticing when the output is wrong, and saying in plain words what it means.
+
+That third situation is also your future job. Whatever you do after UT, someone will hand you a number that a machine produced and ask, "Can we trust this?" The person who can answer is useful. That is what the rest of this course builds, one tool at a time: how to describe a group (chapters 2 to 6), and then how to decide whether a pattern is real or just luck (the rest of the course).
+
+### What statistics is
+
+**Statistics** is the craft of learning from data: collecting it, summarizing it, and deciding what it does and does not let you say.
+
+Three words in that sentence will come back in every chapter.
+
+- **Data** are recorded answers or measurements: the rent of each bed in a building, the answer each student gave to a survey question. The [next chapter](02-data-and-samples.qmd) is about where data come from.
+- A **summary** is a small number of figures that stand in for all the data: a count, a percent, an average. Nobody can read 500 rents and see what they say. A summary boils them down.
+- A **claim** is a sentence about the world that leans on the summary: "A typical renter in this building pays about \${{< var ch01.bld.median >}}." A claim is what people repeat, post, and act on.
+
+### What the machine does, and the three jobs it leaves you
+
+Software is very good at one of those steps: turning data into a summary. Give Excel a column of rents and it returns the average faster than you can blink, without arithmetic slips. An AI chatbot goes further. It will write the formula, run it, and describe the result in confident sentences.
+
+That leaves three jobs, and they are yours.
+
+1. **Choose.** Decide what question you are really asking, which data can answer it, and which summary fits. The machine summarizes whatever it is handed, in whatever way it is told.
+2. **Check.** Look at the output and ask whether it can possibly be right. A rent of \$14,000 is a typo. An average that almost nobody pays is a warning sign. An AI can also state things that are false in the same calm voice it uses for things that are true, so "it sounded sure" is not a check.
+3. **Explain.** Say in plain words what the number means, who it is about, and what it does not show.
+
+Can an AI help with these three jobs? Yes, and you may find it useful. But to brief it well and to catch it when it is wrong, you have to know what a good answer looks like. That knowledge is what you are here to get.
+
+### Why a sociology student needs this
+
+Sociology asks about groups. Do students who work for pay sleep less? Do people who grew up in Texas plan to stay in Austin? Are first-year students lonelier than seniors? You cannot answer any of these from one person's story, including your own. You need many people, and the moment you have many people you have data that must be summarized and claims that must be defended.
+
+It runs the other way too. Much of what you will read in sociology, and in the news about society, is a statistical claim: a percent, an average, a gap between two groups. If you cannot judge those claims, you have to take them on trust.
+
+### How these chapters work
+
+This is the first chapter, so here is how to read the rest. Every chapter has the same ten numbered sections in the same order, listed under "On this page."
+
+- **Section 1** is a short scene. The rest of the chapter stays in that scene.
+- **Section 3** takes a formula apart. Each piece of the formula has its own color, and the same color marks that piece in the explanation. Section 3 of this chapter shows you the colors on a very gentle formula.
+- **Boxes** sit at the end of a section and never interrupt it. There are five kinds, and the title always names the kind: **Why** (a question a curious student would ask), **Watch out** (a common mistake), **Remember** (a reminder of an earlier chapter, starting in chapter 2), **History** and **Fun fact** (true stories, with sources listed at the end of the chapter).
+- **Section 6** has something to play with. If you only have time for one section, make it that one.
+- **Sections 7 to 9** are for testing yourself: a one-screen review, then "Spot the mistake" (wrong answers by made-up students; select "Show the mistake" to see what went wrong), then "Check yourself" (a short quiz that tells you right away if you are right). None of it is graded and nothing you type is sent anywhere.
+- **Section 10** links to a practice set with more questions.
+
+At the top of the page there is a switch between **Light mode** and **Dark mode**, a button that shows or hides the menu of chapters, and, at the top right of every chapter, an icon that **downloads the page as a PDF** for printing or reading offline. In the PDF, the answers are collected at the end.
+
+::: {.box .why}
+### Why can't the AI just do the judging too?
+
+Try it and you will see where it stops. Ask a chatbot "is my rent a good deal?" and it must guess what you mean by a good deal, which rents to compare yours with, and which kind of average to use. It will not usually tell you that it guessed. Ask the same question twice and the guesses can change.
+
+It also cannot know what it was not told: that the listing prices it found are for new luxury towers, that the "average" you saw came from an ad, or that you care about what a typical tenant pays and not what the owner collects.
+
+So the useful question is not "human or AI?" It is "who is responsible for the claim?" If you repeat a number, you are. The more of the work a tool does for you, the more your own part is choosing, checking, and explaining.
+:::
+
+::: {.box .history}
+### History: The sociologist who knocked on every door
+
+In the summer of 1896 the University of Pennsylvania gave a 28-year-old scholar, W. E. B. Du Bois, a temporary one-year appointment as an "assistant instructor" and one task: study the Black community of Philadelphia's Seventh Ward. He and his wife moved into a one-room apartment in the ward. By Penn's own later account, the university gave him little support: no office on campus and no contact with students.
+
+Du Bois prepared six different questionnaires, for families, individuals, homes, streets, organizations, and house servants. Then came the doors. From August 1896 to December 1897 he canvassed the ward house by house, in interviews that lasted from ten minutes to an hour. With his one appointed assistant, Isabel Eaton, he collected more than 5,000 personal interviews.
+
+The book that followed in 1899, *The Philadelphia Negro*, is described as the first sociological case study of a Black community in the United States. Every row of its data was a conversation on a doorstep. Du Bois had no computer and no chatbot. He had a clear question, data gathered with care, and summaries he could stand behind. A machine can now do the middle of that in a second. The two ends are still the job.
+:::
+
+## 3. The method, piece by piece
+
+In most chapters this section takes a formula apart. This chapter has no real formula, so the section takes apart a method: the path every statistical claim travels. Then it shows one very gentle formula, the percent, so you can see how formulas are treated on this site.
+
+### The path from a question to a claim
+
+**Step 1. In words.** Every statistical claim starts as a question, turns the question into data, boils the data down to a summary, and ends as a sentence about the world.
+
+**Step 2. In color.** Here is the same path with each piece in its own color. Each colored piece is explained in the list under it.
+
+::: {.formula}
+$$\term{a}{\text{Question}} \;\rightarrow\; \term{b}{\text{Data}} \;\rightarrow\; \term{c}{\text{Summary}} \;\rightarrow\; \term{d}{\text{Claim}}$$
+
+- [Question]{.term .term-a} is **what you want to know**, said clearly enough that a number could answer it: about whom, and about what.
+- [Data]{.term .term-b} are **the recorded answers** you will use: which people or things, measured how, and when.
+- [Summary]{.term .term-c} is **the number that stands in for the data**: a count, a percent, an average.
+- [Claim]{.term .term-d} is **the sentence you say out loud** at the end, about some group, based on the summary.
+:::
+
+**Step 3. How the pieces work together.** Each arrow is a decision, and each decision can go wrong even when the arithmetic is perfect. Take them in order, using the building from the story. It has {{< var ch01.bld.n >}} beds. Their monthly rents, in dollars, are {{< var ch01.bld.list >}}. The last one is a penthouse.
+
+1. **From nothing to a [question]{.term .term-a}.** "Is my rent a good deal?" is not yet a question a number can answer. "What does a typical renter in my building pay?" is. So is "How much rent does the owner collect per bed?" These are different questions, and they will turn out to have different answers. *What can go wrong:* a vague question lets any number look like an answer.
+2. **From the question to [data]{.term .term-b}.** To answer a question about the building you need the rents of the building: all {{< var ch01.bld.n >}} beds, or a fair selection of them. *What can go wrong:* the data are about someone else. An ad that shows the {{< var ch01.bld.ad_n >}} cheapest beds (\${{< var ch01.bld.ad_list >}}) is true and still not the building.
+3. **From data to a [summary]{.term .term-c}.** This is the step software does. One kind of average is the **mean**: add up all the rents and divide by the number of beds. Another is the **median**: line the rents up from lowest to highest and take the one in the middle. *What can go wrong:* the summary does not fit the question. [Chapter 4](04-center-spread.qmd) is about this choice, and you will get a first look in a moment.
+4. **From the summary to a [claim]{.term .term-d}.** A summary is about the data you used. A claim reaches for something bigger: "renters in this building," "West Campus," "students." *What can go wrong:* the claim reaches further than the data. Nine beds in one building say nothing about the building next door.
+
+The four pieces form a chain. A claim is only as strong as its weakest step, and software strengthens only one of them.
+
+**Step 4. Put in the numbers.** Now walk the chatbot's answer from the story back along the path. Suppose its "average" came from your building.
+
+::: {.formula-steps}
+1. [Question]{.term .term-a}: what does a typical renter in this building pay?
+2. [Data]{.term .term-b}: all {{< var ch01.bld.n >}} beds. They add up to \${{< var ch01.bld.total >}}.
+3. [Summary]{.term .term-c}, as a mean: \${{< var ch01.bld.total >}} ÷ {{< var ch01.bld.n >}} = \${{< var ch01.bld.mean >}}. As a median: the fifth of the nine rents in order, \${{< var ch01.bld.median >}}.
+4. [Claim]{.term .term-d}: "A typical renter here pays about \${{< var ch01.bld.median >}}." Not \${{< var ch01.bld.mean >}}: {{< var ch01.bld.n_below_mean >}} of the {{< var ch01.bld.n >}} renters pay less than that.
+:::
+
+**Step 5. What it tells you.** The chatbot's arithmetic was right. \${{< var ch01.bld.mean >}} really is the mean. But one penthouse at \${{< var ch01.bld.highest >}} pulled it far above what anyone else pays, so it is the wrong summary for a question about a typical renter. Against the median, your \${{< var ch01.bld.yours >}} is not a bargain. It is \${{< var ch01.bld.yours_minus_median >}} more than the middle rent, and {{< var ch01.bld.n_below_yours >}} of the {{< var ch01.bld.n >}} beds cost less than yours. The number was correct and the claim built on it was wrong. A person who knows the path can see where it broke.
+
+### Your first formula: the percent
+
+"{{< var ch01.bld.n_below_mean >}} of the {{< var ch01.bld.n >}} renters" is a count. Counts are hard to compare between a building of 9 beds and one of 300, so we usually turn them into percents. This is the simplest formula in the course, and every later formula gets the same five steps.
+
+**Step 1. In words.** A percent is the number of cases you are interested in, divided by the number of cases in all, times 100.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{\text{percent}} = \frac{\term{b}{\text{count}}}{\term{c}{\text{total}}} \times 100$$
+
+- [percent]{.term .term-a} is the **answer**: how many out of every hundred.
+- [count]{.term .term-b} is the **number of cases you are interested in**, here the renters who pay less than the mean. A bigger count makes a bigger percent.
+- [total]{.term .term-c} is the **number of cases in all**, here every bed you have a rent for. It sits on the bottom because it is what the count is "out of."
+:::
+
+**Step 3. How the pieces work together.** Start with the fraction. Dividing the count by the total gives the share of the whole, a number between 0 and 1. A share of 0.5 is half. Multiplying by 100 only changes how the share is written: "per hundred" in place of "per one." That is all "percent" means.
+
+Try it by hand: 3 friends out of 4 own a bike. The share is 3 ÷ 4 = 0.75, and 0.75 × 100 = 75 percent. Now change one piece at a time. If the count goes up to 4, the percent goes up to 100. If the count stays at 3 but the total grows to 12, the percent falls to 25. The same count can be a large or a small percent. It depends on what it is out of, so always ask what the total is.
+
+**Step 4. Put in the numbers.**
+
+::: {.formula-steps}
+1. [count]{.term .term-b} = {{< var ch01.bld.n_below_mean >}} renters who pay less than \${{< var ch01.bld.mean >}}.
+2. [total]{.term .term-c} = {{< var ch01.bld.n >}} renters.
+3. Divide: {{< var ch01.bld.n_below_mean >}} ÷ {{< var ch01.bld.n >}} = {{< var ch01.bld.frac_below_mean >}}.
+4. [percent]{.term .term-a} = {{< var ch01.bld.frac_below_mean >}} × 100 = {{< var ch01.bld.pct_below_mean_1dp >}}, or about {{< var ch01.bld.pct_below_mean >}} percent.
+:::
+
+**Step 5. What it tells you.** About {{< var ch01.bld.pct_below_mean >}} percent of the renters in this building pay less than the "average" rent. When nearly everyone is below average, the average is describing something other than a typical person.
+
+::: {.box .watchout}
+### Watch out: a right number inside a wrong claim
+
+The most common mistake in statistics is not a wrong calculation. It is a correct calculation that answers a different question from the one being asked. \${{< var ch01.bld.mean >}} is the right mean for the building in this section, and "so \${{< var ch01.bld.yours >}} is a good deal" is still a wrong conclusion.
+
+So when a number comes back from Excel, a website, or a chatbot, do not stop at "is the arithmetic right?" Walk the path backward. What claim is being made, and about whom? What summary is it? What data went in? What was the question? If you cannot answer one of these, you do not yet know what the number means.
+:::
+
+::: {.box .funfact}
+### Fun fact: the court cases that never existed
+
+In 2023, in a federal court in New York, two lawyers filed a document for their client, Roberto Mata, in his case against Avianca. A document like that supports its argument by citing earlier court cases. This one had been researched with ChatGPT, and it cited court cases that did not exist. One of them was called *Varghese v. China Southern Airlines*. The chatbot had invented the judges' opinions, quotations included.
+
+Here is the part worth remembering. When one of the lawyers began to have doubts, he asked ChatGPT directly whether *Varghese* was a real case. It answered that the case "does indeed exist" and told him it could be found on Westlaw and LexisNexis, two legal databases. That was false too. On June 22, 2023 the judge imposed a \$5,000 penalty jointly on the two lawyers and their law firm.
+
+The judge's order does not say "never use a chatbot." It says there is nothing wrong in itself with using a reliable AI tool for help, and that lawyers must still make sure that what they file is accurate. Asking the same tool "are you sure?" is not a check. A check goes around the tool: to the source, to the data, or to your own sense of whether the answer can be right.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** {{< var src.sleep.n >}} college students, not a random draw of any known population, so any claim about college students in general is shaky, and they are not a sample of UT. The sources we have do not say which school they attended. **What:** the Sleep Study, in which students reported when they went to bed and got up, their grades, their mood, and their drinking. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}), and section 5 uses it. Blank answers are left out of each calculation, and every number below is computed from that file, except two percentages near the end that UT published itself: {{< var src.healthyhorns.cite >}} ([Healthyhorns Issues Briefs]({{< var src.healthyhorns.url >}})).
+:::
+
+Now the same path on real students, with a question that matters to anyone who has pulled a late night in the PCL: how much do college students sleep?
+
+**The [question]{.term .term-a}.** Do the students in this study get the 7 to 9 hours a night that the National Sleep Foundation recommends for adults? This is a question about a group, and a number can answer it.
+
+**The [data]{.term .term-b}.** The file has a variable called `AverageSleep`: each student's average hours of sleep per night, worked out from the bed and wake times they gave. {{< var ch01.sl.n >}} students have a value. {{< var ch01.sl.blank_sentence >}} Nobody's name is attached to a row.
+
+**The [summary]{.term .term-c}.** Nobody can read {{< var ch01.sl.n >}} separate numbers and see a pattern, so we sort the students into three groups (under 7 hours, 7 to 9 hours, and over 9 hours) and turn each count into a percent of the {{< var ch01.sl.n >}} students. The table that follows has one row for each group. The middle column is the count and the last column is the percent. Look for where the students pile up.
+
+| Average sleep per night | Students | Percent of all students |
+|---|---|---|
+| Under 7 hours | {{< var ch01.sl.low_n >}} | {{< var ch01.sl.low_pct >}} |
+| 7 to 9 hours | {{< var ch01.sl.mid_n >}} | {{< var ch01.sl.mid_pct >}} |
+| Over 9 hours | {{< var ch01.sl.high_n >}} | {{< var ch01.sl.high_pct >}} |
+| **Total** | **{{< var ch01.sl.n >}}** | **100** |
+
+Each percent is rounded to a whole number, so the column may add to 99 or 101.
+
+The biggest group is {{< var ch01.sl.top >}}, with {{< var ch01.sl.top_n >}} students. Here is the percent formula from section 3 for the group that falls short of the recommendation, one line at a time.
+
+::: {.formula-steps}
+1. [count]{.term .term-b} = {{< var ch01.sl.low_n >}} students who averaged under 7 hours.
+2. [total]{.term .term-c} = {{< var ch01.sl.n >}} students.
+3. Divide: {{< var ch01.sl.low_n >}} ÷ {{< var ch01.sl.n >}} = {{< var ch01.sl.low_frac >}}.
+4. [percent]{.term .term-a} = {{< var ch01.sl.low_frac >}} × 100 = about {{< var ch01.sl.low_pct >}} percent.
+:::
+
+Done the same way, {{< var ch01.sl.mid_pct >}} percent averaged 7 to 9 hours ({{< var ch01.sl.mid_n >}} students), and {{< var ch01.sl.high_pct >}} percent averaged more than 9 ({{< var ch01.sl.high_n >}} students).
+
+**The [claim]{.term .term-d}.** In this study, most students ({{< var ch01.sl.top_pct >}} percent) averaged 7 to 9 hours a night, and {{< var ch01.sl.low_pct >}} percent averaged less. If your own nights run short, you have company, though not as much as you might think.
+
+Now check the claim against the path, as section 3 taught.
+
+- **It is about these students, in one study.** It is not about UT students, and because nobody was drawn at random, any wider claim about college students in general is shaky. Whether a group like this can stand in for a larger one is the subject of the [next chapter](02-data-and-samples.qmd).
+- **It is about an average.** `AverageSleep` blends weeknights and weekends. A student who sleeps 5 hours Monday to Friday and 10 on Saturday and Sunday lands near 6 and a half hours, and the average hides both kinds of night. The cutoffs of 7 and 9 are also our choice, taken from the recommendation. Choose different cutoffs and the percents change.
+- **It cannot be lined up with UT's own numbers without care.** In UT's fall 2023 Healthyhorns survey, {{< var ch01.hh.under6 >}} percent of students averaged under 6 hours on weeknights, and {{< var ch01.hh.met_ug >}} percent of undergraduates met the 7 to 9 hour recommendation on weeknights. That is a different group (UT students), a different measure (weeknights only), and different cutoffs (under 6, not under 7). The numbers are not supposed to match, and noticing why is the skill. [Chapter 3](03-variables-measurement.qmd) explains what kind of measurement hours of sleep is and what you can do with it.
+
+Excel could produce every number in this section in under a second. It could not have told you to choose the 7-hour cutoff, to leave the blanks out, or to stop the claim at the edge of the study.
+
+## 5. How to do it in Excel
+
+The Sleep Study file is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. When you open the downloaded file in Excel, the sheet takes the name of the file, **SleepStudy**.
+
+- **Each row is one student.** Row 1 is different: it holds the names of the columns. So the first student is in row 2, and a file of {{< var ch01.sl.n_rows >}} students ends in row {{< var ch01.sl.last_row >}}.
+- **Each column is one variable,** which means one thing recorded about every student. The file has {{< var ch01.sl.n_cols >}} columns. Column A is `Gender`, column B is `ClassYear`, column C is `LarkOwl`, and column {{< var ch01.sl.col >}} is `AverageSleep`.
+- **Each cell is one student's value for one variable.** Cell {{< var ch01.sl.col >}}2 is the first student's average sleep.
+
+The small table that follows shows what the first three columns of such a sheet look like. The three students in it are made up. Read across a row to see one student. Read down a column to see one variable.
+
+| | A | B | C |
+|---|---|---|---|
+| **1** | Gender | ClassYear | LarkOwl |
+| **2** | 1 | 2 | Owl |
+| **3** | 0 | 4 | Neither |
+| **4** | 0 | 1 | Lark |
+
+Now one formula. The question: how many hours a night does a student in the study sleep, on average?
+
+1. Click an empty cell, on the same sheet to the right of the data or on a new sheet.
+2. Type <code>{{< var ch01.sl.formula_mean >}}</code> and press Enter.
+3. Read the result. For the study it is {{< var ch01.sl.mean >}} hours.
+
+Take the formula apart the way section 3 takes apart every formula.
+
+- **The equals sign** tells Excel that this is a calculation and not a word. Leave it out and Excel shows exactly what you typed.
+- **AVERAGE** is the name of a function, a calculation Excel already knows. This one finds the mean: it adds the values up and divides by how many there are.
+- **SleepStudy!** means "on the sheet named SleepStudy."
+- **{{< var ch01.sl.col >}}2:{{< var ch01.sl.col >}}{{< var ch01.sl.last_row >}}** is a range: every cell from {{< var ch01.sl.col >}}2 down to {{< var ch01.sl.col >}}{{< var ch01.sl.last_row >}}. That is every student's average sleep, without the column name in row 1. The dollar signs in the formula keep the range from shifting if you copy the formula somewhere else.
+
+Excel did the summary step: {{< var ch01.sl.sum >}} hours added up and divided by {{< var ch01.sl.n >}} students. Everything else on the path was your work. You chose the question, you chose column {{< var ch01.sl.col >}} and not another column, you told it where the data start and stop, and you are the one who has to say what {{< var ch01.sl.mean >}} means. Three checks are worth making every time:
+
+- **Does the range cover all the rows and only the rows?** A range that stops at row {{< var ch01.sl.short_stop >}} quietly drops the last ten students. Excel will not complain.
+- **Is the answer believable?** Nobody sleeps 70 hours a night. Here the shortest average in the file is {{< var ch01.sl.min >}} hours and the longest is {{< var ch01.sl.max >}}, so a mean of {{< var ch01.sl.mean >}} sits comfortably between them. If the mean came out as 70, something would be wrong with the data or the range.
+- **What about blanks?** `AVERAGE` skips empty cells. A cell with 0 typed in it is not empty, and it counts.
+
+The same formula works in Google Sheets.
+
+::: {.box .funfact}
+### Fun fact: when Excel decided genes were dates
+
+Human genes have short official names, and some of them look like something else. Scientists keep lists of genes in Excel, and Excel can take a gene name for a date. In the files described in this story, the gene SEPT2 had become "2-Sep" and MARCH1 had become "1-Mar." The name the scientist typed was gone.
+
+In 2016 three researchers, Mark Ziemann, Yotam Eren, and Assam El-Osta, decided to find out how often this had slipped into published science. They screened 35,175 Excel files attached to papers in 18 journals from 2005 to 2015. Of the 3,597 papers that included lists of genes, 704 had gene names that had been turned into dates or numbers. That is 19.6 percent: about one in five of the papers that had lists of genes in Excel files.
+
+In the end it was the genes that changed. In 2020 it was reported that the committee in charge of human gene names had renamed 27 of them: SEPT1 is now SEPTIN1, and MARCH1 is now MARCHF1.
+
+Nobody's arithmetic was wrong in any of those papers. What was missing was a person looking at the sheet and asking, "Is this what I put in?"
+:::
+
+## 6. Try it yourself: interactive
+
+Use the tool below to build a claim about the nine-bed building from section 3, one decision at a time, and watch a claim go wrong while the arithmetic stays right.
+
+**What this shows.** Pick a choice for each step of the path—question, data, summary, and claim reach. The bar chart shows all nine beds (solid = included, dashed = left out) with a dashed line for your summary. Underneath, a table grades each step "OK" or "Problem" and explains why.
+
+**What to try.**
+
+1. Start as the chatbot did: typical renter, all nine beds, mean, this building. Which step gets "Problem"? Switch the summary to the median and see what changes.
+2. Change the question to "How much rent does the owner collect per bed?" and try the mean and the median again. Why did the right summary change when the data did not?
+3. Switch the data to the three beds in the ad. The mean and the median now agree—does that make the claim sound?
+4. Build the worst claim you can. How many steps can you break while the arithmetic stays completely right?
+
+<link rel="stylesheet" href="../widgets/01-claim-builder.css">
+<div class="claim-builder"></div>
+<script src="../widgets/01-claim-builder.js" defer></script>
+
+*Keyboard: Tab moves between groups, arrow keys change a choice, and "Start over" resets to the chatbot's choices.*
+
+**What you should have noticed.** The same nine rents gave \${{< var ch01.bld.mean >}}, \${{< var ch01.bld.median >}}, \${{< var ch01.bld.ad_mean >}}, and \${{< var ch01.bld.lowest >}}, and every one was computed correctly. Which summary fits depends on the question: the median for a typical renter, the mean for rent collected per bed. No summary can rescue cherry-picked data or an overreaching claim.
+
+## 7. Key ideas in review
+
+Before you test yourself, here is the chapter in one screen. If a line does not ring a bell, go back to the section named at its end.
+
+**Why it matters**
+
+- A number can be computed correctly and still mislead you about a lease, a product, or a group of people. Someone has to judge it, and in your life that someone is you. (Section 2)
+
+**What statistics is**
+
+- **Statistics** is the craft of learning from data: collecting it, summarizing it, and deciding what it lets you say. (Section 2)
+- **Data** are recorded answers or measurements. A **summary** is a few numbers that stand in for the data. A **claim** is a sentence about the world that leans on the summary. (Section 2)
+- Sociology asks about groups, and questions about groups can only be answered with data from many people. (Section 2)
+
+**The path and the three jobs**
+
+- Every claim travels the same path: **question, data, summary, claim**. It is only as strong as its weakest step. (Section 3)
+- Software and AI do the summary step quickly and without arithmetic slips. Your three jobs are to **choose** (the question, the data, the summary), to **check** (can this output be right?), and to **explain** (what it means and what it does not). (Sections 2 and 3)
+- When someone hands you a number, walk the path backward: what is the claim, what summary is it, what data went in, what was the question? (Section 3)
+- Asking the same tool "are you sure?" is not a check. A check goes around the tool. (Section 3)
+
+**Two tools you already have**
+
+- A **percent** is a count divided by a total, times 100. Always ask what the total is. (Section 3)
+- In a data sheet, each **row** is one person, each **column** is one variable, and a formula such as <code>=AVERAGE({{< var ch01.sl.short_range >}})</code> summarizes one column. Check that the range covers all the rows and that the answer is believable. (Section 5)
+
+**One habit to keep**
+
+- Keep the claim no bigger than the data. Numbers from one building, or one college, are about that building or that college. (Sections 3 and 4)
+
+## 8. Spot the mistake
+
+Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+
+::: {.spot}
+**Mistake 1. The AI said so**
+
+A student asks a chatbot for the average price of a ticket to a show in Austin. It answers "\$45." In a paper about students and live music she writes: "The average ticket in Austin costs \$45." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+She put a number in her paper without knowing anything on the path behind it. Which shows, and in which year? Is it the mean or the median? Does it include fees? "A chatbot said so" answers none of this, and a chatbot can state a wrong number as calmly as a right one. The fix is to find data she can describe (which venues, which dates) or to say plainly where the number comes from and what she could not check. (Sections 2 and 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. The Gregory Gym survey**
+
+Outside Gregory Gym on a weekday afternoon, a student asks 30 people walking out whether they exercise regularly. 27 say yes. He writes: "90 percent of UT students exercise regularly." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The percent is right: 27 ÷ 30 × 100 = 90. The data and the claim are the problem. People walking out of a gym are the people most likely to exercise regularly, and some of them may be staff or visitors rather than students. The claim reaches from 30 people at one doorway to every UT student. An honest claim is: "Of 30 people I asked leaving Gregory Gym, 90 percent said they exercise regularly." (Sections 3 and 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Out of what?**
+
+A survey goes to 50 students. 40 answer the question "Flour or corn tortillas?" and 10 leave it blank. 12 of those who answered say corn. A student writes: "24 percent of students who answered prefer corn." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The bottom of the fraction is wrong. He divided by everyone the survey went to: 12 ÷ 50 × 100 = 24. But only 40 students answered, and the sentence is about those who answered: 12 ÷ 40 × 100 = 30 percent. A blank is not a vote for flour. Always say what the total is, and report the blanks separately: 10 of 50 did not answer. (Sections 3 and 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. All of my friends**
+
+A student asks her two roommates whether they have ever bought something because an influencer recommended it. Both say yes. She posts: "100 percent of students surveyed have bought something an influencer recommended." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The arithmetic is fine: 2 ÷ 2 × 100 = 100. But a percent hides its total, and here the total is 2. Two roommates are not "students surveyed" in any sense a reader would expect, and they are friends who may shop alike. Give the count with the percent ("both of my 2 roommates") and the claim shrinks back to its true size. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. The range that stopped early**
+
+A made-up club keeps a Data sheet with the credit hours of its 40 members in cells B2 to B41. A student types `=AVERAGE(B2:B31)` and reports the result as the club's mean. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The range stops at row 31, so the last ten members are missing from the mean. Excel gives no warning, because averaging 30 cells is a perfectly good thing to do. It is just not what was wanted. The right formula is `=AVERAGE(B2:B41)`. Checking that the range covers every row, and only the rows with data, is the first check to make on any formula. (Section 5)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 6. The all-night playlist**
+
+Five friends compare how many minutes of music they played yesterday: 30, 40, 45, 50, and 600. The last friend fell asleep with a playlist running. A student computes the mean, 153, and writes: "A typical friend in this group listens to about two and a half hours of music a day." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The mean is computed correctly: 765 ÷ 5 = 153 minutes. It is the wrong summary for a question about a typical friend. Four of the five friends listened for 50 minutes or less, and one very large value pulled the mean far above all of them. The middle value, 45 minutes, describes a typical friend much better. This is the penthouse from section 3 again, and [chapter 4](04-center-spread.qmd) treats it in full. (Section 3)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="mc" answer="3"}
+A claim travels the path question, data, summary, claim. Which step do Excel and AI tools do fastest and most reliably?
+
+- Deciding what the question is
+- Deciding whose data to use
+- Turning the data into a summary
+- Deciding how far the claim can reach
+
+::: {.explain}
+Software is very good at arithmetic: give it data and a method and it returns the summary at once. The other three steps are choices, and they stay with you.
+:::
+:::
+
+::: {.check type="num" answer="30" tolerance="0.5"}
+In a class of 60 students, 18 live in West Campus. What percent of the class lives in West Campus?
+
+::: {.explain}
+Percent = count ÷ total × 100 = 18 ÷ 60 × 100 = 0.30 × 100 = 30 percent.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: if Excel computed a number correctly, the claim based on that number must be true.
+
+::: {.explain}
+False. A correct number can come from the wrong data, be the wrong summary for the question, or be stretched into a claim about people it does not cover. In section 3 the mean rent was correct and "so this rent is a good deal" was still wrong.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+A leasing website says "Average rent: \$1,000" and bases it on the three cheapest beds in a building of nine. Where on the path did this go wrong?
+
+- The question
+- The data
+- The arithmetic
+- Nowhere: the number is correct
+
+::: {.explain}
+The data. The three cheapest beds were picked to look good, so they cannot stand for the building. The arithmetic is fine, and that is exactly why the number is tempting.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+Your formula returns an average monthly rent of \$13,575 for ten students. You look back at the sheet and find that one rent was typed as 125000 where 1250 was meant. Which of your three jobs did you just do?
+
+- Choose
+- Check
+- Explain
+- None: Excel found the error
+
+::: {.explain}
+Check. You asked whether the output could possibly be right, decided it could not, and went back to the data. Excel did not find the error. It averaged the typo along with everything else. With 1250 in that cell, the mean is \$1,200.
+:::
+:::
+
+::: {.check type="num" answer="1200" tolerance="0.5"}
+Five roommates pay \$1,000, \$1,100, \$1,100, \$1,200, and \$1,600 a month. What is the mean rent, in dollars? (Add them up and divide by how many there are.)
+
+::: {.explain}
+The rents add up to 1,000 + 1,100 + 1,100 + 1,200 + 1,600 = 6,000. Divide by 5 roommates: 6,000 ÷ 5 = 1,200. Notice that only one of the five pays more than the mean.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+In a data sheet such as the Sleep Study file, what is in one row (other than row 1)?
+
+- One student's answers to all the questions
+- All the students' answers to one question
+- One summary, such as a mean
+- One formula
+
+::: {.explain}
+Each row is one student and each column is one variable (one question). Row 1 holds the column names. Summaries and formulas go on another sheet.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: {{< var src.sleep.n >}} students in one study report how much they sleep. That is enough to make a claim about how UT students in general sleep.
+
+::: {.explain}
+False. The data come from one study of college students who were not drawn at random, so the claim is about them. They may differ from UT students in schedule, major, year, and much else. The next chapter is about when a smaller group can stand in for a larger one.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/01-why-statistics.qmd).
+
+Next comes [chapter 2](02-data-and-samples.qmd), on where data come from and whom a set of data can speak for. That is the "data" step of the path, taken seriously.
+
+### Sources
+
+- W. E. B. Du Bois and *The Philadelphia Negro*: [Penn Today, University of Pennsylvania](https://penntoday.upenn.edu/news/times-and-life-web-du-bois-penn) and [Wikipedia](https://en.wikipedia.org/wiki/The_Philadelphia_Negro).
+- The made-up court cases: *Mata v. Avianca, Inc.*, [Opinion and Order on Sanctions, June 22, 2023](https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf) (United States District Court, Southern District of New York).
+- Gene names turned into dates: Ziemann, Eren, and El-Osta (2016), "Gene name errors are widespread in the scientific literature," *Genome Biology*, [full text at PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/). The renaming of genes in 2020: [Engadget](https://www.engadget.com/scientists-rename-genes-due-to-excel-151748790.html).
+- The Sleep Study data and the UT Healthyhorns percentages (fall 2023 Sleep brief, page 1) are cited in the "About the data" note in section 4. The National Sleep Foundation's 7 to 9 hour recommendation is as quoted in that brief.
+- The Excel function [AVERAGE](https://support.microsoft.com/en-us/office/average-function-047bac88-d466-426c-a32b-8f33eb960cf6).
+- The building, its rents, and the chatbot's answer are made up for this chapter.

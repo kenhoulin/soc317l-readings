@@ -4,7 +4,7 @@ Checks: images without alt, pages without lang, broken internal links (files
 and #anchors), unresolved {{< var shortcodes, and "TODO" / "coming soon"
 outside stub chapters (pages containing a .stub-note element), and data files:
 the site must not contain any .csv/.tsv/.xls/.xlsx file except those listed in
-ALLOWED_DATA_FILES (privacy: no row-level class data on the public site).
+ALLOWED_DATA_FILES (privacy: no row-level data from any dataset on the public site).
 PDFs: every page in chapters/ and exercises/ must carry its "Download PDF" link
 (a.pdf-download) and the light/dark switch and the hide/show menu button, and when PDFs were built (any .pdf under chapters/ or exercises/, or the
 CI environment variable is set) every such page must have a PDF of at least 10 KB and one page.

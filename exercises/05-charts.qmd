@@ -1,0 +1,164 @@
+---
+title: "Reading and making charts: practice set"
+description: "Twelve practice questions on choosing a chart, reading bar charts and histograms, building bins, and spotting a misleading chart."
+---
+
+<link rel="stylesheet" href="../widgets/ch05-charts.css">
+
+## Before you start
+
+This practice set belongs to the [Reading and making charts chapter](../chapters/05-charts.qmd). It is for practice only and is not graded. Every number and every chart below is made up. You can use paper, a calculator, or a spreadsheet.
+
+Remember from the chapter on [variables and measurement](../chapters/03-variables-measurement.qmd): the level of measurement decides the chart, as it decided the center in the chapter on [center and spread](../chapters/04-center-spread.qmd). Categories get bars. Numbers get a dot plot or a histogram.
+
+## Questions
+
+::: {.check type="mc" answer="1"}
+**1.** Students are asked which genre they listen to most (pop, country, hip-hop, Latin and so on). Which chart fits?
+
+- A bar chart, largest bar first
+- A histogram
+- A scatterplot
+- A dot plot
+
+::: {.explain}
+Genre is nominal: categories with no order. That means a bar chart, and because there is no order to keep, putting the largest bar first makes it easiest to read. A histogram and a dot plot need a number line.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**2.** Seventy students report how many hours a week they study. Which chart shows how those answers are spread out?
+
+- A pie chart
+- A bar chart sorted from tallest to shortest
+- A histogram
+- A scatterplot
+
+::: {.explain}
+Study hours is one numeric variable with many values, so the chart is a histogram. A scatterplot would need a second numeric variable, such as credit hours.
+:::
+:::
+
+Questions 3 to 5 use the first chart. Forty students were asked for their favorite game-day food. The chart is a column chart: one bar for each food, in order from most chosen to least chosen, with the count printed above each bar. Make the four stops (title, axes, units, scale) before you answer.
+
+:::: {.ch05-fig}
+{{< var ch05.fig.ex_food >}}
+
+::: {.ch05-cap}
+Chart for questions 3 to 5. Made-up numbers.
+:::
+::::
+
+::: {.check type="num" answer="12" tolerance="0.01"}
+**3.** How many students chose tacos?
+
+::: {.explain}
+Find the bar labeled Tacos and read its height against the vertical axis, or read the count printed above it: 12 students.
+:::
+:::
+
+::: {.check type="num" answer="35" tolerance="0.5"}
+**4.** What percent of the 40 students chose brisket?
+
+::: {.explain}
+The brisket bar is 14 tall. 14 ÷ 40 = 0.35, which is 35 percent. A count only becomes a percent when you divide by the total, and the title tells you the total is 40.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**5.** Which measure of center can you read from this chart?
+
+- The mean
+- The mode
+- The median
+- All three
+
+::: {.explain}
+Favorite food is nominal, so the only measure of center is the mode, the most common answer. On a bar chart the mode is the category with the tallest bar: brisket. (The mode is the food, not the bar and not the 14.) There is no middle food and no average food.
+:::
+:::
+
+Questions 6 to 8 use the second chart. Thirty students were asked how many minutes of music they listen to on a typical day. The chart is a histogram with bins 30 minutes wide. Each bin includes its lower edge but not its upper edge, and the count is printed above each bar.
+
+:::: {.ch05-fig}
+{{< var ch05.fig.ex_listen >}}
+
+::: {.ch05-cap}
+Chart for questions 6 to 8. Made-up numbers.
+:::
+::::
+
+::: {.check type="num" answer="7" tolerance="0.01"}
+**6.** How many of the 30 students listen for less than 60 minutes a day?
+
+::: {.explain}
+Add the bars to the left of 60: the bin 0 up to 30 has 2 students and the bin 30 up to 60 has 5. 2 + 5 = 7. A student at exactly 60 minutes would be in the next bin, which is why "less than 60" works out exactly.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**7.** Which bin contains the median?
+
+- 0 up to 30 minutes
+- 30 up to 60 minutes
+- 60 up to 90 minutes
+- 90 up to 120 minutes
+
+::: {.explain}
+With 30 values the median is the midpoint of the 15th and 16th values in order. Add the bars from the left: 2, then 2 + 5 = 7, then 7 + 9 = 16. The 15th and 16th students are both in the third bar, 60 up to 90 minutes. A histogram cannot give the exact median, but it tells you the bin.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**8.** What is the shape of this distribution, and where is the mean likely to be?
+
+- Skewed right, with the mean above the median
+- Skewed left, with the mean below the median
+- Skewed left, with the mean above the median
+- Symmetric, with the mean equal to the median
+
+::: {.explain}
+The peak is at 60 up to 90 minutes. On the left the bars stop after two bins. On the right they trail off over four bins, out to 210 minutes. The long tail is on the right, so the distribution is skewed right. The few heavy listeners in the tail pull the mean above the median.
+:::
+:::
+
+::: {.check type="num" answer="12" tolerance="0.01"}
+**9.** You want a histogram of ticket prices. The cheapest ticket was \$12 and the most expensive was \$96, and you want 7 bins. What bin width does the formula give, in dollars, before rounding to a neat number?
+
+::: {.explain}
+The width is the range divided by the number of bins. The range is 96 − 12 = 84, and 84 ÷ 7 = 12 dollars. The nearest neat number is 10, so in practice you would use bins \$10 wide starting at \$10. That gives nine bins, from \$10 to \$100, and nine is still a reasonable number.
+:::
+:::
+
+::: {.check type="num" answer="2" tolerance="0.01"}
+**10.** A chart compares two campus food accounts with 400 and 420 followers. The vertical axis starts at 380. How many times as tall as the first bar is the second bar drawn?
+
+::: {.explain}
+A bar shows only the part above the start of the axis. The first bar is 400 − 380 = 20 tall and the second is 420 − 380 = 40 tall, so the second is drawn 2 times as tall. The accounts differ by 20 followers, which is 5 percent of 400. With the axis at zero the bars would look nearly equal, as they should.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**11.** A leasing office posts a chart titled "Our rent has barely moved!" It shows this year and last year only. Rent in the building rose steeply in each of the four years before that. Which problem is this?
+
+- A truncated axis
+- A stretched scale
+- A cherry-picked range
+- A 3D effect
+
+::: {.explain}
+The chart shows only the stretch of time that supports the title. Both of its numbers can be true, and the impression is still wrong. The question to ask is what the chart would look like with more of the data, here the earlier years.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**12.** True or false: in a histogram, a gap between two bars means the same as a gap between two bars in a bar chart.
+
+::: {.explain}
+False. In a bar chart the gaps are only spacing: they say the categories are separate. In a histogram the bars normally touch, because the horizontal axis is a number line. A gap there is information: no values fell in that bin. A bar standing alone beyond a gap is how an outlier looks.
+:::
+:::
+
+## Next
+
+When you finish, make the two charts from section 5 of the chapter in Excel from the Sleep Study file: a column chart of alcohol use, and a histogram of drinks per week. Give each one a title and axis titles, and make the four stops on your own chart before you call it done. Then go on to [chapter 6](../chapters/06-correlation-describing.qmd), on describing relationships between two numeric variables.

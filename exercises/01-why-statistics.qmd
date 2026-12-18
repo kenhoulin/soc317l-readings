@@ -1,0 +1,144 @@
+---
+title: "Why statistics when AI exists: practice set"
+description: "Twelve practice questions on the path from a question to a claim, percents, and reading a data sheet, set on game day and around Austin."
+---
+
+## Before you start
+
+This practice set belongs to the chapter [Why statistics when AI exists](../chapters/01-why-statistics.qmd). It is for practice only and is not graded. Every number below is made up. You can use paper, a calculator, or a spreadsheet.
+
+This is the first practice set, so there is no earlier chapter to look back to yet. Keep one thing from the chapter in front of you: every claim travels the path **question, data, summary, claim**, and software only does the summary step.
+
+Questions 1 to 4 use one story. A student organization has 80 members. Before Saturday's home game its president sends everyone a one-question survey: "Are you going to the game?" 64 members answer and 16 do not. Of the 64 who answer, 48 say yes.
+
+## Questions
+
+::: {.check type="num" answer="75" tolerance="0.5"}
+**1.** What percent of the members who answered say they are going to the game?
+
+::: {.explain}
+Percent = count ÷ total × 100. The count is 48 and the total is the 64 who answered: 48 ÷ 64 = 0.75, and 0.75 × 100 = 75 percent.
+:::
+:::
+
+::: {.check type="num" answer="20" tolerance="0.5"}
+**2.** What percent of all 80 members did not answer the survey?
+
+::: {.explain}
+Now the total is all 80 members, because the question is about all of them: 16 ÷ 80 = 0.20, and 0.20 × 100 = 20 percent. The same survey gives different totals for different questions, so always say what a percent is out of.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**3.** Which claim do these data support?
+
+- Of the members who answered, 75 percent say they are going to the game.
+- 75 percent of UT students are going to the game.
+- Exactly 60 percent of the organization's members are going to the game.
+- Members who did not answer are not going to the game.
+
+::: {.explain}
+The first claim stays inside the data: it is about the 64 who answered. The second reaches from one organization to all of UT. The third divides 48 by 80, which treats every blank as a "no." The fourth says the same thing in words. We do not know what the 16 who were silent will do. A blank means "no answer," not "no."
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**4.** True or false: the president pastes the answers into a chatbot, and it replies, "75 percent of your members will attend." Because the arithmetic is right, the president can repeat this sentence as it stands.
+
+::: {.explain}
+False. The number 75 is right, but the sentence changed two things on the way from summary to claim. "Members who answered" became "your members," and "say they are going" became "will attend." Checking a tool's output means reading its words as well as its numbers.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**5.** You are about to describe what a typical friend spent on a night out, and you decide to report the middle amount and not the add-up-and-divide average. Which step of the path is this decision about?
+
+- The question
+- The data
+- The summary
+- The claim
+
+::: {.explain}
+Choosing between the median (the middle value) and the mean (add up and divide) is choosing a summary. It is one of the three jobs that stay with you: choose, check, and explain. The software will compute either one without asking which you need.
+:::
+:::
+
+::: {.check type="num" answer="55" tolerance="0.5"}
+**6.** Six friends go out on Sixth Street. They spend \$20, \$25, \$25, \$30, \$30, and \$200 (one of them paid for a table). What is the mean amount spent, in dollars?
+
+::: {.explain}
+Add them up: 20 + 25 + 25 + 30 + 30 + 200 = 330. Divide by 6 friends: 330 ÷ 6 = 55. Excel: `=AVERAGE(20,25,25,30,30,200)`.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**7.** Which sentence describes the night in question 6 honestly?
+
+- A typical friend in the group spent about \$55.
+- The group spent \$330, which is \$55 each if split equally. Five of the six spent \$30 or less.
+- Nobody spent more than \$55.
+- The friends each spent \$55.
+
+::: {.explain}
+The mean is the total shared out equally, and the second sentence says exactly that. It then adds what the mean hides: five of the six friends spent far less. The first sentence uses a correct number for the wrong question, because no friend's night looked like \$55. The last two are false.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**8.** True or false: a chatbot tells you the average rent in your neighborhood. You ask, "Are you sure?" and it repeats the same number. The number has now been checked.
+
+::: {.explain}
+False. Asking the same tool again tests whether it will repeat itself, not whether it is right. A check goes around the tool: where did the rents come from, when, and which kind of average is it? If nobody can say, the number is unchecked, however sure it sounds.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**9.** A Data sheet holds the answers of 45 students. Row 1 has the column names and the students are in rows 2 to 46. Column C is hours of sleep. Which formula gives the mean hours of sleep for all 45 students?
+
+- `=AVERAGE(C2:C46)`
+- `=AVERAGE(C1:C45)`
+- `=AVERAGE(C2:C45)`
+- `AVERAGE(C2:C46)`
+
+::: {.explain}
+The data start in row 2 and end in row 46. The second formula stops one row early, so it leaves out the last student. (It also includes the column name in C1, which Excel skips because it is text.) The third also drops the last student. The fourth has no equals sign, so Excel treats it as a piece of text and shows it as typed.
+:::
+:::
+
+::: {.check type="num" answer="25" tolerance="0.5"}
+**10.** In a lab section of 36 students, 9 say country is the music they listen to most. What percent is that?
+
+::: {.explain}
+9 ÷ 36 = 0.25, and 0.25 × 100 = 25 percent. One student in four.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**11.** A creator you follow says, "4 out of 5 students recommend this planner." Which question should come first?
+
+- Is 4 out of 5 the same as 80 percent?
+- How much does the planner cost?
+- Which students were asked, how many, and who asked them?
+- Did the creator use Excel?
+
+::: {.explain}
+Walk the path backward from the claim. Before the summary means anything, you need the data: who was asked, and how many? "4 out of 5" could be five friends of the creator, or five people who were sent a free planner. (And yes, 4 out of 5 is 80 percent. That part is never the problem.)
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**12.** In a Data sheet, each row is one student and column D is `rent`. Row 1 holds the column names. What is in cell D5?
+
+- The fifth student's rent
+- The fourth student's rent
+- The mean rent of the first five students
+- The name of the fifth column
+
+::: {.explain}
+Column D is rent and row 5 is one student. Because row 1 is used for the column names, the first student is in row 2, so row 5 holds the fourth student. Being off by one row is the most common slip when you type a range.
+:::
+:::
+
+## Next
+
+When you finish, go on to lab 1, where you meet Excel and type your first formulas. Then read [chapter 2](../chapters/02-data-and-samples.qmd), on where data come from and whom they can speak for.

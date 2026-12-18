@@ -1,10 +1,572 @@
 ---
 title: "Data, unit of analysis, population and sample"
-description: "Name the unit of analysis, the population and the sample in a study."
+description: "Name the unit of analysis, the population and the sample in a study, tell a statistic from a parameter, and judge whether a sample can speak for a population."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Name the unit of analysis, the population and the sample in a study.
+## 1. Saturday morning at the tailgate
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+It is Saturday morning, four hours before kickoff, and the tailgate outside the stadium is already loud. A friend of yours is writing a piece for a student blog. She walks from tent to tent with her phone and asks one question: "How much do you care about Longhorn football?" She asks {{< var ch02.tailgate.n >}} people. {{< var ch02.tailgate.x >}} of them say "a lot." (This poll is made up for the chapter.)
+
+That evening her headline reads: "{{< var ch02.tailgate.pct >}} percent of UT students care a lot about Longhorn football." Her arithmetic is right. Is her headline? Something went wrong between the tailgate and the headline, and it was not the math. This chapter gives you the words for what went wrong: data, unit of analysis, population, sample, statistic, and parameter.
 :::
+
+## 2. The idea
+
+### Somebody hands you a sample every day
+
+Almost every number you meet about people was computed from some of them and then said about all of them. Whether you should believe it depends on who the "some" were, and that is a question you can learn to ask in about ten seconds.
+
+- **An influencer posts a poll.** "Is West Campus rent out of control?" Ninety percent of the people who tap say yes. But the only people who saw the poll follow that account, and the only people who tapped cared enough to tap. That number describes them. It may not describe students.
+- **You are choosing an apartment and read the reviews.** Who writes a review of an apartment building? Mostly people who are furious and people who are thrilled. The tenants who thought it was fine said nothing. The reviews are data about reviewers.
+- **A friend says "everyone is going out Thursday."** Everyone in which group chat? Your friends are not a cross-section of campus. They are people a lot like you, which is why they are your friends.
+
+In each case the arithmetic is fine and the number is real. The mistake, when there is one, is in the jump from the people who were asked to the people the claim is about.
+
+This is also the foundation for the rest of the course. Units 2 and 3 are about one move: using a sample to say something careful about a population. The standard error, the confidence interval, and every test you will meet are tools for that move, and none of them works if you cannot say what the population and the sample are.
+
+### What data are
+
+**Data** are records gathered in an organized way: answers to a survey, notes from interviews, counts of what people did, measurements from an experiment, logs kept by an app. One record on its own is an anecdote. Many records of the same kind, collected the same way, are data.
+
+Data usually sit in a table. Each **row** is one case, and each **column** is one thing recorded about every case. In the Sleep Study file used on this site, each row is one student and each column is one thing recorded about every student, such as GPA, class year, or average hours of sleep. Columns are called variables, and they get their own chapter [next](03-variables-measurement.qmd).
+
+A warning before going further: an analysis can only be as good as the data under it. A spreadsheet will happily compute an average of careless answers, to as many decimal places as you like.
+
+### The unit of analysis
+
+The **unit of analysis** is the kind of thing your conclusion is about. In a data table, it is what one row stands for. It is often a person, but it does not have to be. It can be a household, a neighborhood, a game, an apartment building, a Texas county, or a country.
+
+- "Do UT students who work for pay sleep less?" The claim is about students. The unit of analysis is the **student**.
+- "Do Austin neighborhoods with higher median incomes have faster bus service?" The claim is about neighborhoods. The unit of analysis is the **neighborhood**.
+- "Do West Campus buildings with a pool charge more?" The unit of analysis is the **building**.
+
+Here is the part that trips people up. The unit you collect data from can be different from the unit you analyze. Suppose you ask 200 students what they pay in rent and where they live. You collected from students. If you then work out the average rent in each neighborhood and compare the six neighborhoods, your table now has six rows, and the unit of analysis is the **neighborhood**. In the same way, a stadium scans tickets one person at a time, but "attendance at each home game" is a fact about games.
+
+A quick test: finish the sentence "Each row in my table is one ___."
+
+### Population and sample
+
+The **population** is every unit you want to know about. The **sample** is the units you actually have data on. A sample is part of a population.
+
+The population is set by your question, not by statistics, and it is rarely "everybody in the world." If your friend wants to make a claim about UT students, her population is UT students. Her sample is the {{< var ch02.tailgate.n >}} people she talked to.
+
+**Population data** cover every unit, or nearly every one. The registrar has a record for every enrolled student. The athletics department has the score of every home game. **Sample data** cover only some of the units. A poll that reaches a thousand adults and reports what Americans think is sample data.
+
+Population data are the most accurate picture you can get, and they are rare, because reaching everyone is slow and expensive. Sample data are cheaper and quicker, which is why most of what you read comes from samples. The price is that a sample can be wrong about the population, and the rest of this chapter is about how.
+
+One group can be either one. It depends on the question. If you ask, "How much did the {{< var ch02.n >}} students in the Sleep Study sleep?" those students are the whole population, and the file covers all of them. If the question is, "How much do college students sleep?" the same {{< var ch02.n >}} students are a sample, and a small one: UT alone counted {{< var ch02.ut.undergrads >}} undergraduates in {{< var ch02.ut.term >}}.
+
+### Statistic and parameter
+
+Now two words for the numbers themselves.
+
+- A **statistic** is a number that describes a **sample**. "{{< var ch02.tailgate.pct >}} percent of the people I asked care a lot" is a statistic.
+- A **parameter** is a number that describes a **population**. "The percent of all UT students who care a lot" is a parameter.
+
+The first letters help: **s**tatistic goes with **s**ample, **p**arameter goes with **p**opulation.
+
+The two behave differently. A parameter is one fixed number, but it is usually unknown, because nobody has asked everyone. A statistic is known, because you computed it, but it changes whenever the sample changes. Ask a different {{< var ch02.tailgate.n >}} people and you get a slightly different percent.
+
+Statisticians keep the two apart with different symbols. The table lists four pairs you will meet in this course: the name of the number, its symbol when it is computed from a sample, and its symbol when it describes a whole population.
+
+| The number | In a sample (statistic) | In a population (parameter) |
+|---|---|---|
+| Mean | x̄ ("x-bar") | μ ("mu") |
+| Standard deviation | s | σ ("sigma") |
+| Proportion | p̂ ("p-hat") | p |
+| Number of units | n | N |
+
+The habit is that Greek letters stand for the population and ordinary letters stand for the sample. The proportion breaks the pattern a little: most books write p for the population and put a "hat" on it for the sample. You do not need the mean or the standard deviation yet. They arrive in [chapter 4](04-center-spread.qmd), and when they do, this table is why each one comes in two versions.
+
+### Describing and inferring
+
+There are two things you can do with data.
+
+**Descriptive statistics** summarize the data you have and stop there. "In one lab section, 12 of 30 students said they care a lot about football" describes 30 students. Nothing more is claimed. (The numbers are made up for the example.)
+
+**Inferential statistics** use a sample to say something about a population. "So about 40 percent of UT undergraduates care a lot" is an inference. It goes beyond the data, so it can be wrong in ways a description cannot.
+
+Unit 1 of this course is descriptive. Units 2 and 3 are inferential.
+
+### Why it matters who is in the sample
+
+A sample can speak for a population only as far as it resembles that population. A sample that does is called **representative**.
+
+Your friend's sample was not. People are at a tailgate hours before kickoff because they care about football. Students who do not care are asleep, at work, or at the library, and she never met them. Her method leaned toward one answer before she asked anyone. A sample collected in a way that favors some kinds of units over others is a **biased sample**.
+
+The best protection is a **random sample**: every unit in the population has the same chance of being chosen, so nothing about a person can make them more likely to be asked. Random does not mean haphazard. Walking around and stopping "whoever" feels random, but you only stop people who are where you are. Asking whoever is easy to reach gives a **convenience sample**.
+
+So what about the Sleep Study as a sample of college students? Nobody drew them at random. They are the students who took part in one study. Whether that matters depends on the question, and the test is this: *is the reason people ended up in the sample connected to the thing being measured?*
+
+- "Flour or corn tortillas?" Taking part in a sleep study has little to do with tortillas. The study may be a fair stand-in.
+- "How do you feel about being asked to join a research study?" Taking part has a great deal to do with it. The study is a poor stand-in for students who would never sign up.
+- "How many hours do students sleep?" Hard to say, which is the honest answer for most real samples. You state who was asked and let the reader judge.
+
+::: {.box .remember}
+### Remember: a claim still has to be checked by a person
+
+[Chapter 1](01-why-statistics.qmd) made the case that a statistical claim has to be checked by a person, even when software or an AI produced it. Here is the first check, and no software can run it for you: who was asked, and who is the claim about? The data file does not know where your friend was standing.
+:::
+
+::: {.box .watchout}
+### Watch out: "population" does not mean "people"
+
+In everyday speech, a population is the people of a place. In statistics, it is every unit your question is about, and the units can be anything. The population can be all home games in a season, all census tracts in Travis County, or all apartment buildings in West Campus. It can also be small. The twelve members of a club are a population if the club is all you want to know about.
+:::
+
+::: {.box .history}
+### History: Ten million ballots and the wrong answer
+
+In 1936 a magazine called *The Literary Digest* ran one of the largest polls ever attempted. For that year's presidential election, between President Franklin Roosevelt and his challenger Alf Landon, it mailed mock ballots to about ten million people. It took the addresses from its own readers and from lists of people who had registered a car or had a telephone. About 2.38 million people mailed a ballot back, an enormous sample by any standard.
+
+The magazine predicted that Landon would win, with about 57 percent of the vote and 370 electoral votes. On election day Roosevelt won 46 of the 48 states. Landon got 8 electoral votes. A pollster named George Gallup, working with a sample of about 50,000, had called it for Roosevelt.
+
+What went wrong? The usual explanation is the list: in 1936, people with a car or a telephone were not typical voters. And only about one ballot in four came back, from people who chose to answer. A later study by the political scientist Peverill Squire concluded that both the list and the response were biased. The magazine stopped publishing in 1938.
+
+The lesson of 2.38 million answers: a sample is judged by who is in it, not by how many.
+:::
+
+## 3. The formula, piece by piece
+
+This chapter has more method than formula, so this section has two parts. First, five questions that sort out any study. Second, the one formula the chapter needs: the sample proportion.
+
+### Five questions for any study
+
+Ask these in order. Each one names a term from section 2.
+
+1. **What is one row?** That is the **unit of analysis**. Finish the sentence "each row is one ___."
+2. **Who or what do I want to know about?** That is the **population**. Be specific about who, where, and when: "UT undergraduates this semester," not "students."
+3. **Who or what do I actually have data on?** That is the **sample**. Count the units. That count is n.
+4. **How did they get in?** By a random draw, or because they were easy to reach, or because they volunteered? Then ask who is missing, and whether the reason they are missing is connected to what you are measuring.
+5. **What is the number, and whose is it?** If it was computed from the sample, it is a **statistic**. The matching number for the population is the **parameter**, and it is usually unknown.
+
+Here are the five questions answered for the tailgate poll. The left column is the question, and the right column is the answer for your friend's study.
+
+| Question | The tailgate poll |
+|---|---|
+| 1. What is one row? | One person she asked |
+| 2. The population | All UT students (her headline says so) |
+| 3. The sample | The {{< var ch02.tailgate.n >}} people she asked, so n = {{< var ch02.tailgate.n >}} |
+| 4. How did they get in? | They were at the tailgate. Missing: everyone who was not, which means most students who care little about football. Some of the people she asked may not be students at all. |
+| 5. The number | {{< var ch02.tailgate.pct >}} percent is a statistic. The percent of all UT students who care a lot is the parameter, and it is unknown. |
+
+Question 4 is where the headline fails. The reason people were in the sample (they came to a tailgate) is tied directly to the thing she measured (caring about football).
+
+Sometimes the answer to question 3 is "all of them." A fan who wants the average points scored across this season's home games can look up every game. The unit is the game, the population is the season's home games, the data cover the whole population, and the average is a parameter. Nothing has to be inferred.
+
+### The sample proportion
+
+A proportion is the simplest statistic there is, and your friend has already computed one.
+
+**Step 1. In words.** The sample proportion is the number of units in the sample that have some feature, divided by the number of units in the sample.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{\hat{p}} = \frac{\term{b}{x}}{\term{c}{n}}$$
+
+- [p̂]{.term .term-a} ("p-hat") is the **sample proportion**: the share of the sample that has the feature. This is the number we want. The hat marks it as a statistic, computed from a sample.
+- [x]{.term .term-b} is the **count** of units in the sample that have the feature. A larger count makes a larger proportion.
+- [n]{.term .term-c} is the **sample size**: every unit in the sample, with or without the feature. It sits on the bottom, because the count has to be judged against how many were asked.
+:::
+
+**Step 3. How the pieces work together.** A count on its own tells you little. "Thirty people said yes" could be nearly everyone or hardly anyone. Dividing by the number asked turns the count into a share, and shares can be compared between groups of different sizes.
+
+Try it on ten friends, three of whom went to a home game this season. The top is 3. The bottom is 10, all ten friends and not only the seven who stayed home. The proportion is 3 ÷ 10 = 0.30.
+
+Now change one piece at a time.
+
+- **A bigger count.** If six of the ten had gone, the top doubles and so does the proportion: 6 ÷ 10 = 0.60.
+- **A bigger sample with the same count.** If three of twenty had gone, the bottom doubles and the proportion halves: 3 ÷ 20 = 0.15. The same three people are a smaller share of a bigger group.
+
+Three details. First, a proportion is always between 0 (nobody) and 1 (everybody), because the count can never be larger than the sample. If you get 1.4, the top and the bottom have been swapped or the wrong bottom was used. Second, a proportion has no units. It is a share. Multiply by 100 to say it as a percent: 0.30 is 30 percent. Third, the same recipe works for a whole population, with different letters: the count in the population divided by the population size N gives p, the parameter. The hat is the only thing that tells a reader which one they are looking at.
+
+**Step 4. Put in the numbers.** First the tailgate poll (made up).
+
+::: {.formula-steps}
+1. [x]{.term .term-b} = {{< var ch02.tailgate.x >}} people who said "a lot."
+2. [n]{.term .term-c} = {{< var ch02.tailgate.n >}} people asked.
+3. [p̂]{.term .term-a} = {{< var ch02.tailgate.x >}} ÷ {{< var ch02.tailgate.n >}} = {{< var ch02.tailgate.phat >}}, or {{< var ch02.tailgate.pct >}} percent.
+:::
+
+Now the Sleep Study, where each student said whether they are a lark, an owl, or neither (see the note on the data in section 4).
+
+::: {.formula-steps}
+1. [x]{.term .term-b} = {{< var ch02.owl.x >}} students who said "Owl."
+2. [n]{.term .term-c} = {{< var ch02.owl.n >}} students who answered the question.
+3. [p̂]{.term .term-a} = {{< var ch02.owl.x >}} ÷ {{< var ch02.owl.n >}} = {{< var ch02.owl.phat >}}, or {{< var ch02.owl.pct >}} percent.
+:::
+
+**Step 5. What it tells you.** The proportion says what share of *the sample* has the feature. That is all. The formula has no piece for how the sample was chosen. It gives a number for the tailgate and a number for the Sleep Study with equal confidence, and it cannot tell you which is closer to the truth about UT students. That judgment comes from the five questions, not from the arithmetic.
+
+::: {.box .watchout}
+### Watch out: a statistic wearing a parameter's clothes
+
+"{{< var ch02.tailgate.pct >}} percent of the people I asked at the tailgate care a lot" is a statistic, and it is true. "{{< var ch02.tailgate.pct >}} percent of UT students care a lot" is a claim about a parameter, and nobody has checked it. The number is the same in both sentences. Only the words after "percent of" changed. When you read a percent, read those words first.
+:::
+
+::: {.box .why}
+### Why is the parameter "usually unknown"? Can't someone just look it up?
+
+Sometimes someone can. The registrar could count every enrolled student who is from Texas, because that is already in its records. But most things worth asking are in nobody's records. No office knows how much each UT student cares about football, how long they sleep, or what they spend on a weekend. To get the parameter, somebody would have to reach every student and get an answer from each one. That is why section 2 said that data on a whole population are rare and expensive. So we do the next best thing. We compute a statistic from a sample, and then think hard about how far to trust it. The second half of this course is about doing that thinking with numbers.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+Three real samples appear in this section. **The Sleep Study:** {{< var src.sleep.n >}} college students, not a random draw. The sources we have do not say which school they attended. {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}). **UT Healthyhorns:** a fall 2023 web survey of {{< var src.healthyhorns.n >}} UT students, from which this section quotes only the published percentages. {{< var src.healthyhorns.cite >}} ([Healthyhorns Issues Briefs]({{< var src.healthyhorns.url >}})). **Music & Mental Health:** {{< var src.mxmh.n >}} people who chose to answer an online survey, of any age and not only students. {{< var src.mxmh.cite >}} ([source]({{< var src.mxmh.url >}})). Blank answers are left out of each calculation, and every number computed from a file is computed from that file.
+:::
+
+Take the claim your friend wanted to make, a claim about UT students, and ask who could back it up. Here are three real samples. Each gets the five questions from section 3, and the answers differ a great deal.
+
+### Sample 1: the Sleep Study
+
+**1. What is one row?** One student. The unit of analysis is the student.
+
+**2. The population.** The question you would like to ask is about college students. The file does not say which students that includes, which is already a warning.
+
+**3. The sample.** n = {{< var ch02.n >}} students.
+
+**4. How did they get in?** We have no sign that anyone was drawn at random, so do not treat it as a random sample. Missing: students at other colleges, and anyone at their own college who was not in the study. Whether that matters depends on the question, using the test from section 2. Whether you are a lark or an owl might be tied to who signs up for a sleep study, so we should be careful.
+
+**5. The numbers.** Two statistics, both sample proportions.
+
+- "Are you a lark, an owl, or neither?" {{< var ch02.owl.x >}} of {{< var ch02.owl.n >}} students said "Owl." The sample proportion is {{< var ch02.owl.x >}} ÷ {{< var ch02.owl.n >}} = **{{< var ch02.owl.phat >}}**, or {{< var ch02.owl.pct >}} percent.
+- "Did you pull an all-nighter?" The file records 1 for yes. {{< var ch02.night.x >}} of {{< var ch02.night.n >}} students have a 1. The sample proportion is {{< var ch02.night.x >}} ÷ {{< var ch02.night.n >}} = **{{< var ch02.night.phat >}}**, or {{< var ch02.night.pct >}} percent.
+
+So who can this sample speak for? Fully, for the {{< var ch02.n >}} students themselves. Cautiously, as one example of what college students can look like. It cannot speak for UT, because nobody checked that these students resemble UT students.
+
+### Sample 2: UT Healthyhorns
+
+**1. What is one row?** One student who answered the survey.
+
+**2. The population.** UT students. This one is easy to name, because the survey was of UT students. Check the fine print: the brief says its "graduate student" group includes graduate and professional students, so the population is all UT students, not only undergraduates.
+
+**3. The sample.** n = {{< var src.healthyhorns.n >}} respondents. The only UT enrollment count we have is from a later year: {{< var ch02.ut.term >}}, with {{< var ch02.ut.total >}} students in all ({{< var ch02.ut.undergrads >}} of them undergraduates). Because graduate students were in the survey, the total is the right one to compare with, and the sample is about one student in every {{< var ch02.ut.one_in >}}, or {{< var ch02.ut.pct_of_total >}} percent. (The survey ran in fall 2023 and the enrollment count is from {{< var ch02.ut.term >}}, three years later, so this comparison is approximate. Enrollment in fall 2023 was different, and we do not have that figure.)
+
+**4. How did they get in?** The brief says only that it was a web survey among UT students, taken October 8 to November 12, 2023. It does not say how students were chosen to receive it, or how many of those who received it answered. Those are the first two things to ask. A survey that reaches one student in twenty-odd is a good start, and still not proof that those students look like the rest.
+
+**5. The number.** UT published its percentages, and they are statistics. {{< var ch02.hh.met_ug >}} percent of undergraduates in the sample met the sleep recommendation on weeknights, and {{< var ch02.hh.met_grad >}} percent of graduate students did. The parameters, the same percents among all undergraduates and all graduate students, are unknown. Note the two groups: each percent is a statistic for a different part of the sample, and the {{< var ch02.hh.gap >}}-point gap between them is a statistic too.
+
+So who can this sample speak for? UT students, with the caveats in question 4. Of the three samples it is the best guide to UT, because it is the only one that set out to reach UT students at all.
+
+### Sample 3: Music & Mental Health
+
+**1. What is one row?** One person who filled in the survey.
+
+**2. The population.** There is no clear answer, which is the problem. The survey was not built to speak for a defined group.
+
+**3. The sample.** n = {{< var ch02.mx.n >}} people. Their ages run from {{< var ch02.mx.age_min >}} to {{< var ch02.mx.age_max >}}, and the median is {{< var ch02.mx.median_age >}}. About {{< var ch02.mx.young_pct >}} percent are 18 to 24, so many are college-age. But it is not a sample of students.
+
+**4. How did they get in?** The survey was shared online, including on Reddit and Discord. People saw a link and chose to answer. That is a **self-selected** sample, a kind of convenience sample where the units choose themselves. Who is missing: anyone who does not use those sites, and anyone who did not care about a survey on music. The reason people are in the sample is tied to the thing measured, which is how they feel about music.
+
+**5. The number.** "Does music improve, worsen, or have no effect on your mental health?" {{< var ch02.mx.improve.x >}} of {{< var ch02.mx.improve.n >}} who answered said "Improve." The sample proportion is **{{< var ch02.mx.improve.phat >}}**, or {{< var ch02.mx.improve.pct >}} percent.
+
+A headline reading "{{< var ch02.mx.improve.pct >}} percent of people say music improves their mental health" would be a statistic wearing a parameter's clothes. People who love music are the ones most likely to find and finish a music survey.
+
+### Putting the three side by side
+
+The sizes are {{< var ch02.n >}}, {{< var src.healthyhorns.n >}}, and {{< var ch02.mx.n >}}. The largest is the best guide to UT only because it set out to reach UT students, not because it is the largest. The smallest is a fine description of itself. The self-selected one is the most dangerous to generalize from, even though {{< var ch02.mx.n >}} people is a lot. The honest report for each says who was asked, in one sentence: "Among {{< var ch02.n >}} students in one sleep study, {{< var ch02.owl.pct >}} percent said they are owls." That sentence is descriptive, and it is true whatever the rest of campus thinks. The reader can decide how far to stretch it.
+
+::: {.box .funfact}
+### Fun fact: what it takes to ask everyone
+
+One organization does try to reach a whole population: the census. The first United States census began on August 2, 1790. The U.S. marshal of each judicial district was responsible for the count and appointed assistants to carry it out. It officially ended nine months later, and it found about 3.9 million people.
+
+The count has been repeated every ten years since, as the Constitution requires. The 2020 Census counted 331,449,281 residents. The Government Accountability Office put its cost at roughly \$13.7 billion.
+
+Set that beside a national poll. Gallup says its typical poll interviews about 1,000 adults. A census gives a parameter, at the cost of years of work and billions of dollars. A poll gives a statistic in a few days. That trade is why nearly every number in the news is a statistic, and why it pays to ask who the thousand were.
+:::
+
+## 5. How to do it in Excel
+
+A proportion takes two counts and one division. In the Sleep Study file, the answers to "lark, owl, or neither" (the `LarkOwl` variable) are in column {{< var ch02.owl_col >}}, one student per row, in rows 2 to {{< var ch02.last_row >}} (row 1 holds the column name). If you use a different file, change the range to match. Type each formula into an empty cell and press Enter. The left column of the table says what you want, and the right column is what to type.
+
+| You want | Type this |
+|---|---|
+| The count who said "Owl" (x) | <code>{{< var ch02.formula_html.count_yes >}}</code> |
+| The number who answered (n) | <code>{{< var ch02.formula_html.count_all >}}</code> |
+| The sample proportion (p̂) | <code>{{< var ch02.formula_html.phat >}}</code> |
+
+With the Sleep Study file, the three cells show {{< var ch02.owl.x >}}, {{< var ch02.owl.n >}}, and {{< var ch02.owl.phat >}} (Excel shows more decimal places).
+
+A few things to know:
+
+- `COUNTIF` counts the cells in a range that meet a condition. Text goes inside quotation marks and has to match the answer as it was typed in the sheet.
+- `COUNTA` counts the cells that are not empty. Use it for the bottom, so that a student who skipped the question is left out of n. Dividing by the number of rows would count the blanks as if they had said "not a lot."
+- For a condition on numbers, put a comparison inside the quotation marks. `AllNighter` is 1 for a student who pulled an all-nighter and 0 for one who did not. It is in column {{< var ch02.night_col >}}, so the proportion with a 1 is <code>{{< var ch02.formula_html.night >}}</code>.
+- To show the answer as a percent, select the cell and choose the percent format. The cell then reads {{< var ch02.owl.pct >}}% in place of {{< var ch02.owl.phat >}}. The number has not changed, only how it is shown.
+- These functions work the same way in Google Sheets.
+
+Excel will divide any count by any other count. It has no way of knowing that the rows came from a tailgate.
+
+## 6. Try it yourself: interactive
+
+Draw samples from a made-up campus of 400 students two ways—by a random draw, and by asking whoever is at the tailgate—to see what a bigger sample does and does not fix.
+
+**What this shows.** Top: the whole campus, one circle per student (filled = cares a lot about football, 120 of 400, or 30 percent). Under "Tailgate," the shaded group of 150 students is 70 percent fans, and samples come only from them. Bottom: each sample adds a dot at its sample percent beside the dashed 30 percent truth line, with running stats in the table below.
+
+**What to try.**
+
+1. Keep "Random draw" at n = 20 and click "Draw 1 sample" five times. Does the sample percent hit 30 every time? How far off does it get?
+2. Click "Draw 50 samples." Where do the dots pile up relative to the dashed line?
+3. Switch to "Tailgate" and draw 50 samples. Where do the dots pile up now?
+4. Stay on "Tailgate," raise n to 100, and draw 50 samples. Did the bigger sample move the dots toward 30 percent, or only squeeze them tighter around the wrong number?
+
+<link rel="stylesheet" href="../widgets/02-sample-picker.css">
+<div class="sample-picker sampling-sim"></div>
+<script src="../widgets/02-sample-picker.js" defer></script>
+
+*Keyboard: Tab moves between controls, arrow keys change the sampling method or slider, and Enter or Space presses a button.*
+
+**What you should have noticed.** Random samples miss too, but they scatter around the true 30 percent and average close to it. Tailgate samples pile up around 70 percent every time. Making a biased sample bigger does not fix it—it just makes you wrong with more confidence.
+
+::: {.box .watchout}
+### Watch out: a bigger sample is not a better sample
+
+More people help only with the kind of error that random samples have: the luck of the draw, which shrinks as n grows. They do nothing about the error that comes from how the sample was chosen. If the way in favors one answer, ten times as many people gives you ten times as many of the same kind of people. Fix the way in first. Then worry about how many.
+:::
+
+::: {.box .funfact}
+### Fun fact: 250,000 answers a week, worth about ten
+
+During the COVID-19 vaccine rollout in 2021, several surveys tracked how many American adults had received a first dose. One of them, run through Facebook, collected about 250,000 responses every week. Another, by Axios and Ipsos, had about 1,000.
+
+A team of researchers later compared the surveys with the counts of vaccinations reported by the Centers for Disease Control and Prevention, and published the result in the journal *Nature*. By May 2021 the giant Facebook survey was overestimating first-dose uptake by 17 percentage points. The poll of about 1,000 gave reliable estimates.
+
+The authors worked out what the big survey was worth. Their answer: its estimate was no more accurate than one from a simple random sample of size 10. The conclusion of their summary is one to keep: "data quality matters far more than data quantity."
+:::
+
+## 7. Key ideas in review
+
+Before you test yourself, here is the chapter in one screen. If a line does not ring a bell, go back to the section named at its end.
+
+**Why it matters**
+
+- Most numbers about people are computed from some of them and said about all of them. Whether to believe the number depends on who the "some" were. (Section 2)
+
+**Data and the unit of analysis**
+
+- **Data** are records gathered in an organized way. In a table, each row is one case and each column is one thing recorded. (Section 2)
+- The **unit of analysis** is the kind of thing the conclusion is about: what one row stands for. It can be a person, a neighborhood, a building, or a county, and it can differ from the unit you collected data from. (Section 2)
+
+**Population and sample**
+
+- The **population** is every unit you want to know about. It is set by your question. (Section 2)
+- The **sample** is the units you have data on. The same group can be a population for one question and a sample for another. (Section 2)
+- **Descriptive statistics** summarize the data you have. **Inferential statistics** use a sample to say something about a population. (Section 2)
+
+**Statistic and parameter**
+
+- A **statistic** describes a sample. It is known, and it changes from sample to sample. (Section 2)
+- A **parameter** describes a population. It is fixed, and usually unknown. Greek letters are for parameters and ordinary letters for statistics. (Section 2)
+- The **sample proportion** is the count with the feature divided by the sample size. It is always between 0 and 1. (Section 3)
+
+**Who is in the sample**
+
+- A **representative** sample resembles its population. A **biased** sample was chosen in a way that favors some units. (Section 2)
+- In a **random sample** every unit has the same chance of being chosen. A **convenience sample** is whoever was easy to reach. (Section 2)
+- The test: is the reason people are in the sample connected to the thing being measured? (Sections 2 and 4)
+- A bigger sample does not fix a biased one. (Section 6)
+
+**One habit to keep**
+
+- For any study, ask the five questions: what is one row, who do I want to know about, who do I have, how did they get in, and whose number is this? (Section 3)
+
+## 8. Spot the mistake
+
+Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+
+::: {.spot}
+**Mistake 1. Points and games**
+
+A fan writes down the points the Longhorns scored in each of six home games and works out the average per game. A student writes: "The data are about points, so the unit of analysis is the point." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Points are what was recorded, not the unit. Ask what one row stands for: each row is one **game**, and the conclusion ("points in a typical game") is about games. The unit of analysis is the game. Points scored is the thing measured on each game. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. The population at the tailgate**
+
+Your friend asks 40 people at the tailgate and writes a headline about UT students. A student writes: "The population is the 40 people she asked." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The 40 people are the **sample**: the units she has data on. The **population** is who the claim is about, and her headline is about UT students. Mixing the two up hides the real problem, which is the distance between them. (Sections 2 and 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. The headline**
+
+In the tailgate poll, 34 of 40 people said they care a lot. A student writes: "So the parameter is 85 percent: 85 percent of UT students care a lot about football." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+85 percent is a **statistic**. It describes the 40 people in the sample. The **parameter** is the percent among all UT students, and it is unknown. Because this sample was collected where fans gather, the statistic is probably well above the parameter. (Sections 2 and 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. Just ask more people**
+
+Told that 40 people at a tailgate is a weak sample, a student writes: "Then I will ask 400 people at the tailgate. With ten times the sample, the result can be trusted." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The problem was never the number of people. It was where they were found. Four hundred people at a tailgate are still people at a tailgate, so the sample is still **biased** toward fans. A bigger sample reduces the luck of the draw, not the bias. The fix is to change how people get into the sample, for example a random draw from a list of all students. (Section 6)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. The wrong bottom**
+
+Of 30 students asked, 12 have bought something because an influencer recommended it and 18 have not. A student writes: "The sample proportion is 12 ÷ 18 = 0.67." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The bottom of a proportion is **everyone in the sample**, not only the people who said no. The proportion is 12 ÷ 30 = 0.40, or 40 percent. Dividing the yeses by the noes gives a different thing, which is not a share of the sample and can even be larger than 1. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 6. Only a sample?**
+
+A club has 12 members. The president asks all 12 whether they will come to Saturday's show, and 9 say yes. A student writes: "0.75 is only a statistic from a sample, so we cannot know the true proportion for the club." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The question is about the club, and all 12 members answered. That is **population data**, so 9 ÷ 12 = 0.75 is the **parameter** itself. Nothing is left to infer. A group is a sample only when the question is about something larger than the group. (Section 2)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="mc" answer="3"}
+A student wants to know whether West Campus apartment buildings with a pool charge higher rent. She makes a table of 50 buildings, with the rent and whether there is a pool. What is the unit of analysis?
+
+- The student
+- The tenant
+- The building
+- The pool
+
+::: {.explain}
+Each row of her table is one building, and her conclusion is about buildings. Rent and having a pool are the things recorded for each building.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+A researcher wants to know how many hours UT undergraduates sleep on weeknights. He surveys 200 students who are in the library at midnight. What is the population?
+
+- The 200 students he surveyed
+- All UT undergraduates
+- All students who are in the library at midnight
+- All college students in Texas
+
+::: {.explain}
+The population is who the question is about: all UT undergraduates. The 200 students are the sample. (And it is a biased one: being in the library at midnight is connected to how much you sleep.)
+:::
+:::
+
+::: {.check type="num" answer="0.3" tolerance="0.005"}
+Of 60 students asked, 18 have bought something because an influencer recommended it. What is the sample proportion? Give a decimal.
+
+::: {.explain}
+The count is 18 and the sample size is 60. 18 ÷ 60 = 0.30, or 30 percent.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: a parameter changes every time you draw a new sample.
+
+::: {.explain}
+False. A parameter describes the population, so it is one fixed number, even when nobody knows it. The statistic is what changes from sample to sample.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+A registrar's office looks at its records for every enrolled undergraduate and reports the percent who graduated from a Texas high school. That percent is:
+
+- A parameter, because it describes the whole population
+- A statistic, because it is a percent
+- A statistic, because it came from records and not from a survey
+- Neither
+
+::: {.explain}
+The records cover every enrolled undergraduate, so this is population data, and a number that describes a population is a parameter. Whether a number is a percent, or where the records came from, does not decide it.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+"In our sample of 70 students, 40 percent care a lot about football, so about 40 percent of all UT undergraduates probably do too." The second half of that sentence is:
+
+- Descriptive statistics
+- Inferential statistics
+- A parameter
+- Population data
+
+::: {.explain}
+It uses a sample to say something about a population, which is inference. The first half, about the 70 students, is descriptive.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+You want to know what UT undergraduates think about the price of student football tickets. Which sample is the best guide?
+
+- 2,000 people in line at the stadium gate
+- 5,000 responses to a poll on a sports account's story
+- 200 students drawn at random from the list of all enrolled undergraduates
+- 40 of your friends
+
+::: {.explain}
+Only the random draw gives every undergraduate the same chance of being asked. The stadium line and the sports account are larger, but both favor fans and people who already buy tickets. The reason they are in the sample is connected to the answer.
+:::
+:::
+
+::: {.check type="num" answer="60" tolerance="0.5"}
+In a sample of 150 students, the proportion who have been to a live show this semester is 0.40. How many students in the sample have been to one?
+
+::: {.explain}
+The proportion is the count divided by the sample size, so the count is the proportion times the sample size: 0.40 × 150 = 60 students.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: the same group of students can be a population in one study and a sample in another.
+
+::: {.explain}
+True. It depends on the question. If you only want to know about the students in the Sleep Study, they are the population. If you want to know about college students in general, they are a sample.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/02-data-and-samples.qmd).
+
+### Sources
+
+- The 1936 *Literary Digest* poll: [Wikipedia, The Literary Digest](https://en.wikipedia.org/wiki/The_Literary_Digest) and [1936 United States presidential election](https://en.wikipedia.org/wiki/1936_United_States_presidential_election); Peverill Squire, "Why the 1936 Literary Digest Poll Failed," *Public Opinion Quarterly* 52 (1988), [abstract](https://academic.oup.com/poq/article-abstract/52/1/125/1835226).
+- UT Austin enrollment (undergraduate and total): [UT Austin, Facts and Figures](https://www.utexas.edu/about/facts-and-figures).
+- The UT Healthyhorns percentages (52.6 and 57.8 percent, weeknight sleep recommendations) are from the fall 2023 Sleep brief, page 1, cited in section 4. The Sleep Study and Music & Mental Health data are cited there too.
+- The 1790 census: U.S. Census Bureau, [1790 overview](https://www.census.gov/programs-surveys/decennial-census/decade/1790/about-1790.html) and [who conducted the first census](https://census.gov/library/stories/2020/03/who-conducted-the-first-census-1790.html). The census and the Constitution: [About the decennial census](https://www.census.gov/programs-surveys/decennial-census/about.html).
+- The 2020 Census: [resident population](https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html) and [cost, Government Accountability Office](https://www.gao.gov/products/GAO-23-105819).
+- Gallup's typical sample: [How does Gallup polling work?](https://news.gallup.com/poll/101872/how-does-gallup-polling-work.aspx)
+- The vaccine surveys: Bradley and others, "Unrepresentative big surveys significantly overestimated US vaccine uptake," *Nature* 600 (2021), [author version at arXiv](https://arxiv.org/abs/2106.05818).
+- Excel functions: [COUNTIF](https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34) and [COUNTA](https://support.microsoft.com/en-us/office/counta-function-7dc98875-d5c1-46f1-9a82-53f3219e2509).

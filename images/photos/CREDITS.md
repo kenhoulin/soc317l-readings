@@ -6,6 +6,6 @@ Downloaded 2026-12-19 from Wikimedia Commons, resized to 1,400 px wide; 01 is cr
 |---|---|---|---|---|
 | 01-west-campus.jpg | 1, West Campus | https://commons.wikimedia.org/wiki/File:West-campus-college-student-apartments-neighborhood.jpg | CC BY-SA 4.0 | Photo by Vuemobi, CC BY-SA 4.0, via Wikimedia Commons |
 | 02-stadium.jpg | 2, tailgate (stadium exterior) | https://commons.wikimedia.org/wiki/File:Darrell_K_Royal%E2%80%93Texas_Memorial_Stadium_-_Texas_Longhorns_(54983869867).jpg | CC BY 4.0 | Photo by Ajay Suresh, CC BY 4.0, via Wikimedia Commons |
-| 04-speedway.jpg | 4, Speedway | https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_August_2019_20_(Speedway_Mall).jpg | CC BY-SA 4.0 | Photo by Michael Barera, CC BY-SA 4.0, via Wikimedia Commons |
+| 04-live-show.jpg | 4, live music (cropped) | https://commons.wikimedia.org/wiki/File:SXSW_2015_(16724593187).jpg | CC BY 2.0 | Photo by Dave Nakayama, CC BY 2.0, via Wikimedia Commons |
 | 05-capmetro-bus.jpg | 5, bus to campus | https://commons.wikimedia.org/wiki/File:Proterra_HCF35_CapMetro_ATX.jpg | CC BY-SA 4.0 | Photo by Spheroidite, CC BY-SA 4.0, via Wikimedia Commons |
 | 06-jester.jpg | 6, Jester | https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_August_2019_27_(Beauford_H._Jester_Center).jpg | CC BY-SA 4.0 | Photo by Michael Barera, CC BY-SA 4.0, via Wikimedia Commons |

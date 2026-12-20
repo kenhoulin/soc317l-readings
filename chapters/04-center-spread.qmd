@@ -3,15 +3,15 @@ title: "Center and spread"
 description: "Compute the mean, median, and standard deviation in Excel and judge which one describes a variable best."
 ---
 
-## 1. Friday afternoon on Speedway
+## 1. A question in the group chat
 
 ::: {.story}
-It is Friday afternoon on Speedway, and seven friends in a group chat are arguing about whether anyone here actually goes out to hear music. Someone asks, "How many live shows have you been to in Austin since August?" Six of you answer 0, 1, 1, 2, 2, and 3. The seventh friend spends most weekends at shows on Red River and has not typed a number yet.
+It is Friday afternoon, and seven friends in a group chat are arguing about whether anyone here actually goes out to hear music. Someone asks, "How many live shows have you been to in Austin since August?" Six of you answer 0, 1, 1, 2, 2, and 3. The seventh friend spends most weekends at shows on Red River and has not typed a number yet.
 
 Before she answers, a new question: what one number would describe how many shows this group goes to? And how much do the answers differ from friend to friend? Those are the two questions of this chapter, and we will answer them first with show counts and then with a real survey of college students.
 :::
 
-![Speedway, the pedestrian mall through the middle of campus.](../images/photos/04-speedway.jpg){fig-alt="Speedway on the UT campus: a wide brick walkway running straight ahead under an arch of live oak trees."}
+![A crowd at a small club show in Austin.](../images/photos/04-live-show.jpg){fig-alt="A small, dark club in Austin seen from the back of the crowd: a guitarist, a drummer, and a keyboard player perform under white stage lights."}
 
 ## 2. The idea
 
@@ -637,7 +637,7 @@ Continue with the [practice set for this chapter](../exercises/04-center-spread.
 
 ### Sources
 
-- Opening photo: [Speedway Mall](https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_August_2019_20_(Speedway_Mall).jpg), by Michael Barera, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.
+- Opening photo: [SXSW 2015](https://commons.wikimedia.org/wiki/File:SXSW_2015_(16724593187).jpg), by Dave Nakayama, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons; cropped.
 - Bessel's correction and Gauss in 1823: [MathWorld](https://mathworld.wolfram.com/BesselsCorrection.html) and [Wikipedia](https://en.wikipedia.org/wiki/Bessel%27s_correction).
 - Galton's ox, "Vox Populi" (1907): [galton.org](https://galton.org/cgi-bin/searchImages/search/essays/pages/galton-1907-vox-populi_1.htm). The 2014 re-analysis: [Wallis, arXiv](https://arxiv.org/abs/1410.3989).
 - The average man and the "average" flier: Daniels (1952), [full text at Internet Archive](https://archive.org/stream/DTIC_AD0010203/DTIC_AD0010203_djvu.txt) and [DTIC report](https://apps.dtic.mil/sti/tr/pdf/AD0010203.pdf); [Quetelet](https://en.wikipedia.org/wiki/Adolphe_Quetelet); [body mass index](https://en.wikipedia.org/wiki/Body_mass_index).

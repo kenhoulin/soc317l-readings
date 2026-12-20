@@ -5,7 +5,7 @@ description: "Eleven practice questions on the mean, median, mode, range, standa
 
 ## Before you start
 
-This practice set belongs to the [Center and spread chapter](../chapters/04-center-spread.qmd). It is for practice only and is not graded. Every list below is made up. You can use paper, a calculator, or a spreadsheet.
+This practice set belongs to the [Center and spread chapter](../chapters/04-center-spread.qmd). It is for practice only and is not graded. You can use paper, a calculator, or a spreadsheet.
 
 Remember from the [previous chapter](../chapters/03-variables-measurement.qmd): the level of measurement decides which center you may use (question 5 asks about this).
 

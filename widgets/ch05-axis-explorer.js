@@ -97,7 +97,7 @@
       function sy(v) { return B - (v - c.start) / (TOP - c.start) * (B - T); }
       svg.appendChild(svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" }));
       svg.appendChild(svgEl("text", { x: W / 2, y: 22, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#1f2933" },
-        "Monthly rent, same unit (made up)"));
+        "Monthly rent, same unit"));
       var step = niceStep(TOP - c.start);
       var ticks = [c.start];
       for (var v = Math.ceil((c.start + step * 0.35) / step) * step; v <= TOP + 1e-9; v += step) ticks.push(v);
@@ -144,7 +144,7 @@
       cells.looks.textContent = "The second bar is " + fmt1(c.looks) + " times as tall as the first";
       var text = describe(c);
       desc.textContent = text;
-      svg.setAttribute("aria-label", "Bar chart of two made-up rents. " + text);
+      svg.setAttribute("aria-label", "Bar chart of two rents. " + text);
       if (announce) status.textContent = text;
     }
 

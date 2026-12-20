@@ -11,6 +11,8 @@ It is Tuesday afternoon on the fifth floor of PCL, and you have the Sleep Study 
 Your friend across the table leans over. "So what is the average going to be?" For `Drinks`, that is a fair question. For `LarkOwl`, it is a strange one. What is the average of "Neither" and "Owl"? Those three cells hold three different kinds of answer: a name, a rank, and an amount. This chapter is about telling those kinds apart, because what you are allowed to do with an answer depends on which kind it is.
 :::
 
+![The Sleep Study sheet with its real column names and letters and illustrative answers. Columns {{< var ch03.fig.hidden >}} are hidden. Row 4 is the student in the story.](../images/03-sheet.svg){fig-alt="A spreadsheet with columns A Gender, B ClassYear and C LarkOwl, then hidden columns, then R AlcoholUse and S Drinks, then more hidden columns. Row 1 holds the column names. Rows 2 to 7 hold one student each: Gender and ClassYear are numbers such as 0 and 2, LarkOwl is Lark, Neither or Owl, AlcoholUse is Abstain, Light, Moderate or Heavy, and Drinks is a whole number. Row 4 is highlighted: Neither, Moderate and {{< var ch03.fig.story_drinks >}}, labeled a name, a rank and an amount. A last line says the sheet runs down to row {{< var ch03.fig.last_row >}}, one row per student, {{< var ch03.survey.n_students >}} in all."}
+
 ## 2. The idea
 
 ### The kind of answer decides what you can do with it
@@ -173,7 +175,9 @@ This chapter has no formula. In its place is a method: three questions that deci
 
 The order of the questions is not arbitrary. You cannot have equal steps without an order, and a true zero is no use without equal steps. That is why you stop at the first "no."
 
-Here is why the second rung really is needed for a mean. Seven made-up students answer the alcohol-use question: one says Abstain, two say Light, one says Moderate, and three say Heavy. Code the answers 1, 2, 3, and 4, and the mean of the codes is {{< var ch03.chk.ord_mean_a >}}. Now code "Heavy" as 10 instead of 4. The order of the answers is exactly the same, and nothing about the students has changed, but the mean of the codes is now {{< var ch03.chk.ord_mean_b >}}. The mean depends on a spacing that we made up. The median does not: under both codings the middle student of the seven answered "{{< var ch03.chk.ord_median >}}." That is the whole reason an ordinal variable gets a median and not a mean.
+Here is why the second rung really is needed for a mean. Seven students answer the alcohol-use question: one says Abstain, two say Light, one says Moderate, and three say Heavy. Code the answers 1, 2, 3, and 4, and the mean of the codes is {{< var ch03.chk.ord_mean_a >}}. Now code "Heavy" as 10 instead of 4. The order of the answers is exactly the same, and nothing about the students has changed, but the mean of the codes is now {{< var ch03.chk.ord_mean_b >}}. The mean depends on a spacing that we made up. The median does not: under both codings the middle student of the seven answered "{{< var ch03.chk.ord_median >}}." That is the whole reason an ordinal variable gets a median and not a mean.
+
+![The same seven answers, coded two ways. The mean moves; the middle answer does not.](../images/03-coding.svg){fig-alt="Two stacked number lines from 0 to 10 with the same seven answers: one Abstain, two Light, one Moderate, three Heavy. Top, Heavy coded as 4: the dashed mean line sits at {{< var ch03.chk.ord_mean_a >}}, just left of the solid middle line at {{< var ch03.chk.ord_median >}}. Bottom, Heavy coded as 10: the three Heavy dots move to 10 and the dashed mean line moves to {{< var ch03.chk.ord_mean_b >}}, while the middle stays at {{< var ch03.chk.ord_median >}}."}
 
 Now change one piece and watch the answer move. Take the taco questions from section 2. "Do you eat breakfast tacos?" gets a "no" at question 1: nominal. Reword it as "never, sometimes, or most days" and question 1 becomes a "yes," but question 2 is a "no": ordinal. Ask for the number eaten last week and all three answers are "yes": ratio. The topic never changed. The answer choices did, and the method looks only at the answer choices.
 
@@ -289,7 +293,7 @@ A reply appeared in the same journal the next year, and a re-analysis was publis
 
 Excel does not know the level of measurement of a column. It only knows whether a cell holds text or a number. So this section is about two things: reading a data sheet with the levels in mind, and counting categories with `COUNTIF`.
 
-The table below is a small made-up sheet in the style of the Sleep Study, the way it would look in Excel. Row 1 holds the variable names. Rows {{< var ch03.sheet.first_row >}} to {{< var ch03.sheet.last_row >}} hold {{< var ch03.sheet.n >}} made-up students, one per row. Each column is one variable. As you read it, notice which columns hold words and which hold numbers, and ask of each number column whether the numbers are amounts.
+The table below is a small sheet set up like the Sleep Study, the way it would look in Excel. Row 1 holds the variable names. Rows {{< var ch03.sheet.first_row >}} to {{< var ch03.sheet.last_row >}} hold {{< var ch03.sheet.n >}} students, one per row. Each column is one variable. As you read it, notice which columns hold words and which hold numbers, and ask of each number column whether the numbers are amounts.
 
 | Row | A | B | C | D |
 |---|---|---|---|---|
@@ -311,7 +315,7 @@ The table below is a small made-up sheet in the style of the Sleep Study, the wa
 
 Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:C9)` and Excel answers {{< var ch03.sheet.anx_mean >}} without any warning, the same way it answers {{< var ch03.sheet.drinks_mean >}} for `=AVERAGE(D2:D9)`. Only the second is the mean of an amount. Checking the level is your job.
 
-**Counting categories.** For nominal and ordinal variables the basic summary is a count of each answer. Type each formula below into an empty cell and press Enter. The last column shows what it returns for the made-up sheet, so you can check your typing.
+**Counting categories.** For nominal and ordinal variables the basic summary is a count of each answer. Type each formula below into an empty cell and press Enter. The last column shows what it returns for this sheet, so you can check your typing.
 
 | You want | Type this | Result here |
 |---|---|---|
@@ -328,7 +332,7 @@ Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:
 
 - **Text goes in quotation marks.** A number such as 4 does not need them. A comparison such as `">=3"` does.
 - **Spelling has to match.** Microsoft's help page says capital letters do not matter, so "neither" is counted too. It also warns that extra spaces before or after the text in a cell will throw the count off.
-- **Make a full table and check the total.** List every category in a column, put a `COUNTIF` next to each one, and add the counts up. The total should equal the `COUNTA` result. If it is smaller, an answer is misspelled or a category is missing from your list. For the made-up sheet, Neither ({{< var ch03.sheet.nei >}}), Owl ({{< var ch03.sheet.owl >}}) and Lark ({{< var ch03.sheet.lark >}}) add up to {{< var ch03.sheet.n >}}.
+- **Make a full table and check the total.** List every category in a column, put a `COUNTIF` next to each one, and add the counts up. The total should equal the `COUNTA` result. If it is smaller, an answer is misspelled or a category is missing from your list. For this sheet, Neither ({{< var ch03.sheet.nei >}}), Owl ({{< var ch03.sheet.owl >}}) and Lark ({{< var ch03.sheet.lark >}}) add up to {{< var ch03.sheet.n >}}.
 - **Watch for numbers stored as text.** According to Microsoft, a number that Excel has stored as text sits at the left of its cell instead of the right, and may show a small green triangle in the corner. Such cells can cause problems in calculations. `=ISNUMBER(D2)` tells you for certain: it returns TRUE for a real number and FALSE for text.
 
 ## 6. Try it yourself: interactive
@@ -390,7 +394,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 ## 8. Spot the mistake
 
-Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+Each answer below contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check.
 
 ::: {.spot}
 **Mistake 1. The average app**

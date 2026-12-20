@@ -105,7 +105,7 @@ Before you test yourself, here is the page in one screen.
 
 ## 8. Spot the mistake
 
-Each answer below contains a mistake that is easy to make. Decide what went wrong, then select "Show the mistake" to check. The numbers are invented for practice.
+Each answer below contains a mistake that is easy to make. Decide what went wrong, then select "Show the mistake" to check.
 
 ::: {.spot}
 **Mistake 1. Twice the sample**

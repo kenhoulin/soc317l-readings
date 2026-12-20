@@ -15,7 +15,7 @@ Two kinds of result:
 Privacy: only summaries leave this file (category counts, histogram bin counts, n, mean, median,
 smallest and largest value for the bin arithmetic). No dot plot or scatterplot of the datasets is
 drawn, because those show every answer. No class data is used. Everything else is made up for
-teaching and is labelled "made up" in the chart title. Standard library only.
+teaching; charts carry no "made up" label (index.qmd says it once). Standard library only.
 """
 import math
 import statistics as st
@@ -200,6 +200,34 @@ def histogram(x, y, w, h, edges, counts, title, xtitle, ytitle, marks=None, mini
     return "".join(out)
 
 
+def mini_hist(x, y, w, h, edges, counts, title, lo, hi, xticks, xtitle, ytitle):
+    """Compact histogram for a small panel: fixed horizontal range lo..hi, its own count scale, no count labels."""
+    step = nice_step(max(counts))
+    top = math.ceil(max(counts) / step - 1e-9) * step
+    L, R, T, B = x + 48, x + w - 12, y + 42, y + h - 58
+    sy = lambda v: B - v / top * (B - T)
+    sx = lambda v: L + (v - lo) / (hi - lo) * (R - L)
+    out = [text(x + w / 2, y + 22, title, 15, "middle", 700)]
+    v = 0
+    while v <= top + 1e-9:
+        out.append(line(L, sy(v), R, sy(v), GRID, 1))
+        out.append(text(L - 6, sy(v) + 4, plain(v), 12, "end"))
+        v += step
+    thin = (R - L) * (edges[1] - edges[0]) / (hi - lo) < 5
+    for i, c in enumerate(counts):
+        if c > 0:
+            bx, bx2 = sx(edges[i]), sx(edges[i + 1])
+            out.append(rect(bx, sy(c), bx2 - bx, B - sy(c), BAR, None if thin else "#ffffff"))
+    out.append(line(L, B, R, B, INK, 2))
+    out.append(line(L, T - 6, L, B, INK, 1.5))
+    for t in xticks:
+        out.append(line(sx(t), B, sx(t), B + 5, INK, 1.5))
+        out.append(text(sx(t), B + 20, plain(t), 12, "middle"))
+    out.append(text(x + 14, (T + B) / 2, ytitle, 12, "middle", None, MUTED, rotate=True))
+    out.append(text((L + R) / 2, y + h - 10, xtitle, 12, "middle", None, MUTED))
+    return "".join(out)
+
+
 def dotplot(x, y, w, h, values, title, xtitle, lo, hi, step, r=7, color=BAR):
     L, R, B = x + 30, x + w - 30, y + h - 52
     sx = lambda v: L + (v - lo) / (hi - lo) * (R - L)
@@ -294,13 +322,16 @@ def neat_width(raw):
 
 def make_bins(vals, width, start=None):
     """Bins [edge, edge + width): the lower edge is in the bin, the upper edge is not."""
-    lo = math.floor(min(vals) / width) * width if start is None else start
-    edges = [lo]
-    while edges[-1] <= max(vals):
-        edges.append(edges[-1] + width)
-    counts = [0] * (len(edges) - 1)
+    # Edges are lo + i * width, rounded, and the bin index is rounded before flooring, so a value
+    # that sits exactly on an edge (8.0 with 0.2-wide bins) lands in the bin it starts, not the one
+    # below: repeated float addition would otherwise drift.
+    lo = round(math.floor(round(min(vals) / width, 9)) * width, 10) if start is None else start
+    idx = lambda v: math.floor(round((v - lo) / width, 9))
+    k = idx(max(vals)) + 1
+    edges = [round(lo + i * width, 10) for i in range(k + 1)]
+    counts = [0] * k
     for v in vals:
-        counts[int((v - lo) // width)] += 1
+        counts[idx(v)] += 1
     assert sum(counts) == len(vals)
     return edges, counts
 
@@ -435,27 +466,27 @@ def variables(data):
                     "h_last": str(f["last"] - f["start"]), "h_this": str(f["this"] - f["start"])}
     cats = ["Last year", "This year"]
     fl = columns(0, 0, 320, 330, cats, [f["last"], f["this"]], "RENT IS EXPLODING", "Monthly rent",
-                 "Lease year (made-up building, same unit)", ymin=f["start"], ymax=1260, step=20, money=True,
+                 "Lease year (same unit)", ymin=f["start"], ymax=1260, step=20, money=True,
                  colors=[MUTED, ACCENT])
     fig["flyer"] = svg(320, 330, fl,
-                       f"Made-up flyer chart titled RENT IS EXPLODING. Two bars: last year ${commas(f['last'])} "
+                       f"Flyer chart titled RENT IS EXPLODING. Two bars: last year ${commas(f['last'])} "
                        f"and this year ${commas(f['this'])}. The vertical axis starts at ${commas(f['start'])}, "
                        f"so the second bar is drawn {plain(looks)} times as tall as the first.")
     honest = columns(320, 0, 320, 330, cats, [f["last"], f["this"]], "The same rents, axis from $0",
-                     "Monthly rent", "Lease year (made-up building, same unit)", ymin=0, ymax=1400, step=200, money=True,
+                     "Monthly rent", "Lease year (same unit)", ymin=0, ymax=1400, step=200, money=True,
                      colors=[MUTED, ACCENT])
     fl2 = columns(0, 0, 320, 330, cats, [f["last"], f["this"]], "The flyer: axis from $1,160", "Monthly rent",
-                  "Lease year (made-up building, same unit)", ymin=f["start"], ymax=1260, step=20, money=True,
+                  "Lease year (same unit)", ymin=f["start"], ymax=1260, step=20, money=True,
                   colors=[MUTED, ACCENT])
     fig["flyer_pair"] = svg(640, 330, fl2 + honest,
-                            f"Two charts of the same made-up rents, ${commas(f['last'])} and ${commas(f['this'])}. "
+                            f"Two charts of the same rents, ${commas(f['last'])} and ${commas(f['this'])}. "
                             f"Left: the axis starts at ${commas(f['start'])} and the second bar looks "
                             f"{plain(looks)} times as tall. Right: the axis starts at $0 and the bars are nearly the same height.")
 
     # ---- anatomy of a chart (made up)
     wc, wv = WATCH
     assert sum(wv) == 50 and wv == sorted(wv, reverse=True)
-    body = columns(24, 0, 416, 340, wc, wv, "Where 50 friends watched the Texas game (made up)",
+    body = columns(24, 0, 416, 340, wc, wv, "Where 50 friends watched the Texas game",
                    "Number of friends", "Where they watched")
     # markers: 1 beside the title, 2 beside the horizontal axis title, 3 above the vertical axis title
     # (the unit), 4 beside the 0 where the scale starts
@@ -470,16 +501,16 @@ def variables(data):
         for j, ln in enumerate(wrap(q, 22)):
             body += text(480, yy + 24 + 16 * j, ln, 13, "start", None, MUTED)
     fig["anatomy"] = svg(640, 340, body,
-                         "Made-up column chart: where 50 friends watched the Texas game. "
+                         "Column chart: where 50 friends watched the Texas game. "
                          + ", ".join(f"{c} {v}" for c, v in zip(wc, wv))
                          + ". Numbered markers point to the title, the two axes, the units and the scale, which starts at 0.")
     out["watch"] = {"n": str(sum(wv)), "top": wc[wv.index(max(wv))], "top_n": str(max(wv)),
                     "top_pct": pct(max(wv), sum(wv))}
 
     # ---- dot plot of the seven friends (chapter 04)
-    fig["dots7"] = svg(640, 170, dotplot(0, 0, 640, 170, SEVEN, "Live shows since August: seven friends (made up)",
+    fig["dots7"] = svg(640, 170, dotplot(0, 0, 640, 170, SEVEN, "Live shows since August: seven friends",
                                          "Number of shows", 0, 20, 2),
-                       "Dot plot of seven made-up values on a number line from 0 to 20: one dot at 0, two at 1, "
+                       "Dot plot of seven values on a number line from 0 to 20: one dot at 0, two at 1, "
                        "two at 2, one at 3 and one far to the right at 20.")
 
     # ---- the hand-worked list of 20 walking times
@@ -489,12 +520,12 @@ def variables(data):
     assert min(WALK) == 6 and max(WALK) == 29 and st.median(WALK) == 14.5 and st.mean(WALK) == 15.4
     out["walk"] = {"n": "20", "min": "6", "max": "29", "range": "23", "k": "5", "raw": "4.6", "width": "5",
                    "mean": plain(st.mean(WALK)), "median": plain(st.median(WALK))}
-    d = dotplot(0, 0, 640, 170, WALK, "Dot plot: minutes from front door to first class, 20 friends (made up)",
+    d = dotplot(0, 0, 640, 170, WALK, "Dot plot: minutes from front door to first class, 20 friends",
                 "Minutes", 5, 30, 5)
     hh = histogram(0, 170, 640, 290, wp["edges"], wp["counts"],
                    "Histogram: the same 20 friends, in bins 5 minutes wide", "Minutes", "Number of friends")
     fig["walk"] = svg(640, 460, d + hh,
-                      "Top: dot plot of 20 made-up walking times from 6 to 29 minutes. Bottom: histogram of the same "
+                      "Top: dot plot of 20 walking times from 6 to 29 minutes. Bottom: histogram of the same "
                       "values. " + bins_sentence(wp["edges"], wp["counts"], "minutes") + ".")
 
     # ---- three shapes (made up)
@@ -503,7 +534,7 @@ def variables(data):
         body += histogram(i * 213, 0, 213, 220, list(range(len(counts) + 1)), counts, name,
                           ["Mean near median", "Mean above median", "Mean below median"][i], "", mini=True)
     fig["shapes"] = svg(640, 220, body,
-                        "Three small made-up sketches of histograms, with the axes titled Value and Count and no "
+                        "Three small sketches of histograms, with the axes titled Value and Count and no "
                         "tick numbers. Symmetric: one peak in the middle, both sides alike. "
                         "Skewed right: peak on the left and a long tail to the right. Skewed left: peak on the "
                         "right and a long tail to the left.")
@@ -514,7 +545,7 @@ def variables(data):
     body = pie(0, 0, 340, 300, tc, tv, "As a pie", r=80, wrapw=11)
     body += hbars(340, 0, 300, 300, tc, tv, "As a bar chart", "Number of orders", labelw=118)
     fig["tacos"] = svg(640, 300, body,
-                       "The same made-up 100 breakfast taco orders drawn twice. Left: a pie with five slices of "
+                       "The same 100 breakfast taco orders drawn twice. Left: a pie with five slices of "
                        "nearly equal size and no numbers. Right: a bar chart. "
                        + ", ".join(f"{c} {v}" for c, v in zip(tc, tv)) + ".")
     out["tacos"] = {"n": "100", "a": tc[1], "a_n": str(tv[1]), "b": tc[2], "b_n": str(tv[2])}
@@ -522,9 +553,9 @@ def variables(data):
     # ---- scatterplot preview (made up)
     assert len(NIGHTS) == len(SPEND) == 12
     fig["scatter"] = svg(520, 330, scatter(0, 0, 520, 330, NIGHTS, SPEND,
-                                           "Nights out and weekend spending: 12 friends (made up)",
+                                           "Nights out and weekend spending: 12 friends",
                                            "Nights out in a typical week", "Weekend spending", 5.5, 250, 1, 50, True),
-                         "Made-up scatterplot of 12 friends. Horizontal axis: nights out per week, 0 to 5. Vertical "
+                         "Scatterplot of 12 friends. Horizontal axis: nights out per week, 0 to 5. Vertical "
                          "axis: weekend spending, $0 to $250. The dots rise from lower left to upper right: friends "
                          "who go out more nights tend to spend more.")
 
@@ -536,23 +567,23 @@ def variables(data):
     out["rent8"] = {"y1": commas(r8[0]), "y2": commas(r8[1]), "y8": commas(r8[7]),
                     "since2": f"{since2:.0f}", "since1": f"{since1:.0f}"}
     left = columns(0, 0, 250, 320, ["Year 2", "Year 8"], [r8[1], r8[7]], "The flyer: two years", "Monthly rent",
-                   "Lease year (made up)", ymax=1400, step=200, money=True, colors=[MUTED, ACCENT], wrapw=8)
+                   "Lease year", ymax=1400, step=200, money=True, colors=[MUTED, ACCENT], wrapw=8)
     fig["cherry"] = svg(640, 320, left + columns(250, 0, 390, 320, [str(i) for i in range(1, 9)], r8, "All eight years",
-                                               "Monthly rent", "Lease year (made up)", ymax=1400, step=200,
+                                               "Monthly rent", "Lease year", ymax=1400, step=200,
                                                money=True, colors=[BAR, MUTED, BAR, BAR, BAR, BAR, BAR, ACCENT],
                                                gap=0.25, value_labels=False),
-                        f"Two made-up column charts of the rent for one unit. Left: only year 2 (${commas(r8[1])}) and "
+                        f"Two column charts of the rent for one unit. Left: only year 2 (${commas(r8[1])}) and "
                         f"year 8 (${commas(r8[7])}), a rise of {since2:.0f} percent. Right: all eight years: "
                         + ", ".join("$" + commas(v) for v in r8)
                         + f". Year 2 was the lowest year. From year 1 the rise is {since1:.0f} percent.")
 
     # ---- pictures scaled both ways (made up)
-    body = text(320, 22, "Tickets sold: this picture doubles the number and quadruples the ink (made up)", 15, "middle", 700)
+    body = text(320, 22, "Tickets sold: this picture doubles the number and quadruples the ink", 15, "middle", 700)
     body += rect(150, 106, 60, 60, MUTED) + rect(330, 46, 120, 120, ACCENT)
     body += text(180, 188, "100 tickets", 13, "middle") + text(390, 188, "200 tickets", 13, "middle")
     body += text(180, 206, "60 by 60", 13, "middle", None, MUTED) + text(390, 206, "120 by 120: four times the area", 13, "middle", None, MUTED)
     fig["squares"] = svg(640, 220, body,
-                         "Two squares stand for made-up ticket sales. The square for 200 tickets is twice as wide and "
+                         "Two squares stand for ticket sales. The square for 200 tickets is twice as wide and "
                          "twice as tall as the square for 100 tickets, so it covers four times the area.")
 
     # ================================================================ public datasets (summaries only)
@@ -628,6 +659,20 @@ def variables(data):
                           f"Histogram of average nightly sleep for {sp['n']} students in bins {plain(sp['width'])} hours wide. "
                           + bins_sentence(sp["edges"], sp["counts"], "hours") + ".")
 
+    # Same AverageSleep values, three bin widths: too narrow, the section 3 width, too wide. One shared horizontal range.
+    bw_lo, bw_hi = 3, 12
+    bw_widths = [0.2, sp["width"], 3]
+    bw_body, bw_parts = [], []
+    for i, wd in enumerate(bw_widths):
+        be, bc = make_bins(sl, wd, bw_lo)
+        assert sum(bc) == sp["n"] and be[-1] <= bw_hi + 1e-9
+        bw_body.append(mini_hist(i * 253, 0, 253, 300, be, bc, f"Bins {plain(wd)} hours wide", bw_lo, bw_hi,
+                                 [3, 6, 9, 12], "Hours of sleep", "Students"))
+        bw_parts.append(f"bins {plain(wd)} hours wide, {len([c for c in bc if c])} bins with students, tallest bar {max(bc)}")
+    fig["binwidths"] = svg(760, 300, "".join(bw_body),
+                           f"Three histograms of the same {sp['n']} students’ average nightly sleep, with the same horizontal range: "
+                           + "; ".join(bw_parts) + ".")
+
     # Drinks (Sleep Study): ratio, whole numbers, long thin tail to the right. Mean and median drawn on the chart.
     dr = [float(r["Drinks"]) for r in sleep if r["Drinks"].strip() != ""]
     dp = bin_plan(dr)
@@ -675,16 +720,16 @@ def variables(data):
     fcats, fvals = EX_FOOD
     assert sum(fvals) == 40 and fvals[1] == 12 and 100 * fvals[0] / 40 == 35
     fig["ex_food"] = svg(560, 320, columns(0, 0, 560, 320, fcats, fvals,
-                                           "Favorite game-day food of 40 students (made up)",
+                                           "Favorite game-day food of 40 students",
                                            "Number of students", "Food"),
-                         "Made-up column chart. " + ", ".join(f"{c} {v}" for c, v in zip(fcats, fvals)) + ".")
+                         "Column chart. " + ", ".join(f"{c} {v}" for c, v in zip(fcats, fvals)) + ".")
     ledges, lcounts = EX_LISTEN
     assert sum(lcounts) == 30 and lcounts[0] + lcounts[1] == 7 and sum(lcounts[:2]) < 15 <= sum(lcounts[:3])
     assert sum(lcounts[4:]) == 7
     fig["ex_listen"] = svg(640, 320, histogram(0, 0, 640, 320, ledges, lcounts,
-                                               "Minutes of music per day, 30 students (made up)", "Minutes",
+                                               "Minutes of music per day, 30 students", "Minutes",
                                                "Number of students"),
-                           "Made-up histogram in bins 30 minutes wide. " + bins_sentence(ledges, lcounts, "minutes") + ".")
+                           "Histogram in bins 30 minutes wide. " + bins_sentence(ledges, lcounts, "minutes") + ".")
     x = EX_FOLLOW
     assert (x["b"] - x["start"]) / (x["a"] - x["start"]) == 2 and 100 * (x["b"] - x["a"]) / x["a"] == 5
     assert (96 - 12) / 7 == 12

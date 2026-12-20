@@ -207,7 +207,7 @@
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       var INK = "#1f2933", i;
       svg.appendChild(svgEl("text", { x: LEFT, y: 16, "font-size": 13, "font-weight": 700, fill: INK },
-        "Monthly rent of each bed (made-up building)"));
+        "Monthly rent of each bed"));
       for (i = 0; i < RENTS.length; i++) {
         var inUse = state.data === "all" || AD[i];
         var y = TOP + i * ROW;

@@ -5,7 +5,7 @@ description: "Twelve practice questions on the unit of analysis, population and 
 
 ## Before you start
 
-This practice set belongs to the [Data, unit of analysis, population and sample chapter](../chapters/02-data-and-samples.qmd). It is for practice only and is not graded. Every study and every number below is made up. You need paper, or a calculator for three of the questions.
+This practice set belongs to the [Data, unit of analysis, population and sample chapter](../chapters/02-data-and-samples.qmd). It is for practice only and is not graded. You need paper, or a calculator for three of the questions.
 
 Remember from [chapter 1](../chapters/01-why-statistics.qmd): a statistical claim has to be checked by a person. Every question here is a version of the first check, which is to ask who was counted and who the claim is about.
 

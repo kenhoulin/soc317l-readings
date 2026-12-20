@@ -5,7 +5,7 @@ description: "Twelve practice questions on the path from a question to a claim, 
 
 ## Before you start
 
-This practice set belongs to the chapter [Why statistics when AI exists](../chapters/01-why-statistics.qmd). It is for practice only and is not graded. Every number below is made up. You can use paper, a calculator, or a spreadsheet.
+This practice set belongs to the chapter [Why statistics when AI exists](../chapters/01-why-statistics.qmd). It is for practice only and is not graded. You can use paper, a calculator, or a spreadsheet.
 
 This is the first practice set, so there is no earlier chapter to look back to yet. Keep one thing from the chapter in front of you: every claim travels the path **question, data, summary, claim**, and software only does the summary step.
 

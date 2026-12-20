@@ -10,8 +10,10 @@ description: "Read a chart critically, spot a misleading one, and build a clear 
 ::: {.story}
 It is Wednesday morning on the 642 bus to campus, and your apartment group chat lights up. Your roommate has posted a photo of a flyer taped up in the lobby. Across the top it says RENT IS EXPLODING. Under that are two bars: a short gray one for last year and an orange tower for this year. The tower is four times as tall. The chat fills up fast. "4x??" "We have to move."
 
-You zoom in. There are small numbers printed on the bars: \${{< var ch05.flyer.last >}} and \${{< var ch05.flyer.this >}}. That is \${{< var ch05.flyer.diff >}} more a month. It is real money, but it is not four times anything. So how did \${{< var ch05.flyer.diff >}} turn into a tower? The building and its rents are made up for this chapter. The trick is not, and by the end of the chapter you will be able to name it, undo it, and draw the honest version yourself.
+You zoom in. There are small numbers printed on the bars: \${{< var ch05.flyer.last >}} and \${{< var ch05.flyer.this >}}. That is \${{< var ch05.flyer.diff >}} more a month. It is real money, but it is not four times anything. So how did \${{< var ch05.flyer.diff >}} turn into a tower? By the end of the chapter you will be able to name the trick, undo it, and draw the honest version yourself.
 :::
+
+![A CapMetro bus at a stop on campus.](../images/photos/05-capmetro-bus.jpg){fig-alt="A blue-and-white CapMetro bus parked at a campus stop with its front door open."}
 
 Here is the flyer. Before you look at the bars, find the dollar amount printed on top of each one. Then find the number at the very bottom of the vertical axis, where the bars begin.
 
@@ -19,7 +21,7 @@ Here is the flyer. Before you look at the bars, find the dollar amount printed o
 {{< var ch05.fig.flyer >}}
 
 ::: {.ch05-cap}
-Figure 1. The flyer in the lobby. The building and the numbers are made up.
+Figure 1. The flyer in the lobby.
 :::
 ::::
 
@@ -48,13 +50,13 @@ Reading a chart well means slowing down for about ten seconds and making four st
 3. **Units.** Is the vertical axis counting people, dollars, or percent? "30" means nothing until you know 30 of what.
 4. **Scale.** The **scale** is how the numbers are laid out along an axis. Where does it start? Are the steps even, so that the same distance always means the same amount?
 
-Figure 2 shows where to find each stop. It is a chart of made-up answers: 50 friends were asked where they watched the Texas game. The numbered markers on the chart match the numbered list beside it.
+Figure 2 shows where to find each stop. It is a chart of answers: 50 friends were asked where they watched the Texas game. The numbered markers on the chart match the numbered list beside it.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.anatomy >}}
 
 ::: {.ch05-cap}
-Figure 2. The four stops on a made-up chart. The title says what was counted and for whom (1). The horizontal axis holds the answers and the vertical axis holds the counts (2). The unit is friends (3). The scale starts at 0 and goes up in even steps of 5 (4).
+Figure 2. The four stops on one chart. The title says what was counted and for whom (1). The horizontal axis holds the answers and the vertical axis holds the counts (2). The unit is friends (3). The scale starts at 0 and goes up in even steps of 5 (4).
 :::
 ::::
 
@@ -93,7 +95,7 @@ A **dot plot** is a number line with one dot for each value. Equal values stack 
 {{< var ch05.fig.dots7 >}}
 
 ::: {.ch05-cap}
-Figure 3. A dot plot of seven made-up values. Six dots sit between 0 and 3. One sits alone at 20.
+Figure 3. A dot plot of seven values. Six dots sit between 0 and 3. One sits alone at 20.
 :::
 ::::
 
@@ -101,13 +103,13 @@ Everything the last chapter computed is visible here without computing. The cent
 
 A dot plot works for a handful of values. With {{< var ch05.avgsleep.n >}} students the dots pile up and blur. The fix is to stop drawing every value and count them in groups. Cut the number line into intervals of equal width, called **bins**. Count how many values fall in each bin. Draw a bar over each bin as tall as its count. That chart is a **histogram**.
 
-Figure 4 shows both charts for the same made-up data: the minutes it takes 20 friends to get from their front door to their first class. The dot plot is on top. Under it is the histogram, with bins 5 minutes wide. Check one bin: count the dots from 10 up to (but not including) 15 in the top panel, then read the height of the bar over 10 to 15 in the bottom panel.
+Figure 4 shows both charts for the same data: the minutes it takes 20 friends to get from their front door to their first class. The dot plot is on top. Under it is the histogram, with bins 5 minutes wide. Check one bin: count the dots from 10 up to (but not including) 15 in the top panel, then read the height of the bar over 10 to 15 in the bottom panel.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.walk >}}
 
 ::: {.ch05-cap}
-Figure 4. The same 20 made-up values as a dot plot (top) and as a histogram (bottom). Six dots sit from 10 up to 15, so the bar over that bin is 6 tall.
+Figure 4. The same 20 values as a dot plot (top) and as a histogram (bottom). Six dots sit from 10 up to 15, so the bar over that bin is 6 tall.
 :::
 ::::
 
@@ -123,13 +125,13 @@ How to choose the bins is the method of section 3.
 
 ### The shape of a distribution
 
-The **distribution** of a variable is the full pattern of its values: which values occur, and how often. A histogram is a picture of a distribution, and the first thing to read from it is the **shape**. Three words cover most shapes. Figure 5 shows a small made-up histogram for each. These are sketches, not charts of data: the axes are titled Value and Count, and they carry no tick numbers on purpose, because only the outline matters here. In each one, find the tallest bars (the peak) and then look at how the bars trail off on each side.
+The **distribution** of a variable is the full pattern of its values: which values occur, and how often. A histogram is a picture of a distribution, and the first thing to read from it is the **shape**. Three words cover most shapes. Figure 5 shows a small histogram for each. These are sketches, not charts of data: the axes are titled Value and Count, and they carry no tick numbers on purpose, because only the outline matters here. In each one, find the tallest bars (the peak) and then look at how the bars trail off on each side.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.shapes >}}
 
 ::: {.ch05-cap}
-Figure 5. Three shapes, with made-up counts. The skew is named for the side with the long tail.
+Figure 5. Three shapes. The skew is named for the side with the long tail.
 :::
 ::::
 
@@ -158,13 +160,13 @@ It fails in four common cases.
 - **Two pies side by side.** Comparing a slice in one pie with a slice in another is harder still.
 - **Answers that are not parts of a whole.** If students could pick more than one answer, the percents add to more than 100, and no pie can show that.
 
-Figure 6 lets you feel the second failure. It shows 100 made-up breakfast taco orders twice: as a pie on the left with no numbers, and as a bar chart on the right. Cover the right panel with your hand. From the pie alone, which had more orders: {{< var ch05.tacos.a >}}, or {{< var ch05.tacos.b >}}? Then uncover the bars.
+Figure 6 lets you feel the second failure. It shows 100 breakfast taco orders twice: as a pie on the left with no numbers, and as a bar chart on the right. Cover the right panel with your hand. From the pie alone, which had more orders: {{< var ch05.tacos.a >}}, or {{< var ch05.tacos.b >}}? Then uncover the bars.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.tacos >}}
 
 ::: {.ch05-cap}
-Figure 6. The same 100 made-up orders as a pie and as a bar chart.
+Figure 6. The same 100 orders as a pie and as a bar chart.
 :::
 ::::
 
@@ -174,13 +176,13 @@ The answer is {{< var ch05.tacos.a >}}, {{< var ch05.tacos.a_n >}} orders to {{<
 
 Every chart so far shows one variable. A **scatterplot** shows two numeric variables for the same people. Each person is one dot. How far the dot is to the right is that person's value on the first variable, and its height shows their value on the second.
 
-Figure 7 is a scatterplot of 12 made-up friends. The horizontal axis is how many nights they go out in a typical week. The vertical axis is how much they spend on a typical weekend. Look at the cloud of dots as a whole: does it rise, fall, or do neither?
+Figure 7 is a scatterplot of 12 friends. The horizontal axis is how many nights they go out in a typical week. The vertical axis is how much they spend on a typical weekend. Look at the cloud of dots as a whole: does it rise, fall, or do neither?
 
 :::: {.ch05-fig}
 {{< var ch05.fig.scatter >}}
 
 ::: {.ch05-cap}
-Figure 7. A scatterplot of 12 made-up friends. Each dot is one friend.
+Figure 7. A scatterplot of 12 friends. Each dot is one friend.
 :::
 ::::
 
@@ -196,13 +198,13 @@ Back to the flyer. Every number on it is true. A misleading chart rarely needs a
 {{< var ch05.fig.flyer_pair >}}
 
 ::: {.ch05-cap}
-Figure 8. The same two made-up rents. Only the start of the vertical axis differs.
+Figure 8. The same two rents. Only the start of the vertical axis differs.
 :::
 ::::
 
 With the axis at zero, this year's bar is {{< var ch05.flyer.ratio >}} times as tall as last year's, because the rent is {{< var ch05.flyer.ratio >}} times as large: a rise of about {{< var ch05.flyer.pct >}} percent. Nothing was exploding. You will drag this axis yourself in section 6.
 
-**2. A stretched or squeezed scale.** On an honest axis, equal distances mean equal amounts. Two things break that. One is an axis whose labels are evenly spaced but whose numbers are not, such as 0, 500, 1,000, 1,100, 1,200. The other is using pictures in place of bars and growing them in both directions. Figure 9 shows the second. Two squares stand for made-up ticket sales of 100 and 200. Compare how much ink each one uses.
+**2. A stretched or squeezed scale.** On an honest axis, equal distances mean equal amounts. Two things break that. One is an axis whose labels are evenly spaced but whose numbers are not, such as 0, 500, 1,000, 1,100, 1,200. The other is using pictures in place of bars and growing them in both directions. Figure 9 shows the second. Two squares stand for ticket sales of 100 and 200. Compare how much ink each one uses.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.squares >}}
@@ -214,13 +216,13 @@ Figure 9. Doubling a picture's width and height makes it four times as large.
 
 The second square is twice as wide and twice as tall, so it covers four times the area. The number doubled. The picture quadrupled.
 
-**3. A hand-picked range.** A chart shows only the stretch of data its maker chose. Suppose the flyer had a second panel: "Rent up {{< var ch05.rent8.since2 >}} percent since Year 2!" Figure 10 shows that claim on the left, with two bars. On the right is the same made-up unit for all eight lease years. In the right panel, find Year 2 (the gray bar) and compare it with the years around it.
+**3. A hand-picked range.** A chart shows only the stretch of data its maker chose. Suppose the flyer had a second panel: "Rent up {{< var ch05.rent8.since2 >}} percent since Year 2!" Figure 10 shows that claim on the left, with two bars. On the right is the same unit for all eight lease years. In the right panel, find Year 2 (the gray bar) and compare it with the years around it.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.cherry >}}
 
 ::: {.ch05-cap}
-Figure 10. Two years chosen by the flyer, and all eight years. Made-up numbers. Both axes start at \$0.
+Figure 10. Two years chosen by the flyer, and all eight years. Both axes start at \$0.
 :::
 ::::
 
@@ -331,7 +333,7 @@ Now real data. The Sleep Study records each student's average hours of sleep a n
 4. The first bin starts at {{< var ch05.avgsleep.start >}}, and the bins run from {{< var ch05.avgsleep.start >}} to {{< var ch05.avgsleep.end >}}. That makes {{< var ch05.avgsleep.nbins >}} bins.
 :::
 
-After the rounding, the number of bins can come out one more or one less than the k you aimed for. That is fine. The histogram built from these bins is Figure 14 in section 4.
+After the rounding, the number of bins can come out one more or one less than the k you aimed for. That is fine. The histogram built from these bins is Figure 15 in section 4.
 
 **Step 5. What it tells you.** The bin width is a choice, and the formula only gives you a sensible place to start. Wide data need wide bins, and more data can support more bins. If the first histogram looks like a comb, widen the bins. If it looks like two or three blocks, narrow them. The shape you report should be one that survives a small change in the width.
 
@@ -341,6 +343,14 @@ After the rounding, the number of bins can come out one more or one less than th
 Because a histogram is a summary, and every summary leaves something out. Wide bins leave out detail: a dip in the middle of the data disappears inside one fat bar. Narrow bins leave out the big picture: the overall shape is lost in random ups and downs. Different widths can show different true features of the same data, and no rule can know which feature matters to you.
 
 Statisticians have proposed many rules for choosing. The square-root rule in this section is the simplest. Excel uses a different one, which section 5 names. They are all starting points. The practical test is to try two or three widths. If the story changes completely each time, say so. If it stays the same, you have found the shape.
+
+:::: {.ch05-fig}
+{{< var ch05.fig.binwidths >}}
+
+::: {.ch05-cap}
+Figure 11. The same {{< var ch05.avgsleep.n >}} students, three bin widths.
+:::
+::::
 :::
 
 ## 4. Worked example on real data
@@ -352,61 +362,61 @@ Statisticians have proposed many rules for choosing. The square-root rule in thi
 
 Four variables: one nominal, one ordinal, and two ratio. For each one we ask the three questions from section 3, draw the chart, and read it with the four stops.
 
-**The streaming service people use most (`Primary streaming service`).** One variable, categories, no order: a bar chart, largest first. This variable comes from the Music & Mental Health survey. In Figure 11, read the title and the axis first. Then find the longest bar, and compare the bars under it with each other.
+**The streaming service people use most (`Primary streaming service`).** One variable, categories, no order: a bar chart, largest first. This variable comes from the Music & Mental Health survey. In Figure 12, read the title and the axis first. Then find the longest bar, and compare the bars under it with each other.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.stream_bar >}}
 
 ::: {.ch05-cap}
-Figure 11. A bar chart of a nominal variable, with the count printed at the end of each bar.
+Figure 12. A bar chart of a nominal variable, with the count printed at the end of each bar.
 :::
 ::::
 
 The longest bar is {{< var ch05.stream.top >}}: {{< var ch05.stream.top_n >}} of the {{< var ch05.stream.n >}} respondents who answered, or {{< var ch05.stream.top_pct >}} percent. The category with the longest bar is the **mode**, the only measure of center a nominal variable has. The mode is the category, {{< var ch05.stream.top >}}, not the bar and not its count. The other {{< var ch05.stream.rest_n >}} respondents are spread across the remaining categories, and the shortest bar is {{< var ch05.stream.last >}}, with {{< var ch05.stream.last_n >}}. Remember who answered: these are self-selected respondents, so the chart describes them and not students at UT.
 
-Would a pie do? The answers are parts of one whole, so it is allowed. Figure 12 draws the same counts as a pie with no numbers. Try to rank the slices from second largest to smallest using the pie alone, then check your ranking against Figure 11.
+Would a pie do? The answers are parts of one whole, so it is allowed. Figure 13 draws the same counts as a pie with no numbers. Try to rank the slices from second largest to smallest using the pie alone, then check your ranking against Figure 12.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.stream_pie >}}
 
 ::: {.ch05-cap}
-Figure 12. The same answers as a pie with {{< var ch05.stream.n_categories >}} slices.
+Figure 13. The same answers as a pie with {{< var ch05.stream.n_categories >}} slices.
 :::
 ::::
 
 The largest slice is easy. The rest is guesswork: {{< var ch05.stream.fourth >}} ({{< var ch05.stream.fourth_n >}}) and {{< var ch05.stream.fifth >}} ({{< var ch05.stream.fifth_n >}}) look like the same slice, and the smallest slice is hard to see at all. With {{< var ch05.stream.n_categories >}} categories the bar chart wins.
 
-**Alcohol use (`AlcoholUse`).** One variable, categories, with an order: a bar chart that keeps the order of the scale. This variable comes from the Sleep Study. In Figure 13 the bars run from "Abstain" on the left to "Heavy" on the right. Look at how the bars rise and fall as you move right.
+**Alcohol use (`AlcoholUse`).** One variable, categories, with an order: a bar chart that keeps the order of the scale. This variable comes from the Sleep Study. In Figure 14 the bars run from "Abstain" on the left to "Heavy" on the right. Look at how the bars rise and fall as you move right.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.alcohol >}}
 
 ::: {.ch05-cap}
-Figure 13. A bar chart of an ordinal variable. The bars stay in the order of the scale.
+Figure 14. A bar chart of an ordinal variable. The bars stay in the order of the scale.
 :::
 ::::
 
 The tallest bar is "{{< var ch05.alcohol.top >}}," with {{< var ch05.alcohol.top_n >}} of {{< var ch05.alcohol.n >}} students. Because the order is kept, you can also add neighbors: {{< var ch05.alcohol.hi2_n >}} students ({{< var ch05.alcohol.hi2_pct >}} percent) answered "Moderate" or "Heavy," and {{< var ch05.alcohol.low_n >}} ({{< var ch05.alcohol.low_pct >}} percent) answered "Abstain." You can even find the median from the chart. Add up the bars from the left until you pass half of the {{< var ch05.alcohol.n >}} students. The bar where that happens is the median answer: {{< var ch05.alcohol.median >}}. Sorted by height, the chart could not do any of this.
 
-**Average nightly sleep (`AverageSleep`).** One variable, numbers, {{< var ch05.avgsleep.n >}} values: a histogram. The bins are the ones worked out in section 3: {{< var ch05.avgsleep.width >}} hours wide, starting at {{< var ch05.avgsleep.start >}}. In Figure 14, find the tallest bar, then follow the bars to either side of it and watch how they fall.
+**Average nightly sleep (`AverageSleep`).** One variable, numbers, {{< var ch05.avgsleep.n >}} values: a histogram. The bins are the ones worked out in section 3: {{< var ch05.avgsleep.width >}} hours wide, starting at {{< var ch05.avgsleep.start >}}. In Figure 15, find the tallest bar, then follow the bars to either side of it and watch how they fall.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.avgsleep >}}
 
 ::: {.ch05-cap}
-Figure 14. A histogram with bins {{< var ch05.avgsleep.width >}} hours wide. The count is printed above each bar.
+Figure 15. A histogram with bins {{< var ch05.avgsleep.width >}} hours wide. The count is printed above each bar.
 :::
 ::::
 
-The tallest bar is the bin {{< var ch05.avgsleep.top_bin >}} hours, with {{< var ch05.avgsleep.top_n >}} students ({{< var ch05.avgsleep.top_pct >}} percent). Adding the bars from the left, {{< var ch05.avgsleep.under_n >}} students ({{< var ch05.avgsleep.under_pct >}} percent) average under {{< var ch05.avgsleep.under_edge >}} hours. {{< var ch05.avgsleep.shape_sentence >}} The mean is {{< var ch05.avgsleep.mean >}} hours and the median is {{< var ch05.avgsleep.median >}}, so the mean is {{< var ch05.avgsleep.compare >}} the median, as it is for a symmetric shape. Check each of these statements against the bars of Figure 14 before you accept it.
+The tallest bar is the bin {{< var ch05.avgsleep.top_bin >}} hours, with {{< var ch05.avgsleep.top_n >}} students ({{< var ch05.avgsleep.top_pct >}} percent). Adding the bars from the left, {{< var ch05.avgsleep.under_n >}} students ({{< var ch05.avgsleep.under_pct >}} percent) average under {{< var ch05.avgsleep.under_edge >}} hours. {{< var ch05.avgsleep.shape_sentence >}} The mean is {{< var ch05.avgsleep.mean >}} hours and the median is {{< var ch05.avgsleep.median >}}, so the mean is {{< var ch05.avgsleep.compare >}} the median, as it is for a symmetric shape. Check each of these statements against the bars of Figure 15 before you accept it.
 
-**Drinks in a typical week (`Drinks`).** One variable, numbers, {{< var ch05.drinks.n >}} values: another histogram. The same method gives bins {{< var ch05.drinks.width >}} drinks wide, from {{< var ch05.drinks.start >}} to {{< var ch05.drinks.end >}}. Figure 15 adds two vertical lines that a plain histogram does not have: a dashed line at the median and a solid line at the mean, with a key at the top right. Look at where the two lines sit compared with the tallest bar and with the tail.
+**Drinks in a typical week (`Drinks`).** One variable, numbers, {{< var ch05.drinks.n >}} values: another histogram. The same method gives bins {{< var ch05.drinks.width >}} drinks wide, from {{< var ch05.drinks.start >}} to {{< var ch05.drinks.end >}}. Figure 16 adds two vertical lines that a plain histogram does not have: a dashed line at the median and a solid line at the mean, with a key at the top right. Look at where the two lines sit compared with the tallest bar and with the tail.
 
 :::: {.ch05-fig}
 {{< var ch05.fig.drinks >}}
 
 ::: {.ch05-cap}
-Figure 15. A histogram with the median (dashed line) and the mean (solid line) marked.
+Figure 16. A histogram with the median (dashed line) and the mean (solid line) marked.
 :::
 ::::
 
@@ -415,7 +425,7 @@ The tallest bar is {{< var ch05.drinks.top_bin >}} drinks, with {{< var ch05.dri
 ::: {.box .remember}
 ### Remember: the mean, the median and far-out values
 
-In the [previous chapter](04-center-spread.qmd) the mean was **sensitive** to far-out values and the median was **resistant**. You saw it with seven friends: when one of them answered 20, the mean jumped to 4.14 and the median stayed at 2. Figure 15 is the same thing for {{< var ch05.drinks.n >}} students. The tail of a skewed histogram is where the far-out values live, and the mean is pulled toward it. So before you report a mean, draw the histogram. If it has a long tail, report the median, give the mean too, and say why they differ.
+In the [previous chapter](04-center-spread.qmd) the mean was **sensitive** to far-out values and the median was **resistant**. You saw it with seven friends: when one of them answered 20, the mean jumped to 4.14 and the median stayed at 2. Figure 16 is the same thing for {{< var ch05.drinks.n >}} students. The tail of a skewed histogram is where the far-out values live, and the mean is pulled toward it. So before you report a mean, draw the histogram. If it has a long tail, report the median, give the mean too, and say why they differ.
 :::
 
 ## 5. How to do it in Excel
@@ -445,7 +455,7 @@ Excel builds the bins and counts for you.
 3. **Set the bin width.** Excel chooses a width on its own, with a formula called Scott's rule. To choose it yourself, right-click the horizontal axis, select **Format Axis**, then **Axis Options**, and type a number in **Bin width**. For drinks, type {{< var ch05.drinks.width >}}, the width from section 4. (For average sleep, select cells {{< var ch05.xl.sleep_range >}} and type {{< var ch05.avgsleep.width >}}.)
 4. **Add a title and axis titles**, as in steps 5 and 6 for the column chart. The vertical axis is "Number of students."
 
-One thing to know when you compare your Excel histogram with Figure 15: **read the labels Excel prints under the bars.** Each label names a bin with two numbers and two brackets. A square bracket means the edge value is in the bin, and a round bracket means it is not. Excel builds its bins by its own rule, so they may not match the hand rule of section 3, where a bin includes its lower edge. That matters more than it sounds. When many students give the same whole number, moving one edge value from one bin to the next can change two bars by a lot. So some bars in your Excel chart may differ from Figure 15. Neither chart is wrong. Say which bins you used, and read the brackets before you read the bars.
+One thing to know when you compare your Excel histogram with Figure 16: **read the labels Excel prints under the bars.** Each label names a bin with two numbers and two brackets. A square bracket means the edge value is in the bin, and a round bracket means it is not. Excel builds its bins by its own rule, so they may not match the hand rule of section 3, where a bin includes its lower edge. That matters more than it sounds. When many students give the same whole number, moving one edge value from one bin to the next can change two bars by a lot. So some bars in your Excel chart may differ from Figure 16. Neither chart is wrong. Say which bins you used, and read the brackets before you read the bars.
 
 Both charts can be made in Google Sheets as well: select the cells, choose **Insert**, then **Chart**, and pick the chart type under **Setup** in the chart editor. For a histogram, the bin width is called the bucket size and is under **Customize**, then **Histogram**.
 
@@ -453,7 +463,7 @@ Both charts can be made in Google Sheets as well: select the cells, choose **Ins
 
 Move the bottom of the flyer's vertical axis yourself and watch a {{< var ch05.flyer.pct >}} percent rent increase stretch into a tower—and shrink back—while the rents never change.
 
-**What this shows.** The two bars are the made-up unit's rent: \${{< var ch05.flyer.last >}} last year (gray) and \${{< var ch05.flyer.this >}} this year (orange). The slider moves where the vertical axis starts, from \$0 to \${{< var ch05.flyer.slider_max >}} (starting at the flyer's \${{< var ch05.flyer.start >}}), and the readout underneath compares the drawn bar heights.
+**What this shows.** The two bars are the unit's rent: \${{< var ch05.flyer.last >}} last year (gray) and \${{< var ch05.flyer.this >}} this year (orange). The slider moves where the vertical axis starts, from \$0 to \${{< var ch05.flyer.slider_max >}} (starting at the flyer's \${{< var ch05.flyer.start >}}), and the readout underneath compares the drawn bar heights.
 
 **What to try.**
 
@@ -516,7 +526,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 ## 8. Spot the mistake
 
-Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+Each answer below contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check.
 
 ::: {.spot}
 **Mistake 1. The tidy histogram**
@@ -547,7 +557,7 @@ The skew is named for the **tail**, not for the peak. Here the long tail runs to
 ::: {.spot}
 **Mistake 3. Five times the crowd**
 
-A chart compares two shows at a made-up venue on Red River. One drew 101 people and the other 105. The vertical axis starts at 100. A student looks at the bars and writes: "The second show drew five times the crowd." **Can you spot the mistake?**
+A chart compares two shows at a venue on Red River. One drew 101 people and the other 105. The vertical axis starts at 100. A student looks at the bars and writes: "The second show drew five times the crowd." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -696,6 +706,7 @@ Continue with the [practice set for this chapter](../exercises/05-charts.qmd).
 
 ### Sources
 
+- Opening photo: [CapMetro bus](https://commons.wikimedia.org/wiki/File:Proterra_HCF35_CapMetro_ATX.jpg), by Spheroidite, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.
 - William Playfair, the *Commercial and Political Atlas* (1786) and the *Statistical Breviary* (1801): [Wikipedia](https://en.wikipedia.org/wiki/William_Playfair).
 - Darrell Huff, *How to Lie with Statistics* (1954), including the two different sales figures: [Wikipedia](https://en.wikipedia.org/wiki/How_to_Lie_with_Statistics) and [Darrell Huff, Wikipedia](https://en.wikipedia.org/wiki/Darrell_Huff).
 - Truncated axes, pictures scaled in two directions and 3D pie charts: [Misleading graph, Wikipedia](https://en.wikipedia.org/wiki/Misleading_graph).

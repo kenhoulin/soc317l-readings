@@ -7,7 +7,7 @@ description: "Twelve practice questions on choosing a chart, reading bar charts 
 
 ## Before you start
 
-This practice set belongs to the [Reading and making charts chapter](../chapters/05-charts.qmd). It is for practice only and is not graded. Every number and every chart below is made up. You can use paper, a calculator, or a spreadsheet.
+This practice set belongs to the [Reading and making charts chapter](../chapters/05-charts.qmd). It is for practice only and is not graded. You can use paper, a calculator, or a spreadsheet.
 
 Remember from the chapter on [variables and measurement](../chapters/03-variables-measurement.qmd): the level of measurement decides the chart, as it decided the center in the chapter on [center and spread](../chapters/04-center-spread.qmd). Categories get bars. Numbers get a dot plot or a histogram.
 
@@ -45,7 +45,7 @@ Questions 3 to 5 use the first chart. Forty students were asked for their favori
 {{< var ch05.fig.ex_food >}}
 
 ::: {.ch05-cap}
-Chart for questions 3 to 5. Made-up numbers.
+Chart for questions 3 to 5.
 :::
 ::::
 
@@ -84,7 +84,7 @@ Questions 6 to 8 use the second chart. Thirty students were asked how many minut
 {{< var ch05.fig.ex_listen >}}
 
 ::: {.ch05-cap}
-Chart for questions 6 to 8. Made-up numbers.
+Chart for questions 6 to 8.
 :::
 ::::
 

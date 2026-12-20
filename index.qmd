@@ -20,6 +20,10 @@ Start with the first chapter in the sidebar. Chapters that are not yet published
 
 Every chapter follows the same ten numbered sections in order: a short story from life at UT and in Austin, the idea, the formula or method explained piece by piece, a worked example, an Excel how-to, an interactive to try yourself, a one-screen review, "Spot the mistake," check-yourself questions, and a link to a practice set.
 
+## About the numbers
+
+Unless a source is named, the data on this site are made up for teaching.
+
 ## Privacy
 
 This site is public. It stores nothing about you and sends no answers anywhere. Your answers to the check-yourself questions stay in your browser and are forgotten when you close the page.

@@ -5,7 +5,7 @@ description: "Twelve practice questions on scatterplots, the correlation coeffic
 
 ## Before you start
 
-This practice set belongs to the [Correlation chapter](../chapters/06-correlation-describing.qmd). It is for practice only and is not graded. Every number below is made up. You can use paper, a calculator, or a spreadsheet.
+This practice set belongs to the [Correlation chapter](../chapters/06-correlation-describing.qmd). It is for practice only and is not graded. You can use paper, a calculator, or a spreadsheet.
 
 Remember from the [chapter on center and spread](../chapters/04-center-spread.qmd): the standard deviation starts from each value's distance from the mean and divides by n − 1. Questions 1 to 4 use those distances again. And remember from the [chapter on charts](../chapters/05-charts.qmd): a scatterplot shows two numeric variables, one dot per person.
 
@@ -142,7 +142,7 @@ One point is doing all the work, and the reader needs to know that. Giving both 
 | 13 | 6 |
 
 ::: {.explain}
-With x in A2:A8 and y in B2:B8, `=CORREL(A2:A8,B2:B8)` returns −0.92. That is a strong negative relationship: among these seven made-up students, the further away they live, the fewer games they attend. It is still only a description. It does not show that distance is the reason.
+With x in A2:A8 and y in B2:B8, `=CORREL(A2:A8,B2:B8)` returns −0.92. That is a strong negative relationship: among these seven students, the further away they live, the fewer games they attend. It is still only a description. It does not show that distance is the reason.
 :::
 :::
 

@@ -5,7 +5,7 @@ description: "Fourteen practice questions on levels of measurement, answer choic
 
 ## Before you start
 
-This practice set belongs to the [Variables and measurement chapter](../chapters/03-variables-measurement.qmd). It is for practice only and is not graded. Every survey and every number below is made up. You need no calculator for most of it.
+This practice set belongs to the [Variables and measurement chapter](../chapters/03-variables-measurement.qmd). It is for practice only and is not graded. You need no calculator for most of it.
 
 Remember from the [previous chapter](../chapters/02-data-and-samples.qmd): the **unit of analysis** is who or what each row of the data describes. In every question below the unit is one person at the show, and each survey question is one variable.
 

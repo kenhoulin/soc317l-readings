@@ -71,7 +71,8 @@ this campus.
 - Any real-world number (a rent figure, an attendance count, a streaming total) must come from
   a file in `data/` with its source and date recorded in `data/README.md`. Never write one from
   memory.
-- When there is no data, say so and make it a scenario: "Suppose a venue on Red River sells...".
+- When there is no data, make it a scenario: "Suppose a venue on Red River sells...". Do not
+  label it made up: the home page says once that data without a named source are made up.
 - Public teams, places and artists are fine to name. Do not write about private individuals,
   and do not attribute made-up facts to real people.
 
@@ -226,8 +227,7 @@ Check yourself: one screen of short bullets with the key terms in bold, each poi
 its section. No new material.
 
 **Spot the mistake.** Every chapter has a section 8, "Spot the mistake", between the review and
-Check yourself: four to six mistakes students are likely to make, each a short wrong answer by a
-made-up student, ending "Can you spot the mistake?", with the explanation hidden in a
+Check yourself: four to six mistakes students are likely to make, each a short wrong answer, ending "Can you spot the mistake?", with the explanation hidden in a
 `<details>` element inside a `::: {.spot}` div (click or press Enter to reveal). In the PDF the
 explanations are collected under "Spot the mistake: answers" at the end.
 

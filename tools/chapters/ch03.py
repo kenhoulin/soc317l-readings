@@ -8,6 +8,9 @@ means of codes. Never a row. No class data is used. The made-up teaching lists (
 the temperature arithmetic) are computed here too, so the page cannot drift from the arithmetic.
 """
 import statistics as st
+from pathlib import Path
+
+IMAGES = Path(__file__).resolve().parent.parent.parent / "images"
 
 # The variables that section 4 of the chapter sorts, with their level of measurement.
 # (dataset, column, level). variables() checks that every column exists in its file.
@@ -246,16 +249,216 @@ def small_checks():
     return out
 
 
+
+# ---------------------------------------------------------------- figure: the three columns
+INK, MUTED, GRID, BAR, ACCENT = "#1f2933", "#4a5560", "#d5dbe1", "#1f6f8b", "#8a3d00"
+FONT = "font-family=\"system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif\""
+MONO = "Consolas, 'Courier New', monospace"
+
+
+def _esc(s):
+    return str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _t(x, y, s, size=13, anchor="middle", weight=400, fill=INK, family=None, rotate=None):
+    fam = f' font-family="{family}"' if family else ""
+    rot = f' transform="rotate({rotate} {x:.1f} {y:.1f})"' if rotate is not None else ""
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" '
+            f'font-weight="{weight}" fill="{fill}"{fam}{rot}>{_esc(s)}</text>')
+
+
+def _l(x1, y1, x2, y2, stroke=INK, w=1.5, dash=None, extra=""):
+    d = f' stroke-dasharray="{dash}"' if dash else ""
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke}" stroke-width="{w}"{d}{extra}/>'
+
+
+def _r(x, y, w, h, fill=BAR, stroke=None):
+    s = f' stroke="{stroke}" stroke-width="1"' if stroke else ""
+    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{max(h, 0):.1f}" fill="{fill}"{s}/>'
+
+
+def col_letter(i):
+    """0 -> A, 25 -> Z, 26 -> AA."""
+    s = ""
+    i += 1
+    while i:
+        i, r = divmod(i - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+# Section 1's sketch of the Sleep Study file: the real column names and letters, illustrative
+# answers. Not rows of the file (the site never shows a row). Row 4 is the student in the story.
+SHEET_COLS = ["Gender", "ClassYear", "LarkOwl", None, "AlcoholUse", "Drinks", None]   # None = hidden columns
+SHEET_ROWS = [
+    [0, 2, "Neither", "Light", 3],
+    [1, 1, "Owl", "Moderate", 8],
+    [0, 3, "Neither", "Moderate", 6],
+    [0, 2, "Lark", "Abstain", 0],
+    [1, 4, "Neither", "Heavy", 15],
+    [0, 1, "Owl", "Light", 2],
+]
+STORY_ROW = 2                       # index in SHEET_ROWS; spreadsheet row 4
+KIND = {"LarkOwl": "a name", "AlcoholUse": "a rank", "Drinks": "an amount"}
+
+
+def fig_sheet(rows, columns):
+    for r in SHEET_ROWS:
+        assert r[2] in LARKOWL and r[3] in ALCOHOL and str(r[0]) in {x["Gender"] for x in rows}
+        assert str(r[1]) in {x["ClassYear"] for x in rows}
+    assert SHEET_ROWS[STORY_ROW][2:4] == ["Neither", "Moderate"]          # the story's cells
+    named = [c for c in SHEET_COLS if c]
+    idx = {c: columns.index(c) for c in named}
+    widths = {"Gender": 84, "ClassYear": 96, "LarkOwl": 104, "AlcoholUse": 118, "Drinks": 84, None: 44}
+    X0, RN, Y0, HL, RH = 14, 46, 14, 26, 30          # left, row-number width, top, letter-row and row heights
+    xs, x = [], X0 + RN
+    for c in SHEET_COLS:
+        xs.append(x)
+        x += widths[c]
+    W = x + 14
+    n_data = len(SHEET_ROWS)
+    y_head = Y0 + HL
+    y_dots = y_head + RH * (n_data + 1)
+    y_end = y_dots + 26
+    H = y_end + 78
+    HEAD, LINE, HI_FILL = "#eef1f4", "#c3cbd2", "#fbeee4"
+    b = [_r(X0, Y0, x - X0, y_end - Y0, "#ffffff", LINE),
+         _r(X0, Y0, x - X0, HL, HEAD), _r(X0, Y0, RN, y_end - Y0, HEAD)]
+    # column letters, with hidden ranges shown as a gap
+    hidden = []
+    prev = -1
+    for c, cx in zip(SHEET_COLS, xs):
+        w = widths[c]
+        if c:
+            b.append(_t(cx + w / 2, Y0 + 18, col_letter(idx[c]), 13, fill=MUTED))
+            prev = idx[c]
+        else:
+            nxt = next((idx[k] for k in SHEET_COLS[SHEET_COLS.index(c, xs.index(cx)) + 1:] if k), len(columns))
+            hidden.append((col_letter(prev + 1), col_letter(nxt - 1)))
+            b.append(_r(cx, Y0, w, y_end - Y0, "#f6f7f9"))
+            b.append(_t(cx + w / 2, (y_head + y_dots) / 2, "…", 18, fill=MUTED))
+        b.append(_l(cx, Y0, cx, y_end, LINE, 1))
+    b.append(_l(x, Y0, x, y_end, LINE, 1))
+    # row numbers and horizontal lines
+    for i in range(n_data + 1):
+        y = y_head + RH * i
+        b.append(_t(X0 + RN / 2, y + 20, i + 1, 13, fill=MUTED))
+        b.append(_l(X0, y, x, y, LINE, 1))
+    b.append(_l(X0, y_dots, x, y_dots, LINE, 1))
+    b.append(_r(xs[0] + 1, y_dots + 1, x - xs[0] - 2, y_end - y_dots - 2, "#ffffff"))   # one merged cell
+    b.append(_t(X0 + RN / 2, y_dots + 19, "⋮", 15, fill=MUTED))
+    b.append(_t(xs[0] + 8, y_dots + 18, f"… down to row {len(rows) + 1}: one row per student, {len(rows)} in all",
+                12, "start", fill=MUTED))
+    # story row highlight (the three columns of the story)
+    ys = y_head + RH * (STORY_ROW + 1)
+    for c, cx in zip(SHEET_COLS, xs):
+        if c in KIND:
+            b.append(_r(cx + 1, ys + 1, widths[c] - 2, RH - 2, HI_FILL))
+    # header row and cells: text left-aligned, numbers right-aligned, as Excel does
+    data_cols = [c for c in SHEET_COLS if c]
+    for c, cx in zip(SHEET_COLS, xs):
+        if not c:
+            continue
+        w = widths[c]
+        b.append(_t(cx + 7, y_head + 20, c, 13.5, "start", 700, INK, MONO))
+        j = data_cols.index(c)
+        for i, r in enumerate(SHEET_ROWS):
+            v, y = r[j], y_head + RH * (i + 1) + 20
+            if isinstance(v, int):
+                b.append(_t(cx + w - 8, y, v, 14, "end"))
+            else:
+                b.append(_t(cx + 7, y, v, 14, "start"))
+    for c, cx in zip(SHEET_COLS, xs):
+        if c in KIND:
+            b.append(f'<rect x="{cx + 1:.1f}" y="{ys + 1:.1f}" width="{widths[c] - 2:.1f}" height="{RH - 2:.1f}" '
+                     f'fill="none" stroke="{ACCENT}" stroke-width="2.5"/>')
+            mid = cx + widths[c] / 2
+            b.append(_l(cx + 6, y_end + 12, cx + widths[c] - 6, y_end + 12, ACCENT, 2))
+            b.append(_l(mid, y_end + 12, mid, y_end + 20, ACCENT, 2))
+            b.append(_t(mid, y_end + 40, KIND[c], 15, weight=700, fill=ACCENT))
+    hid = " and ".join(f"{a} to {z}" for a, z in hidden)
+    title = (f"Sketch of the Sleep Study sheet: {len(columns)} columns, {len(rows)} student rows. "
+             f"Columns {hid} are hidden. Row 4, highlighted: LarkOwl Neither (a name), "
+             f"AlcoholUse Moderate (a rank), Drinks {SHEET_ROWS[STORY_ROW][4]} (an amount).")
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}" role="img" {FONT}>\n'
+           f'<title>{_esc(title)}</title>\n<rect width="{W:.0f}" height="{H:.0f}" fill="#ffffff"/>\n'
+           + "\n".join(b) + "\n</svg>\n")
+    info = {"hidden": hid, "story_drinks": str(SHEET_ROWS[STORY_ROW][4]),
+            "rows": str(len(SHEET_ROWS)), "last_row": str(len(rows) + 1)}
+    return svg, info
+
+
+def fig_coding(chk):
+    """Same seven answers coded two ways: the mean moves, the middle answer does not."""
+    answers = [1, 2, 2, 3, 4, 4, 4]
+    stretch = {1: 1, 2: 2, 3: 3, 4: 10}
+    X0, X1, PH = 50, 630, 170
+    sx = lambda v: X0 + (X1 - X0) * v / 10
+    panels = [("Heavy coded as 4", {k: k for k in stretch}, "end"),
+              ("Heavy coded as 10", stretch, "start")]
+    b, means = [], []
+    for i, (title, code, anchor) in enumerate(panels):
+        y0 = i * PH
+        ya = y0 + 120
+        vals = [code[a] for a in answers]
+        mean, med = st.mean(vals), st.median(vals)
+        means.append(f"{mean:.2f}")
+        assert med == 3 and ALCOHOL[int(med) - 1] == chk["ord_median"]
+        if i:
+            b.append(_l(14, y0, 666, y0, GRID, 1))
+        b.append(_t(X0, y0 + 22, title, 15, "start", 700))
+        b.append(_l(X0 - 10, ya, X1 + 10, ya, MUTED, 1.5))
+        for t in range(11):
+            b.append(_l(sx(t), ya, sx(t), ya + 5, MUTED, 1.5))
+            b.append(_t(sx(t), ya + 20, t, 12, fill=MUTED))
+        for a in range(1, 5):
+            b.append(_t(sx(code[a]), ya + 36, ALCOHOL[a - 1], 12, fill=ACCENT if a == 4 else INK,
+                        weight=700 if a == 4 else 400))
+        seen = {}
+        for a in answers:
+            k = seen.get(a, 0)
+            seen[a] = k + 1
+            col = ACCENT if a == 4 else BAR
+            b.append(f'<circle cx="{sx(code[a]):.1f}" cy="{ya - 11 - 17 * k:.1f}" r="8" fill="{col}"/>')
+        ytop = ya - 64
+        b.append(_l(sx(med), ytop, sx(med), ya, INK, 2))
+        b.append(_t(sx(med) + 6, ytop - 6, "middle: Moderate", 13, "start", 700))
+        b.append(f'<line x1="{sx(mean):.1f}" y1="{ytop}" x2="{sx(mean):.1f}" y2="{ya}" stroke="{ACCENT}" '
+                 f'stroke-width="2.5" stroke-dasharray="6 4"/>')
+        dx = -6 if anchor == "end" else 6
+        b.append(_t(sx(mean) + dx, ytop - 6, f"mean {mean:.2f}", 13, anchor, 700, ACCENT))
+    assert means == [chk["ord_mean_a"], chk["ord_mean_b"]]
+    W, H = 680, PH * 2
+    title = (f"Two number lines with the same seven answers. Heavy coded as 4: mean {means[0]}, middle answer "
+             f"Moderate. Heavy coded as 10: mean {means[1]}, middle answer still Moderate.")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" {FONT}>\n'
+            f'<title>{_esc(title)}</title>\n<rect width="{W}" height="{H}" fill="#ffffff"/>\n'
+            + "\n".join(b) + "\n</svg>\n")
+
+
+def write_figures(figs):
+    IMAGES.mkdir(exist_ok=True)
+    for name, svg in figs.items():
+        path = IMAGES / name
+        if not path.exists() or path.read_text(encoding="utf-8") != svg:
+            path.write_text(svg, encoding="utf-8", newline="\n")
+
+
 def variables(data):
     sleep, mxmh = data["sleep"], data["mxmh"]
+    lark, alc, drinks = larkowl(sleep), alcohol(sleep), drinks_ladder(sleep)
+    sheet_svg, sheet_info = fig_sheet(sleep, data["sleep_columns"])
+    chk = small_checks()
+    write_figures({"03-sheet.svg": sheet_svg, "03-coding.svg": fig_coding(chk)})
     return {
         "survey": levels_summary(data),
-        "lark": larkowl(sleep),
+        "lark": lark,
         "stream": stream_codes(mxmh),
-        "alcohol": alcohol(sleep),
+        "alcohol": alc,
         "anx": anxiety(mxmh),
-        "drinks": drinks_ladder(sleep),
+        "drinks": drinks,
         "temp": temperature(),
         "sheet": mini_sheet(),
-        "chk": small_checks(),
+        "chk": chk,
+        "fig": sheet_info,
     }

@@ -6,10 +6,12 @@ description: "Name the unit of analysis, the population and the sample in a stud
 ## 1. Saturday morning at the tailgate
 
 ::: {.story}
-It is Saturday morning, four hours before kickoff, and the tailgate outside the stadium is already loud. A friend of yours is writing a piece for a student blog. She walks from tent to tent with her phone and asks one question: "How much do you care about Longhorn football?" She asks {{< var ch02.tailgate.n >}} people. {{< var ch02.tailgate.x >}} of them say "a lot." (This poll is made up for the chapter.)
+It is Saturday morning, four hours before kickoff, and the tailgate outside the stadium is already loud. A friend of yours is writing a piece for a student blog. She walks from tent to tent with her phone and asks one question: "How much do you care about Longhorn football?" She asks {{< var ch02.tailgate.n >}} people. {{< var ch02.tailgate.x >}} of them say "a lot."
 
 That evening her headline reads: "{{< var ch02.tailgate.pct >}} percent of UT students care a lot about Longhorn football." Her arithmetic is right. Is her headline? Something went wrong between the tailgate and the headline, and it was not the math. This chapter gives you the words for what went wrong: data, unit of analysis, population, sample, statistic, and parameter.
 :::
+
+![Darrell K Royal–Texas Memorial Stadium, where the tailgate is.](../images/photos/02-stadium.jpg){fig-alt="The outside of the football stadium on a clear day: a round brick tower, a curved orange wall with a white Longhorn logo, and a parking lot with an orange team-shop tent."}
 
 ## 2. The idea
 
@@ -83,7 +85,7 @@ The habit is that Greek letters stand for the population and ordinary letters st
 
 There are two things you can do with data.
 
-**Descriptive statistics** summarize the data you have and stop there. "In one lab section, 12 of 30 students said they care a lot about football" describes 30 students. Nothing more is claimed. (The numbers are made up for the example.)
+**Descriptive statistics** summarize the data you have and stop there. "In one lab section, 12 of 30 students said they care a lot about football" describes 30 students. Nothing more is claimed.
 
 **Inferential statistics** use a sample to say something about a population. "So about 40 percent of UT undergraduates care a lot" is an inference. It goes beyond the data, so it can be wrong in ways a description cannot.
 
@@ -182,7 +184,7 @@ Now change one piece at a time.
 
 Three details. First, a proportion is always between 0 (nobody) and 1 (everybody), because the count can never be larger than the sample. If you get 1.4, the top and the bottom have been swapped or the wrong bottom was used. Second, a proportion has no units. It is a share. Multiply by 100 to say it as a percent: 0.30 is 30 percent. Third, the same recipe works for a whole population, with different letters: the count in the population divided by the population size N gives p, the parameter. The hat is the only thing that tells a reader which one they are looking at.
 
-**Step 4. Put in the numbers.** First the tailgate poll (made up).
+**Step 4. Put in the numbers.** First the tailgate poll.
 
 ::: {.formula-steps}
 1. [x]{.term .term-b} = {{< var ch02.tailgate.x >}} people who said "a lot."
@@ -304,7 +306,7 @@ Excel will divide any count by any other count. It has no way of knowing that th
 
 ## 6. Try it yourself: interactive
 
-Draw samples from a made-up campus of 400 students two ways—by a random draw, and by asking whoever is at the tailgate—to see what a bigger sample does and does not fix.
+Draw samples from a campus of 400 students two ways—by a random draw, and by asking whoever is at the tailgate—to see what a bigger sample does and does not fix.
 
 **What this shows.** Top: the whole campus, one circle per student (filled = cares a lot about football, 120 of 400, or 30 percent). Under "Tailgate," the shaded group of 150 students is 70 percent fans, and samples come only from them. Bottom: each sample adds a dot at its sample percent beside the dashed 30 percent truth line, with running stats in the table below.
 
@@ -377,7 +379,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 ## 8. Spot the mistake
 
-Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+Each answer below contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check.
 
 ::: {.spot}
 **Mistake 1. Points and games**
@@ -562,6 +564,7 @@ Continue with the [practice set for this chapter](../exercises/02-data-and-sampl
 
 ### Sources
 
+- Opening photo: [Darrell K Royal–Texas Memorial Stadium](https://commons.wikimedia.org/wiki/File:Darrell_K_Royal%E2%80%93Texas_Memorial_Stadium_-_Texas_Longhorns_(54983869867).jpg), by Ajay Suresh, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.
 - The 1936 *Literary Digest* poll: [Wikipedia, The Literary Digest](https://en.wikipedia.org/wiki/The_Literary_Digest) and [1936 United States presidential election](https://en.wikipedia.org/wiki/1936_United_States_presidential_election); Peverill Squire, "Why the 1936 Literary Digest Poll Failed," *Public Opinion Quarterly* 52 (1988), [abstract](https://academic.oup.com/poq/article-abstract/52/1/125/1835226).
 - UT Austin enrollment (undergraduate and total): [UT Austin, Facts and Figures](https://www.utexas.edu/about/facts-and-figures).
 - The UT Healthyhorns percentages (52.6 and 57.8 percent, weeknight sleep recommendations) are from the fall 2023 Sleep brief, page 1, cited in section 4. The Sleep Study and Music & Mental Health data are cited there too.

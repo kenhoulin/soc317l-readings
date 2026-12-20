@@ -8,8 +8,10 @@ description: "Explain why a statistical claim still has to be checked by a perso
 ::: {.story}
 It is a weeknight in West Campus, and the renewal email from your leasing office has been sitting unread for three days. Your bed costs \${{< var ch01.bld.yours >}} a month. Your roommate does what anyone would do: she opens an AI chatbot and types, "Is \${{< var ch01.bld.yours >}} a month a good deal for West Campus?" Two seconds later she reads the answer to the room. "Yes. The average rent is about \${{< var ch01.bld.mean >}}, so you are paying less than average." She is already reaching for the pen.
 
-You have questions. Average of what? Whose rents went into that number, and when? Is "average" the rent most people pay, or something else? Nobody in the room can say, and neither can the chatbot's answer. The arithmetic took two seconds. The questions are the hard part, and they are what this course teaches. (The building, the rents, and the chatbot's answer in this chapter are made up. The questions are real.)
+You have questions. Average of what? Whose rents went into that number, and when? Is "average" the rent most people pay, or something else? Nobody in the room can say, and neither can the chatbot's answer. The arithmetic took two seconds. The questions are the hard part, and they are what this course teaches.
 :::
+
+![West Campus, the neighborhood just west of the UT campus.](../images/photos/01-west-campus.jpg){fig-alt="A sunny West Campus street lined with four- and five-story student apartment buildings. A student on a rental bike rides across the intersection."}
 
 ## 2. The idea
 
@@ -17,7 +19,7 @@ You have questions. Average of what? Whose rents went into that number, and when
 
 Why take a statistics course when a spreadsheet or an AI can do the arithmetic for you? Because the arithmetic was never the hard part. Here are three situations you are already in, or soon will be.
 
-- **You are about to sign a lease.** A chatbot, a leasing agent, or a website gives you an "average rent." If that number comes from the wrong buildings, or is the wrong kind of average, you can sign a bad deal and feel good about it. By the end of this chapter you will see how one made-up building can honestly produce an average of \${{< var ch01.bld.mean >}} when almost nobody in it pays that much.
+- **You are about to sign a lease.** A chatbot, a leasing agent, or a website gives you an "average rent." If that number comes from the wrong buildings, or is the wrong kind of average, you can sign a bad deal and feel good about it. By the end of this chapter you will see how one building can honestly produce an average of \${{< var ch01.bld.mean >}} when almost nobody in it pays that much.
 - **An influencer tells you that "9 out of 10 students" love a study app.** Nine out of which ten? Who was asked, and who did the asking? The number can be perfectly true and still tell you nothing about whether the app will work for you.
 - **Your team has a report due.** In this course you will work with real answers from real students in Excel. Excel will give you a number for anything you ask, including things that make no sense. Your grade depends on asking for the right thing, noticing when the output is wrong, and saying in plain words what it means.
 
@@ -59,7 +61,7 @@ This is the first chapter, so here is how to read the rest. Every chapter has th
 - **Section 3** takes a formula apart. Each piece of the formula has its own color, and the same color marks that piece in the explanation. Section 3 of this chapter shows you the colors on a very gentle formula.
 - **Boxes** sit at the end of a section and never interrupt it. There are five kinds, and the title always names the kind: **Why** (a question a curious student would ask), **Watch out** (a common mistake), **Remember** (a reminder of an earlier chapter, starting in chapter 2), **History** and **Fun fact** (true stories, with sources listed at the end of the chapter).
 - **Section 6** has something to play with. If you only have time for one section, make it that one.
-- **Sections 7 to 9** are for testing yourself: a one-screen review, then "Spot the mistake" (wrong answers by made-up students; select "Show the mistake" to see what went wrong), then "Check yourself" (a short quiz that tells you right away if you are right). None of it is graded and nothing you type is sent anywhere.
+- **Sections 7 to 9** are for testing yourself: a one-screen review, then "Spot the mistake" (sample wrong answers; select "Show the mistake" to see what went wrong), then "Check yourself" (a short quiz that tells you right away if you are right). None of it is graded and nothing you type is sent anywhere.
 - **Section 10** links to a practice set with more questions.
 
 At the top of the page there is a switch between **Light mode** and **Dark mode**, a button that shows or hides the menu of chapters, and, at the top right of every chapter, an icon that **downloads the page as a PDF** for printing or reading offline. In the PDF, the answers are collected at the end.
@@ -225,7 +227,7 @@ The Sleep Study file is a plain data sheet, and every data sheet in this course 
 - **Each column is one variable,** which means one thing recorded about every student. The file has {{< var ch01.sl.n_cols >}} columns. Column A is `Gender`, column B is `ClassYear`, column C is `LarkOwl`, and column {{< var ch01.sl.col >}} is `AverageSleep`.
 - **Each cell is one student's value for one variable.** Cell {{< var ch01.sl.col >}}2 is the first student's average sleep.
 
-The small table that follows shows what the first three columns of such a sheet look like. The three students in it are made up. Read across a row to see one student. Read down a column to see one variable.
+The small table that follows shows what the first three columns of such a sheet look like. Read across a row to see one student. Read down a column to see one variable.
 
 | | A | B | C |
 |---|---|---|---|
@@ -320,7 +322,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 ## 8. Spot the mistake
 
-Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+Each answer below contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check.
 
 ::: {.spot}
 **Mistake 1. The AI said so**
@@ -377,7 +379,7 @@ The arithmetic is fine: 2 ÷ 2 × 100 = 100. But a percent hides its total, and 
 ::: {.spot}
 **Mistake 5. The range that stopped early**
 
-A made-up club keeps a Data sheet with the credit hours of its 40 members in cells B2 to B41. A student types `=AVERAGE(B2:B31)` and reports the result as the club's mean. **Can you spot the mistake?**
+A club keeps a Data sheet with the credit hours of its 40 members in cells B2 to B41. A student types `=AVERAGE(B2:B31)` and reports the result as the club's mean. **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -494,9 +496,9 @@ Next comes [chapter 2](02-data-and-samples.qmd), on where data come from and who
 
 ### Sources
 
+- Opening photo: [West Campus student apartments](https://commons.wikimedia.org/wiki/File:West-campus-college-student-apartments-neighborhood.jpg), by Vuemobi, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons; cropped.
 - W. E. B. Du Bois and *The Philadelphia Negro*: [Penn Today, University of Pennsylvania](https://penntoday.upenn.edu/news/times-and-life-web-du-bois-penn) and [Wikipedia](https://en.wikipedia.org/wiki/The_Philadelphia_Negro).
 - The made-up court cases: *Mata v. Avianca, Inc.*, [Opinion and Order on Sanctions, June 22, 2023](https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf) (United States District Court, Southern District of New York).
 - Gene names turned into dates: Ziemann, Eren, and El-Osta (2016), "Gene name errors are widespread in the scientific literature," *Genome Biology*, [full text at PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/). The renaming of genes in 2020: [Engadget](https://www.engadget.com/scientists-rename-genes-due-to-excel-151748790.html).
 - The Sleep Study data and the UT Healthyhorns percentages (fall 2023 Sleep brief, page 1) are cited in the "About the data" note in section 4. The National Sleep Foundation's 7 to 9 hour recommendation is as quoted in that brief.
 - The Excel function [AVERAGE](https://support.microsoft.com/en-us/office/average-function-047bac88-d466-426c-a32b-8f33eb960cf6).
-- The building, its rents, and the chatbot's answer are made up for this chapter.

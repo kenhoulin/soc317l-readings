@@ -167,7 +167,7 @@ Before you test yourself, here is the chapter in one screen.
 ## 8. Spot the mistake
 
 <!-- Always directly before Check yourself. Four to six mistakes students are likely to make in
-     this chapter. Each is a short wrong answer by a made-up student, ends with "Can you spot the
+     this chapter. Each is a short wrong answer, ends with "Can you spot the
      mistake?", and hides the explanation in <details>. Keep blank lines around the HTML tags.
      The explanation names the mistake, gives the right answer and points to a section. -->
 

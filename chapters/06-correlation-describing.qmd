@@ -11,6 +11,8 @@ It is Monday morning at a table in Jester, and the Venmo requests from the weeke
 Somebody says the obvious thing: "The more you go out, the more you spend." Everybody nods. But is it true for this group? How closely does spending follow nights out? And could one number say how closely? That number exists. It is called the correlation, and this chapter builds it from the five friends at that table.
 :::
 
+![Jester Center, a residence hall on campus.](../images/photos/06-jester.jpg){fig-alt="The entrance of Jester Center: a three-story tan brick building with arched doorways, wide steps, and a row of rental bikes."}
+
 ## 2. The idea
 
 ### Questions about two things at once
@@ -31,7 +33,7 @@ Before any number, draw the picture. A **scatterplot** shows two numeric variabl
 
 The first figure is the scatterplot of the five friends from the Jester table. Nights out last week runs along the bottom, and dollars spent over the weekend runs up the side. Each dot is one friend, labeled with what that friend spent. Look for the overall drift of the dots as you move from left to right, and for the one friend who breaks the pattern.
 
-![The five friends. Made-up numbers.](../images/06-friends-scatter.svg){fig-alt="Scatterplot with nights out last week on the horizontal axis, from 0 to 4, and dollars spent over the weekend on the vertical axis, from 0 to 160. Five dots: 0 nights and 30 dollars, 1 night and 40 dollars, 2 nights and 80 dollars, 3 nights and 60 dollars, 4 nights and 140 dollars. The dots rise from lower left to upper right, except that the friend with 3 nights spent less than the friend with 2."}
+![The five friends.](../images/06-friends-scatter.svg){fig-alt="Scatterplot with nights out last week on the horizontal axis, from 0 to 4, and dollars spent over the weekend on the vertical axis, from 0 to 160. Five dots: 0 nights and 30 dollars, 1 night and 40 dollars, 2 nights and 80 dollars, 3 nights and 60 dollars, 4 nights and 140 dollars. The dots rise from lower left to upper right, except that the friend with 3 nights spent less than the friend with 2."}
 
 The dots climb from lower left to upper right. The friend with three nights out spent less than the friend with two, so the pattern is not perfect. A scatterplot lets you judge two things about a relationship, its direction and its strength.
 
@@ -62,9 +64,9 @@ The **correlation coefficient**, written **r**, puts direction and strength into
 - The **sign** gives the direction. A positive r means a positive relationship, and a negative r means a negative one.
 - The **distance from 0** gives the strength. The closer r is to 1 or to −1, the tighter the dots follow a line. At exactly 1 or −1, every dot is on the line. At 0, there is no straight-line pattern at all.
 
-The next figure shows six scatterplots of made-up numbers, each with its r printed above it. The top row runs from r = 0.20 to r = 0.90, and the bottom row shows the same strengths with a negative sign. As you read across a row, watch the cloud of dots narrow toward a line. Then compare each plot with the one under it: same tightness, opposite direction.
+The next figure shows six scatterplots, each with its r printed above it. The top row runs from r = 0.20 to r = 0.90, and the bottom row shows the same strengths with a negative sign. As you read across a row, watch the cloud of dots narrow toward a line. Then compare each plot with the one under it: same tightness, opposite direction.
 
-![What different values of r look like. Made-up numbers.](../images/06-strength.svg){fig-alt="Six scatterplots in two rows. Top row: r equals 0.20, labeled weak or none, a wide cloud with a slight upward tilt; r equals 0.50, labeled moderate, a narrower upward band; r equals 0.90, labeled strong, dots close to a rising line. Bottom row: r equals minus 0.20, minus 0.50, and minus 0.90, the same three levels of tightness tilted downward."}
+![What different values of r look like.](../images/06-strength.svg){fig-alt="Six scatterplots in two rows. Top row: r equals 0.20, labeled weak or none, a wide cloud with a slight upward tilt; r equals 0.50, labeled moderate, a narrower upward band; r equals 0.90, labeled strong, dots close to a rising line. Bottom row: r equals minus 0.20, minus 0.50, and minus 0.90, the same three levels of tightness tilted downward."}
 
 This course uses the following rule of thumb to put r into words, in lecture, in lab, and here. Round r to two decimals first, and ignore the sign, because the sign is direction, not strength.
 
@@ -80,9 +82,9 @@ So r = −0.82 is a strong negative relationship, and it is stronger than r = 0.
 
 The correlation coefficient measures one kind of pattern only: how closely the dots follow a **straight line**. Two situations fool it, and both are easy to catch if you look at the scatterplot first.
 
-The next figure has two scatterplots of made-up numbers. On the left, five students rate their focus after different amounts of coffee. On the right, twelve students and one superfan are plotted by home games attended and burnt-orange shirts owned. Each plot has its r in the title. In each, decide whether r describes what you see.
+The next figure has two scatterplots. On the left, five students rate their focus after different amounts of coffee. On the right, twelve students and one superfan are plotted by home games attended and burnt-orange shirts owned. Each plot has its r in the title. In each, decide whether r describes what you see.
 
-![Two ways r can mislead. Made-up numbers.](../images/06-traps.svg){fig-alt="Two scatterplots. Left: cups of coffee from 0 to 4 against focus; the five dots rise from 2 to a peak of 6 at two cups and fall back to 2, an upside-down U, and the title says r equals 0.00. Right: home games attended against burnt-orange shirts owned; twelve dots form a shapeless cluster near 3 games and 4 shirts, one diamond labeled one superfan sits far away at 9 games and 13 shirts, and the title says r equals 0.84."}
+![Two ways r can mislead.](../images/06-traps.svg){fig-alt="Two scatterplots. Left: cups of coffee from 0 to 4 against focus; the five dots rise from 2 to a peak of 6 at two cups and fall back to 2, an upside-down U, and the title says r equals 0.00. Right: home games attended against burnt-orange shirts owned; twelve dots form a shapeless cluster near 3 games and 4 shirts, one diamond labeled one superfan sits far away at 9 games and 13 shirts, and the title says r equals 0.84."}
 
 **A curve.** On the left, focus rises with the first two cups and falls after that. Coffee and focus are clearly related: if you know the cups, you know the focus. But the rise and the fall cancel, and r is exactly 0. An r near 0 means "no straight-line relationship." It does not mean "no relationship."
 
@@ -149,7 +151,7 @@ $$\term{a}{r} = \frac{\term{b}{\sum (x - \bar{x})(y - \bar{y})}}{\term{c}{(n - 1
 
 The next figure shows moves 1 and 2 for the five friends. It is their scatterplot again, with two dashed lines added: a vertical one at the mean number of nights out, 2, and a horizontal one at the mean spending, \$70. The lines cut the plot into four quarters. In the two green quarters a friend is on the same side of both means, so the product is positive. In the two orange quarters the product is negative. The number beside each dot is that friend's product.
 
-![The five friends and their two means. Made-up numbers.](../images/06-quadrants.svg){fig-alt="The scatterplot of the five friends with a dashed vertical line at the mean of 2 nights and a dashed horizontal line at the mean of 70 dollars. The upper right and lower left quarters are shaded green and marked plus. The upper left and lower right quarters are shaded orange and marked minus. Products beside the dots: plus 80 for the friend at 0 nights, plus 30 at 1 night, 0 at 2 nights, minus 10 at 3 nights, and plus 140 at 4 nights."}
+![The five friends and their two means.](../images/06-quadrants.svg){fig-alt="The scatterplot of the five friends with a dashed vertical line at the mean of 2 nights and a dashed horizontal line at the mean of 70 dollars. The upper right and lower left quarters are shaded green and marked plus. The upper left and lower right quarters are shaded orange and marked minus. Products beside the dots: plus 80 for the friend at 0 nights, plus 30 at 1 night, 0 at 2 nights, minus 10 at 3 nights, and plus 140 at 4 nights."}
 
 Four of the five friends are in a green quarter or on a line, and only one is in an orange quarter, with a small product. The positive votes win easily, so r will be positive and fairly large.
 
@@ -301,6 +303,8 @@ Two of these deserve a second look. Sleep and GPA is the one many students expec
 | {{< var ch06.dating.b3.label >}} | {{< var ch06.dating.b3.n >}} | {{< var ch06.dating.b3.mean >}} |
 | {{< var ch06.dating.b4.label >}} | {{< var ch06.dating.b4.n >}} | {{< var ch06.dating.b4.mean >}} |
 
+![Mean liking in each attractiveness group.](../images/06-dating-groups.svg){fig-alt="Bar chart of mean liking on a 1 to 10 scale for four groups of partner attractiveness ratings. The bars rise from left to right: {{< var ch06.dating.b1.label >}}, {{< var ch06.dating.b1.mean >}}; {{< var ch06.dating.b2.label >}}, {{< var ch06.dating.b2.mean >}}; {{< var ch06.dating.b3.label >}}, {{< var ch06.dating.b3.mean >}}; {{< var ch06.dating.b4.label >}}, {{< var ch06.dating.b4.mean >}}."}
+
 Before you read this as "looks cause liking," go through the four stories. The same person gave both ratings after the same few minutes, so a good mood or a good conversation could lift both (story 3), and liking someone may make them look better (story 2). The date rows are also not independent: each person appears in many rows, so this describes the pattern across dates and says nothing about any one person.
 
 ::: {.box .funfact}
@@ -406,7 +410,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 ## 8. Spot the mistake
 
-Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+Each answer below contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check.
 
 ::: {.spot}
 **Mistake 1. The minus sign**
@@ -424,7 +428,7 @@ The sign is the direction, not the strength. To compare strength, ignore the sig
 ::: {.spot}
 **Mistake 2. Breakfast and GPA**
 
-A made-up campus survey finds that students who eat breakfast more days a week have higher GPAs, r = 0.35. A student writes: "This shows that eating breakfast raises your GPA, so everyone should eat breakfast." **Can you spot the mistake?**
+A campus survey finds that students who eat breakfast more days a week have higher GPAs, r = 0.35. A student writes: "This shows that eating breakfast raises your GPA, so everyone should eat breakfast." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -547,7 +551,7 @@ False. r has no units. In cents, the sum of products is 100 times larger, but so
 :::
 
 ::: {.check type="mc" answer="4"}
-In a made-up survey, students who go to more home football games have higher GPAs (r = 0.30). What can you conclude?
+In a campus survey, students who go to more home football games have higher GPAs (r = 0.30). What can you conclude?
 
 - Going to games raises your GPA.
 - A high GPA makes students go to games.
@@ -560,7 +564,7 @@ A correlation describes a pattern and does not show cause. Either variable might
 :::
 
 ::: {.check type="mc" answer="1"}
-Daily screen time and daily listening minutes have r = 0.02 in a made-up survey. What is the best next step before you write "these two are unrelated"?
+Daily screen time and daily listening minutes have r = 0.02 in a survey. What is the best next step before you write "these two are unrelated"?
 
 - Look at the scatterplot, because r only measures straight-line patterns.
 - Nothing. An r near 0 proves there is no relationship of any kind.
@@ -591,6 +595,7 @@ Continue with the [practice set for this chapter](../exercises/06-correlation-de
 
 ### Sources
 
+- Opening photo: [Beauford H. Jester Center](https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_August_2019_27_(Beauford_H._Jester_Center).jpg), by Michael Barera, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.
 - Galton's 1888 paper, "Co-relations and their Measurement, chiefly from Anthropometric Data": [full text at galton.org](https://galton.org/essays/1880-1889/galton-1888-co-relations-royal-soc/galton_corr.html). The 1884 laboratory and Galton's relation to Darwin: [Wikipedia, Francis Galton](https://en.wikipedia.org/wiki/Francis_Galton).
 - Pearson's development of r, its range and its lack of units: [Wikipedia, Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient).
 - Chocolate and Nobel laureates (Messerli, 2012, *New England Journal of Medicine*): summarized in [an open-access commentary at PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC3544694).

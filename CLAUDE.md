@@ -44,6 +44,7 @@ This file captures the **editorial, pacing, and style standards** established af
 - **US punctuation:** Put periods and commas **inside** quotation marks (`"A lot."`, `"no,"`, `"Chart Title."`).
 - **US spelling & UI wording:** Use `labeled` (not `labelled`), `uncheck`/`check` (not `untick`/`tick`), `analyze`, `color`.
 - **Oxford comma:** Use the serial comma consistently in lists of three or more (`mean, median, and standard deviation`).
+- **Made-up data:** The home page (`index.qmd`, "About the numbers") says once that data without a named source are made up for teaching. Do not repeat it in chapters, figure captions, alt text, or practice sets: no "(made up)", "made-up students", or "The numbers here are invented for practice." Name the source when data are real.
 - **Site self-reference:** Call the site **"this site"** or **"these readings"**—never *"this book"*.
 - **"About the data" callout (`{{< var src.NAME.cite >}}`):** Section 4 opens with a `.callout-note` titled "About the data" that says who, what, where and when, the sample size, and the citation, using the `src.sleep.*` (or `src.mxmh.*`, `src.dating.*`) variables. Link to the source and never re-host a file: students download it themselves. Say plainly when a sample is self-selected or is not UT students. The site uses no class data.
 - **Practice sets (`exercises/NN-*.qmd`):**
@@ -60,6 +61,6 @@ Before committing a new chapter and practice set:
 2. No repeated boilerplate openers (*"In a moment you will see..."*, *"Why spend a chapter on..."*).
 3. Heavy proofs or alternate lecture formulas are collapsed in `<details>`.
 4. At least 1–2 examples connect to broader sociological questions beyond campus lifestyle.
-5. US punctuation, US spelling (`labeled`, `uncheck`), Oxford commas, and *"this site"* (not *"this book"*) are consistent.
+5. US punctuation, US spelling (`labeled`, `uncheck`), Oxford commas, and *"this site"* (not *"this book"*) are consistent. No "made up" or "invented" disclaimers on data.
 6. Practice set has `## Before you start` and a forward link in `## Next`.
 7. Run `quarto render` and `python tools/check_site.py` and confirm `check_site: OK`.

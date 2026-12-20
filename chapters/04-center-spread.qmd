@@ -11,6 +11,8 @@ It is Friday afternoon on Speedway, and seven friends in a group chat are arguin
 Before she answers, a new question: what one number would describe how many shows this group goes to? And how much do the answers differ from friend to friend? Those are the two questions of this chapter, and we will answer them first with show counts and then with a real survey of college students.
 :::
 
+![Speedway, the pedestrian mall through the middle of campus.](../images/photos/04-speedway.jpg){fig-alt="Speedway on the UT campus: a wide brick walkway running straight ahead under an arch of live oak trees."}
+
 ## 2. The idea
 
 ### Two questions you already ask
@@ -56,7 +58,7 @@ There are four shapes to know. For each one, look at where the tall part is and 
 
 The figure draws one example of each. Look at the tail first, and then at the two lines. The solid line is the mean and the dashed line is the median. In the skewed panels, find the line that sits closer to the tail. In the two-peaks panel, see whether either line lands on a peak.
 
-![The four shapes, with the mean and median marked. Made-up numbers.](../images/04-shapes.svg){fig-alt="Four small histograms of made-up live-show counts from 0 to 10, in a two-by-two grid, each with a solid mean line and a dashed median line. Symmetric: a single hump centered at 5, with the mean and median both at 5. Skewed right: the tallest bars at 0 and 1 with a tail stretching right to 10; the mean, about 2.4, is to the right of the median, 2. Skewed left: the mirror image, with the tallest bars at 9 and 10 and a tail stretching left to 0; the mean, about 7.6, is to the left of the median, 8. Two peaks: one hump near 1 and another near 9, with few values between them; the mean, about 5.1, and the median, 6, both fall in the gap between the peaks."}
+![The four shapes, with the mean and median marked.](../images/04-shapes.svg){fig-alt="Four small histograms of live-show counts from 0 to 10, in a two-by-two grid, each with a solid mean line and a dashed median line. Symmetric: a single hump centered at 5, with the mean and median both at 5. Skewed right: the tallest bars at 0 and 1 with a tail stretching right to 10; the mean, about 2.4, is to the right of the median, 2. Skewed left: the mirror image, with the tallest bars at 9 and 10 and a tail stretching left to 0; the mean, about 7.6, is to the left of the median, 8. Two peaks: one hump near 1 and another near 9, with few values between them; the mean, about 5.1, and the median, 6, both fall in the gap between the peaks."}
 
 Why does the tail pull the mean and not the median? The mean is a balance point, as you saw with one far-out value: it uses how far every value sits, so a few values far out on one side act like a long lever and drag it that way. The median only counts how many values sit on each side, so a far-out value counts no more than a nearby one.
 
@@ -164,7 +166,7 @@ $$\term{a}{s} = \sqrt{\frac{\term{b}{\sum (x - \bar{x})^2}}{\term{c}{n - 1}}}$$
 
 So the standard deviation starts from every value's distance from the mean and boils those distances down to one number in the original units.
 
-**Step 4. Put in the numbers.** First a tiny made-up list: five friends went to 1, 2, 3, 6, and 8 shows. The mean is 4. The table follows the moves in order: the second column is move 1, the third column is move 2, and the Total row is move 3.
+**Step 4. Put in the numbers.** First a tiny list: five friends went to 1, 2, 3, 6, and 8 shows. The mean is 4. The table follows the moves in order: the second column is move 1, the third column is move 2, and the Total row is move 3.
 
 | Shows (x) | Distance from the mean (x − 4) | Squared distance |
 |---|---|---|
@@ -361,6 +363,8 @@ Blank cells are skipped by these functions. To see it, use a second public file,
 
 Now ask for the mean. <code>{{< var ch04.formula.bpm_mean >}}</code> returns **{{< var ch04.bpm.mean >}}**. No music, and no heart, runs at a million beats per minute, so something is wrong. Compare <code>{{< var ch04.formula.bpm_median >}}</code>, which is **{{< var ch04.bpm.median >}}**, and ask for <code>{{< var ch04.formula.bpm_max >}}</code>. The maximum is **{{< var ch04.bpm.max >}}**, a data-entry error. One impossible value is enough to drag the mean from about {{< var ch04.bpm.mean_clean >}} (without it) to {{< var ch04.bpm.mean >}}, and the median barely noticed. Excel did exactly what you asked, and it cannot tell a typo from a real answer. Look at the minimum and maximum, or sort the column, before you trust any mean. That is the "check" in choose, check, and explain.
 
+![Beats per minute in the Music & Mental Health survey, with and without the one impossible answer.](../images/04-bpm-typo.svg){fig-alt="Two histograms of beats per minute. Left, all {{< var ch04.bpm.n >}} answers on a scale to 1 billion: {{< var ch04.bpm.n_first_bin >}} fall in the first bar and {{< var ch04.bpm.n_bad >}} sits at the far right, the typo {{< var ch04.bpm.max >}}. Right, the {{< var ch04.bpm.n_clean >}} answers without the typo, from {{< var ch04.bpm.clean_min >}} to {{< var ch04.bpm.clean_max >}}, most common in the {{< var ch04.bpm.mode_bin >}} bin ({{< var ch04.bpm.mode_bin_n >}} answers), with the median at {{< var ch04.bpm.median >}} and the mean at {{< var ch04.bpm.mean_clean >}}."}
+
 ## 6. Try it yourself: interactive
 
 Move the seventh friend's show count yourself to see how one extreme value pulls the mean, range, and standard deviation while leaving the median almost untouched.
@@ -384,9 +388,9 @@ Move the seventh friend's show count yourself to see how one extreme value pulls
 ::: {.box .funfact}
 ### Fun fact: the bar joke
 
-You may have heard this one: when a billionaire walks into a bar, the average customer becomes a multimillionaire, and nobody got richer. It is folklore. Nobody knows who first said it, and the earliest printed version that the word historian Barry Popik has found is a 2003 online post. The joke is really a lesson about the mean, so let's run it with made-up numbers on a made-up night.
+You may have heard this one: when a billionaire walks into a bar, the average customer becomes a multimillionaire, and nobody got richer. It is folklore. Nobody knows who first said it, and the earliest printed version that the word historian Barry Popik has found is a 2003 online post. The joke is really a lesson about the mean, so let's run it on one night.
 
-Nine customers sit at the bar, and each has \${{< var nm1.bar.usual >}}. The mean and the median are both \${{< var nm1.bar.mean_before >}}. Then a hypothetical billionaire, with \${{< var nm1.bar.rich >}}, takes the tenth stool. Nobody else's wallet changed. But the mean is now \${{< var nm1.bar.mean >}}, and a bar full of people who can barely afford a round has an "average customer" worth more than a hundred million dollars. The median is still \${{< var nm1.bar.median >}}, the amount a typical customer really has. One person was enough to break the mean and not the median.
+Nine customers sit at the bar, and each has \${{< var nm1.bar.usual >}}. The mean and the median are both \${{< var nm1.bar.mean_before >}}. Then a billionaire, with \${{< var nm1.bar.rich >}}, takes the tenth stool. Nobody else's wallet changed. But the mean is now \${{< var nm1.bar.mean >}}, and a bar full of people who can barely afford a round has an "average customer" worth more than a hundred million dollars. The median is still \${{< var nm1.bar.median >}}, the amount a typical customer really has. One person was enough to break the mean and not the median.
 :::
 
 ## 7. Key ideas in review
@@ -427,7 +431,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 ## 8. Spot the mistake
 
-Each answer below was written by a made-up student, and each one contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check. The numbers here are invented for practice.
+Each answer below contains a mistake that is easy to make in this chapter. Read the answer and decide what went wrong before you look. Then select "Show the mistake" to check.
 
 ::: {.spot}
 **Mistake 1. The middle of the list**
@@ -633,6 +637,7 @@ Continue with the [practice set for this chapter](../exercises/04-center-spread.
 
 ### Sources
 
+- Opening photo: [Speedway Mall](https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_August_2019_20_(Speedway_Mall).jpg), by Michael Barera, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.
 - Bessel's correction and Gauss in 1823: [MathWorld](https://mathworld.wolfram.com/BesselsCorrection.html) and [Wikipedia](https://en.wikipedia.org/wiki/Bessel%27s_correction).
 - Galton's ox, "Vox Populi" (1907): [galton.org](https://galton.org/cgi-bin/searchImages/search/essays/pages/galton-1907-vox-populi_1.htm). The 2014 re-analysis: [Wallis, arXiv](https://arxiv.org/abs/1410.3989).
 - The average man and the "average" flier: Daniels (1952), [full text at Internet Archive](https://archive.org/stream/DTIC_AD0010203/DTIC_AD0010203_djvu.txt) and [DTIC report](https://apps.dtic.mil/sti/tr/pdf/AD0010203.pdf); [Quetelet](https://en.wikipedia.org/wiki/Adolphe_Quetelet); [body mass index](https://en.wikipedia.org/wiki/Body_mass_index).

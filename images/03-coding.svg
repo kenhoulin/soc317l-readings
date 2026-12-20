@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="680" height="340" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Two number lines with the same seven answers. Heavy coded as 4: mean 2.86, middle answer Moderate. Heavy coded as 10: mean 5.43, middle answer still Moderate.</title>
+<rect width="680" height="340" fill="#ffffff"/>
+<text x="50.0" y="22.0" font-size="15" text-anchor="start" font-weight="700" fill="#1f2933">Heavy coded as 4</text>
+<line x1="40.0" y1="120.0" x2="640.0" y2="120.0" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="50.0" y1="120.0" x2="50.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="50.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">0</text>
+<line x1="108.0" y1="120.0" x2="108.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="108.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">1</text>
+<line x1="166.0" y1="120.0" x2="166.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="166.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">2</text>
+<line x1="224.0" y1="120.0" x2="224.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="224.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">3</text>
+<line x1="282.0" y1="120.0" x2="282.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="282.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">4</text>
+<line x1="340.0" y1="120.0" x2="340.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="340.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">5</text>
+<line x1="398.0" y1="120.0" x2="398.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="398.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">6</text>
+<line x1="456.0" y1="120.0" x2="456.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="456.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">7</text>
+<line x1="514.0" y1="120.0" x2="514.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="514.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">8</text>
+<line x1="572.0" y1="120.0" x2="572.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="572.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">9</text>
+<line x1="630.0" y1="120.0" x2="630.0" y2="125.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="630.0" y="140.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">10</text>
+<text x="108.0" y="156.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1f2933">Abstain</text>
+<text x="166.0" y="156.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1f2933">Light</text>
+<text x="224.0" y="156.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1f2933">Moderate</text>
+<text x="282.0" y="156.0" font-size="12" text-anchor="middle" font-weight="700" fill="#8a3d00">Heavy</text>
+<circle cx="108.0" cy="109.0" r="8" fill="#1f6f8b"/>
+<circle cx="166.0" cy="109.0" r="8" fill="#1f6f8b"/>
+<circle cx="166.0" cy="92.0" r="8" fill="#1f6f8b"/>
+<circle cx="224.0" cy="109.0" r="8" fill="#1f6f8b"/>
+<circle cx="282.0" cy="109.0" r="8" fill="#8a3d00"/>
+<circle cx="282.0" cy="92.0" r="8" fill="#8a3d00"/>
+<circle cx="282.0" cy="75.0" r="8" fill="#8a3d00"/>
+<line x1="224.0" y1="56.0" x2="224.0" y2="120.0" stroke="#1f2933" stroke-width="2"/>
+<text x="230.0" y="50.0" font-size="13" text-anchor="start" font-weight="700" fill="#1f2933">middle: Moderate</text>
+<line x1="215.7" y1="56" x2="215.7" y2="120" stroke="#8a3d00" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="209.7" y="50.0" font-size="13" text-anchor="end" font-weight="700" fill="#8a3d00">mean 2.86</text>
+<line x1="14.0" y1="170.0" x2="666.0" y2="170.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="50.0" y="192.0" font-size="15" text-anchor="start" font-weight="700" fill="#1f2933">Heavy coded as 10</text>
+<line x1="40.0" y1="290.0" x2="640.0" y2="290.0" stroke="#4a5560" stroke-width="1.5"/>
+<line x1="50.0" y1="290.0" x2="50.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="50.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">0</text>
+<line x1="108.0" y1="290.0" x2="108.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="108.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">1</text>
+<line x1="166.0" y1="290.0" x2="166.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="166.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">2</text>
+<line x1="224.0" y1="290.0" x2="224.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="224.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">3</text>
+<line x1="282.0" y1="290.0" x2="282.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="282.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">4</text>
+<line x1="340.0" y1="290.0" x2="340.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="340.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">5</text>
+<line x1="398.0" y1="290.0" x2="398.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="398.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">6</text>
+<line x1="456.0" y1="290.0" x2="456.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="456.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">7</text>
+<line x1="514.0" y1="290.0" x2="514.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="514.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">8</text>
+<line x1="572.0" y1="290.0" x2="572.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="572.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">9</text>
+<line x1="630.0" y1="290.0" x2="630.0" y2="295.0" stroke="#4a5560" stroke-width="1.5"/>
+<text x="630.0" y="310.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">10</text>
+<text x="108.0" y="326.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1f2933">Abstain</text>
+<text x="166.0" y="326.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1f2933">Light</text>
+<text x="224.0" y="326.0" font-size="12" text-anchor="middle" font-weight="400" fill="#1f2933">Moderate</text>
+<text x="630.0" y="326.0" font-size="12" text-anchor="middle" font-weight="700" fill="#8a3d00">Heavy</text>
+<circle cx="108.0" cy="279.0" r="8" fill="#1f6f8b"/>
+<circle cx="166.0" cy="279.0" r="8" fill="#1f6f8b"/>
+<circle cx="166.0" cy="262.0" r="8" fill="#1f6f8b"/>
+<circle cx="224.0" cy="279.0" r="8" fill="#1f6f8b"/>
+<circle cx="630.0" cy="279.0" r="8" fill="#8a3d00"/>
+<circle cx="630.0" cy="262.0" r="8" fill="#8a3d00"/>
+<circle cx="630.0" cy="245.0" r="8" fill="#8a3d00"/>
+<line x1="224.0" y1="226.0" x2="224.0" y2="290.0" stroke="#1f2933" stroke-width="2"/>
+<text x="230.0" y="220.0" font-size="13" text-anchor="start" font-weight="700" fill="#1f2933">middle: Moderate</text>
+<line x1="364.9" y1="226" x2="364.9" y2="290" stroke="#8a3d00" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="370.9" y="220.0" font-size="13" text-anchor="start" font-weight="700" fill="#8a3d00">mean 5.43</text>
+</svg>

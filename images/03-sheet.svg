@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 354" width="648" height="354" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Sketch of the Sleep Study sheet: 27 columns, 253 student rows. Columns D to Q and T to AA are hidden. Row 4, highlighted: LarkOwl Neither (a name), AlcoholUse Moderate (a rank), Drinks 6 (an amount).</title>
+<rect width="648" height="354" fill="#ffffff"/>
+<rect x="14.0" y="14.0" width="620.0" height="262.0" fill="#ffffff" stroke="#c3cbd2" stroke-width="1"/>
+<rect x="14.0" y="14.0" width="620.0" height="26.0" fill="#eef1f4"/>
+<rect x="14.0" y="14.0" width="46.0" height="262.0" fill="#eef1f4"/>
+<text x="102.0" y="32.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">A</text>
+<line x1="60.0" y1="14.0" x2="60.0" y2="276.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="192.0" y="32.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">B</text>
+<line x1="144.0" y1="14.0" x2="144.0" y2="276.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="292.0" y="32.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">C</text>
+<line x1="240.0" y1="14.0" x2="240.0" y2="276.0" stroke="#c3cbd2" stroke-width="1"/>
+<rect x="344.0" y="14.0" width="44.0" height="262.0" fill="#f6f7f9"/>
+<text x="366.0" y="145.0" font-size="18" text-anchor="middle" font-weight="400" fill="#4a5560">…</text>
+<line x1="344.0" y1="14.0" x2="344.0" y2="276.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="447.0" y="32.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">R</text>
+<line x1="388.0" y1="14.0" x2="388.0" y2="276.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="548.0" y="32.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">S</text>
+<line x1="506.0" y1="14.0" x2="506.0" y2="276.0" stroke="#c3cbd2" stroke-width="1"/>
+<rect x="590.0" y="14.0" width="44.0" height="262.0" fill="#f6f7f9"/>
+<text x="612.0" y="145.0" font-size="18" text-anchor="middle" font-weight="400" fill="#4a5560">…</text>
+<line x1="590.0" y1="14.0" x2="590.0" y2="276.0" stroke="#c3cbd2" stroke-width="1"/>
+<line x1="634.0" y1="14.0" x2="634.0" y2="276.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="37.0" y="60.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">1</text>
+<line x1="14.0" y1="40.0" x2="634.0" y2="40.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="37.0" y="90.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">2</text>
+<line x1="14.0" y1="70.0" x2="634.0" y2="70.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="37.0" y="120.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">3</text>
+<line x1="14.0" y1="100.0" x2="634.0" y2="100.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="37.0" y="150.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">4</text>
+<line x1="14.0" y1="130.0" x2="634.0" y2="130.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="37.0" y="180.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">5</text>
+<line x1="14.0" y1="160.0" x2="634.0" y2="160.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="37.0" y="210.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">6</text>
+<line x1="14.0" y1="190.0" x2="634.0" y2="190.0" stroke="#c3cbd2" stroke-width="1"/>
+<text x="37.0" y="240.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">7</text>
+<line x1="14.0" y1="220.0" x2="634.0" y2="220.0" stroke="#c3cbd2" stroke-width="1"/>
+<line x1="14.0" y1="250.0" x2="634.0" y2="250.0" stroke="#c3cbd2" stroke-width="1"/>
+<rect x="61.0" y="251.0" width="572.0" height="24.0" fill="#ffffff"/>
+<text x="37.0" y="269.0" font-size="15" text-anchor="middle" font-weight="400" fill="#4a5560">⋮</text>
+<text x="68.0" y="268.0" font-size="12" text-anchor="start" font-weight="400" fill="#4a5560">… down to row 254: one row per student, 253 in all</text>
+<rect x="241.0" y="131.0" width="102.0" height="28.0" fill="#fbeee4"/>
+<rect x="389.0" y="131.0" width="116.0" height="28.0" fill="#fbeee4"/>
+<rect x="507.0" y="131.0" width="82.0" height="28.0" fill="#fbeee4"/>
+<text x="67.0" y="60.0" font-size="13.5" text-anchor="start" font-weight="700" fill="#1f2933" font-family="Consolas, 'Courier New', monospace">Gender</text>
+<text x="136.0" y="90.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">0</text>
+<text x="136.0" y="120.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">1</text>
+<text x="136.0" y="150.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">0</text>
+<text x="136.0" y="180.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">0</text>
+<text x="136.0" y="210.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">1</text>
+<text x="136.0" y="240.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">0</text>
+<text x="151.0" y="60.0" font-size="13.5" text-anchor="start" font-weight="700" fill="#1f2933" font-family="Consolas, 'Courier New', monospace">ClassYear</text>
+<text x="232.0" y="90.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">2</text>
+<text x="232.0" y="120.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">1</text>
+<text x="232.0" y="150.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">3</text>
+<text x="232.0" y="180.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">2</text>
+<text x="232.0" y="210.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">4</text>
+<text x="232.0" y="240.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">1</text>
+<text x="247.0" y="60.0" font-size="13.5" text-anchor="start" font-weight="700" fill="#1f2933" font-family="Consolas, 'Courier New', monospace">LarkOwl</text>
+<text x="247.0" y="90.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Neither</text>
+<text x="247.0" y="120.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Owl</text>
+<text x="247.0" y="150.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Neither</text>
+<text x="247.0" y="180.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Lark</text>
+<text x="247.0" y="210.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Neither</text>
+<text x="247.0" y="240.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Owl</text>
+<text x="395.0" y="60.0" font-size="13.5" text-anchor="start" font-weight="700" fill="#1f2933" font-family="Consolas, 'Courier New', monospace">AlcoholUse</text>
+<text x="395.0" y="90.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Light</text>
+<text x="395.0" y="120.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Moderate</text>
+<text x="395.0" y="150.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Moderate</text>
+<text x="395.0" y="180.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Abstain</text>
+<text x="395.0" y="210.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Heavy</text>
+<text x="395.0" y="240.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Light</text>
+<text x="513.0" y="60.0" font-size="13.5" text-anchor="start" font-weight="700" fill="#1f2933" font-family="Consolas, 'Courier New', monospace">Drinks</text>
+<text x="582.0" y="90.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">3</text>
+<text x="582.0" y="120.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">8</text>
+<text x="582.0" y="150.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">6</text>
+<text x="582.0" y="180.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">0</text>
+<text x="582.0" y="210.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">15</text>
+<text x="582.0" y="240.0" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">2</text>
+<rect x="241.0" y="131.0" width="102.0" height="28.0" fill="none" stroke="#8a3d00" stroke-width="2.5"/>
+<line x1="246.0" y1="288.0" x2="338.0" y2="288.0" stroke="#8a3d00" stroke-width="2"/>
+<line x1="292.0" y1="288.0" x2="292.0" y2="296.0" stroke="#8a3d00" stroke-width="2"/>
+<text x="292.0" y="316.0" font-size="15" text-anchor="middle" font-weight="700" fill="#8a3d00">a name</text>
+<rect x="389.0" y="131.0" width="116.0" height="28.0" fill="none" stroke="#8a3d00" stroke-width="2.5"/>
+<line x1="394.0" y1="288.0" x2="500.0" y2="288.0" stroke="#8a3d00" stroke-width="2"/>
+<line x1="447.0" y1="288.0" x2="447.0" y2="296.0" stroke="#8a3d00" stroke-width="2"/>
+<text x="447.0" y="316.0" font-size="15" text-anchor="middle" font-weight="700" fill="#8a3d00">a rank</text>
+<rect x="507.0" y="131.0" width="82.0" height="28.0" fill="none" stroke="#8a3d00" stroke-width="2.5"/>
+<line x1="512.0" y1="288.0" x2="584.0" y2="288.0" stroke="#8a3d00" stroke-width="2"/>
+<line x1="548.0" y1="288.0" x2="548.0" y2="296.0" stroke="#8a3d00" stroke-width="2"/>
+<text x="548.0" y="316.0" font-size="15" text-anchor="middle" font-weight="700" fill="#8a3d00">an amount</text>
+</svg>

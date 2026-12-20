@@ -544,11 +544,35 @@ def real_figures(data):
     return figs
 
 
-def write_figures(data):
+def fig_dating(d):
+    """Bar chart of mean liking in the four partner-attractiveness groups (summaries only)."""
+    MUTED = "#4a5560"
+    W, H = 600, 320
+    x0, x1, y0, y1 = 70, 580, 270, 50           # plot box: y0 is the baseline (0), y1 the top (10)
+    sy = lambda v: y0 - (y0 - y1) * v / 10
+    body = [text(W / 2, 26, "Mean liking by the partner's attractiveness rating", 16, "middle", 700)]
+    for t in range(0, 11, 2):
+        body.append(f'<line x1="{x0}" y1="{sy(t):.1f}" x2="{x1}" y2="{sy(t):.1f}" stroke="{GRID}" stroke-width="1"/>')
+        body.append(text(x0 - 8, sy(t) + 4, str(t), 12, "end", 400, MUTED))
+    body.append(text(18, (y0 + y1) / 2, "Mean liking (1 to 10)", 13, "middle", 400, INK, rotate=-90))
+    slot = (x1 - x0) / 4
+    bw = 70
+    for i in range(1, 5):
+        g = d[f"b{i}"]
+        m = float(g["mean"])
+        cx = x0 + slot * (i - 0.5)
+        body.append(f'<rect x="{cx - bw / 2:.1f}" y="{sy(m):.1f}" width="{bw}" height="{y0 - sy(m):.1f}" fill="{DOT}"/>')
+        body.append(text(cx, sy(m) - 6, f"{m:.2f}", 13, "middle", 700))
+        body.append(text(cx, y0 + 20, g["label"], 13))
+        body.append(text(cx, y0 + 37, f"{g['n']} dates", 12, "middle", 400, MUTED))
+    return svg_doc(W, H, "\n".join(body), "Bar chart of mean liking in four groups of partner attractiveness ratings")
+
+
+def write_figures(data, dating):
     IMAGES.mkdir(exist_ok=True)
     figs = {"06-friends-scatter.svg": fig_friends(),
             "06-strength.svg": fig_strength(), "06-quadrants.svg": fig_quadrants(),
-            "06-traps.svg": fig_traps()}
+            "06-traps.svg": fig_traps(), "06-dating-groups.svg": fig_dating(dating)}
     figs.update(real_figures(data))
     for name, svg in figs.items():
         path = IMAGES / name
@@ -567,5 +591,5 @@ def variables(data):
     out["trap"] = {"n": str(len(xs)), "r_without": r2(r_without), "r_with": r2(r_with),
                    "reading_with": reading(r_with), "strength_with": strength(r_with)}
     out.update(real_numbers(data))
-    write_figures(data)
+    write_figures(data, out["dating"])
     return out

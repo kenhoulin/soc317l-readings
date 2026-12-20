@@ -127,7 +127,7 @@
     buttons.appendChild(b1); buttons.appendChild(b50); buttons.appendChild(bClear);
 
     // Chart 1: the campus
-    var t1 = el("p", { "class": "sp-title" }, "The whole campus: 400 made-up students (the population)");
+    var t1 = el("p", { "class": "sp-title" }, "The whole campus: 400 students (the population)");
     var legend = el("p", { "class": "sp-legend" });
     legend.innerHTML =
       '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#8a3d00"/></svg> cares a lot about football &nbsp; ' +
@@ -243,7 +243,7 @@
           ", from " + pctText(hs.lo) + " to " + pctText(hs.hi) + ".";
       }
       desc.textContent = text;
-      grid.setAttribute("aria-label", "Grid of 400 circles for 400 made-up students. " + FANS +
+      grid.setAttribute("aria-label", "Grid of 400 circles for 400 students. " + FANS +
         " filled circles care a lot about football and " + (POP - FANS) + " hollow circles do not. " +
         (state.method === "tailgate" ? "The " + tailgate.length + " students at the tailgate have a shaded background: " + TG_FANS + " filled and " + TG_OTHERS + " hollow. " : "") +
         (state.picked ? state.n + " students are boxed as the sample, and " + state.x + " of those are filled." : "No sample is marked yet."));

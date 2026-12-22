@@ -13,7 +13,7 @@ You have been up since 5:15. You would like to disagree with evidence. The City'
 So here is the job. One claim about a population, one sample, one question: is the sample far enough from the claim that luck is a poor excuse? This is your first complete statistical test. You already own every piece of it.
 :::
 
-![Gregory Gym, on the UT campus.](../images/photos/11-gregory-gym.jpg){fig-alt="The brick front of Gregory Gym in sunlight, with three tall arched windows above wide steps. Students with backpacks walk past in the foreground, in silhouette." width="80%"}
+![Gregory Gym, on the UT campus.](../images/photos/11-gregory-gym.jpg){fig-alt="The brick front of Gregory Gym in sunlight, with three tall arched windows above wide steps. Students with backpacks walk past in the foreground, in silhouette."}
 
 ## 2. The idea
 
@@ -465,7 +465,7 @@ Continue with the [practice set for this chapter](../exercises/11-z-test.qmd).
 
 ### Sources
 
-- Opening photo: [Gregory Gym](https://commons.wikimedia.org/wiki/File:Gregory_Gym.jpg), by Enoch Lai, public domain, via Wikimedia Commons.
+- Opening photo: [Gregory Gym](https://commons.wikimedia.org/wiki/File:Gregory_Gym.jpg), by Enoch Lai, public domain, via Wikimedia Commons; cropped.
 - Arbuthnot's paper: [*Philosophical Transactions* 27 (1710)](https://www.york.ac.uk/depts/maths/histstat/arbuthnot.htm), text at the University of York. "First significance test" and his life: [Wikipedia, John Arbuthnot](https://en.wikipedia.org/wiki/John_Arbuthnot).
 - Body temperature: Mackowiak, Wasserman, and Levine (1992), *JAMA* 268, 1578–1580, [abstract](https://europepmc.org/article/MED/1302471). The number of readings: [Shoemaker (1996), *Journal of Statistics Education*](https://jse.amstat.org/v4n2/datasets.shoemaker.html).
 - Overtime after 40 hours: [U.S. Department of Labor](https://www.dol.gov/agencies/whd/flsa).

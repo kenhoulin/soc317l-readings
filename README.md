@@ -83,6 +83,7 @@ Every chapter has one image right after the `.story` box in section 1.
 - **Fit the scene, and vary the kind.** Show what the story is about: a screen (a registration page, a spreadsheet, a group chat), an object (a coin, a sink of dishes), an indoor shot, a place. It should not always be an outdoor photo. Check the chapters on either side.
 - **Photos** are openly licensed (CC BY, CC BY-SA, CC0 or public domain), saved in `images/photos/NN-name.jpg` (under about 350 KB), credited in the chapter's Sources and in `images/photos/CREDITS.md`.
 - **Screenshots** show no names, EIDs, emails or other personal details. If the real screen needs a login, draw a mock-up and say "illustration" in the caption.
+- **Shape:** landscape, about 3:2, never taller than 4:3, shown at full text width (no `width`). Crop tall photos.
 - **Caption and alt text:** the caption says what it is, without claiming a photo shows the exact scene if it does not.
 
 ## Add a chapter

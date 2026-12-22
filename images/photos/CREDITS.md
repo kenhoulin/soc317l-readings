@@ -12,7 +12,7 @@ Most are from Wikimedia Commons (01 and 05 on 2026-12-19, resized to 1,400 px wi
 | 08-bus-window.jpg | 8, rainy bus window | https://commons.wikimedia.org/wiki/File:Rain,_public_transport,_Miziara_2016.jpg | CC0 | Photo by Pedro Gabriel Miziara, CC0, via Wikimedia Commons |
 | 09-clipboard.jpg | 9, clipboards | https://commons.wikimedia.org/wiki/File:2014_USAREUR_Best_Warrior_Competition_140917-A-BS310-391.jpg | Public domain | Photo by Markus Rauchenberger, U.S. Army, public domain, via Wikimedia Commons |
 | 10-dishes.jpg | 10, sink of dishes | https://commons.wikimedia.org/wiki/File:Sink_full_of_dirty_dishes.jpg | CC0 | Photo by Historyofspiders, CC0, via Wikimedia Commons |
-| 11-gregory-gym.jpg | 11, Gregory Gym with students | https://commons.wikimedia.org/wiki/File:Gregory_Gym.jpg | Public domain | Photo by Enoch Lai, public domain, via Wikimedia Commons |
+| 11-gregory-gym.jpg | 11, Gregory Gym with students (cropped) | https://commons.wikimedia.org/wiki/File:Gregory_Gym.jpg | Public domain | Photo by Enoch Lai, public domain, via Wikimedia Commons |
 | 12-coffee-line.jpg | 12, coffee line, South Congress (cropped) | https://commons.wikimedia.org/wiki/File:Jo%27s_Coffee_%26_Tacos,_Austin.jpg | CC BY 2.0 | Photo by Tom Purves, CC BY 2.0, via Wikimedia Commons |
 
 Chapter 7 opens with a drawing, `images/07-adoption.svg`: a shelter's adoption page.

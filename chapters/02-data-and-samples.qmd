@@ -11,7 +11,7 @@ It is Saturday morning, four hours before kickoff, and the tailgate outside the 
 That evening her headline reads: "{{< var ch02.tailgate.pct >}} percent of UT students care a lot about Longhorn football." Her arithmetic is right. Is her headline? Something went wrong between the tailgate and the headline, and it was not the math. This chapter gives you the words for what went wrong: data, unit of analysis, population, sample, statistic, and parameter.
 :::
 
-![Texas fans on game day, with the UT Tower behind them.](../images/photos/02-game-day.jpg){fig-alt="A street packed with football fans, many in burnt orange, seen from above. Behind them are a small Ferris wheel, food stands, autumn trees, and the UT Tower covered in scaffolding." width="53%"}
+![Texas fans on game day.](../images/photos/02-game-day.jpg){fig-alt="A street packed with football fans, many in burnt orange, seen from above. Behind them are a Ferris wheel, a carnival game stand, and autumn trees."}
 
 ## 2. The idea
 

@@ -4,7 +4,7 @@ description: "Course readings, interactive simulations, and practice questions f
 toc: false
 ---
 
-These are the readings for **SOC 317L, Introduction to Social Statistics**. Each chapter takes about 15 to 20 minutes to read, works through an example with public data about college students, and ends with questions that check your understanding right away. (History and Fun fact boxes are optional enrichment.)
+These are the readings for **SOC 317L, Introduction to Social Statistics**. Each chapter takes about 15 to 20 minutes to read, works through an example with public data, mostly about Austin, and ends with questions that check your understanding right away. (History and Fun fact boxes are optional enrichment.)
 
 <div id="progress-continue"></div>
 
@@ -24,7 +24,7 @@ Every chapter follows the same ten numbered sections in order: a short story fro
 
 ## About the numbers
 
-Unless a source is named, the data on this site are made up for teaching.
+Most examples use public data from the City of Austin. You can download every file, with a codebook, from [Data and codebooks](datasets.qmd). Unless a source is named, the data on this site are made up for teaching.
 
 ## Privacy
 

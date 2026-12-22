@@ -4,21 +4,15 @@ Two kinds of numbers:
   * A MADE-UP building of nine beds in West Campus (the chapter's running example and the
     widget widgets/01-claim-builder.js, which holds the same list). Nothing real.
   * Public data, SUMMARIES ONLY, from variables(data) (see load_external in ../compute.py): the
-    Sleep Study (data["sleep"], AverageSleep) and a few published UT Healthyhorns percentages.
-    No class data. Never a row.
+    City of Austin restaurant inspections (data["food"], Score). No class data. Never a row.
 """
 import statistics as st
 
 # Made-up monthly rents per bed. Keep in step with RENTS in widgets/01-claim-builder.js.
 RENTS = [950, 1000, 1050, 1100, 1100, 1150, 1200, 1250, 3800]
 YOURS = 1150
-# Published UT Healthyhorns figures, quoted with a citation only (src.healthyhorns.*).
-# Source: Healthyhorns Issues Brief: Sleep, fall 2023 (ACHA-NCHA III, 2,478 UT students), the
-# brief's only page (PDF page 1), "Sleep Duration, Weeknights" and "Met Sleep Recommendations".
-HH_WEEKNIGHT_UNDER6 = "16.9"        # percent of respondents averaging under 6 hours on weeknights
-HH_WEEKNIGHT_MET_UNDERGRAD = "52.6"  # percent of undergraduates meeting 7-9 hours on weeknights
-HH_WEEKNIGHT_MET_GRAD = "57.8"       # same, graduate and professional students
-SLEEP_LOW, SLEEP_HIGH = 7, 9         # National Sleep Foundation recommendation, hours per night
+# The City's color bands (datasets/codebooks/restaurants.md): Red under 70, Yellow 70-89, Green 90+.
+GREEN, YELLOW = 90, 70
 
 
 def col_letter(i):
@@ -73,42 +67,43 @@ def building():
     }
 
 
-def sleep_hours(sleep, columns):
-    vals = [float(r["AverageSleep"]) for r in sleep if r["AverageSleep"].strip() != ""]
+def inspections(food, columns):
+    vals = [float(r["Score"]) for r in food if r["Score"].strip() != ""]
     n = len(vals)
-    low = sum(1 for v in vals if v < SLEEP_LOW)
-    mid = sum(1 for v in vals if SLEEP_LOW <= v <= SLEEP_HIGH)
-    high = sum(1 for v in vals if v > SLEEP_HIGH)
-    assert low + mid + high == n
-    top = max((("under 7 hours", low), ("7 to 9 hours", mid), ("over 9 hours", high)), key=lambda x: x[1])
-    # The prose says most students fall in the 7 to 9 group.
-    assert top[0] == "7 to 9 hours", "AverageSleep: the prose says 7 to 9 hours is the biggest group"
-    col = col_letter(columns.index("AverageSleep"))
-    last = len(sleep) + 1                      # header is row 1
-    rng = f"SleepStudy!${col}$2:${col}${last}"
-    f_mean, f_count = f"=AVERAGE({rng})", f"=COUNT({rng})"
+    assert n == len(food), "the prose says every place has a score"
+    green = sum(1 for v in vals if v >= GREEN)
+    yellow = sum(1 for v in vals if YELLOW <= v < GREEN)
+    red = sum(1 for v in vals if v < YELLOW)
+    assert green + yellow + red == n
+    for r in food:  # the file's Color column agrees with the cutoffs
+        v = float(r["Score"])
+        assert r["Color"] == ("Green" if v >= GREEN else "Yellow" if v >= YELLOW else "Red")
+    mean = st.mean(vals)
+    # Claims in the prose: most places are Green, the mean is Green, about 1 in 3 is below 90,
+    # hardly any are under 70.
+    assert green > n / 2 and mean >= GREEN
+    assert 0.30 < (n - green) / n < 0.37, "the prose says about one place in three is below 90"
+    assert red / n < 0.01
+    dates = sorted(r["InspectionDate"] for r in food)
+    assert dates[0].startswith("2023-12") and dates[-1].startswith("2026-11")
+    col = col_letter(columns.index("Score"))
+    assert [columns.index(c) for c in ("Restaurant", "ZIP", "InspectionDate", "Score")] == [0, 1, 2, 3]
+    last = len(food) + 1                       # header is row 1
+    f_mean = f"=AVERAGE(Restaurants!${col}$2:${col}${last})"
     return {
-        "n": str(n),
-        "n_rows": str(len(sleep)),
-        "n_blank": str(len(sleep) - n),
-        # Reads naturally for 0, 1 or many blanks.
-        "blank_sentence": ("Nobody left it blank." if len(sleep) == n else
-                           "One student left it blank, and that blank is left out of the counts."
-                           if len(sleep) - n == 1 else
-                           f"{len(sleep) - n} students left it blank, and blanks are left out of the counts."),
-        "low_n": str(low), "low_pct": pct(low, n), "low_frac": f"{low / n:.3f}",
-        "mid_n": str(mid), "mid_pct": pct(mid, n),
-        "high_n": str(high), "high_pct": pct(high, n),
-        "top": top[0], "top_n": str(top[1]), "top_pct": pct(top[1], n),
-        "mean": f"{st.mean(vals):.2f}",
+        "n": f"{n:,}",
+        "green_n": f"{green:,}", "green_pct": pct(green, n), "green_frac": f"{green / n:.3f}",
+        "yellow_n": f"{yellow:,}", "yellow_pct": pct(yellow, n),
+        "red_n": f"{red:,}", "red_pct": f"{100 * red / n:.1f}",
+        "below_n": f"{n - green:,}", "below_pct": pct(n - green, n),
+        "mean": f"{mean:.2f}",
         "sum": f"{sum(vals):,.0f}",
-        "min": f"{min(vals):.2f}", "max": f"{max(vals):.2f}",
+        "min": f"{min(vals):.0f}", "max": f"{max(vals):.0f}",
         "col": col,
         "n_cols": str(len(columns)),
         "last_row": str(last),
-        # $ written as an entity so Pandoc does not read "$B$2:$B$" as TeX math (see compute.py).
+        # $ written as an entity so Pandoc does not read "$D$2:$D$" as TeX math (see compute.py).
         "formula_mean": f_mean.replace("$", "&#36;"),
-        "formula_count": f_count.replace("$", "&#36;"),
         "short_range": f"{col}2:{col}{last}",
         "short_stop": str(last - 10),         # a range that stops ten rows early (section 5)
     }
@@ -116,6 +111,4 @@ def sleep_hours(sleep, columns):
 
 def variables(data):
     return {"bld": building(),
-            "sl": sleep_hours(data["sleep"], data["sleep_columns"]),
-            "hh": {"under6": HH_WEEKNIGHT_UNDER6, "met_ug": HH_WEEKNIGHT_MET_UNDERGRAD,
-                   "met_grad": HH_WEEKNIGHT_MET_GRAD}}
+            "food": inspections(data["food"], data["food_columns"])}

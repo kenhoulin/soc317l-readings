@@ -181,44 +181,48 @@ Both halves of the story matter. A curve that fits can hide a bad idea: people a
 
 ::: {.callout-note}
 ## About the data
-**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** `AverageSleep`, hours of sleep on an average night, and `ClassesMissed`, the number of classes a student missed in a semester. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+**Who:** {{< var src.hoods.n >}} census tracts, neighborhoods that lie wholly or partly in Austin. One row is a tract, not a person. **What:** `SurfaceTempF`, the highest land surface temperature in summer 2024, in degrees Fahrenheit, from satellite images, and `EvictionRate`, eviction cases filed in 2024 per 100 renter-occupied homes (blank for some tracts, mostly outside Travis County). **Source:** {{< var src.hoods.cite >}} [City of Austin Open Data]({{< var src.hoods.url >}}). [Download the file](../datasets/neighborhoods.xlsx) or read its [codebook](../datasets.qmd#neighborhoods).
 :::
 
-The bus was tidy because we said it was normal. Real variables have to earn it. Here are two from the same students. One earns it, and one fails so badly that it is funny.
+The bus was tidy because we said it was normal. Real variables have to earn it. Here are two from the same neighborhoods. One earns it reasonably well, and one fails badly.
 
 The figure has a histogram for each, with a normal curve drawn on top. Each curve uses the mean and the standard deviation of its own data. Look at whether the bars fill the curve.
 
-![Two real variables, each with the normal curve for its own mean and standard deviation.](../images/08-real.svg){fig-alt="Two histograms, each with a normal curve on top. Left: average nightly sleep, from about 5 to 11 hours; the bars follow the curve closely. Right: classes missed, a tall bar at zero with a long tail to 20; the curve is centered near 2, is far too low at zero, and extends well below zero, where no student can be. A note says the curve expects students below zero."}
+![Two real variables, each with the normal curve for its own mean and standard deviation.](../images/08-real.svg){fig-alt="Two histograms, each with a normal curve on top. Left: hottest summer ground temperature of census tracts, from about 109 to 126 degrees Fahrenheit; the bars follow the curve roughly. Right: eviction filings per 100 renter homes, very tall bars near zero with a long tail past 60; the curve is centered near 5, is far too low near zero, and extends well below zero, where no rate can be. A note says the curve expects rates below zero."}
 
-### A good fit: hours of sleep
+### A good fit: hot ground
 
-Average sleep has a mean of {{< var ch08.sleep.mean >}} hours and a standard deviation of {{< var ch08.sleep.sd >}}. The median is {{< var ch08.sleep.median >}}, nearly the same as the mean, which is a good sign. Now check the 68-95-99.7 rule against the actual students.
+The hottest ground temperature averages {{< var ch08.temp.mean >}} degrees across the {{< var ch08.temp.n >}} tracts, with a standard deviation of {{< var ch08.temp.sd >}}. (This is the temperature of the ground, which gets hotter than the air.) The median is {{< var ch08.temp.median >}}, nearly the same as the mean, which is a good sign. Now check the 68-95-99.7 rule against the actual neighborhoods.
 
-| Range | Hours | The rule says | The students |
+| Range | Degrees | The rule says | The neighborhoods |
 |---|---|---|---|
-| Within 1 standard deviation | {{< var ch08.sleep.lo1 >}} to {{< var ch08.sleep.hi1 >}} | about 68% | {{< var ch08.sleep.w1 >}}% |
-| Within 2 | {{< var ch08.sleep.lo2 >}} to {{< var ch08.sleep.hi2 >}} | about 95% | {{< var ch08.sleep.w2 >}}% |
-| Within 3 | {{< var ch08.sleep.lo3 >}} to {{< var ch08.sleep.hi3 >}} | about 99.7% | {{< var ch08.sleep.w3 >}}% |
+| Within 1 standard deviation | {{< var ch08.temp.lo1 >}} to {{< var ch08.temp.hi1 >}} | about 68% | {{< var ch08.temp.w1 >}}% |
+| Within 2 | {{< var ch08.temp.lo2 >}} to {{< var ch08.temp.hi2 >}} | about 95% | {{< var ch08.temp.w2 >}}% |
+| Within 3 | {{< var ch08.temp.lo3 >}} to {{< var ch08.temp.hi3 >}} | about 99.7% | {{< var ch08.temp.w3 >}}% |
 
-Close all the way down. So let us use the curve. Sleep researchers' guidance for adults is 7 or more hours a night. What share of these students falls short?
+Close, though not exact: a few points short within 1 standard deviation and a couple over within 2. So let us use the curve. What share of neighborhoods have ground hotter than 123 degrees at its summer peak?
 
-- **The z-score.** (7 − {{< var ch08.sleep.mean >}}) ÷ {{< var ch08.sleep.sd >}} is about {{< var ch08.sleep.z7 >}}, before rounding. Seven hours is one standard deviation below the mean.
-- **The sketch.** We want the area to the left of −1, a tail. By the rule of thumb it should be about 16 percent.
-- **The exact area.** {{< var ch08.sleep.model7 >}} percent.
+- **The z-score.** (123 − {{< var ch08.temp.mean >}}) ÷ {{< var ch08.temp.sd >}} is about {{< var ch08.temp.z >}}.
+- **The sketch.** We want the area to the right, a tail. It lies between 1 and 2 standard deviations, so by the rule of thumb it should be less than 16 percent and more than 2.5.
+- **The exact area.** {{< var ch08.temp.model_above >}} percent.
 
-Now count. In the file, {{< var ch08.sleep.count7 >}} of the {{< var ch08.sleep.n >}} students average less than 7 hours. That is {{< var ch08.sleep.real7 >}} percent. The curve knew only two numbers, the mean and the standard deviation, and it came within two percentage points.
+Now count. In the file, {{< var ch08.temp.count_above >}} of the {{< var ch08.temp.n >}} tracts are hotter than 123 degrees. That is {{< var ch08.temp.real_above >}} percent. The curve knew only two numbers, the mean and the standard deviation, and it came within two percentage points.
 
-Try the other end. Above 9 hours, the curve predicts {{< var ch08.sleep.model9 >}} percent and the students give {{< var ch08.sleep.real9 >}} percent.
+Try the other end. Below 113 degrees, the curve predicts {{< var ch08.temp.model_below >}} percent and the neighborhoods give {{< var ch08.temp.real_below >}} percent. That is a wider miss, about 3 points: the cool side of the real distribution stretches farther than the hot side. A good fit is not a perfect one.
+
+Why this matters in Austin: heat at ground level differs from one neighborhood to the next, and anyone deciding where shade is needed would want to know which tracts sit in the hot tail.
 
 If we had the whole file, why bother with the curve? Because often you do not. Articles and reports usually print a mean and a standard deviation and nothing else. If the variable is close to normal, those two numbers let you rebuild the whole picture.
 
-### A bad fit: classes missed
+### A bad fit: eviction filings
 
-Classes missed has a mean of {{< var ch08.missed.mean >}} and a standard deviation of {{< var ch08.missed.sd >}}. Put those into the same machinery and ask what share of students missed fewer than 0 classes. The curve answers without blinking: {{< var ch08.missed.neg >}} percent. By that logic, one student in four went to classes that were never held.
+The eviction filing rate, recorded for {{< var ch08.evict.n >}} tracts, has a mean of {{< var ch08.evict.mean >}} per 100 renter homes and a standard deviation of {{< var ch08.evict.sd >}}. Put those into the same machinery and ask what share of tracts have a rate below 0. The curve answers without blinking: {{< var ch08.evict.neg >}} percent. By that logic, almost one neighborhood in four had fewer than no eviction cases.
 
-Excel gives no warning. The arithmetic is right. What is wrong is the choice of tool. This variable is skewed right: {{< var ch08.missed.zero >}} percent of the students missed no classes at all, the median is {{< var ch08.missed.median >}}, and a few students missed a great many, up to {{< var ch08.missed.max >}}. The clue was in the two numbers all along. When a variable cannot go below zero and its standard deviation is larger than its mean, it cannot be normal, because there is no room on the left for the bell.
+Excel gives no warning. The arithmetic is right. What is wrong is the choice of tool. This variable is skewed right: the median is only {{< var ch08.evict.median >}}, and a few tracts have very high rates, up to {{< var ch08.evict.max >}}. The clue was in the two numbers all along. When a variable cannot go below zero and its standard deviation is larger than its mean, it cannot be normal, because there is no room on the left for the bell.
 
 So before you use the curve, do two checks. **Look at the histogram.** And **ask whether the answer makes sense.**
+
+Why this matters in Austin: a few neighborhoods have filing rates many times the typical one, so a single citywide average says little about any one of them.
 
 ## 5. How to do it in Excel
 
@@ -240,11 +244,11 @@ For the other two kinds of question, do the subtraction yourself:
 | The share **above** 40 minutes | `=1-NORM.DIST(40,35,5,TRUE)` | 0.1587 |
 | The share **between** 30 and 45 | `=NORM.DIST(45,35,5,TRUE)-NORM.DIST(30,35,5,TRUE)` | 0.8186 |
 
-**On the Sleep Study.** In `SleepStudy.csv`, `AverageSleep` is in column {{< var ch08.col >}}.
+**On the neighborhoods.** Download [`neighborhoods.xlsx`](../datasets/neighborhoods.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `SurfaceTempF` is in column {{< var ch08.col >}} of the `Neighborhoods` sheet.
 
 1. Find the mean and the standard deviation: <code>{{< var ch08.x.mean >}}</code> and <code>{{< var ch08.x.sd >}}</code>.
-2. Find the share the normal curve expects below 7 hours: <code>{{< var ch08.x.below >}}</code>. With these rounded inputs Excel returns {{< var ch08.typed_below >}} percent. If you point at the two cells from step 1 instead of typing rounded numbers, you get {{< var ch08.sleep.model7 >}}, the value in section 4.
-3. Count the real share: <code>{{< var ch08.x.count >}}</code>. It returns {{< var ch08.sleep.real7 >}} percent.
+2. Find the share the normal curve expects above 123 degrees: <code>{{< var ch08.x.above >}}</code>. With these rounded inputs Excel returns {{< var ch08.typed_above >}} percent. If you point at the two cells from step 1 instead of typing rounded numbers, you get {{< var ch08.temp.model_above >}}, the value in section 4.
+3. Count the real share: <code>{{< var ch08.x.count >}}</code>. It returns {{< var ch08.temp.real_above >}} percent.
 
 These functions also exist in Google Sheets. If `NORM.S.DIST` with two inputs gives an error there, leave out the `TRUE`.
 
@@ -449,5 +453,4 @@ Continue with the [practice set for this chapter](../exercises/08-normal-distrib
 
 - Opening photo: [Rain, public transport](https://commons.wikimedia.org/wiki/File:Rain,_public_transport,_Miziara_2016.jpg), by Pedro Gabriel Miziara, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via Wikimedia Commons.
 - Quetelet and the 5,738 Scottish soldiers: [Francis Galton, *Hereditary Genius* (1869)](https://www.galton.org/books/hereditary-genius/text/v1/galton-1869-genius60.html). The French conscripts: [A. Quintela, *Estadística Básica Edulcorada*](https://bookdown.org/aquintela/EBE/el-papel-de-quetelet-en-la-relevancia-de-la-distribucion-normal.html) (in Spanish) and [Utah State University](https://www.usu.edu/math/schneit/StatsHistory/EarlyDataAnalysts/Quetelet), which differ on details. The "average man": [University of Minnesota Morris](https://mnstats.morris.umn.edu/introstat/history/w98/Quetelet.html).
-- Seven or more hours of sleep for adults: [American Academy of Sleep Medicine and Sleep Research Society, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/), and the [CDC](https://www.cdc.gov/sleep/about/index.html).
 - Excel: [NORM.DIST](https://support.microsoft.com/en-us/office/norm-dist-function-edb1cc14-a21c-4e53-839d-8082074c9f8d), [NORM.S.DIST](https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88), [NORM.INV](https://support.microsoft.com/en-us/office/norm-inv-function-54b30935-fee7-493c-bedb-2278a9db7e13), and [STANDARDIZE](https://support.microsoft.com/en-us/office/standardize-function-81d66554-2d54-40ec-ba83-6437108ee775). Google Sheets: [function list](https://support.google.com/docs/table/25273?hl=en).

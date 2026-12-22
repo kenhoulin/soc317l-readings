@@ -93,7 +93,7 @@ False. Asking the same tool again tests whether it will repeat itself, not wheth
 :::
 
 ::: {.check type="mc" answer="1"}
-**9.** A Data sheet holds the answers of 45 students. Row 1 has the column names and the students are in rows 2 to 46. Column C is hours of sleep. Which formula gives the mean hours of sleep for all 45 students?
+**9.** A Data sheet holds the inspections of 45 places that serve food. Row 1 has the column names and the places are in rows 2 to 46. Column C is the inspection score. Which formula gives the mean score for all 45 places?
 
 - `=AVERAGE(C2:C46)`
 - `=AVERAGE(C1:C45)`
@@ -101,7 +101,7 @@ False. Asking the same tool again tests whether it will repeat itself, not wheth
 - `AVERAGE(C2:C46)`
 
 ::: {.explain}
-The data start in row 2 and end in row 46. The second formula stops one row early, so it leaves out the last student. (It also includes the column name in C1, which Excel skips because it is text.) The third also drops the last student. The fourth has no equals sign, so Excel treats it as a piece of text and shows it as typed.
+The data start in row 2 and end in row 46. The second formula stops one row early, so it leaves out the last place. (It also includes the column name in C1, which Excel skips because it is text.) The third also drops the last place. The fourth has no equals sign, so Excel treats it as a piece of text and shows it as typed.
 :::
 :::
 

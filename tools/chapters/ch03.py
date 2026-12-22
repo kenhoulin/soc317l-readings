@@ -1,7 +1,7 @@
 """Numbers for chapters/03-variables-measurement.qmd and its practice set (top-level key ch03).
 
 variables(data) receives the public datasets from load_external() in ../compute.py:
-  data["sleep"]  Sleep Study rows (Lock5 SleepStudy.csv, 253 college students)
+  data["music"]  2022 Austin Music Census rows (people who work in Austin music; volunteers)
   data["mxmh"]   Music & Mental Health survey rows (736 respondents, self-selected, any age)
 and returns SUMMARIES ONLY: counts of variables per level, category counts and percents, medians,
 means of codes. Never a row. No class data is used. The made-up teaching lists (the mini Excel sheet,
@@ -15,17 +15,17 @@ IMAGES = Path(__file__).resolve().parent.parent.parent / "images"
 # The variables that section 4 of the chapter sorts, with their level of measurement.
 # (dataset, column, level). variables() checks that every column exists in its file.
 SORTED_VARS = [
-    ("sleep", "LarkOwl", "nominal"), ("sleep", "Gender", "nominal"),
+    ("music", "Housing", "nominal"), ("music", "RentStruggle", "nominal"),
     ("mxmh", "Fav genre", "nominal"), ("mxmh", "Primary streaming service", "nominal"),
-    ("sleep", "AlcoholUse", "ordinal"), ("sleep", "ClassYear", "ordinal"),
+    ("music", "StayInAustin", "ordinal"), ("music", "YearsExperience", "ordinal"),
     ("mxmh", "Anxiety", "ordinal"), ("mxmh", "Frequency [Rock]", "ordinal"),
-    ("sleep", "Drinks", "ratio"), ("sleep", "AverageSleep", "ratio"),
-    ("sleep", "ClassesMissed", "ratio"), ("mxmh", "Hours per day", "ratio"),
+    ("music", "DistanceMiles", "ratio"), ("mxmh", "Hours per day", "ratio"),
+    ("mxmh", "BPM", "ratio"),
 ]
 
 # Answer choices in their natural order.
-LARKOWL = ["Lark", "Neither", "Owl"]                     # as in the file's own wording, alphabetical
-ALCOHOL = ["Abstain", "Light", "Moderate", "Heavy"]
+HOUSING = ["Homeowner", "Renter", "Other"]
+STAY = ["Definitely No", "Maybe No", "Unsure", "Maybe Yes", "Definitely Yes"]
 STREAM = ["Spotify", "YouTube Music", "Apple Music", "Pandora", "Other streaming service",
           "I do not use a streaming service."]           # the order used for "code in listed order"
 
@@ -62,19 +62,21 @@ def levels_summary(data):
         "n_sorted": str(len(SORTED_VARS)),
         "n_nominal": str(count["nominal"]), "n_ordinal": str(count["ordinal"]),
         "n_interval": str(count["interval"]), "n_ratio": str(count["ratio"]),
-        "n_students": str(len(data["sleep"])), "n_cols": str(len(data["sleep_columns"])),
+        "n_people": f'{len(data["music"]):,}', "n_cols": str(len(data["music_columns"])),
         "n_mxmh": str(len(data["mxmh"])), "n_mxmh_cols": str(len(data["mxmh_columns"])),
     }
 
 
-def larkowl(rows):
-    vals = answered(rows, "LarkOwl")
-    assert set(vals) == set(LARKOWL), set(vals)
+def housing(rows):
+    vals = answered(rows, "Housing")
+    assert set(vals) == set(HOUSING), set(vals)
     n = len(vals)
-    c = {k: vals.count(k) for k in LARKOWL}
-    top = max(LARKOWL, key=lambda k: c[k])
-    out = {"n": str(n), "mode": top, "mode_n": str(c[top]), "mode_pct": pct(c[top], n)}
-    for k in LARKOWL:
+    c = {k: vals.count(k) for k in HOUSING}
+    top = max(HOUSING, key=lambda k: c[k])
+    assert top == "Homeowner" and c[top] < n / 2, "prose: Homeowner is the mode but not a majority"
+    out = {"n": f"{n:,}", "n_blank": str(len(rows) - n), "mode": top, "mode_n": str(c[top]),
+           "mode_pct": pct(c[top], n)}
+    for k in HOUSING:
         out[k.lower()] = str(c[k])
         out[k.lower() + "_pct"] = pct(c[k], n)
     return out
@@ -108,20 +110,21 @@ def stream_codes(rows):
     return out
 
 
-def alcohol(rows):
-    vals = answered(rows, "AlcoholUse")
-    assert set(vals) <= set(ALCOHOL)
+def stay(rows):
+    vals = answered(rows, "StayInAustin")
+    assert set(vals) == set(STAY), set(vals)
     n = len(vals)
-    c = [vals.count(a) for a in ALCOHOL]
-    top = max(range(len(ALCOHOL)), key=lambda i: c[i])
-    out = {"n": str(n), "median": ordinal_median(vals, ALCOHOL),
-           "mode": ALCOHOL[top], "mode_n": str(c[top]),
+    c = [vals.count(a) for a in STAY]
+    top = max(range(len(STAY)), key=lambda i: c[i])
+    out = {"n": f"{n:,}", "median": ordinal_median(vals, STAY),
+           "mode": STAY[top], "mode_n": str(c[top]),
            "mid_pos": f"position {(n + 1) // 2}" if n % 2 else f"positions {n // 2} and {n // 2 + 1}"}
     run = 0
     for i, k in enumerate(c, start=1):
         run += k
         out[f"c{i}"] = str(k)
-        out[f"cum{i}"] = str(run)
+        out[f"cum{i}"] = f"{run:,}"
+    assert out["median"] == "Maybe Yes" and out["mode"] == "Definitely Yes", "prose: median and mode differ"
     return out
 
 
@@ -141,26 +144,25 @@ def anxiety(rows):
     }
 
 
-def drinks_ladder(rows):
-    """One ratio variable taken down the ladder: exact counts, then bins, then yes/no."""
-    vals = [float(v) for v in answered(rows, "Drinks")]
+def distance_ladder(rows):
+    """One ratio variable taken down the ladder: exact miles, then bins, then yes/no."""
+    vals = [float(v) for v in answered(rows, "DistanceMiles")]
     n = len(vals)
-    assert all(v == int(v) for v in vals)
-    b = [sum(1 for v in vals if v == 0), sum(1 for v in vals if 1 <= v <= 5),
-         sum(1 for v in vals if 6 <= v <= 10), sum(1 for v in vals if v >= 11)]
+    assert all(v == int(v) and v >= 0 for v in vals), "prose: the file records whole miles"
+    b = [sum(1 for v in vals if v < 5), sum(1 for v in vals if 5 <= v <= 9),
+         sum(1 for v in vals if 10 <= v <= 19), sum(1 for v in vals if v >= 20)]
     assert sum(b) == n
-    order = ["None", "1 to 5", "6 to 10", "11 or more"]
+    order = ["0 to 4", "5 to 9", "10 to 19", "20 or more"]
     binned = []
     for label, k in zip(order, b):
         binned += [label] * k
-    yes = n - b[0]
+    yes = sum(1 for v in vals if v > 10)
     return {
-        "n": str(n), "mean": f"{st.mean(vals):.2f}", "median": plain(st.median(vals), 1),
+        "n": f"{n:,}", "mean": f"{st.mean(vals):.2f}", "median": plain(st.median(vals), 1),
         "bin0": str(b[0]), "bin1": str(b[1]), "bin2": str(b[2]), "bin3": str(b[3]),
         "bin_median": ordinal_median(binned, order),
-        "yes": str(yes), "no": str(b[0]), "yes_pct": pct(yes, n),
+        "yes": str(yes), "no": f"{n - yes:,}", "yes_pct": pct(yes, n),
     }
-
 
 
 def temperature():
@@ -190,44 +192,52 @@ def temperature():
 
 
 def mini_sheet():
-    """The made-up eight-row sheet of section 5 and the result of every formula shown there."""
-    lark = ["Neither", "Owl", "Neither", "Lark", "Neither", "Owl", "Neither", "Lark"]
-    alc = ["Heavy", "Moderate", "Light", "Heavy", "Abstain", "Moderate", "Heavy", "Light"]
+    """The small eight-row sheet of section 5 and the result of every formula shown there."""
+    house = ["Renter", "Homeowner", "Renter", "Other", "Renter", "Homeowner", "Renter", "Other"]
+    plan = ["Definitely Yes", "Maybe Yes", "Unsure", "Definitely Yes", "Maybe No", "Maybe Yes",
+            "Definitely Yes", "Unsure"]
     anx = [7, 8, 2, 7, 5, 1, 7, 5]
-    drinks = [3, 0, 1, 12, 0, 2, 5, 1]
-    n = len(lark)
-    assert len(alc) == len(anx) == len(drinks) == n == 8
+    miles = [3, 0, 8, 25, 5, 12, 10, 1]
+    n = len(house)
+    assert len(plan) == len(anx) == len(miles) == n == 8
     out = {"n": str(n), "first_row": "2", "last_row": str(n + 1)}
     for i in range(n):
-        out[f"r{i + 2}"] = {"lark": lark[i], "alc": alc[i], "anx": str(anx[i]), "drinks": str(drinks[i])}
-    nei = lark.count("Neither")
-    out["nei"] = str(nei)
-    out["nei_share"] = plain(nei / n)
-    out["nei_pct"] = pct(nei, n)
-    out["owl"] = str(lark.count("Owl"))
-    out["lark"] = str(lark.count("Lark"))
-    assert nei + lark.count("Owl") + lark.count("Lark") == n
-    out["heavy"] = str(alc.count("Heavy"))
+        out[f"r{i + 2}"] = {"house": house[i], "plan": plan[i], "anx": str(anx[i]), "miles": str(miles[i])}
+    renter = house.count("Renter")
+    out["renter"] = str(renter)
+    out["renter_share"] = plain(renter / n)
+    out["renter_pct"] = pct(renter, n)
+    out["owner"] = str(house.count("Homeowner"))
+    out["other"] = str(house.count("Other"))
+    assert renter + house.count("Homeowner") + house.count("Other") == n
+    out["defyes"] = str(plan.count("Definitely Yes"))
     out["anx7"] = str(anx.count(7))
-    out["drinks0"] = str(drinks.count(0))
-    out["drinks3plus"] = str(sum(1 for v in drinks if v >= 3))
+    out["miles10plus"] = str(sum(1 for v in miles if v >= 10))
     out["anx_mean"] = plain(st.mean(anx))
-    out["anx_median"] = plain(st.median(anx), 1)
-    out["drinks_mean"] = plain(st.mean(drinks))
-    assert (nei, out["owl"], out["heavy"], out["anx7"], out["drinks0"], out["drinks3plus"]) == (4, "2", "3", "3", "2", "3")
-    assert out["anx_mean"] == "5.25" and out["drinks_mean"] == "3" and out["anx_median"] == "6"
+    out["miles_mean"] = plain(st.mean(miles))
+    assert (renter, out["owner"], out["defyes"], out["anx7"], out["miles10plus"]) == (4, "2", "3", "3", "3")
+    assert out["anx_mean"] == "5.25" and out["miles_mean"] == "8"
     return out
+
+
+def census_column(rows, columns):
+    """Where Housing sits in the downloaded file, for the Excel section."""
+    col = col_letter(columns.index("Housing"))
+    last = len(rows) + 1
+    return {"col": col, "last_row": str(last), "formula": f'=COUNTIF({col}2:{col}{last},&quot;Renter&quot;)',
+            "renter": str(answered(rows, "Housing").count("Renter")),
+            "stay_col": col_letter(columns.index("StayInAustin"))}
 
 
 def small_checks():
     """Arithmetic used in the quiz, Spot the mistake and the practice set (all made-up lists)."""
     # Section 3: coding four answers 1, 2, 3, 4 or 1, 2, 3, 10 keeps the order but moves the mean.
-    answers = [1, 2, 2, 3, 4, 4, 4]          # seven made-up AlcoholUse answers as codes 1 to 4
-    stretched = [{1: 1, 2: 2, 3: 3, 4: 10}[v] for v in answers]
-    assert st.median(answers) == 3 and st.median(stretched) == 3
+    answers = [2, 3, 3, 4, 5, 5, 5]          # seven StayInAustin-style answers as codes 1 to 5
+    stretched = [{5: 10}.get(v, v) for v in answers]
+    assert st.median(answers) == 4 and st.median(stretched) == 4
     out = {
         "ord_mean_a": f"{st.mean(answers):.2f}", "ord_mean_b": f"{st.mean(stretched):.2f}",
-        "ord_median": ALCOHOL[3 - 1],        # code 3 = Moderate
+        "ord_median": STAY[4 - 1],           # code 4 = Maybe Yes
     }
     # Spot the mistake: five made-up answers to "which app", coded 1 = TikTok, 2 = Instagram,
     # 3 = YouTube, 4 = Snapchat: codes 1, 1, 2, 4, 4.
@@ -245,7 +255,7 @@ def small_checks():
                                              sum(1 for v in nights if v >= 3))
     assert out["app_mean"] == "2.40" and out["jersey_mean"] == "7" and out["travel_walk_pct"] == "50"
     assert out["nights_mean"] == "2" and out["nights_bins"] == "1, 3, 2"
-    assert out["ord_median"] == "Moderate"
+    assert out["ord_median"] == "Maybe Yes"
     return out
 
 
@@ -287,29 +297,29 @@ def col_letter(i):
     return s
 
 
-# Section 1's sketch of the Sleep Study file: the real column names and letters, illustrative
-# answers. Not rows of the file (the site never shows a row). Row 4 is the student in the story.
-SHEET_COLS = ["Gender", "ClassYear", "LarkOwl", None, "AlcoholUse", "Drinks", None]   # None = hidden columns
+# Section 1's sketch of the music census file: the real column names and letters, illustrative
+# answers (not rows of the file). Row 4 is the person in the story.
+SHEET_COLS = ["Role", "YearsExperience", "Housing", None, "StayInAustin", None, "DistanceMiles", None]  # None = hidden
 SHEET_ROWS = [
-    [0, 2, "Neither", "Light", 3],
-    [1, 1, "Owl", "Moderate", 8],
-    [0, 3, "Neither", "Moderate", 6],
-    [0, 2, "Lark", "Abstain", 0],
-    [1, 4, "Neither", "Heavy", 15],
-    [0, 1, "Owl", "Light", 2],
+    ["Creative", "More than 10", "Homeowner", "Unsure", 12],
+    ["Industry", "3 to 5", "Other", "Definitely Yes", 3],
+    ["Creative", "6 to 10", "Renter", "Maybe Yes", 8],
+    ["Venue", "Less than 3", "Renter", "Maybe No", 2],
+    ["Creative", "More than 10", "Homeowner", "Definitely Yes", 25],
+    ["Industry", "6 to 10", "Renter", "Unsure", 5],
 ]
 STORY_ROW = 2                       # index in SHEET_ROWS; spreadsheet row 4
-KIND = {"LarkOwl": "a name", "AlcoholUse": "a rank", "Drinks": "an amount"}
+KIND = {"Housing": "a name", "StayInAustin": "a rank", "DistanceMiles": "an amount"}
 
 
 def fig_sheet(rows, columns):
     for r in SHEET_ROWS:
-        assert r[2] in LARKOWL and r[3] in ALCOHOL and str(r[0]) in {x["Gender"] for x in rows}
-        assert str(r[1]) in {x["ClassYear"] for x in rows}
-    assert SHEET_ROWS[STORY_ROW][2:4] == ["Neither", "Moderate"]          # the story's cells
+        assert r[2] in HOUSING and r[3] in STAY and r[0] in {x["Role"] for x in rows}
+        assert r[1] in {x["YearsExperience"] for x in rows}
+    assert SHEET_ROWS[STORY_ROW][2:4] == ["Renter", "Maybe Yes"]          # the story's cells
     named = [c for c in SHEET_COLS if c]
     idx = {c: columns.index(c) for c in named}
-    widths = {"Gender": 84, "ClassYear": 96, "LarkOwl": 104, "AlcoholUse": 118, "Drinks": 84, None: 44}
+    widths = {"Role": 80, "YearsExperience": 134, "Housing": 100, "StayInAustin": 122, "DistanceMiles": 120, None: 44}
     X0, RN, Y0, HL, RH = 14, 46, 14, 26, 30          # left, row-number width, top, letter-row and row heights
     xs, x = [], X0 + RN
     for c in SHEET_COLS:
@@ -347,7 +357,7 @@ def fig_sheet(rows, columns):
     b.append(_l(X0, y_dots, x, y_dots, LINE, 1))
     b.append(_r(xs[0] + 1, y_dots + 1, x - xs[0] - 2, y_end - y_dots - 2, "#ffffff"))   # one merged cell
     b.append(_t(X0 + RN / 2, y_dots + 19, "⋮", 15, fill=MUTED))
-    b.append(_t(xs[0] + 8, y_dots + 18, f"… down to row {len(rows) + 1}: one row per student, {len(rows)} in all",
+    b.append(_t(xs[0] + 8, y_dots + 18, f"… down to row {len(rows) + 1}: one row per person, {len(rows):,} in all",
                 12, "start", fill=MUTED))
     # story row highlight (the three columns of the story)
     ys = y_head + RH * (STORY_ROW + 1)
@@ -376,26 +386,27 @@ def fig_sheet(rows, columns):
             b.append(_l(cx + 6, y_end + 12, cx + widths[c] - 6, y_end + 12, ACCENT, 2))
             b.append(_l(mid, y_end + 12, mid, y_end + 20, ACCENT, 2))
             b.append(_t(mid, y_end + 40, KIND[c], 15, weight=700, fill=ACCENT))
-    hid = " and ".join(f"{a} to {z}" for a, z in hidden)
-    title = (f"Sketch of the Sleep Study sheet: {len(columns)} columns, {len(rows)} student rows. "
-             f"Columns {hid} are hidden. Row 4, highlighted: LarkOwl Neither (a name), "
-             f"AlcoholUse Moderate (a rank), Drinks {SHEET_ROWS[STORY_ROW][4]} (an amount).")
+    parts = [a if a == z else f"{a} to {z}" for a, z in hidden]
+    hid = ", ".join(parts[:-1]) + ", and " + parts[-1]
+    title = (f"Sketch of the music census sheet: {len(columns)} columns, {len(rows):,} rows, one per person. "
+             f"Columns {hid} are hidden. Row 4, highlighted: Housing Renter (a name), "
+             f"StayInAustin Maybe Yes (a rank), DistanceMiles {SHEET_ROWS[STORY_ROW][4]} (an amount).")
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" width="{W:.0f}" height="{H:.0f}" role="img" {FONT}>\n'
            f'<title>{_esc(title)}</title>\n<rect width="{W:.0f}" height="{H:.0f}" fill="#ffffff"/>\n'
            + "\n".join(b) + "\n</svg>\n")
-    info = {"hidden": hid, "story_drinks": str(SHEET_ROWS[STORY_ROW][4]),
+    info = {"hidden": hid, "story_miles": str(SHEET_ROWS[STORY_ROW][4]),
             "rows": str(len(SHEET_ROWS)), "last_row": str(len(rows) + 1)}
     return svg, info
 
 
 def fig_coding(chk):
     """Same seven answers coded two ways: the mean moves, the middle answer does not."""
-    answers = [1, 2, 2, 3, 4, 4, 4]
-    stretch = {1: 1, 2: 2, 3: 3, 4: 10}
-    X0, X1, PH = 50, 630, 170
+    answers = [2, 3, 3, 4, 5, 5, 5]
+    stretch = {1: 1, 2: 2, 3: 3, 4: 4, 5: 10}
+    X0, X1, PH = 50, 630, 188
     sx = lambda v: X0 + (X1 - X0) * v / 10
-    panels = [("Heavy coded as 4", {k: k for k in stretch}, "end"),
-              ("Heavy coded as 10", stretch, "start")]
+    panels = [("Definitely Yes coded as 5", {k: k for k in stretch}, "end"),
+              ("Definitely Yes coded as 10", stretch, "start")]
     b, means = [], []
     for i, (title, code, anchor) in enumerate(panels):
         y0 = i * PH
@@ -403,7 +414,7 @@ def fig_coding(chk):
         vals = [code[a] for a in answers]
         mean, med = st.mean(vals), st.median(vals)
         means.append(f"{mean:.2f}")
-        assert med == 3 and ALCOHOL[int(med) - 1] == chk["ord_median"]
+        assert med == 4 and STAY[int(med) - 1] == chk["ord_median"]
         if i:
             b.append(_l(14, y0, 666, y0, GRID, 1))
         b.append(_t(X0, y0 + 22, title, 15, "start", 700))
@@ -411,26 +422,28 @@ def fig_coding(chk):
         for t in range(11):
             b.append(_l(sx(t), ya, sx(t), ya + 5, MUTED, 1.5))
             b.append(_t(sx(t), ya + 20, t, 12, fill=MUTED))
-        for a in range(1, 5):
-            b.append(_t(sx(code[a]), ya + 36, ALCOHOL[a - 1], 12, fill=ACCENT if a == 4 else INK,
-                        weight=700 if a == 4 else 400))
+        for a in range(1, 6):
+            # every other label drops a line so neighbors do not collide
+            b.append(_t(sx(code[a]), ya + (36 if a % 2 else 52), STAY[a - 1], 12,
+                        fill=ACCENT if a == 5 else INK, weight=700 if a == 5 else 400))
         seen = {}
         for a in answers:
             k = seen.get(a, 0)
             seen[a] = k + 1
-            col = ACCENT if a == 4 else BAR
+            col = ACCENT if a == 5 else BAR
             b.append(f'<circle cx="{sx(code[a]):.1f}" cy="{ya - 11 - 17 * k:.1f}" r="8" fill="{col}"/>')
         ytop = ya - 64
         b.append(_l(sx(med), ytop, sx(med), ya, INK, 2))
-        b.append(_t(sx(med) + 6, ytop - 6, "middle: Moderate", 13, "start", 700))
+        # bottom panel: the mean moves right, so the middle label goes left of its line
+        b.append(_t(sx(med) + (-6 if i else 6), ytop - 6, f"middle: {chk['ord_median']}", 13, "end" if i else "start", 700))
         b.append(f'<line x1="{sx(mean):.1f}" y1="{ytop}" x2="{sx(mean):.1f}" y2="{ya}" stroke="{ACCENT}" '
                  f'stroke-width="2.5" stroke-dasharray="6 4"/>')
         dx = -6 if anchor == "end" else 6
         b.append(_t(sx(mean) + dx, ytop - 6, f"mean {mean:.2f}", 13, anchor, 700, ACCENT))
     assert means == [chk["ord_mean_a"], chk["ord_mean_b"]]
     W, H = 680, PH * 2
-    title = (f"Two number lines with the same seven answers. Heavy coded as 4: mean {means[0]}, middle answer "
-             f"Moderate. Heavy coded as 10: mean {means[1]}, middle answer still Moderate.")
+    title = (f"Two number lines with the same seven answers. Definitely Yes coded as 5: mean {means[0]}, middle answer "
+             f"Maybe Yes. Definitely Yes coded as 10: mean {means[1]}, middle answer still Maybe Yes.")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" {FONT}>\n'
             f'<title>{_esc(title)}</title>\n<rect width="{W}" height="{H}" fill="#ffffff"/>\n'
             + "\n".join(b) + "\n</svg>\n")
@@ -445,20 +458,21 @@ def write_figures(figs):
 
 
 def variables(data):
-    sleep, mxmh = data["sleep"], data["mxmh"]
-    lark, alc, drinks = larkowl(sleep), alcohol(sleep), drinks_ladder(sleep)
-    sheet_svg, sheet_info = fig_sheet(sleep, data["sleep_columns"])
+    music, mxmh = data["music"], data["mxmh"]
+    house, plan, miles = housing(music), stay(music), distance_ladder(music)
+    sheet_svg, sheet_info = fig_sheet(music, data["music_columns"])
     chk = small_checks()
     write_figures({"03-sheet.svg": sheet_svg, "03-coding.svg": fig_coding(chk)})
     return {
         "survey": levels_summary(data),
-        "lark": lark,
+        "house": house,
         "stream": stream_codes(mxmh),
-        "alcohol": alc,
+        "stay": plan,
         "anx": anxiety(mxmh),
-        "drinks": drinks,
+        "miles": miles,
         "temp": temperature(),
         "sheet": mini_sheet(),
+        "file": census_column(music, data["music_columns"]),
         "chk": chk,
         "fig": sheet_info,
     }

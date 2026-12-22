@@ -20,13 +20,11 @@ All pages accessed 2026-12-17. Re-verify a figure before relying on it elsewhere
   The arithmetic is computed and asserted in `tools/chapters/ch01.py`; the widget
   `widgets/01-claim-builder.js` holds the same list.
 - Every number in sections 8 and 9 and in the practice set.
-- The three students in the sample data sheet in section 5.
 
 ## Datasets used (summaries only; see `external-data/README.md`)
 
-Computed in `tools/chapters/ch01.py`: counts, means, medians and percentages of the Sleep Study (`AverageSleep` and related columns). Two percentages near the end are UT's own published figures (Healthyhorns Sleep brief, page 1).
-- Sleep Study: Onyper, S. V., Thacher, P. V., Gilbert, J. W., & Gradess, S. G. (2012). Class start times, sleep, and academic performance in college. *Chronobiology International*, 29(3), 318-335. Data via Lock, Lock, Lock Morgan, Lock & Lock, *Statistics: Unlocking the Power of Data* (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students, 27 variables. Terms: Lock5Data package license GPL-2, no separate terms on the rows; students download it themselves, the site links and never re-hosts. Only the authors' affiliation is confirmed (Department of Psychology, St. Lawrence University); where the students were enrolled and the collection years are not, so the site does not state them. PRIMARY.
-- Healthyhorns: University Health Services, UT Austin (2024). Healthyhorns Issues Brief: [topic]. ACHA-NCHA III, fall 2023, n = 2,478 UT students (https://healthyhorns.utexas.edu/docs/). Terms: no license stated; published percentages are quoted with a citation only. PRIMARY.
+Computed in `tools/chapters/ch01.py`: counts and percentages of places in the City's three color bands, and the mean, lowest, and highest `Score`.
+- Restaurant inspections: Austin Public Health. (n.d.). Food Establishment Inspection Scores [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 (https://data.austintexas.gov/d/ecmv-9xxi). Frozen copy in `datasets/restaurants.xlsx`; codebook in `datasets/codebooks/restaurants.md`, which is also the source for the color bands, the period, and the kinds of places. Terms: City of Austin Open Data terms of use (https://data.austintexas.gov/stories/s/ranj-cccq). PRIMARY.
 
 ## Looked for and not used
 
@@ -36,4 +34,4 @@ Computed in `tools/chapters/ch01.py`: counts, means, medians and percentages of 
 - General statements in the text that an AI chatbot can state false things confidently rest on the
   Mata v. Avianca order above, not on a separate source.
 - Mistake 5 in section 8 (a club of 40 members, cells B2 to B41) is a separate made-up example and does
-  not describe any dataset. Sleep Study numbers in sections 5 and 7 come from `ch01.sl`.
+  not describe any dataset. Inspection numbers in sections 5 and 7 come from `ch01.food`.

@@ -12,7 +12,8 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 | ACS margins of error use 90 percent confidence. | https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2021.pdf | PRIMARY |
 | 1936 poll with more than two million ballots that picked the wrong president. | see `data/sources-02-data-and-samples.md` | as recorded there |
 | CONFIDENCE.NORM(alpha, standard_dev, size) returns the margin of error; NORM.S.INV. | https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4 | PRIMARY (vendor documentation) |
-| Sleep hours come from a two-week sleep diary. | https://rdrr.io/cran/Lock5Data/man/SleepStudy.html | PRIMARY (codebook) |
+| MetroBike sample: 500 trips at random from 298,781, September 1, 2025 to May 23, 2026; exclusions. | `datasets/codebooks/bike-trips.md` (City data: https://data.austintexas.gov/d/tyfh-5r8s) | PRIMARY |
+| Restaurant file: latest routine inspection per place, December 2023 to November 2026. | `datasets/codebooks/restaurants.md` (City data: https://data.austintexas.gov/d/ecmv-9xxi) | PRIMARY |
 
 ## Not sourced, and how the chapter handles it
 
@@ -21,9 +22,10 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 
 ## Dataset numbers
 
-- Everything under `ch12.*` in `_variables.yml` that comes from students is a summary computed by `tools/chapters/ch12.py` from the Sleep Study. Typed numbers in hand-worked examples and in the practice set are checked by `assert` in the same file.
+- Everything under `ch12.*` in `_variables.yml` is a summary computed by `tools/chapters/ch12.py` from `datasets/restaurants.csv`, `datasets/bike-trips.csv`, and `datasets/bike-population.json` (the true mean of all trips), except the Census figures above. Typed numbers in hand-worked examples, the widget prose, and the practice set are checked by `assert` in the same file.
 - The figures `images/12-*.svg` are drawn by the same script. Original work for this course; no outside image is used.
 
-## Dataset used (see `external-data/README.md`)
+## Datasets used
 
-- Sleep Study: Onyper, Thacher, Gilbert, & Gradess (2012), *Chronobiology International* 29(3), 318-335. Data via Lock5 (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students. The codebook (https://rdrr.io/cran/Lock5Data/man/SleepStudy.html) states no sampling method, so the site says "not a random draw from any known population". PRIMARY.
+- City of Austin, Austin MetroBike Trips (Austin Transportation and Public Works), https://data.austintexas.gov/d/tyfh-5r8s: a random sample, frozen 2026-12-21 in `datasets/bike-trips.xlsx`. PRIMARY.
+- City of Austin, Food Establishment Inspection Scores (Austin Public Health), https://data.austintexas.gov/d/ecmv-9xxi: all places at their latest routine inspection, not a random sample. PRIMARY.

@@ -18,7 +18,7 @@ All sources accessed 2026-12-17. Re-verify a figure before relying on it elsewhe
 | Excel ISNUMBER returns TRUE when the value is a number; ISTEXT returns TRUE when the value is text. | https://support.microsoft.com/en-us/office/is-functions-0f2d7971-6019-40a0-a171-f2d869135665 | PRIMARY (vendor documentation) |
 | Numbers formatted as text are left-aligned instead of right-aligned in the cell, may show a small green triangle in the upper-left corner, and can cause problems with calculations. | https://support.microsoft.com/en-US/excel/fix-text-formatted-numbers-by-applying-a-number-format | PRIMARY (vendor documentation) |
 | COUNTIF exists in Google Sheets with the syntax COUNTIF(range, criterion). | https://support.google.com/docs/answer/3093480?hl=en | PRIMARY (vendor documentation) |
-| The variable names, answer choices and level of measurement used in the chapter (Sleep Study columns such as `LarkOwl`, `AlcoholUse`, `ClassYear`; Music & Mental Health columns such as `Anxiety`, `Fav genre`, `Primary streaming service`). | The two datasets listed under "Datasets used" below | PRIMARY (the data files) |
+| The variable names, answer choices and level of measurement used in the chapter (music census columns such as `Housing`, `StayInAustin`, `DistanceMiles`; Music & Mental Health columns such as `Anxiety`, `Fav genre`, `Primary streaming service`). | The two datasets listed under "Datasets used" below | PRIMARY (the data files) |
 
 ## Notes
 
@@ -29,18 +29,18 @@ All sources accessed 2026-12-17. Re-verify a figure before relying on it elsewhe
   teaches four and says the course usually groups the last two, as chapter 04 does.
 - Discrete and continuous is NOT in the legacy deck. It was added as a short subsection at the request of
   the chapter brief.
-- Made up, and labelled so in the text: the seven football answers in section 3, the eight-row sheet in
+- Teaching scenarios: the seven answers about staying in Austin in section 3, the eight-row sheet in
   section 5, every Spot the mistake, Check yourself and practice-set scenario, the rating-site, music-app
   and apartment-survey situations in section 2, the bathroom and gym scales. Their arithmetic is computed
   and asserted in tools/chapters/ch03.py.
-- Dataset numbers (counts of variables per level and the summaries of the sleep and music variables) are computed in tools/chapters/ch03.py as counts, percents, medians and means only.
+- Dataset numbers (counts of variables per level and the summaries of the music variables) are computed in tools/chapters/ch03.py as counts, percents, medians and means only.
 - Cut for lack of a source, or not used: the origin of the word "nominal"; any claim about how people
   misjudge their own screen time; how Excel sorts text; Likert's name and its pronunciation.
 - Images: none. The legacy deck's reliability and validity target image (Nevit Dilmen) was not used.
 
-## Datasets used (summaries only; see `external-data/README.md`)
+## Datasets used (summaries only in the chapter)
 
 Used in `tools/chapters/ch03.py`.
-- Sleep Study: Onyper, S. V., Thacher, P. V., Gilbert, J. W., & Gradess, S. G. (2012). Class start times, sleep, and academic performance in college. *Chronobiology International*, 29(3), 318-335. Data via Lock, Lock, Lock Morgan, Lock & Lock, *Statistics: Unlocking the Power of Data* (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students, 27 variables. Terms: Lock5Data package license GPL-2, no separate terms on the rows; students download it themselves, the site links and never re-hosts. Only the authors' affiliation is confirmed (Department of Psychology, St. Lawrence University); where the students were enrolled and the collection years are not, so the site does not state them. PRIMARY.
+- 2022 Austin Music Census: Austin Arts, Culture, Music, and Entertainment, 2022 Music Census Details, City of Austin Open Data Portal (https://data.austintexas.gov/d/an3p-3yqx), retrieved 2026-12-21. 2,059 rows, 9 columns, in `datasets/music-census.xlsx`; codebook `datasets/codebooks/music-census.md`. Volunteers, not a random sample. PRIMARY.
 - Music & Mental Health: Rasgaitis, C. (2022). Music & Mental Health Survey Results. Kaggle (https://www.kaggle.com/datasets/catherinerasgaitis/mxmh-survey-results; OpenML dataset 46348 is a copy). 736 respondents, 33 variables. Terms: CC0 Public Domain. Self-selected online sample (Reddit, Discord, posters), not students, any age. PRIMARY.
 

@@ -103,7 +103,7 @@ The variable is ordinal. Any variable has a mode. An order lets you line the ans
 **8.** Ten people answer "How did you get here tonight?": 5 walked, 3 took the bus, 1 came by bike or scooter, and 1 came by car. What percent of them gave the modal answer (the most common one)?
 
 ::: {.explain}
-The mode is "walked", with 5 of the 10 answers. 5 ÷ 10 = 0.5, which is 50 percent. For a nominal variable, the mode and its percent are the summary. In Excel you would count each answer with `COUNTIF` (section 5 of the chapter).
+The mode is "walked," with 5 of the 10 answers. 5 ÷ 10 = 0.5, which is 50 percent. For a nominal variable, the mode and its percent are the summary. In Excel you would count each answer with `COUNTIF` (section 5 of the chapter).
 :::
 :::
 

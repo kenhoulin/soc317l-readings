@@ -161,4 +161,4 @@ False. In a bar chart the gaps are only spacing: they say the categories are sep
 
 ## Next
 
-When you finish, make the two charts from section 5 of the chapter in Excel from the Sleep Study file: a column chart of alcohol use, and a histogram of drinks per week. Give each one a title and axis titles, and make the four stops on your own chart before you call it done. Then go on to [chapter 6](../chapters/06-correlation-describing.qmd), on describing relationships between two numeric variables.
+When you finish, make the two charts from section 5 of the chapter in Excel: a column chart of plans to stay in Austin from [music-census.xlsx](../datasets/music-census.xlsx), and a histogram of trip length from [bike-trips.xlsx](../datasets/bike-trips.xlsx). Give each one a title and axis titles, and make the four stops on your own chart before you call it done. Then go on to [chapter 6](../chapters/06-correlation-describing.qmd), on describing relationships between two numeric variables.

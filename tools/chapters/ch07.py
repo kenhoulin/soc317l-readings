@@ -1,14 +1,17 @@
 """Numbers and figures for chapters/07-hypothesis.qmd and its practice set. Summaries only."""
+import statistics as st
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from unit2_plot import *  # noqa: E402,F403
 
+CUT, WIDTH = 120, 10  # histogram: 10-day bins below CUT days, then one bar for CUT days or more
 
-def two_groups(rows, group, val):
-    a = col(rows, val, lambda r: r[group] == "1")
-    b = col(rows, val, lambda r: r[group] == "0")
-    return a, b
+
+def shares(v):
+    """Percent of the group in each 10-day bin below CUT, then the percent at CUT or more."""
+    edges, cnt = bins([x for x in v if x < CUT], 0, WIDTH, CUT // WIDTH)
+    return edges, [100 * k / len(v) for k in cnt], 100 * sum(x >= CUT for x in v) / len(v)
 
 
 def fig_directions():
@@ -17,15 +20,15 @@ def fig_directions():
     out = [text(xm, 26, "What each hypothesis says about the population difference", 16, weight=700)]
     rows = [("Null hypothesis", "the difference is exactly 0", BLUE, "dot"),
             ("Non-directional research hypothesis", "the difference is not 0, either way", ORANGE, "both"),
-            ("Directional research hypothesis", "early-class students sleep less", PLUM, "left")]
+            ("Directional research hypothesis", "black dogs wait longer", PLUM, "right")]
     for i, (name, desc, c, kind) in enumerate(rows):
         y = 92 + i * 78
         out.append(text(x0, y - 24, f'<tspan font-weight="700">{name}:</tspan> {desc}', 14, "start"))
         out.append(line(x0, y, x1, y, GRID, 4))
-        if kind in ("both", "left"):
+        if kind == "both":
             out.append(line(x0 + 10, y, xm - 11, y, c, 10))
             out.append(f'<polygon points="{x0 - 6},{y} {x0 + 14},{y - 11} {x0 + 14},{y + 11}" fill="{c}"/>')
-        if kind == "both":
+        if kind in ("both", "right"):
             out.append(line(xm + 11, y, x1 - 10, y, c, 10))
             out.append(f'<polygon points="{x1 + 6},{y} {x1 - 14},{y - 11} {x1 - 14},{y + 11}" fill="{c}"/>')
         fill = c if kind == "dot" else "#ffffff"
@@ -34,53 +37,67 @@ def fig_directions():
     out.append(line(x0, y, x1, y, INK, 1.5))
     out.append(line(xm, y - 6, xm, y + 6, INK, 2))
     out.append(text(xm, y + 23, "0 (no difference)", 13, weight=700))
-    out.append(text(x0, y + 23, "Early class: less sleep", 13, "start"))
-    out.append(text(x1, y + 23, "Early class: more sleep", 13, "end"))
+    out.append(text(x0, y + 23, "Black dogs: fewer days", 13, "start"))
+    out.append(text(x1, y + 23, "Black dogs: more days", 13, "end"))
     return doc(W, H, out, "The null, non-directional and directional hypotheses on a line of possible differences")
 
 
-def fig_groups(early, none):
+def fig_groups(black, other):
     W, H = 720, 400
-    out = [text(W / 2, 26, "Average nightly sleep, by whether the student has an early class", 16, weight=700)]
-    for i, (v, name, c) in enumerate(((none, "No early class", BLUE), (early, "At least one early class", ORANGE))):
-        edges, cnt = bins(v, 4.5, 0.5, 13)
-        share = [100 * k / len(v) for k in cnt]
-        p = Panel(70, 690, 62 + i * 165, 185 + i * 165, 4.5, 11, 34)
+    out = [text(W / 2, 26, "Days from arrival to adoption, black dogs and other dogs", 16, weight=700)]
+    top = max(max(shares(v)[1] + [shares(v)[2]]) for v in (black, other)) * 1.12
+    for i, (v, name, c) in enumerate(((other, "Other dogs", BLUE), (black, "Black dogs", ORANGE))):
+        edges, share, over = shares(v)
+        p = Panel(70, 590, 62 + i * 165, 185 + i * 165, 0, CUT, top)
         p.bars(edges, share, c, 0.7)
-        p.axis(range(5, 12), "Hours of sleep on an average night" if i else None)
+        p.axis(range(0, CUT + 1, 20), "Days from arrival to adoption" if i else None)
+        # the long tail, as one separate bar
+        p.out.append(line(625, p.yb, 685, p.yb))
+        p.out.append(rect(632, p.sy(over), 46, p.yb - p.sy(over), c, 0.7))
+        p.out.append(text(655, p.yb + 19, f"{CUT}+", 13))
         m = mean(v)
-        p.out.append(line(p.sx(m), p.yt - 8, p.sx(m), p.yb, INK, 3))
-        p.out.append(text(p.sx(m) + 8, p.yt + 4, f"mean {m:.2f}", 14, "start", 700))
-        p.out.append(text(p.x0 + 4, p.yt + 4, f"{name} (n = {len(v)})", 14, "start", 700))
+        p.out.append(line(p.sx(m), p.yt + 14, p.sx(m), p.yb, INK, 3))
+        p.out.append(text(p.sx(m) + 8, p.yt + 28, f"mean {f(m, 1)} days", 14, "start", 700))
+        p.out.append(text(590, p.yt + 4, f"{name} (n = {len(v):,})", 14, "end", 700))
         p.out.append(text(28, (p.yt + p.yb) / 2, "% of group", 12, rotate=-90, fill=MUTED))
         out += p.out
-    return doc(W, H, out, "Two histograms of nightly sleep: students with and without an early class")
+    return doc(W, H, out, "Two histograms of days from arrival to adoption: black dogs and other dogs")
 
 
 def variables(data):
-    s = data["sleep"]
-    early, none = two_groups(s, "EarlyClass", "AverageSleep")
-    d = mean(early) - mean(none)
-    night, no_night = two_groups(s, "AllNighter", "GPA")
+    s = data["dogs"]
+    black = col(s, "DaysInShelter", lambda r: r["BlackCoat"] == "Yes")
+    other = col(s, "DaysInShelter", lambda r: r["BlackCoat"] == "No")
+    assert len(black) + len(other) == len(s)
+    d = mean(black) - mean(other)
+    pets = data["pets"]
+    dog = col(pets, "DaysInShelter", lambda r: r["Species"] == "Dog")
+    cat = col(pets, "DaysInShelter", lambda r: r["Species"] == "Cat")
     save("07-directions.svg", fig_directions())
-    save("07-early-class.svg", fig_groups(early, none))
-    cols = data["sleep_columns"]
+    save("07-black-dogs.svg", fig_groups(black, other))
+    cols = data["dogs_columns"]
     last = len(s) + 1
-    c1, c2 = letter(cols, "EarlyClass"), letter(cols, "AverageSleep")
-    g = letter(cols, "GPA")
-    a = letter(cols, "AllNighter")
+    c1, c2 = letter(cols, "BlackCoat"), letter(cols, "DaysInShelter")
     r = lambda c: f"{c}2:{c}{last}"
-    assert d < 0
-    overlap = 100 * sum(1 for x in early if x > mean(none)) / len(early)
+    within = lambda v, k: 100 * sum(x <= k for x in v) / len(v)
+    age_b = mean(col(s, "AgeYears", lambda r: r["BlackCoat"] == "Yes"))
+    age_o = mean(col(s, "AgeYears", lambda r: r["BlackCoat"] == "No"))
+    # claims made in words
+    assert d < 0 and 3.5 < abs(d) < 5.5                      # black dogs waited a few days LESS
+    assert st.median(black) == st.median(other)              # "the same median"
+    assert abs(within(black, 30) - within(other, 30)) < 3    # "nearly the same"
+    (_, sb, ob), (_, so, oo) = shares(black), shares(other)
+    assert max(abs(a - b) for a, b in zip(sb + [ob], so + [oo])) < 4   # the histograms overlap closely
+    assert mean(black) > 1.5 * st.median(black) and mean(other) > 1.5 * st.median(other)  # skewed
+    assert age_b < age_o and mean(dog) > mean(cat) and len(dog) == len(cat) == 500
+    g = lambda v: {"n": f"{len(v):,}", "mean": f(mean(v), 1), "median": f(st.median(v), 0), "sd": f(sd(v), 1),
+                   "within30": f(within(v, 30), 0)}
     return {
-        "early": {"n": str(len(early)), "mean": f(mean(early)), "sd": f(sd(early))},
-        "none": {"n": str(len(none)), "mean": f(mean(none)), "sd": f(sd(none))},
-        "diff": f(d), "diff_abs": f(abs(d)), "diff_min": f(abs(d) * 60, 0),
-        "early_above": f(overlap, 0),
-        "night": {"n1": str(len(night)), "n0": str(len(no_night)), "m1": f(mean(night)), "m0": f(mean(no_night)),
-                  "gap": f(abs(mean(night) - mean(no_night)))},
-        "col": {"early": c1, "sleep": c2, "gpa": g, "night": a},
-        "x": {"avg1": f"=AVERAGEIF({r(c1)},1,{r(c2)})", "avg0": f"=AVERAGEIF({r(c1)},0,{r(c2)})",
-              "n1": f"=COUNTIF({r(c1)},1)", "n0": f"=COUNTIF({r(c1)},0)",
-              "g1": f"=AVERAGEIF({r(a)},1,{r(g)})", "g0": f"=AVERAGEIF({r(a)},0,{r(g)})"},
+        "black": dict(g(black), age=f(age_b, 1)), "other": dict(g(other), age=f(age_o, 1)),
+        "diff_abs": f(abs(d), 1),
+        "cut": str(CUT), "width": str(WIDTH),
+        "dog": g(dog), "cat": g(cat), "pet_gap": f(mean(dog) - mean(cat), 1),
+        "col": {"black": c1, "days": c2},
+        "x": {"avg1": f'=AVERAGEIF({r(c1)},&quot;Yes&quot;,{r(c2)})', "avg0": f'=AVERAGEIF({r(c1)},&quot;No&quot;,{r(c2)})',
+              "n1": f'=COUNTIF({r(c1)},&quot;Yes&quot;)', "n0": f'=COUNTIF({r(c1)},&quot;No&quot;)'},
     }

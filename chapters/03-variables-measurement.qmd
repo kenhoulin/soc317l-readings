@@ -6,12 +6,12 @@ description: "Classify a variable by its level of measurement and pick summaries
 ## 1. Three columns, three kinds of answer
 
 ::: {.story}
-It is Tuesday afternoon on the fifth floor of PCL, and you have the Sleep Study spreadsheet open before your next lecture. It has one row for each of {{< var ch03.survey.n_students >}} college students and {{< var ch03.survey.n_cols >}} columns. You scroll to three of them. Under `LarkOwl`, a student's cell says "Neither." Under `AlcoholUse`, it says "Moderate." Under `Drinks`, it holds a plain number.
+It is Tuesday afternoon on the fifth floor of PCL, and you have the Austin Music Census spreadsheet open before your next lecture. It has one row for each of {{< var ch03.survey.n_people >}} people who work in Austin music and {{< var ch03.survey.n_cols >}} columns. You scroll to three of them. Under `Housing`, one cell says "Renter." Under `StayInAustin`, it says "Maybe Yes." Under `DistanceMiles`, it holds a plain number.
 
-Your friend across the table leans over. "So what is the average going to be?" For `Drinks`, that is a fair question. For `LarkOwl`, it is a strange one. What is the average of "Neither" and "Owl"? Those three cells hold three different kinds of answer: a name, a rank, and an amount. This chapter is about telling those kinds apart, because what you are allowed to do with an answer depends on which kind it is.
+Your friend across the table leans over. "So what is the average going to be?" For `DistanceMiles`, that is a fair question. For `Housing`, it is a strange one. What is the average of "Renter" and "Homeowner"? Those three cells hold three different kinds of answer: a name, a rank, and an amount. This chapter is about telling those kinds apart, because what you are allowed to do with an answer depends on which kind it is.
 :::
 
-![The Sleep Study sheet with its real column names and letters and illustrative answers. Columns {{< var ch03.fig.hidden >}} are hidden. Row 4 is the student in the story.](../images/03-sheet.svg){fig-alt="A spreadsheet with columns A Gender, B ClassYear and C LarkOwl, then hidden columns, then R AlcoholUse and S Drinks, then more hidden columns. Row 1 holds the column names. Rows 2 to 7 hold one student each: Gender and ClassYear are numbers such as 0 and 2, LarkOwl is Lark, Neither or Owl, AlcoholUse is Abstain, Light, Moderate or Heavy, and Drinks is a whole number. Row 4 is highlighted: Neither, Moderate and {{< var ch03.fig.story_drinks >}}, labeled a name, a rank and an amount. A last line says the sheet runs down to row {{< var ch03.fig.last_row >}}, one row per student, {{< var ch03.survey.n_students >}} in all."}
+![The music census sheet with its real column names and letters and illustrative answers. Columns {{< var ch03.fig.hidden >}} are hidden. Row 4 is the person in the story.](../images/03-sheet.svg){fig-alt="A spreadsheet with columns A Role, B YearsExperience, and C Housing, then hidden columns, F StayInAustin, a hidden column, H DistanceMiles, and a hidden column. Row 1 holds the column names. Rows 2 to 7 hold one person each: Role is Creative, Industry, or Venue, YearsExperience is a range of years, Housing is Homeowner, Renter, or Other, StayInAustin runs from Maybe No to Definitely Yes, and DistanceMiles is a whole number. Row 4 is highlighted: Renter, Maybe Yes, and {{< var ch03.fig.story_miles >}}, labeled a name, a rank, and an amount. A last line says the sheet runs down to row {{< var ch03.fig.last_row >}}, one row per person, {{< var ch03.survey.n_people >}} in all."}
 
 ## 2. The idea
 
@@ -27,11 +27,11 @@ There is a second reason, which is about this course. Every method in the rest o
 
 ### What a variable is
 
-A **variable** is a characteristic that varies across the units of analysis in a sample or a population. In the Sleep Study the unit of analysis is one student, and every column is one variable. Whether a student is a morning person, a night person, or neither becomes the variable `LarkOwl`. The number of drinks a student has in a typical week becomes the variable `Drinks`. The short names in this typeface are the column names in the data files.
+A **variable** is a characteristic that varies across the units of analysis in a sample or a population. In the music census the unit of analysis is one person who works in Austin music, and every column is one variable. Whether a person owns or rents a home becomes the variable `Housing`. How far away home is, in miles, becomes the variable `DistanceMiles`. The short names in this typeface are the column names in the data files.
 
-The different answers a variable can take are its **values**. For `LarkOwl` the values are Lark, Neither, and Owl. For `Drinks` the values are whole numbers starting at 0.
+The different answers a variable can take are its **values**. For `Housing` the values are Homeowner, Renter, and Other. For `DistanceMiles` the values are numbers starting at 0.
 
-The word "varies" matters. If every unit has the same value, there is nothing to study, and the characteristic is called a **constant**. "Is this person a college student?" is a constant in the Sleep Study, because every row is one. It would be a variable in a survey of everyone on Guadalupe Street at noon.
+The word "varies" matters. If every unit has the same value, there is nothing to study, and the characteristic is called a **constant**. "Does this person work in Austin music?" is a constant in this file, because every row is someone who does. It would be a variable in a survey of everyone on Guadalupe Street at noon.
 
 In a data sheet, each row is one unit and each column is one variable. Section 5 shows what that looks like in Excel.
 
@@ -39,22 +39,22 @@ In a data sheet, each row is one unit and each column is one variable. Section 5
 
 The **level of measurement** of a variable says how much its values tell you. There are four levels. Each one tells you everything the level before it does, plus one more thing.
 
-**Nominal.** The values are categories with no order built in. Think "name." Lark, owl, or neither (`LarkOwl`), your favorite genre (`Fav genre`), and the streaming service you use most (`Primary streaming service`) are all nominal. So is `Gender`, which the Sleep Study file stores as the digits 0 and 1. The only thing you can say about two students is that their answers are the same or different. Spotify is not more or less than Apple Music. A question with only two answers, such as yes or no, is nominal too. Nominal and ordinal variables together are often called categorical, because their values are categories. (The lecture slides use the older shorthand "nominal / categorical" for the nominal level alone.)
+**Nominal.** The values are categories with no order built in. Think "name." Homeowner, renter, or other (`Housing`), your favorite genre (`Fav genre`), and the streaming service you use most (`Primary streaming service`) are all nominal. So is a ZIP code, although it is written in digits. The only thing you can say about two people is that their answers are the same or different. Spotify is not more or less than Apple Music. A question with only two answers, such as yes or no, is nominal too. The census column `RentStruggle` is one: it records whether a person listed rent or mortgage among the things they struggle to afford. Nominal and ordinal variables together are often called categorical, because their values are categories. (The lecture slides use the older shorthand "nominal / categorical" for the nominal level alone.)
 
-**Ordinal.** The values are categories that have an order, but the distances between them are not defined. Think "order." The Sleep Study sorts each student's drinking into Abstain, Light, Moderate, or Heavy (`AlcoholUse`). "Heavy" is more than "Moderate." Nobody can say how much more, or whether that step is as big as the step from "Abstain" to "Light." Your year in school (`ClassYear`, stored as 1 to 4) is ordinal as well, and so is how often you listen to a genre: Never, Rarely, Sometimes, or Very frequently.
+**Ordinal.** The values are categories that have an order, but the distances between them are not defined. Think "order." The census records each person's plans to stay in Austin as Definitely No, Maybe No, Unsure, Maybe Yes, or Definitely Yes (`StayInAustin`). "Definitely Yes" is a stronger plan to stay than "Maybe Yes." Nobody can say how much stronger, or whether that step is as big as the step from "Unsure" to "Maybe Yes." Years in music (`YearsExperience`, recorded in ranges such as "3 to 5") is ordinal as well, and so is how often you listen to a genre: Never, Rarely, Sometimes, or Very frequently.
 
 **Interval.** The values are numbers, and the steps between them are equal, but zero is only a point on the scale. It does not mean "none." Temperature in degrees Fahrenheit is the standard example. The step from 70 to 71 degrees is the same as the step from 99 to 100, so you can add and subtract: a 100-degree afternoon is 30 degrees hotter than a 70-degree morning. But 0 degrees is not "no temperature," so you cannot say 100 degrees is twice as hot as 50. Clock time and calendar years work the same way.
 
-**Ratio.** The values are numbers with equal steps and a true zero, where 0 means none of the thing. Drinks in a typical week (`Drinks`), hours of sleep (`AverageSleep`), classes missed (`ClassesMissed`), and hours of music a day (`Hours per day`) are all ratio. Zero drinks means no drinks. So every kind of comparison works, including ratios, which is where the name comes from: 6 classes missed is twice as many as 3.
+**Ratio.** The values are numbers with equal steps and a true zero, where 0 means none of the thing. The distance of a person's home in miles (`DistanceMiles`; the City's file does not say from where) and hours of music a day (`Hours per day`) are both ratio. Zero hours means no listening. So every kind of comparison works, including ratios, which is where the name comes from: 20 miles is twice as far as 10.
 
 The table below puts the four levels side by side. Read it from top to bottom. Each row keeps what the row above it can say and adds one new thing. The last column gives examples from the two datasets of this chapter, where there are any.
 
 | Level | The values are | What you can say about two people | Example in the data |
 |---|---|---|---|
-| Nominal | Names of categories | Same or different | `LarkOwl`, `Fav genre`, `Primary streaming service` |
-| Ordinal | Categories in order | Same or different, and which is more | `AlcoholUse`, `ClassYear` |
+| Nominal | Names of categories | Same or different | `Housing`, `Fav genre`, `Primary streaming service` |
+| Ordinal | Categories in order | Same or different, and which is more | `StayInAustin`, `YearsExperience` |
 | Interval | Numbers with equal steps | All of that, and how much more | None in these files (kickoff temperature, wake-up time) |
-| Ratio | Numbers with equal steps and a true zero | All of that, and how many times more | `Drinks`, `AverageSleep`, `Hours per day` |
+| Ratio | Numbers with equal steps and a true zero | All of that, and how many times more | `DistanceMiles`, `Hours per day` |
 
 **In this course, interval and ratio usually travel together.** Every method we use that works for an interval variable also works for a ratio variable, and interval-only variables are rare in surveys. Of the {{< var ch03.survey.n_sorted >}} variables sorted in section 4, {{< var ch03.survey.n_interval >}} are interval. So from the next chapter on you will often see three groups: nominal, ordinal, and **interval or ratio**. You still need to know the difference, because "twice as much" is only true for ratio.
 
@@ -78,12 +78,12 @@ Most variables are easy to classify. These four kinds cause nearly all the mista
 
 - **Numbers that are only labels.** A jersey number, a room number and a code such as 1 = West Campus, 2 = Riverside are numbers on the page and names in meaning. They are nominal.
 - **A quantity sorted into bins.** "How many hours a week do you spend on social media: less than 1 hour, 1 to 7 hours, or more than 7 hours?" The topic is hours, but the answer is one of three ranked bins, and the bins are different widths. You know that a student in the third bin spends more time than a student in the second. You do not know how much more. It is ordinal.
-- **A count with an open top.** "How many people do you live with: 0, 1, 2, 3, 4, or more than 4?" Strictly this is ordinal, because "more than 4" is not a number. If almost nobody picks the top choice, many researchers treat it as interval or ratio anyway. That is a judgment call, and you should say that you made it. (The Sleep Study avoids the problem for `Drinks` and `ClassesMissed`: it records the exact number, so both are ratio.)
+- **A count with an open top.** "How many people do you live with: 0, 1, 2, 3, 4, or more than 4?" Strictly this is ordinal, because "more than 4" is not a number. If almost nobody picks the top choice, many researchers treat it as interval or ratio anyway. That is a judgment call, and you should say that you made it. (`YearsExperience` in the music census also has an open top, "More than 10," but its other choices are ranges, so it is ordinal either way.)
 - **A rating scale.** The Music & Mental Health survey asks people to rate their anxiety from 0 to 10 (`Anxiety`). The answers are digits, and 0 even sounds like "none." But the digits only number eleven ranked choices, and nobody knows that one person's 8 is the same amount of anxiety as another person's 8, or that the step from 1 to 2 is as big as the step from 8 to 9. Strictly, the variable is ordinal. Many researchers average such scales anyway, which treats the steps as equal. That is also a judgment call. For now this course uses the median and the mode for them, as the [next chapter](04-center-spread.qmd) explains.
 
 ### Discrete and continuous
 
-Interval and ratio variables come in two kinds. A **discrete** variable can only take separate values with gaps between them. Counts are discrete: you can go to 2 shows or 3 shows, never 2.5. A **continuous** variable can take any value in a range, and the only limit is how finely you measure. Sleep is continuous: 6.5 hours, 6.75 hours, and anything in between. The difference will matter when you draw charts.
+Interval and ratio variables come in two kinds. A **discrete** variable can only take separate values with gaps between them. Counts are discrete: you can go to 2 shows or 3 shows, never 2.5. A **continuous** variable can take any value in a range, and the only limit is how finely you measure. Distance is continuous: 2 miles, 2.5 miles, and anything in between, even though the census file records whole miles. The difference will matter when you draw charts.
 
 ### Two rules for answer choices
 
@@ -110,30 +110,30 @@ So far we have looked at one variable at a time. Much of statistics is about two
 - The **independent variable** is the one we think does the influencing. It is often called X.
 - The **dependent variable** is the one we think is influenced. Its values depend on the other variable. It is often called Y.
 
-Suppose you wonder whether students who drink more sleep less. Drinks in a typical week (`Drinks`) is the independent variable, and average hours of sleep (`AverageSleep`) is the dependent variable. Or suppose you ask whether night owls miss more classes than larks. Whether a student is a lark, an owl, or neither (`LarkOwl`) is X and classes missed (`ClassesMissed`) is Y.
+Suppose you wonder whether people who live farther out are less sure about staying in Austin. How far out they live (`DistanceMiles`) is the independent variable, and plans to stay (`StayInAustin`) is the dependent variable. Or suppose you ask whether homeowners live farther out than renters. `Housing` is X and `DistanceMiles` is Y.
 
 Two checks help you assign the roles.
 
 - **Say it as a sentence.** "Minutes to class depend on where you live" sounds right. "Where you live depends on your minutes to class" sounds backward.
-- **Ask which came first.** Your year in school (`ClassYear`) was settled before this semester's sleep, so it cannot depend on how many hours you slept last week.
+- **Ask which came first.** Your year in school was settled before last week's grocery run, so it cannot depend on what you spent there.
 
-Sometimes the direction is honestly unclear. Do you like the music you like because your friends like it, or did you pick friends who share your taste? Does a late night on your phone cut into your sleep, or do you pick up the phone because you cannot sleep? In cases like these, X and Y describe the question you chose to ask. They do not prove which one causes the other. The chapter on [correlation](06-correlation-describing.qmd) comes back to this.
+Sometimes the direction is honestly unclear. Do you like the music you like because your friends like it, or did you pick friends who share your taste? Does scrolling on your phone make you stressed, or do you pick up the phone because you are already stressed? In cases like these, X and Y describe the question you chose to ask. They do not prove which one causes the other. The chapter on [correlation](06-correlation-describing.qmd) comes back to this.
 
 ### Is the measurement any good? Reliability and validity
 
-A variable is always an attempt to measure a concept. "How much a student drinks" is a concept. The number of drinks a student reports for a typical week (`Drinks`) is one measurement of it. Two words describe how good a measurement is.
+A variable is always an attempt to measure a concept. "How much a person listens to music" is a concept. The number of hours a day a person reports (`Hours per day`) is one measurement of it. Two words describe how good a measurement is.
 
-- **Reliability** is consistency among repeated measurements of the same unit. Ask the same student the same question twice, with nothing changed in between, and a reliable question gets the same answer.
+- **Reliability** is consistency among repeated measurements of the same unit. Ask the same person the same question twice, with nothing changed in between, and a reliable question gets the same answer.
 - **Validity** is agreement between the measurement and the concept it is supposed to measure. A valid question measures what you meant it to measure.
 
 A bathroom scale that reads five pounds heavy every single morning is reliable and not valid: it is consistent, and consistently wrong. A friend who guesses your weight and says something different every time is not reliable. The guesses may land around the right number on average, which is why some pictures label this case "unreliable but valid," but no single guess can be trusted. In practice you want both: a measurement that is consistent and on target.
 
-Both ideas show up in a question like "How many drinks do you have in a typical week?" Suppose a student answers 4 on Monday and 9 on Wednesday, with nothing changed in between. Wording such as "typical week" is meant to prevent that, and a question that gets the same answer both days is more reliable. Validity is a separate matter. The answer is what a student says about their drinking, and people may round down, forget, or guess. A tally from a diary would measure the drinking itself, so it would be the more valid measurement. Neither is perfect, which is why a careful report says how the number was collected.
+Both ideas show up in a question like "How many hours a day do you listen to music?" Suppose a person answers 2 on Monday and 6 on Wednesday, with nothing changed in between. Wording such as "on a typical day" is meant to prevent that, and a question that gets the same answer both days is more reliable. Validity is a separate matter. The answer is what a person says about their listening, and people may round, forget, or guess. A listening log from an app would measure the listening itself, so it would be the more valid measurement. Neither is perfect, which is why a careful report says how the number was collected.
 
 ::: {.box .remember}
 ### Remember: units, populations, and samples
 
-In the [previous chapter](02-data-and-samples.qmd) you learned to name the **unit of analysis** (who or what each row of the data describes), the **population** (everyone you want to know about), and the **sample** (the units you have data on). A variable is a characteristic of those units. In the Sleep Study the unit is one student, the sample is the {{< var ch03.survey.n_students >}} students in the file, and each of its {{< var ch03.survey.n_cols >}} columns is one variable. The students were not drawn at random, so they cannot be assumed to represent college students in general, or students at UT.
+In the [previous chapter](02-data-and-samples.qmd) you learned to name the **unit of analysis** (who or what each row of the data describes), the **population** (everyone you want to know about), and the **sample** (the units you have data on). A variable is a characteristic of those units. In the music census the unit is one person who works in Austin music, the sample is the {{< var ch03.survey.n_people >}} people in the file, and each of its {{< var ch03.survey.n_cols >}} columns is one variable. These people volunteered and were not drawn at random, so they cannot be assumed to represent everyone who works in Austin music.
 :::
 
 ::: {.box .watchout}
@@ -175,9 +175,9 @@ This chapter has no formula. In its place is a method: three questions that deci
 
 The order of the questions is not arbitrary. You cannot have equal steps without an order, and a true zero is no use without equal steps. That is why you stop at the first "no."
 
-Here is why the second rung really is needed for a mean. Seven students answer the alcohol-use question: one says Abstain, two say Light, one says Moderate, and three say Heavy. Code the answers 1, 2, 3, and 4, and the mean of the codes is {{< var ch03.chk.ord_mean_a >}}. Now code "Heavy" as 10 instead of 4. The order of the answers is exactly the same, and nothing about the students has changed, but the mean of the codes is now {{< var ch03.chk.ord_mean_b >}}. The mean depends on a spacing that we made up. The median does not: under both codings the middle student of the seven answered "{{< var ch03.chk.ord_median >}}." That is the whole reason an ordinal variable gets a median and not a mean.
+Here is why a mean really does need the third rung, equal steps. Seven people answer the question about staying in Austin: one says Maybe No, two say Unsure, one says Maybe Yes, and three say Definitely Yes. Code the five choices 1 to 5, from Definitely No to Definitely Yes, and the mean of the codes is {{< var ch03.chk.ord_mean_a >}}. Now code "Definitely Yes" as 10 instead of 5. The order of the answers is exactly the same, and nothing about the people has changed, but the mean of the codes is now {{< var ch03.chk.ord_mean_b >}}. The mean depends on a spacing that we made up. The median does not: under both codings the middle person of the seven answered "{{< var ch03.chk.ord_median >}}." That is the whole reason an ordinal variable gets a median and not a mean.
 
-![The same seven answers, coded two ways. The mean moves; the middle answer does not.](../images/03-coding.svg){fig-alt="Two stacked number lines from 0 to 10 with the same seven answers: one Abstain, two Light, one Moderate, three Heavy. Top, Heavy coded as 4: the dashed mean line sits at {{< var ch03.chk.ord_mean_a >}}, just left of the solid middle line at {{< var ch03.chk.ord_median >}}. Bottom, Heavy coded as 10: the three Heavy dots move to 10 and the dashed mean line moves to {{< var ch03.chk.ord_mean_b >}}, while the middle stays at {{< var ch03.chk.ord_median >}}."}
+![The same seven answers, coded two ways. The mean moves; the middle answer does not.](../images/03-coding.svg){fig-alt="Two stacked number lines from 0 to 10 with the same seven answers: one Maybe No, two Unsure, one Maybe Yes, three Definitely Yes. Top, Definitely Yes coded as 5: the dashed mean line sits at {{< var ch03.chk.ord_mean_a >}}, just left of the solid middle line at Maybe Yes. Bottom, Definitely Yes coded as 10: the three Definitely Yes dots move to 10 and the dashed mean line moves to {{< var ch03.chk.ord_mean_b >}}, while the middle stays at Maybe Yes."}
 
 Now change one piece and watch the answer move. Take the taco questions from section 2. "Do you eat breakfast tacos?" gets a "no" at question 1: nominal. Reword it as "never, sometimes, or most days" and question 1 becomes a "yes," but question 2 is a "no": ordinal. Ask for the number eaten last week and all three answers are "yes": ratio. The topic never changed. The answer choices did, and the method looks only at the answer choices.
 
@@ -186,10 +186,10 @@ One detail about units. Questions 2 and 3 only make sense when the answers come 
 **Step 4. Put in real variables, one line at a time.** The first, second, and fourth are from the datasets of this chapter. The third is not, because neither dataset has an interval variable.
 
 ::: {.formula-steps}
-1. **`LarkOwl`: lark, owl, or neither.** [Order]{.term .term-a}: no. A lark is not more or less than an owl. Stop. **Nominal.**
-2. **`AlcoholUse`: Abstain, Light, Moderate, or Heavy.** [Order]{.term .term-a}: yes, "Heavy" is more than "Moderate." [Equal steps]{.term .term-b}: no, the answers are words and nobody knows the distance between them. Stop. **Ordinal.**
+1. **`Housing`: homeowner, renter, or other.** [Order]{.term .term-a}: no. A renter is not more or less than a homeowner. Stop. **Nominal.**
+2. **`StayInAustin`: Definitely No to Definitely Yes.** [Order]{.term .term-a}: yes, "Definitely Yes" is a stronger plan to stay than "Unsure." [Equal steps]{.term .term-b}: no, the answers are words and nobody knows the distance between them. Stop. **Ordinal.**
 3. **Kickoff temperature in degrees Fahrenheit.** [Order]{.term .term-a}: yes. [Equal steps]{.term .term-b}: yes, a degree is a fixed unit. [True zero]{.term .term-c}: no, 0 degrees is not "no temperature." **Interval.**
-4. **`Drinks`: the number of drinks in a typical week.** [Order]{.term .term-a}: yes. [Equal steps]{.term .term-b}: yes, the unit is one drink. [True zero]{.term .term-c}: yes, 0 means no drinks. **Ratio.**
+4. **`DistanceMiles`: the distance of home in miles.** [Order]{.term .term-a}: yes. [Equal steps]{.term .term-b}: yes, the unit is one mile. [True zero]{.term .term-c}: yes, 0 means no distance at all. **Ratio.**
 :::
 
 **Step 5. What it tells you.** The level is a permission slip. The table below lists what each level allows. A "Yes" means the summary or the statement is meaningful at that level. The three middle columns match the table under "Which measure fits which variable" in the [next chapter](04-center-spread.qmd#which-measure-fits-which-variable).
@@ -219,27 +219,27 @@ There is a temperature scale with a true zero. On the kelvin scale, 0 is absolut
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.sleep.n >}} college students in the Sleep Study, not a random draw of any known population, so any claim about college students in general is shaky, and they are not a sample of UT. The sources we have do not say which school they attended. **What:** their sleep, grades, mood, and drinking, in {{< var ch03.survey.n_cols >}} columns. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}). This section also uses the Music & Mental Health survey: {{< var src.mxmh.n >}} people who answered an online survey. It is a **self-selected** sample, so it is not UT students and not a sample of anyone in particular, and the respondents are of any age. **Source:** {{< var src.mxmh.cite >}} Blank answers are left out of each calculation, and every number below is computed from the two files.
+**Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. It is called a census, but people volunteered, so it is not a count of everyone and not a random sample. **What:** their role, housing, plans, and how far out they live, in {{< var ch03.survey.n_cols >}} columns. **Source:** {{< var src.music.cite >}} [City of Austin Open Data Portal]({{< var src.music.url >}}). [Download the file](../datasets/music-census.xlsx) or read its [codebook](../datasets.qmd#music-census). This section also uses the Music & Mental Health survey: {{< var src.mxmh.n >}} people who answered an online survey. It is a **self-selected** sample, so it is not UT students and not a sample of anyone in particular, and the respondents are of any age. **Source:** {{< var src.mxmh.cite >}} Blank answers are left out of each calculation, and every number below is computed from the two files.
 :::
 
-Both files are data sets for this course, so the first job is to sort some of their variables. Running the three questions on the {{< var ch03.survey.n_sorted >}} variables named here gives this.
+Both files hold survey answers, so the first job is to sort some of their variables. Running the three questions on the {{< var ch03.survey.n_sorted >}} variables named here gives this.
 
-- **Nominal:** {{< var ch03.survey.n_nominal >}} variables: `LarkOwl`, `Gender`, `Fav genre`, and `Primary streaming service`.
-- **Ordinal:** {{< var ch03.survey.n_ordinal >}} variables: `AlcoholUse`, `ClassYear`, `Anxiety` (a 0 to 10 rating, a judgment call discussed below), and `Frequency [Rock]` (Never to Very frequently).
+- **Nominal:** {{< var ch03.survey.n_nominal >}} variables: `Housing`, `RentStruggle`, `Fav genre`, and `Primary streaming service`.
+- **Ordinal:** {{< var ch03.survey.n_ordinal >}} variables: `StayInAustin`, `YearsExperience`, `Anxiety` (a 0 to 10 rating, a judgment call discussed below), and `Frequency [Rock]` (Never to Very frequently).
 - **Interval:** {{< var ch03.survey.n_interval >}}.
-- **Ratio:** {{< var ch03.survey.n_ratio >}} variables: `Drinks`, `AverageSleep`, `ClassesMissed`, and `Hours per day`.
+- **Ratio:** {{< var ch03.survey.n_ratio >}} variables: `DistanceMiles`, `Hours per day`, and `BPM` (beats per minute of a person's favorite music).
 
 Now take one variable from each level and see what the level lets us report.
 
-**A nominal variable: `LarkOwl`.** The only thing to do with names is count them. The table below gives the number of Sleep Study students who chose each answer and the percent of the {{< var ch03.lark.n >}} who answered. Look for the largest count. That answer is the mode.
+**A nominal variable: `Housing`.** The only thing to do with names is count them. The table below gives the number of people in the music census who fall in each group and the percent of the {{< var ch03.house.n >}} who answered. Look for the largest count. That answer is the mode.
 
-| Lark, owl, or neither | Students | Percent |
+| Housing | People | Percent |
 |---|---|---|
-| Lark | {{< var ch03.lark.lark >}} | {{< var ch03.lark.lark_pct >}} |
-| Neither | {{< var ch03.lark.neither >}} | {{< var ch03.lark.neither_pct >}} |
-| Owl | {{< var ch03.lark.owl >}} | {{< var ch03.lark.owl_pct >}} |
+| Homeowner | {{< var ch03.house.homeowner >}} | {{< var ch03.house.homeowner_pct >}} |
+| Renter | {{< var ch03.house.renter >}} | {{< var ch03.house.renter_pct >}} |
+| Other | {{< var ch03.house.other >}} | {{< var ch03.house.other_pct >}} |
 
-The mode is **{{< var ch03.lark.mode >}}**, with {{< var ch03.lark.mode_n >}} students, or {{< var ch03.lark.mode_pct >}} percent. There is no median, because the three answers have no order, and no mean, because there is nothing to add.
+The mode is **{{< var ch03.house.mode >}}**, with {{< var ch03.house.mode_n >}} people, or {{< var ch03.house.mode_pct >}} percent. There is no median, because the three answers have no order, and no mean, because there is nothing to add.
 
 **What happens if you average a nominal variable anyway.** Survey software often stores categories as code numbers. Take the streaming service that people in the Music & Mental Health survey use most (`Primary streaming service`). The next table codes the same six answers twice: once in the order listed, and once in alphabetical order. Both codings are equally reasonable, because the order means nothing.
 
@@ -254,30 +254,33 @@ The mode is **{{< var ch03.lark.mode >}}**, with {{< var ch03.lark.mode_n >}} st
 
 Average the codes of all {{< var ch03.stream.n >}} people who answered and the first coding gives {{< var ch03.stream.mean_a >}}. The second gives {{< var ch03.stream.mean_b >}}. Nobody switched services. The "average" changed because we relabeled the categories, which shows it was never a fact about the people. The mode does not have this problem. Under both codings the most common answer is **{{< var ch03.stream.mode >}}**, with {{< var ch03.stream.mode_n >}} people ({{< var ch03.stream.mode_pct >}} percent), whether its code is {{< var ch03.stream.mode_code_a >}} or {{< var ch03.stream.mode_code_b >}}.
 
-**An ordinal variable: `AlcoholUse`.** An order lets us do one more thing: line the students up and find the middle. The table below lists the answers from least to most. The last column is a running total, which shows how far down the line each answer reaches.
+**An ordinal variable: `StayInAustin`.** An order lets us do one more thing: line the people up and find the middle. The table below lists the answers from "Definitely No" to "Definitely Yes." The last column is a running total, which shows how far down the line each answer reaches.
 
-| Alcohol use | Students | Running total |
+| Plans to stay in Austin | People | Running total |
 |---|---|---|
-| Abstain | {{< var ch03.alcohol.c1 >}} | {{< var ch03.alcohol.cum1 >}} |
-| Light | {{< var ch03.alcohol.c2 >}} | {{< var ch03.alcohol.cum2 >}} |
-| Moderate | {{< var ch03.alcohol.c3 >}} | {{< var ch03.alcohol.cum3 >}} |
-| Heavy | {{< var ch03.alcohol.c4 >}} | {{< var ch03.alcohol.cum4 >}} |
+| Definitely No | {{< var ch03.stay.c1 >}} | {{< var ch03.stay.cum1 >}} |
+| Maybe No | {{< var ch03.stay.c2 >}} | {{< var ch03.stay.cum2 >}} |
+| Unsure | {{< var ch03.stay.c3 >}} | {{< var ch03.stay.cum3 >}} |
+| Maybe Yes | {{< var ch03.stay.c4 >}} | {{< var ch03.stay.cum4 >}} |
+| Definitely Yes | {{< var ch03.stay.c5 >}} | {{< var ch03.stay.cum5 >}} |
 
-With {{< var ch03.alcohol.n >}} students in line, the middle is at {{< var ch03.alcohol.mid_pos >}}. Read down the running total until it reaches the middle. The median answer is **{{< var ch03.alcohol.median >}}**. The mode is **{{< var ch03.alcohol.mode >}}** ({{< var ch03.alcohol.mode_n >}} students). Here the two agree. They do not have to: the mode is the most common answer, and the median is the answer of the student in the middle.
+With {{< var ch03.stay.n >}} people in line, the middle is at {{< var ch03.stay.mid_pos >}}. Read down the running total until it reaches the middle. The median answer is **{{< var ch03.stay.median >}}**. The mode is **{{< var ch03.stay.mode >}}** ({{< var ch03.stay.mode_n >}} people). The two differ: the mode is the most common answer, and the median is the answer of the person in the middle.
 
 **A 0 to 10 rating: `Anxiety`.** In the Music & Mental Health survey, {{< var ch03.anx.n >}} people rated their own anxiety from 0 to 10. The median rating is **{{< var ch03.anx.median >}}** and the mode is **{{< var ch03.anx.mode >}}** ({{< var ch03.anx.mode_n >}} people). Excel will also give you a mean, {{< var ch03.anx.mean >}}. Before you report that number, remember what it assumes: that moving from 1 to 2 is the same amount of anxiety as moving from 8 to 9, and that one person's 7 matches another person's 7. If you report it, say that you treated the scale as a number.
 
-**A ratio variable, taken down the ladder: `Drinks`.** The Sleep Study recorded the exact number of drinks, so we can do everything, including the mean. The table below shows the same answers three ways: as recorded, sorted into four bins, and reduced to yes or no. Watch what can still be reported at each step down.
+**A ratio variable, taken down the ladder: `DistanceMiles`.** The census file records distance as a number of miles, so we can do everything, including the mean. The table below shows the same answers three ways: as recorded, sorted into four bins, and reduced to yes or no. Watch what can still be reported at each step down.
 
 | Version of the variable | Level | What the data look like | What you can report |
 |---|---|---|---|
-| Drinks in a typical week (as recorded) | Ratio | An exact count for each of {{< var ch03.drinks.n >}} students | Mean {{< var ch03.drinks.mean >}}, median {{< var ch03.drinks.median >}}, and everything in the rows that follow |
-| None; 1 to 5; 6 to 10; 11 or more | Ordinal | {{< var ch03.drinks.bin0 >}}; {{< var ch03.drinks.bin1 >}}; {{< var ch03.drinks.bin2 >}}; {{< var ch03.drinks.bin3 >}} students | Median answer "{{< var ch03.drinks.bin_median >}}," the mode, and the percents |
-| Any drinks at all? Yes; No | Nominal | {{< var ch03.drinks.yes >}} yes; {{< var ch03.drinks.no >}} no | The mode, and the percent who said yes: {{< var ch03.drinks.yes_pct >}} |
+| Distance in miles (as recorded) | Ratio | A number of miles for each of {{< var ch03.miles.n >}} people | Mean {{< var ch03.miles.mean >}}, median {{< var ch03.miles.median >}}, and everything in the rows that follow |
+| 0 to 4; 5 to 9; 10 to 19; 20 or more | Ordinal | {{< var ch03.miles.bin0 >}}; {{< var ch03.miles.bin1 >}}; {{< var ch03.miles.bin2 >}}; {{< var ch03.miles.bin3 >}} people | Median answer "{{< var ch03.miles.bin_median >}}," the mode, and the percents |
+| More than 10 miles? Yes; No | Nominal | {{< var ch03.miles.yes >}} yes; {{< var ch03.miles.no >}} no | The mode, and the percent who said yes: {{< var ch03.miles.yes_pct >}} |
 
-Each step down throws information away. From "{{< var ch03.drinks.yes >}} yes, {{< var ch03.drinks.no >}} no" nobody can work back to a mean of {{< var ch03.drinks.mean >}} drinks. This is the one-way conversion from section 2, in numbers.
+Each step down throws information away. From "{{< var ch03.miles.yes >}} yes, {{< var ch03.miles.no >}} no" nobody can work back to a mean of {{< var ch03.miles.mean >}} miles. This is the one-way conversion from section 2, in numbers.
 
-**Two variables at a time.** Finally, give variables their roles. "Do night owls miss more classes than larks?" has a nominal X (`LarkOwl`) and a ratio Y (`ClassesMissed`). "Do students who drink more sleep less?" has a ratio X (`Drinks`) and a ratio Y (`AverageSleep`). Later in the course, the levels of X and Y are what pick the method. A nominal X with a ratio Y leads to comparing group means, in the chapters on the [t test](13-t-test.qmd) and [ANOVA](15-anova.qmd). Two ratio variables lead to [correlation](06-correlation-describing.qmd). Two nominal variables lead to [chi-square](19-chi-square.qmd).
+**Two variables at a time.** Finally, give variables their roles. "Do homeowners live farther out than renters?" has a nominal X (`Housing`) and a ratio Y (`DistanceMiles`). "Do people who listen to more hours of music like a faster tempo?" has a ratio X (`Hours per day`) and a ratio Y (`BPM`). Later in the course, the levels of X and Y are what pick the method. A nominal X with a ratio Y leads to comparing group means, in the chapters on the [t test](13-t-test.qmd) and [ANOVA](15-anova.qmd). Two ratio variables lead to [correlation](06-correlation-describing.qmd). Two nominal variables lead to [chi-square](19-chi-square.qmd).
+
+Where the people who work in Austin music live, and whether they plan to stay, matters to anyone who cares about live music in the city. Knowing each variable's level is what lets you report it without overstating it.
 
 ::: {.box .history}
 ### History: The football numbers that did not know where they came from
@@ -293,51 +296,53 @@ A reply appeared in the same journal the next year, and a re-analysis was publis
 
 Excel does not know the level of measurement of a column. It only knows whether a cell holds text or a number. So this section is about two things: reading a data sheet with the levels in mind, and counting categories with `COUNTIF`.
 
-The table below is a small sheet set up like the Sleep Study, the way it would look in Excel. Row 1 holds the variable names. Rows {{< var ch03.sheet.first_row >}} to {{< var ch03.sheet.last_row >}} hold {{< var ch03.sheet.n >}} students, one per row. Each column is one variable. As you read it, notice which columns hold words and which hold numbers, and ask of each number column whether the numbers are amounts.
+The table below is a small sheet with columns like the ones in this chapter's two files, the way it would look in Excel. Row 1 holds the variable names. Rows {{< var ch03.sheet.first_row >}} to {{< var ch03.sheet.last_row >}} hold {{< var ch03.sheet.n >}} people, one per row. Each column is one variable. As you read it, notice which columns hold words and which hold numbers, and ask of each number column whether the numbers are amounts.
 
 | Row | A | B | C | D |
 |---|---|---|---|---|
-| 1 | LarkOwl | AlcoholUse | Anxiety | Drinks |
-| 2 | {{< var ch03.sheet.r2.lark >}} | {{< var ch03.sheet.r2.alc >}} | {{< var ch03.sheet.r2.anx >}} | {{< var ch03.sheet.r2.drinks >}} |
-| 3 | {{< var ch03.sheet.r3.lark >}} | {{< var ch03.sheet.r3.alc >}} | {{< var ch03.sheet.r3.anx >}} | {{< var ch03.sheet.r3.drinks >}} |
-| 4 | {{< var ch03.sheet.r4.lark >}} | {{< var ch03.sheet.r4.alc >}} | {{< var ch03.sheet.r4.anx >}} | {{< var ch03.sheet.r4.drinks >}} |
-| 5 | {{< var ch03.sheet.r5.lark >}} | {{< var ch03.sheet.r5.alc >}} | {{< var ch03.sheet.r5.anx >}} | {{< var ch03.sheet.r5.drinks >}} |
-| 6 | {{< var ch03.sheet.r6.lark >}} | {{< var ch03.sheet.r6.alc >}} | {{< var ch03.sheet.r6.anx >}} | {{< var ch03.sheet.r6.drinks >}} |
-| 7 | {{< var ch03.sheet.r7.lark >}} | {{< var ch03.sheet.r7.alc >}} | {{< var ch03.sheet.r7.anx >}} | {{< var ch03.sheet.r7.drinks >}} |
-| 8 | {{< var ch03.sheet.r8.lark >}} | {{< var ch03.sheet.r8.alc >}} | {{< var ch03.sheet.r8.anx >}} | {{< var ch03.sheet.r8.drinks >}} |
-| 9 | {{< var ch03.sheet.r9.lark >}} | {{< var ch03.sheet.r9.alc >}} | {{< var ch03.sheet.r9.anx >}} | {{< var ch03.sheet.r9.drinks >}} |
+| 1 | Housing | StayInAustin | Anxiety | DistanceMiles |
+| 2 | {{< var ch03.sheet.r2.house >}} | {{< var ch03.sheet.r2.plan >}} | {{< var ch03.sheet.r2.anx >}} | {{< var ch03.sheet.r2.miles >}} |
+| 3 | {{< var ch03.sheet.r3.house >}} | {{< var ch03.sheet.r3.plan >}} | {{< var ch03.sheet.r3.anx >}} | {{< var ch03.sheet.r3.miles >}} |
+| 4 | {{< var ch03.sheet.r4.house >}} | {{< var ch03.sheet.r4.plan >}} | {{< var ch03.sheet.r4.anx >}} | {{< var ch03.sheet.r4.miles >}} |
+| 5 | {{< var ch03.sheet.r5.house >}} | {{< var ch03.sheet.r5.plan >}} | {{< var ch03.sheet.r5.anx >}} | {{< var ch03.sheet.r5.miles >}} |
+| 6 | {{< var ch03.sheet.r6.house >}} | {{< var ch03.sheet.r6.plan >}} | {{< var ch03.sheet.r6.anx >}} | {{< var ch03.sheet.r6.miles >}} |
+| 7 | {{< var ch03.sheet.r7.house >}} | {{< var ch03.sheet.r7.plan >}} | {{< var ch03.sheet.r7.anx >}} | {{< var ch03.sheet.r7.miles >}} |
+| 8 | {{< var ch03.sheet.r8.house >}} | {{< var ch03.sheet.r8.plan >}} | {{< var ch03.sheet.r8.anx >}} | {{< var ch03.sheet.r8.miles >}} |
+| 9 | {{< var ch03.sheet.r9.house >}} | {{< var ch03.sheet.r9.plan >}} | {{< var ch03.sheet.r9.anx >}} | {{< var ch03.sheet.r9.miles >}} |
 
 **How each kind of variable looks.**
 
-- **Column A is nominal and column B is ordinal. Both are text.** Excel cannot tell them apart. Nothing in the sheet says that "Heavy" is more than "Moderate." You know it, and Excel does not.
+- **Column A is nominal and column B is ordinal. Both are text.** Excel cannot tell them apart. Nothing in the sheet says that "Definitely Yes" is a stronger plan than "Maybe Yes." You know it, and Excel does not.
 - **Column C looks like numbers, but the numbers are ratings.** They are self-ratings from 0 to 10, ranked choices with steps that nobody can promise are equal. The variable is ordinal, or interval by a judgment call.
-- **Column D is numbers that are amounts.** Each one is a count of drinks. The variable is ratio.
+- **Column D is numbers that are amounts.** Each one is a distance in miles. The variable is ratio.
 
-Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:C9)` and Excel answers {{< var ch03.sheet.anx_mean >}} without any warning, the same way it answers {{< var ch03.sheet.drinks_mean >}} for `=AVERAGE(D2:D9)`. Only the second is the mean of an amount. Checking the level is your job.
+Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:C9)` and Excel answers {{< var ch03.sheet.anx_mean >}} without any warning, the same way it answers {{< var ch03.sheet.miles_mean >}} for `=AVERAGE(D2:D9)`. Only the second is the mean of an amount. Checking the level is your job.
 
 **Counting categories.** For nominal and ordinal variables the basic summary is a count of each answer. Type each formula below into an empty cell and press Enter. The last column shows what it returns for this sheet, so you can check your typing.
 
 | You want | Type this | Result here |
 |---|---|---|
-| How many students answered | `=COUNTA(A2:A9)` | {{< var ch03.sheet.n >}} |
-| How many are in the Neither group | `=COUNTIF(A2:A9,"Neither")` | {{< var ch03.sheet.nei >}} |
-| The share in the Neither group | `=COUNTIF(A2:A9,"Neither")/COUNTA(A2:A9)` | {{< var ch03.sheet.nei_share >}}, which is {{< var ch03.sheet.nei_pct >}} percent |
-| How many answered "Heavy" | `=COUNTIF(B2:B9,"Heavy")` | {{< var ch03.sheet.heavy >}} |
+| How many people answered | `=COUNTA(A2:A9)` | {{< var ch03.sheet.n >}} |
+| How many are renters | `=COUNTIF(A2:A9,"Renter")` | {{< var ch03.sheet.renter >}} |
+| The share who are renters | `=COUNTIF(A2:A9,"Renter")/COUNTA(A2:A9)` | {{< var ch03.sheet.renter_share >}}, which is {{< var ch03.sheet.renter_pct >}} percent |
+| How many answered "Definitely Yes" | `=COUNTIF(B2:B9,"Definitely Yes")` | {{< var ch03.sheet.defyes >}} |
 | How many gave a rating of 7 | `=COUNTIF(C2:C9,7)` | {{< var ch03.sheet.anx7 >}} |
-| How many had 3 or more drinks | `=COUNTIF(D2:D9,">=3")` | {{< var ch03.sheet.drinks3plus >}} |
+| How many live 10 or more miles out | `=COUNTIF(D2:D9,">=10")` | {{< var ch03.sheet.miles10plus >}} |
 | Is a cell stored as a number? | `=ISNUMBER(D2)` | TRUE |
 | Is a cell stored as text? | `=ISTEXT(A2)` | TRUE |
 
 `COUNTIF` takes two things inside its parentheses: the range of cells to look in, then what to count. It also exists in Google Sheets. A few things to know:
 
-- **Text goes in quotation marks.** A number such as 4 does not need them. A comparison such as `">=3"` does.
-- **Spelling has to match.** Microsoft's help page says capital letters do not matter, so "neither" is counted too. It also warns that extra spaces before or after the text in a cell will throw the count off.
-- **Make a full table and check the total.** List every category in a column, put a `COUNTIF` next to each one, and add the counts up. The total should equal the `COUNTA` result. If it is smaller, an answer is misspelled or a category is missing from your list. For this sheet, Neither ({{< var ch03.sheet.nei >}}), Owl ({{< var ch03.sheet.owl >}}) and Lark ({{< var ch03.sheet.lark >}}) add up to {{< var ch03.sheet.n >}}.
+- **Text goes in quotation marks.** A number such as 4 does not need them. A comparison such as `">=10"` does.
+- **Spelling has to match.** Microsoft's help page says capital letters do not matter, so "renter" is counted too. It also warns that extra spaces before or after the text in a cell will throw the count off.
+- **Make a full table and check the total.** List every category in a column, put a `COUNTIF` next to each one, and add the counts up. The total should equal the `COUNTA` result. If it is smaller, an answer is misspelled or a category is missing from your list. For this sheet, Renter ({{< var ch03.sheet.renter >}}), Homeowner ({{< var ch03.sheet.owner >}}), and Other ({{< var ch03.sheet.other >}}) add up to {{< var ch03.sheet.n >}}.
 - **Watch for numbers stored as text.** According to Microsoft, a number that Excel has stored as text sits at the left of its cell instead of the right, and may show a small green triangle in the corner. Such cells can cause problems in calculations. `=ISNUMBER(D2)` tells you for certain: it returns TRUE for a real number and FALSE for text.
+
+**On the real file.** [Download the music census](../datasets/music-census.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `Housing` is in column {{< var ch03.file.col >}}, rows 2 to {{< var ch03.file.last_row >}}, so <code>{{< var ch03.file.formula >}}</code> returns {{< var ch03.file.renter >}}.
 
 ## 6. Try it yourself: interactive
 
-Practice the three-question method from section 3 on twelve variables—eight from the Sleep Study and the Music & Mental Health survey, and four extra cases designed to test the tricky boundaries.
+Practice the three-question method from section 3 on twelve variables—eight from the music census and the Music & Mental Health survey, and four extra cases designed to test the tricky boundaries.
 
 **What this shows.** Each card displays a variable, the question or measure behind it, and its answer choices. Answer Yes or No to each of the three questions in order; "Your path so far" tracks every step, and when the method stops, a summary names the level of measurement and what you may do with it.
 
@@ -353,7 +358,7 @@ Practice the three-question method from section 3 on twelve variables—eight fr
 
 *Keyboard: Tab moves between buttons, and Enter or Space selects one.*
 
-**What you should have noticed.** Digits do not make a variable ratio: the jersey number is nominal, and the class year and the 0 to 10 anxiety rating are ordinal. A topic measured in hours becomes ordinal once the answers are bins. And the two cards that stop at question 3, kickoff temperature and wake-up time, both have an arbitrary zero, so they are interval.
+**What you should have noticed.** Digits do not make a variable ratio: the jersey number is nominal and the 0 to 10 anxiety rating is ordinal. A topic measured in years or hours becomes ordinal once the answers are bins. And the two cards that stop at question 3, kickoff temperature and wake-up time, both have an arbitrary zero, so they are interval.
 
 ## 7. Key ideas in review
 
@@ -490,7 +495,7 @@ The answers are categories with no order built in. Country is not more or less t
 :::
 
 ::: {.check type="mc" answer="4"}
-The Sleep Study records how many classes each student missed (`ClassesMissed`), a whole number that starts at 0. What is the level of measurement?
+The music census records how far away each person's home is in miles (`DistanceMiles`), a number that starts at 0. What is the level of measurement?
 
 - Nominal
 - Ordinal
@@ -498,12 +503,12 @@ The Sleep Study records how many classes each student missed (`ClassesMissed`), 
 - Ratio
 
 ::: {.explain}
-The answers can be ranked, the unit is one class and every extra class is the same size, and 0 means no classes missed. All three questions get a "yes," so the variable is ratio. Four missed classes is twice as many as two.
+The answers can be ranked, the unit is one mile and every extra mile is the same size, and 0 means no distance. All three questions get a "yes," so the variable is ratio. Twenty miles is twice as far as ten.
 :::
 :::
 
 ::: {.check type="tf" answer="true"}
-True or false: "Did you pull an all-nighter this term? Yes or No" is a nominal variable.
+True or false: "Do you have health insurance now? Yes or No" is a nominal variable.
 
 ::: {.explain}
 True. Yes and No are two categories. A variable with only two categories is still nominal, and its summary is a count or a percent.
@@ -545,20 +550,20 @@ Two: "18 to 20" and "20 to 22." The choices overlap at 20, so they are not mutua
 :::
 
 ::: {.check type="mc" answer="2"}
-A team asks whether students who have more drinks in a typical week sleep fewer hours. Which is the independent variable?
+A team asks whether people who live farther out are less likely to plan to stay in Austin. Which is the independent variable?
 
-- Average hours of sleep
-- Drinks per week
+- Plans to stay in Austin
+- How far out they live
 - Both of them
 - Neither of them
 
 ::: {.explain}
-Say it as a sentence: "hours of sleep depend on how many drinks you have." Drinks per week is the independent variable (X), and hours of sleep is the dependent variable (Y).
+Say it as a sentence: "plans to stay depend on how far out you live." How far out people live is the independent variable (X), and plans to stay is the dependent variable (Y).
 :::
 :::
 
 ::: {.check type="mc" answer="3"}
-A student answers "How many drinks do you have in a typical week?" with 4 on Monday. On Wednesday, with nothing changed in between, the same student answers 9. What does this question have a problem with?
+A musician answers "How many shows did you play last month?" with 4 on Monday. On Wednesday, with nothing changed in between, the same musician answers 9. What does this question have a problem with?
 
 - Mutual exclusivity
 - The level of measurement
@@ -566,25 +571,25 @@ A student answers "How many drinks do you have in a typical week?" with 4 on Mon
 - The unit of analysis
 
 ::: {.explain}
-Reliability is getting the same answer when the same unit is measured again and nothing has changed. Two different answers from one student mean the question is not measuring consistently. A clearer question helps: say what counts as a drink and what a "typical week" means.
+Reliability is getting the same answer when the same unit is measured again and nothing has changed. Two different answers from one person mean the question is not measuring consistently. A clearer question helps: say what counts as a show and which month is "last month."
 :::
 :::
 
 ::: {.check type="tf" answer="false"}
-True or false: if a survey only recorded whether each student had any drinks (yes or no), you can still compute the mean number of drinks.
+True or false: if a survey only recorded whether each person lives more than 10 miles out (yes or no), you can still compute the mean distance.
 
 ::: {.explain}
-False. Conversion goes down the levels, never up. The exact counts were never collected, so the mean cannot be recovered. With counts you could make the yes-or-no variable, but not the other way around.
+False. Conversion goes down the levels, never up. The distances were never collected, so the mean cannot be recovered. With distances you could make the yes-or-no variable, but not the other way around.
 :::
 :::
 
 ::: {.check type="mc" answer="1"}
-In a sheet, cells B2 to B71 hold each student's answer to the alcohol-use question as text. Which formula counts the students who answered "Heavy"?
+In the music census file, cells {{< var ch03.file.stay_col >}}2 to {{< var ch03.file.stay_col >}}{{< var ch03.file.last_row >}} hold each person's plans to stay in Austin as text. Which formula counts the people who answered "Definitely Yes"?
 
-- `=COUNTIF(B2:B71,"Heavy")`
-- `=AVERAGE(B2:B71)`
-- `=COUNTA(B2:B71)`
-- `=COUNTIF("Heavy",B2:B71)`
+- `=COUNTIF(F2:F2060,"Definitely Yes")`
+- `=AVERAGE(F2:F2060)`
+- `=COUNTA(F2:F2060)`
+- `=COUNTIF("Definitely Yes",F2:F2060)`
 
 ::: {.explain}
 `COUNTIF` takes the range first and then what to count, with text in quotation marks. `COUNTA` counts every cell that is not empty, whatever it says. `AVERAGE` needs numbers, and these cells hold text.
@@ -601,4 +606,4 @@ Continue with the [practice set for this chapter](../exercises/03-variables-meas
 - The football numbers: Frederic M. Lord, "On the Statistical Treatment of Football Numbers," *The American Psychologist*, 1953 ([scan of the article](https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%208/Lord%201953.pdf); [ETS record](https://www.ets.org/research/policy_research_reports/publications/article/1953/jezc.html)). The 1954 reply: [Bennett, scan](https://faculty.ucmerced.edu/jvevea/classes/290_21/readings/week%208/Bennett%201954.pdf). The 2009 re-analysis: [Zand Scholten and Borsboom](https://dare.uva.nl/id/30d6d876-a59c-4a17-8691-21860d021c77).
 - Temperature scales and conversions: [NIST, SI units: temperature](https://www.nist.gov/pml/owm/si-units-temperature).
 - Excel and Google Sheets: [COUNTIF](https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34), [COUNTA](https://support.microsoft.com/en-us/office/counta-function-7dc98875-d5c1-46f1-9a82-53f3219e2509), [ISNUMBER and ISTEXT](https://support.microsoft.com/en-us/office/is-functions-0f2d7971-6019-40a0-a171-f2d869135665), [numbers stored as text](https://support.microsoft.com/en-US/excel/fix-text-formatted-numbers-by-applying-a-number-format), and [COUNTIF in Google Sheets](https://support.google.com/docs/answer/3093480?hl=en).
-- The data: the Sleep Study (Lock5 data, Onyper et al., 2012) and the Music & Mental Health survey (Rasgaitis, 2022), cited in full in "About the data" in section 4. Students download the Sleep Study file from [lock5stat.com](https://www.lock5stat.com/datasets3e/SleepStudy.csv); this site never hosts it.
+- The data: the 2022 Austin Music Census (City of Austin) and the Music & Mental Health survey (Rasgaitis, 2022), cited in full in "About the data" in section 4.

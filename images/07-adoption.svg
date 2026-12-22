@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Segoe UI, Arial, sans-serif" role="img" width="960" height="440">
+<title>Illustration of a shelter's adoption page with three dogs: one black, one tan, one white</title>
+<rect x="1" y="1" width="958" height="438" rx="12" fill="#FFFFFF" stroke="#8A949B" stroke-width="2"/>
+<path d="M1 48V13A12 12 0 0 1 13 1H947A12 12 0 0 1 959 13V48Z" fill="#E4E8EB"/>
+<g font-size="16" fill="#333F48"><rect x="18" y="12" width="210" height="36" rx="6" fill="#FFFFFF"/><text x="34" y="36" font-weight="600">Adoptable dogs</text>
+<text x="256" y="36" fill="#55626B">Lease: pet rules</text><text x="420" y="36" fill="#55626B">Dog parks</text><text x="584" y="36" fill="#55626B">Bus schedule</text></g>
+<text x="32" y="92" font-size="26" font-weight="700" fill="#333F48">Dogs ready for adoption</text>
+<text x="32" y="120" font-size="17" fill="#55626B">City shelter. Scroll for more.</text>
+<g fill="#FFFFFF" stroke="#D3D9DD" stroke-width="2"><rect x="32" y="138" width="280" height="276" rx="10"/><rect x="340" y="138" width="280" height="276" rx="10"/><rect x="648" y="138" width="280" height="276" rx="10"/></g>
+<g fill="#F1F3F4"><rect x="44" y="150" width="256" height="160" rx="8"/><rect x="352" y="150" width="256" height="160" rx="8"/><rect x="660" y="150" width="256" height="160" rx="8"/></g>
+<!-- black dog -->
+<g transform="translate(172 228)">
+<path d="M-40 -46C-72 -54 -84 -8 -66 26C-52 30 -44 4 -36 -20ZM40 -46C72 -54 84 -8 66 26C52 30 44 4 36 -20Z" fill="#14181B"/>
+<ellipse cx="0" cy="0" rx="50" ry="58" fill="#2B3137"/><ellipse cx="0" cy="28" rx="30" ry="25" fill="#444D55"/>
+<circle cx="-19" cy="-12" r="8" fill="#FFFFFF"/><circle cx="19" cy="-12" r="8" fill="#FFFFFF"/><circle cx="-18" cy="-11" r="5" fill="#14181B"/><circle cx="18" cy="-11" r="5" fill="#14181B"/>
+<ellipse cx="0" cy="18" rx="12" ry="8" fill="#0B0D0F"/><path d="M0 26V36M-13 37Q0 47 13 37" fill="none" stroke="#0B0D0F" stroke-width="3" stroke-linecap="round"/></g>
+<!-- tan dog -->
+<g transform="translate(480 228)">
+<path d="M-44 -26L-58 -74L-14 -52ZM44 -26L58 -74L14 -52Z" fill="#9A6B3A"/>
+<ellipse cx="0" cy="0" rx="50" ry="58" fill="#C8945A"/><ellipse cx="0" cy="28" rx="30" ry="25" fill="#EBD3B2"/>
+<circle cx="-19" cy="-12" r="6" fill="#14181B"/><circle cx="19" cy="-12" r="6" fill="#14181B"/>
+<ellipse cx="0" cy="18" rx="12" ry="8" fill="#14181B"/><path d="M0 26V36M-13 37Q0 47 13 37" fill="none" stroke="#14181B" stroke-width="3" stroke-linecap="round"/></g>
+<!-- white dog -->
+<g transform="translate(788 228)">
+<path d="M-38 -48C-70 -52 -78 -18 -66 4C-52 6 -46 -12 -36 -24ZM38 -48C70 -52 78 -18 66 4C52 6 46 -12 36 -24Z" fill="#B7BEC4"/>
+<ellipse cx="0" cy="0" rx="50" ry="58" fill="#FFFFFF" stroke="#8A949B" stroke-width="2"/><ellipse cx="0" cy="28" rx="30" ry="25" fill="#E4E8EB"/>
+<circle cx="-19" cy="-12" r="6" fill="#14181B"/><circle cx="19" cy="-12" r="6" fill="#14181B"/>
+<ellipse cx="0" cy="18" rx="12" ry="8" fill="#14181B"/><path d="M0 26V36M-13 37Q0 47 13 37" fill="none" stroke="#14181B" stroke-width="3" stroke-linecap="round"/></g>
+<g font-size="20" font-weight="700" fill="#333F48"><text x="48" y="342">Black coat</text><text x="356" y="342">Tan coat</text><text x="664" y="342">White coat</text></g>
+<g font-size="16" fill="#55626B"><text x="48" y="368">2 years, female</text><text x="356" y="368">1 year, male</text><text x="664" y="368">3 years, male</text></g>
+<g fill="#9A4600"><rect x="48" y="378" width="132" height="28" rx="14"/><rect x="356" y="378" width="132" height="28" rx="14"/><rect x="664" y="378" width="132" height="28" rx="14"/></g>
+<g font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle"><text x="114" y="397">Meet this dog</text><text x="422" y="397">Meet this dog</text><text x="730" y="397">Meet this dog</text></g>
+</svg>

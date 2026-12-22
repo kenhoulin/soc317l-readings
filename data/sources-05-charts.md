@@ -32,7 +32,7 @@ relying on it elsewhere.
   orders, the 12 friends in the scatterplot, the ticket squares, and every number in sections 8 and 9
   and in the practice set. They are defined and checked with assertions in `tools/chapters/ch05.py`.
 - Dataset numbers (sections 3, 4 and 5) are summaries computed in `tools/chapters/ch05.py`: category counts, histogram bin
-  counts, n, mean, median, and the smallest and largest values (needed for the bin arithmetic). No dot plot or scatterplot of real rows is drawn.
+  counts, percentages, yearly totals, n, mean, median, and the smallest and largest values (needed for the bin arithmetic).
 - Not verified in Excel itself: the exact wording of menus on a Mac, and how the histogram chart
   labels its first bin. The text relies on the Microsoft pages above. Check the steps of section 5
   once in the Lab 3 workbook.
@@ -49,9 +49,12 @@ relying on it elsewhere.
 - "Temperature of 0 degrees Fahrenheit is an interval variable with an arbitrary zero" is the
   standard textbook example of an interval scale, not a sourced historical claim.
 
-## Datasets used (summaries only; see `external-data/README.md`)
+## Datasets used
 
-Used in `tools/chapters/ch05.py` (the streaming-service chart is from Music & Mental Health).
-- Sleep Study: Onyper, S. V., Thacher, P. V., Gilbert, J. W., & Gradess, S. G. (2012). Class start times, sleep, and academic performance in college. *Chronobiology International*, 29(3), 318-335. Data via Lock, Lock, Lock Morgan, Lock & Lock, *Statistics: Unlocking the Power of Data* (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students, 27 variables. Terms: Lock5Data package license GPL-2, no separate terms on the rows; students download it themselves, the site links and never re-hosts. Only the authors' affiliation is confirmed (Department of Psychology, St. Lawrence University); where the students were enrolled and the collection years are not, so the site does not state them. PRIMARY.
+Used in `tools/chapters/ch05.py`. The Austin files are frozen copies in `datasets/` (retrieved December 21, 2026; codebooks in `datasets/codebooks/`; City of Austin Open Data terms of use, https://data.austintexas.gov/stories/s/ranj-cccq).
+- 2022 Music Census Details (https://data.austintexas.gov/d/an3p-3yqx): `music-census`, StayInAustin.
+- Levers of Economic Mobility Index, 2026 release (https://data.austintexas.gov/d/q7j6-qjnj): `neighborhoods`, SurfaceTempF.
+- Austin MetroBike Trips (https://data.austintexas.gov/d/tyfh-5r8s): `bike-trips`, a random sample of 500 trips, Minutes.
+- Crash Victim Demographic Records (https://data.austintexas.gov/d/xecs-rpy9): `crash-victims`, Mode and Outcome.
+- Crash Level Records (https://data.austintexas.gov/d/y2wy-tgr5): `crashes-by-year`, Deaths.
 - Music & Mental Health: Rasgaitis, C. (2022). Music & Mental Health Survey Results. Kaggle (https://www.kaggle.com/datasets/catherinerasgaitis/mxmh-survey-results; OpenML dataset 46348 is a copy). 736 respondents, 33 variables. Terms: CC0 Public Domain. Self-selected online sample (Reddit, Discord, posters), not students, any age. PRIMARY.
-

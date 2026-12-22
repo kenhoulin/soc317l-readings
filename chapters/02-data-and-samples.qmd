@@ -31,7 +31,7 @@ This is also the foundation for the rest of the course. Units 2 and 3 are about 
 
 **Data** are records gathered in an organized way: answers to a survey, notes from interviews, counts of what people did, measurements from an experiment, logs kept by an app. One record on its own is an anecdote. Many records of the same kind, collected the same way, are data.
 
-Data usually sit in a table. Each **row** is one case, and each **column** is one thing recorded about every case. In the Sleep Study file used on this site, each row is one student and each column is one thing recorded about every student, such as GPA, class year, or average hours of sleep. Columns are called variables, and they get their own chapter [next](03-variables-measurement.qmd).
+Data usually sit in a table. Each **row** is one case, and each **column** is one thing recorded about every case. In the Austin Music Census file used in section 4, each row is one person who works in Austin music and each column is one thing recorded about every person, such as role, housing, or age group. Columns are called variables, and they get their own chapter [next](03-variables-measurement.qmd).
 
 A warning before going further: an analysis can only be as good as the data under it. A spreadsheet will happily compute an average of careless answers, to as many decimal places as you like.
 
@@ -39,7 +39,7 @@ A warning before going further: an analysis can only be as good as the data unde
 
 The **unit of analysis** is the kind of thing your conclusion is about. In a data table, it is what one row stands for. It is often a person, but it does not have to be. It can be a household, a neighborhood, a game, an apartment building, a Texas county, or a country.
 
-- "Do UT students who work for pay sleep less?" The claim is about students. The unit of analysis is the **student**.
+- "Do UT students who work for pay take fewer classes?" The claim is about students. The unit of analysis is the **student**.
 - "Do Austin neighborhoods with higher median incomes have faster bus service?" The claim is about neighborhoods. The unit of analysis is the **neighborhood**.
 - "Do West Campus buildings with a pool charge more?" The unit of analysis is the **building**.
 
@@ -57,7 +57,7 @@ The population is set by your question, not by statistics, and it is rarely "eve
 
 Population data are the most accurate picture you can get, and they are rare, because reaching everyone is slow and expensive. Sample data are cheaper and quicker, which is why most of what you read comes from samples. The price is that a sample can be wrong about the population, and the rest of this chapter is about how.
 
-One group can be either one. It depends on the question. If you ask, "How much did the {{< var ch02.n >}} students in the Sleep Study sleep?" those students are the whole population, and the file covers all of them. If the question is, "How much do college students sleep?" the same {{< var ch02.n >}} students are a sample, and a small one: UT alone counted {{< var ch02.ut.undergrads >}} undergraduates in {{< var ch02.ut.term >}}.
+One group can be either one. It depends on the question. If you ask, "How many of the {{< var ch02.n >}} people in the Austin Music Census file said they rent their homes?" those people are the whole population, and the file has a row for every one of them. If the question is, "How many people who work in Austin music rent their homes?" the same {{< var ch02.n >}} people are a sample.
 
 ### Statistic and parameter
 
@@ -95,15 +95,15 @@ Unit 1 of this course is descriptive. Units 2 and 3 are inferential.
 
 A sample can speak for a population only as far as it resembles that population. A sample that does is called **representative**.
 
-Your friend's sample was not. People are at a tailgate hours before kickoff because they care about football. Students who do not care are asleep, at work, or at the library, and she never met them. Her method leaned toward one answer before she asked anyone. A sample collected in a way that favors some kinds of units over others is a **biased sample**.
+Your friend's sample was not. People are at a tailgate hours before kickoff because they care about football. Students who do not care are at home, at work, or at the library, and she never met them. Her method leaned toward one answer before she asked anyone. A sample collected in a way that favors some kinds of units over others is a **biased sample**.
 
 The best protection is a **random sample**: every unit in the population has the same chance of being chosen, so nothing about a person can make them more likely to be asked. Random does not mean haphazard. Walking around and stopping "whoever" feels random, but you only stop people who are where you are. Asking whoever is easy to reach gives a **convenience sample**.
 
-So what about the Sleep Study as a sample of college students? Nobody drew them at random. They are the students who took part in one study. Whether that matters depends on the question, and the test is this: *is the reason people ended up in the sample connected to the thing being measured?*
+So what about the music census as a sample of the people who work in Austin music? It is called a census, but nobody drew these people at random, and it is not a count of everyone. They are the people who chose to answer an online survey. Whether that matters depends on the question, and the test is this: *is the reason people ended up in the sample connected to the thing being measured?*
 
-- "Flour or corn tortillas?" Taking part in a sleep study has little to do with tortillas. The study may be a fair stand-in.
-- "How do you feel about being asked to join a research study?" Taking part has a great deal to do with it. The study is a poor stand-in for students who would never sign up.
-- "How many hours do students sleep?" Hard to say, which is the honest answer for most real samples. You state who was asked and let the reader judge.
+- "Flour or corn tortillas?" Answering a survey about music work has little to do with tortillas. The sample may be a fair stand-in.
+- "How much do you care about having your say on Austin music policy?" Taking part has a great deal to do with it. The sample is a poor stand-in for people who would never fill in a survey.
+- "Do you struggle to afford rent?" Hard to say, which is the honest answer for most real samples. You state who was asked and let the reader judge.
 
 ::: {.box .remember}
 ### Remember: a claim still has to be checked by a person
@@ -192,15 +192,15 @@ Three details. First, a proportion is always between 0 (nobody) and 1 (everybody
 3. [p̂]{.term .term-a} = {{< var ch02.tailgate.x >}} ÷ {{< var ch02.tailgate.n >}} = {{< var ch02.tailgate.phat >}}, or {{< var ch02.tailgate.pct >}} percent.
 :::
 
-Now the Sleep Study, where each student said whether they are a lark, an owl, or neither (see the note on the data in section 4).
+Now the music census, where people marked what they struggle to afford (see the note on the data in section 4).
 
 ::: {.formula-steps}
-1. [x]{.term .term-b} = {{< var ch02.owl.x >}} students who said "Owl."
-2. [n]{.term .term-c} = {{< var ch02.owl.n >}} students who answered the question.
-3. [p̂]{.term .term-a} = {{< var ch02.owl.x >}} ÷ {{< var ch02.owl.n >}} = {{< var ch02.owl.phat >}}, or {{< var ch02.owl.pct >}} percent.
+1. [x]{.term .term-b} = {{< var ch02.struggle.x >}} people who listed rent or mortgage.
+2. [n]{.term .term-c} = {{< var ch02.struggle.n >}} people who answered the question.
+3. [p̂]{.term .term-a} = {{< var ch02.struggle.x >}} ÷ {{< var ch02.struggle.n >}} = {{< var ch02.struggle.phat >}}, or {{< var ch02.struggle.pct >}} percent.
 :::
 
-**Step 5. What it tells you.** The proportion says what share of *the sample* has the feature. That is all. The formula has no piece for how the sample was chosen. It gives a number for the tailgate and a number for the Sleep Study with equal confidence, and it cannot tell you which is closer to the truth about UT students. That judgment comes from the five questions, not from the arithmetic.
+**Step 5. What it tells you.** The proportion says what share of *the sample* has the feature. That is all. The formula has no piece for how the sample was chosen. It gives a number for the tailgate and a number for the music census with equal confidence, and it cannot tell you which is closer to the truth about its population. That judgment comes from the five questions, not from the arithmetic.
 
 ::: {.box .watchout}
 ### Watch out: a statistic wearing a parameter's clothes
@@ -211,34 +211,42 @@ Now the Sleep Study, where each student said whether they are a lark, an owl, or
 ::: {.box .why}
 ### Why is the parameter "usually unknown"? Can't someone just look it up?
 
-Sometimes someone can. The registrar could count every enrolled student who is from Texas, because that is already in its records. But most things worth asking are in nobody's records. No office knows how much each UT student cares about football, how long they sleep, or what they spend on a weekend. To get the parameter, somebody would have to reach every student and get an answer from each one. That is why section 2 said that data on a whole population are rare and expensive. So we do the next best thing. We compute a statistic from a sample, and then think hard about how far to trust it. The second half of this course is about doing that thinking with numbers.
+Sometimes someone can. The registrar could count every enrolled student who is from Texas, because that is already in its records. But most things worth asking are in nobody's records. No office knows how much each UT student cares about football, how much they study, or what they spend on a weekend. To get the parameter, somebody would have to reach every student and get an answer from each one. That is why section 2 said that data on a whole population are rare and expensive. So we do the next best thing. We compute a statistic from a sample, and then think hard about how far to trust it. The second half of this course is about doing that thinking with numbers.
 :::
 
 ## 4. Worked example on real data
 
 ::: {.callout-note}
 ## About the data
-Three real samples appear in this section. **The Sleep Study:** {{< var src.sleep.n >}} college students, not a random draw. The sources we have do not say which school they attended. {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}). **UT Healthyhorns:** a fall 2023 web survey of {{< var src.healthyhorns.n >}} UT students, from which this section quotes only the published percentages. {{< var src.healthyhorns.cite >}} ([Healthyhorns Issues Briefs]({{< var src.healthyhorns.url >}})). **Music & Mental Health:** {{< var src.mxmh.n >}} people who chose to answer an online survey, of any age and not only students. {{< var src.mxmh.cite >}} ([source]({{< var src.mxmh.url >}})). Blank answers are left out of each calculation, and every number computed from a file is computed from that file.
+Three real samples appear in this section.
+
+**The Austin Music Census. Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. They volunteered, so it is not a random sample, despite the name. **What:** their role, housing, what they struggle to afford, and more. **Source:** {{< var src.music.cite >}} ([City of Austin data]({{< var src.music.url >}})). [Download the file](../datasets/music-census.xlsx) or read its [codebook](../datasets.qmd#music-census).
+
+**UT Healthyhorns. Who:** {{< var src.healthyhorns.n >}} UT students. **What:** a fall 2023 web survey, from which this section quotes only the published percentages. **Source:** {{< var src.healthyhorns.cite >}} ([Healthyhorns Issues Briefs]({{< var src.healthyhorns.url >}})).
+
+**MetroBike trips. Who:** a random sample of {{< var src.trips.n >}} bike-share trips out of {{< var ch02.trips.pop_n >}}, taken from September 1, 2025 to May 23, 2026. **What:** when each trip began, the kind of pass, and how long it lasted. **Source:** {{< var src.trips.cite >}} ([City of Austin data]({{< var src.trips.url >}})). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips).
+
+Blank answers are left out of each calculation.
 :::
 
-Take the claim your friend wanted to make, a claim about UT students, and ask who could back it up. Here are three real samples. Each gets the five questions from section 3, and the answers differ a great deal.
+Your friend wanted to make a claim about UT students. Here are three real samples. For each one, ask whom it can speak for. Each gets the five questions from section 3, and the answers differ a great deal.
 
-### Sample 1: the Sleep Study
+### Sample 1: the Austin Music Census
 
-**1. What is one row?** One student. The unit of analysis is the student.
+**1. What is one row?** One person who works in Austin music. The unit of analysis is the person.
 
-**2. The population.** The question you would like to ask is about college students. The file does not say which students that includes, which is already a warning.
+**2. The population.** The people who work in Austin music.
 
-**3. The sample.** n = {{< var ch02.n >}} students.
+**3. The sample.** n = {{< var ch02.n >}} people. Many of them skipped questions, so n changes from question to question.
 
-**4. How did they get in?** We have no sign that anyone was drawn at random, so do not treat it as a random sample. Missing: students at other colleges, and anyone at their own college who was not in the study. Whether that matters depends on the question, using the test from section 2. Whether you are a lark or an owl might be tied to who signs up for a sleep study, so we should be careful.
+**4. How did they get in?** They chose to answer an online survey. That is a **self-selected** sample, a kind of convenience sample where the units choose themselves. Missing: everyone who did not hear about the survey or did not care to fill it in. Trouble paying rent could be tied to who bothers to answer a survey about music work, so be careful.
 
 **5. The numbers.** Two statistics, both sample proportions.
 
-- "Are you a lark, an owl, or neither?" {{< var ch02.owl.x >}} of {{< var ch02.owl.n >}} students said "Owl." The sample proportion is {{< var ch02.owl.x >}} ÷ {{< var ch02.owl.n >}} = **{{< var ch02.owl.phat >}}**, or {{< var ch02.owl.pct >}} percent.
-- "Did you pull an all-nighter?" The file records 1 for yes. {{< var ch02.night.x >}} of {{< var ch02.night.n >}} students have a 1. The sample proportion is {{< var ch02.night.x >}} ÷ {{< var ch02.night.n >}} = **{{< var ch02.night.phat >}}**, or {{< var ch02.night.pct >}} percent.
+- Whether they own, rent, or have some other housing. {{< var ch02.renter.x >}} of {{< var ch02.renter.n >}} who answered rent. The sample proportion is {{< var ch02.renter.x >}} ÷ {{< var ch02.renter.n >}} = **{{< var ch02.renter.phat >}}**, or {{< var ch02.renter.pct >}} percent.
+- Whether rent or mortgage is among the things they struggle to afford. The file records Yes or No. {{< var ch02.struggle.x >}} of {{< var ch02.struggle.n >}} said Yes. The sample proportion is **{{< var ch02.struggle.phat >}}**, or {{< var ch02.struggle.pct >}} percent. Another {{< var ch02.struggle.blank >}} people left it blank.
 
-So who can this sample speak for? Fully, for the {{< var ch02.n >}} students themselves. Cautiously, as one example of what college students can look like. It cannot speak for UT, because nobody checked that these students resemble UT students.
+So who can this sample speak for? Fully, for the people who answered. Cautiously, as a look at what people in Austin music can face. It cannot say what share of everyone in Austin music struggles with rent, and it says nothing about UT students. Still, what musicians can afford is part of what it takes for a city to keep live music, so these answers deserve a careful reading.
 
 ### Sample 2: UT Healthyhorns
 
@@ -250,27 +258,27 @@ So who can this sample speak for? Fully, for the {{< var ch02.n >}} students the
 
 **4. How did they get in?** The brief says only that it was a web survey among UT students, taken October 8 to November 12, 2023. It does not say how students were chosen to receive it, or how many of those who received it answered. Those are the first two things to ask. A survey that reaches one student in twenty-odd is a good start, and still not proof that those students look like the rest.
 
-**5. The number.** UT published its percentages, and they are statistics. {{< var ch02.hh.met_ug >}} percent of undergraduates in the sample met the sleep recommendation on weeknights, and {{< var ch02.hh.met_grad >}} percent of graduate students did. The parameters, the same percents among all undergraduates and all graduate students, are unknown. Note the two groups: each percent is a statistic for a different part of the sample, and the {{< var ch02.hh.gap >}}-point gap between them is a statistic too.
+**5. The number.** UT published its percentages, and they are statistics. {{< var ch02.hh.serv_ug >}} percent of undergraduates in the sample received mental health services in the last year, and {{< var ch02.hh.serv_grad >}} percent of graduate students did. The parameters, the same percents among all undergraduates and all graduate students, are unknown. Note the two groups: each percent is a statistic for a different part of the sample, and the {{< var ch02.hh.gap >}}-point gap between them is a statistic too.
 
-So who can this sample speak for? UT students, with the caveats in question 4. Of the three samples it is the best guide to UT, because it is the only one that set out to reach UT students at all.
+So who can this sample speak for? UT students, with the caveats in question 4. Of the three samples it is the only guide to UT, because it is the only one that set out to reach UT students at all. Whether students get mental health care affects the whole campus, which is a reason to get the number right.
 
-### Sample 3: Music & Mental Health
+### Sample 3: MetroBike trips
 
-**1. What is one row?** One person who filled in the survey.
+**1. What is one row?** One bike-share trip. The unit of analysis is the trip, not the rider.
 
-**2. The population.** There is no clear answer, which is the problem. The survey was not built to speak for a defined group.
+**2. The population.** All {{< var ch02.trips.pop_n >}} trips the file was drawn from: MetroBike trips from September 1, 2025 to May 23, 2026, leaving out trips under 2 minutes or over 120 minutes and trips by staff.
 
-**3. The sample.** n = {{< var ch02.mx.n >}} people. Their ages run from {{< var ch02.mx.age_min >}} to {{< var ch02.mx.age_max >}}, and the median is {{< var ch02.mx.median_age >}}. About {{< var ch02.mx.young_pct >}} percent are 18 to 24, so many are college-age. But it is not a sample of students.
+**3. The sample.** n = {{< var ch02.trips.n >}} trips, about one in every {{< var ch02.trips.one_in >}}.
 
-**4. How did they get in?** The survey was shared online, including on Reddit and Discord. People saw a link and chose to answer. That is a **self-selected** sample, a kind of convenience sample where the units choose themselves. Who is missing: anyone who does not use those sites, and anyone who did not care about a survey on music. The reason people are in the sample is tied to the thing measured, which is how they feel about music.
+**4. How did they get in?** By a random draw. Every trip in the population had the same chance of being picked. This is the only **random sample** of the three.
 
-**5. The number.** "Does music improve, worsen, or have no effect on your mental health?" {{< var ch02.mx.improve.x >}} of {{< var ch02.mx.improve.n >}} who answered said "Improve." The sample proportion is **{{< var ch02.mx.improve.phat >}}**, or {{< var ch02.mx.improve.pct >}} percent.
+**5. The numbers.** {{< var ch02.trips.weekend.x >}} of the {{< var ch02.trips.n >}} trips were on a weekend, a sample proportion of **{{< var ch02.trips.weekend.phat >}}**. {{< var ch02.trips.annual.x >}} were on an annual pass, **{{< var ch02.trips.annual.phat >}}**. Both are statistics. The parameters, the same shares among all the trips, are not in this file, but a random sample gives good reason to expect them to be close.
 
-A headline reading "{{< var ch02.mx.improve.pct >}} percent of people say music improves their mental health" would be a statistic wearing a parameter's clothes. People who love music are the ones most likely to find and finish a music survey.
+So who can this sample speak for? The trips in that period. It cannot speak for riders: one person can take many trips, so "{{< var ch02.trips.annual.pct >}} percent of riders have an annual pass" would be wrong. When and how people use shared bikes is a fair question for anyone planning how Austin gets around.
 
 ### Putting the three side by side
 
-The sizes are {{< var ch02.n >}}, {{< var src.healthyhorns.n >}}, and {{< var ch02.mx.n >}}. The largest is the best guide to UT only because it set out to reach UT students, not because it is the largest. The smallest is a fine description of itself. The self-selected one is the most dangerous to generalize from, even though {{< var ch02.mx.n >}} people is a lot. The honest report for each says who was asked, in one sentence: "Among {{< var ch02.n >}} students in one sleep study, {{< var ch02.owl.pct >}} percent said they are owls." That sentence is descriptive, and it is true whatever the rest of campus thinks. The reader can decide how far to stretch it.
+The sizes are {{< var ch02.n >}}, {{< var src.healthyhorns.n >}}, and {{< var ch02.trips.n >}}. The smallest is the only random one, so it is the one that can best speak for its population, and that population is trips. The survey of students is the only guide to UT, because it set out to reach UT students. The self-selected census is the most dangerous to generalize from, even though {{< var ch02.n >}} people is a lot. The honest report for each says who was asked or what was counted, in one sentence: "Among {{< var ch02.struggle.n >}} people in Austin music who answered the question, {{< var ch02.struggle.pct >}} percent said they struggle to afford rent or mortgage." That sentence is descriptive, and it is true whatever those who stayed silent would say. The reader can decide how far to stretch it.
 
 ::: {.box .funfact}
 ### Fun fact: what it takes to ask everyone
@@ -284,22 +292,22 @@ Set that beside a national poll. Gallup says its typical poll interviews about 1
 
 ## 5. How to do it in Excel
 
-A proportion takes two counts and one division. In the Sleep Study file, the answers to "lark, owl, or neither" (the `LarkOwl` variable) are in column {{< var ch02.owl_col >}}, one student per row, in rows 2 to {{< var ch02.last_row >}} (row 1 holds the column name). If you use a different file, change the range to match. Type each formula into an empty cell and press Enter. The left column of the table says what you want, and the right column is what to type.
+A proportion takes two counts and one division. Download the music census file and open it. If Excel shows Protected View, click Enable Editing. On the sheet named **MusicCensus**, the yes-or-no answers about struggling to afford rent (the `RentStruggle` variable) are in column {{< var ch02.rent_col >}}, one person per row, in rows 2 to {{< var ch02.last_row >}} (row 1 holds the column name). If you use a different file, change the range to match. Type each formula into an empty cell and press Enter. The left column of the table says what you want, and the right column is what to type.
 
 | You want | Type this |
 |---|---|
-| The count who said "Owl" (x) | <code>{{< var ch02.formula_html.count_yes >}}</code> |
+| The count who said "Yes" (x) | <code>{{< var ch02.formula_html.count_yes >}}</code> |
 | The number who answered (n) | <code>{{< var ch02.formula_html.count_all >}}</code> |
 | The sample proportion (p̂) | <code>{{< var ch02.formula_html.phat >}}</code> |
 
-With the Sleep Study file, the three cells show {{< var ch02.owl.x >}}, {{< var ch02.owl.n >}}, and {{< var ch02.owl.phat >}} (Excel shows more decimal places).
+With the music census file, the three cells show {{< var ch02.struggle.x >}}, {{< var ch02.struggle.n >}}, and {{< var ch02.struggle.phat >}} (Excel shows more decimal places).
 
 A few things to know:
 
-- `COUNTIF` counts the cells in a range that meet a condition. Text goes inside quotation marks and has to match the answer as it was typed in the sheet.
-- `COUNTA` counts the cells that are not empty. Use it for the bottom, so that a student who skipped the question is left out of n. Dividing by the number of rows would count the blanks as if they had said "not a lot."
-- For a condition on numbers, put a comparison inside the quotation marks. `AllNighter` is 1 for a student who pulled an all-nighter and 0 for one who did not. It is in column {{< var ch02.night_col >}}, so the proportion with a 1 is <code>{{< var ch02.formula_html.night >}}</code>.
-- To show the answer as a percent, select the cell and choose the percent format. The cell then reads {{< var ch02.owl.pct >}}% in place of {{< var ch02.owl.phat >}}. The number has not changed, only how it is shown.
+- `COUNTIF` counts the cells in a range that meet a condition. Text goes inside quotation marks and has to match the answer as it was typed in the sheet. The share of renters uses the `Housing` variable in column {{< var ch02.house_col >}}: <code>{{< var ch02.formula_html.renter >}}</code> gives {{< var ch02.renter.phat >}}.
+- `COUNTA` counts the cells that are not empty. Use it for the bottom, so that a person who skipped the question is left out of n. Dividing by the number of rows would count the blanks as if they had said "No," and would give {{< var ch02.struggle.wrong_phat >}} in place of {{< var ch02.struggle.phat >}}.
+- For a condition on numbers, put a comparison inside the quotation marks. In the bike trips file (sheet **Trips**), `Minutes` is in column {{< var ch02.trips.min_col >}}, so the proportion of trips longer than 30 minutes is <code>{{< var ch02.formula_html.long >}}</code>, which gives {{< var ch02.trips.long.phat >}}.
+- To show the answer as a percent, select the cell and choose the percent format. The cell then reads {{< var ch02.struggle.pct >}}% in place of {{< var ch02.struggle.phat >}}. The number has not changed, only how it is shown.
 - These functions work the same way in Google Sheets.
 
 Excel will divide any count by any other count. It has no way of knowing that the rows came from a tailgate.
@@ -475,7 +483,7 @@ Each row of her table is one building, and her conclusion is about buildings. Re
 :::
 
 ::: {.check type="mc" answer="2"}
-A researcher wants to know how many hours UT undergraduates sleep on weeknights. He surveys 200 students who are in the library at midnight. What is the population?
+A researcher wants to know how much UT undergraduates study on weeknights. He surveys 200 students who are in the library at midnight. What is the population?
 
 - The 200 students he surveyed
 - All UT undergraduates
@@ -483,7 +491,7 @@ A researcher wants to know how many hours UT undergraduates sleep on weeknights.
 - All college students in Texas
 
 ::: {.explain}
-The population is who the question is about: all UT undergraduates. The 200 students are the sample. (And it is a biased one: being in the library at midnight is connected to how much you sleep.)
+The population is who the question is about: all UT undergraduates. The 200 students are the sample. (And it is a biased one: being in the library at midnight is connected to how much you study.)
 :::
 :::
 
@@ -554,7 +562,7 @@ The proportion is the count divided by the sample size, so the count is the prop
 True or false: the same group of students can be a population in one study and a sample in another.
 
 ::: {.explain}
-True. It depends on the question. If you only want to know about the students in the Sleep Study, they are the population. If you want to know about college students in general, they are a sample.
+True. It depends on the question. If you only want to know about the students in one lab section, they are the population. If you want to know about UT students in general, they are a sample.
 :::
 :::
 
@@ -567,7 +575,7 @@ Continue with the [practice set for this chapter](../exercises/02-data-and-sampl
 - Opening photo: [Darrell K Royal–Texas Memorial Stadium](https://commons.wikimedia.org/wiki/File:Darrell_K_Royal%E2%80%93Texas_Memorial_Stadium_-_Texas_Longhorns_(54983869867).jpg), by Ajay Suresh, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.
 - The 1936 *Literary Digest* poll: [Wikipedia, The Literary Digest](https://en.wikipedia.org/wiki/The_Literary_Digest) and [1936 United States presidential election](https://en.wikipedia.org/wiki/1936_United_States_presidential_election); Peverill Squire, "Why the 1936 Literary Digest Poll Failed," *Public Opinion Quarterly* 52 (1988), [abstract](https://academic.oup.com/poq/article-abstract/52/1/125/1835226).
 - UT Austin enrollment (undergraduate and total): [UT Austin, Facts and Figures](https://www.utexas.edu/about/facts-and-figures).
-- The UT Healthyhorns percentages (52.6 and 57.8 percent, weeknight sleep recommendations) are from the fall 2023 Sleep brief, page 1, cited in section 4. The Sleep Study and Music & Mental Health data are cited there too.
+- The UT Healthyhorns percentages (29.7 and 41.2 percent, mental health services in the last year) are from the fall 2023 Mental Health brief, cited in section 4. The Austin Music Census and MetroBike trip data are cited there too.
 - The 1790 census: U.S. Census Bureau, [1790 overview](https://www.census.gov/programs-surveys/decennial-census/decade/1790/about-1790.html) and [who conducted the first census](https://census.gov/library/stories/2020/03/who-conducted-the-first-census-1790.html). The census and the Constitution: [About the decennial census](https://www.census.gov/programs-surveys/decennial-census/about.html).
 - The 2020 Census: [resident population](https://www.census.gov/newsroom/press-releases/2021/2020-census-apportionment-results.html) and [cost, Government Accountability Office](https://www.gao.gov/products/GAO-23-105819).
 - Gallup's typical sample: [How does Gallup polling work?](https://news.gallup.com/poll/101872/how-does-gallup-polling-work.aspx)

@@ -1,5 +1,5 @@
 """Numbers and figures for chapters/10-statistical-significance.qmd and its practice set. Summaries only.
-The p-values for the Sleep Study come from shuffling the group labels (10,000 shuffles, fixed seed)."""
+The p-values for the shelter data come from shuffling the group labels (10,000 shuffles, fixed seed)."""
 import random
 import sys
 from pathlib import Path
@@ -9,9 +9,9 @@ from unit2_plot import *  # noqa: E402,F403
 SEED, REPS = 317, 10000
 
 
-def shuffle_test(rows, group, val):
-    a = col(rows, val, lambda r: r[group] == "1")
-    b = col(rows, val, lambda r: r[group] == "0")
+def shuffle_test(rows, group, val, first, second):
+    a = col(rows, val, lambda r: r[group] == first)
+    b = col(rows, val, lambda r: r[group] == second)
     obs = mean(a) - mean(b)
     pool, na, tot = a + b, len(a), sum(a) + sum(b)
     nb = len(b)
@@ -41,45 +41,50 @@ def fig_coin():
 
 def fig_shuffle(diffs, obs, hits):
     W, H = 720, 340
-    mins = [60 * d for d in diffs]
-    o = abs(60 * obs)
-    w = o / 9  # bin edges fall exactly on the observed gap
-    k = 2 * 20
-    edges, cnt = bins([max(min(m, 19.99 * w), -20 * w) for m in mins], -20 * w, w, k)
-    p = Panel(50, 690, 70, 260, -36, 36, max(cnt) * 1.05)
-    keep = [i for i in range(k) if edges[i] >= -36 and edges[i + 1] <= 36.01]
-    for i in keep:
+    o = abs(obs)
+    w = o / 4  # bin edges fall exactly on the observed gap
+    k = 2 * 16
+    edges, cnt = bins([max(min(d, 15.99 * w), -16 * w) for d in diffs], -16 * w, w, k)
+    lim = 16 * w
+    p = Panel(50, 690, 70, 260, -lim, lim, max(cnt) * 1.05)
+    for i in range(k):
         hot = edges[i + 1] <= -o + 1e-6 or edges[i] >= o - 1e-6
         a, b = p.sx(edges[i]), p.sx(edges[i + 1])
         p.out.append(rect(a + 0.7, p.sy(cnt[i]), b - a - 1.4, p.yb - p.sy(cnt[i]), ORANGE if hot else BLUE, 0.8))
-    p.axis(range(-30, 31, 10), "Gap in average sleep between the shuffled groups (minutes)", lambda t: f(t, 0))
+    p.axis(range(-15, 16, 5), "Gap in average days after shuffling (black dogs minus other dogs)", lambda t: f(t, 0))
     p.out += [line(p.sx(-o), 62, p.sx(-o), p.yb, INK, 2.5, "6 4"), line(p.sx(o), 62, p.sx(o), p.yb, INK, 2.5, "6 4"),
-              text(p.sx(-o) - 8, 78, "the real gap:", 14, "end", 700), text(p.sx(-o) - 8, 96, f"{f(60 * obs, 0)} minutes", 14, "end", 700),
+              text(p.sx(-o) - 8, 78, "the real gap:", 14, "end", 700), text(p.sx(-o) - 8, 96, f"{f(obs, 1)} days", 14, "end", 700),
               text(p.sx(o) + 8, 78, "just as far out", 14, "start", 700), text(p.sx(o) + 8, 96, "the other way", 14, "start", 700),
-              text(W / 2, 28, f"{hits} of {REPS:,} shuffles gave a gap this large or larger", 16, weight=700)]
+              text(W / 2, 28, f"{hits:,} of {REPS:,} shuffles gave a gap this large or larger", 16, weight=700)]
     return doc(W, H, p.out, "Histogram of 10,000 shuffled gaps with the two tails beyond the real gap highlighted")
 
 
 def variables(data):
-    s = data["sleep"]
-    a, b, obs, diffs, hits = shuffle_test(s, "EarlyClass", "AverageSleep")
+    a, b, obs, diffs, hits = shuffle_test(data["dogs"], "BlackCoat", "DaysInShelter", "Yes", "No")
     save("10-coin.svg", fig_coin())
     save("10-shuffle.svg", fig_shuffle(diffs, obs, hits))
-    a2, b2, obs2, _, hits2 = shuffle_test(s, "AllNighter", "GPA")
-    a3, b3, obs3, _, hits3 = shuffle_test(s, "Gender", "AverageSleep")
-    p, p2, p3 = hits / REPS, hits2 / REPS, hits3 / REPS
-    assert 0.01 < p < 0.05 and p2 > 0.05 and p3 > 0.05
+    a2, b2, obs2, diffs2, hits2 = shuffle_test(data["pets"], "Species", "DaysInShelter", "Dog", "Cat")
+    p, p2 = hits / REPS, hits2 / REPS
+    se = math.sqrt(sd(a) ** 2 / len(a) + sd(b) ** 2 / len(b))
+    # claims made in words
+    assert obs < 0 and 0.12 < p < 0.30                 # black dogs waited less; not significant, not at 0.10 either
+    assert p2 < 0.001 and obs2 > 15                    # "p < 0.001": fewer than 10 of 10,000 shuffles
+    assert 2.8 * se > 2 * abs(obs)                     # a real gap of a few days could easily be missed
+    assert max(map(abs, diffs)) < 16 * abs(obs) / 4 and sum(abs(d) <= 10 for d in diffs) > 0.99 * REPS
     # coin arithmetic typed in the chapter and practice set
     c = [math.comb(10, k) for k in range(11)]
     assert sum(c) == 1024 and c[9] + c[10] == 11 and f"{22 / 1024:.3f}" == "0.021" and f"{11/1024:.3f}" == "0.011"
     assert 2 * (c[8] + c[9] + c[10]) == 112 and f"{112 / 1024:.3f}" == "0.109"
     assert f"{100 * (1 - 0.95 ** 20):.0f}" == "64" and f"{2/1024:.3f}" == "0.002"
-    g = lambda x: {"n1": str(len(x[0])), "n0": str(len(x[1])), "m1": f(mean(x[0])), "m0": f(mean(x[1]))}
-    out = {"reps": f"{REPS:,}",
-           "early": dict(g((a, b)), diff=f(obs), min=f(abs(60 * obs), 0), hits=str(hits), p=f(p, 3), pct=pct(p)),
-           "night": dict(g((a2, b2)), diff=f(obs2), gap=f(abs(obs2)), hits=f"{hits2:,}", p=f(p2, 2), pct=pct(p2, 0)),
-           "sex": dict(g((a3, b3)), gap_min=f(abs(60 * obs3), 0), hits=f"{hits3:,}", p=f(p3, 2))}
-    return out
+    # the error explorer (widgets/10-error-explorer.js): benchmark 90, assumed SD 8, default difference 2 points, n = 100
+    def beta(alpha, d=2, n=100):
+        z, shift = N01.inv_cdf(1 - alpha / 2), d / (8 / math.sqrt(n))
+        return N01.cdf(z - shift) - N01.cdf(-z - shift)
+    assert 0.28 < beta(0.05) < 0.31 and f"{100 * beta(0.001):.0f}" == "79"
+    g = lambda x, y: {"n1": f"{len(x):,}", "n0": f"{len(y):,}", "m1": f(mean(x), 1), "m0": f(mean(y), 1)}
+    return {"reps": f"{REPS:,}",
+            "dogs": dict(g(a, b), gap=f(abs(obs), 1), hits=f"{hits:,}", p=f(p, 2), pct=pct(p, 0)),
+            "pets": dict(g(a2, b2), gap=f(abs(obs2), 1), hits=f"{hits2:,}")}
 
 
 def _check_practice():

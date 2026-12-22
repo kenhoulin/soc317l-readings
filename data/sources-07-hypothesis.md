@@ -9,7 +9,6 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 | The lady was Muriel Bristol; William Roach; the reported result that she got every cup right. | https://en.wikipedia.org/wiki/Muriel_Bristol and https://en.wikipedia.org/wiki/Lady_tasting_tea | SECONDARY. The result is hearsay reported later, so the chapter says it was reported. |
 | Which order she preferred: milk first (Wikipedia) or milk second (Science History Institute). | both pages | SECONDARY. The chapter says accounts differ. |
 | Date and setting of the tea. | https://www.sciencehistory.org/stories/magazine/ronald-fisher-a-bad-cup-of-tea-and-the-birth-of-modern-statistics/ | SECONDARY |
-| Meaning of EarlyClass, NumEarlyClass ("before 9 am"), ClassesMissed, and the two-week sleep diary. | https://rdrr.io/cran/Lock5Data/man/SleepStudy.html | PRIMARY (codebook) |
 
 ## Not sourced, and how the chapter handles it
 
@@ -17,9 +16,10 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 
 ## Dataset numbers
 
-- Everything under `ch07.*` in `_variables.yml` that comes from students is a summary computed by `tools/chapters/ch07.py` from the Sleep Study. Typed numbers in hand-worked examples and in the practice set are checked by `assert` in the same file.
-- The figures `images/07-*.svg` are drawn by the same script. Original work for this course; no outside image is used.
+- Everything under `ch07.*` in `_variables.yml` is a summary computed by `tools/chapters/ch07.py` from the Austin files in `datasets/`.
+- The figures `images/07-directions.svg` and `07-black-dogs.svg` are drawn by the same script. Original work for this course; no outside image is used.
 
-## Dataset used (see `external-data/README.md`)
+## Datasets used (see `datasets/README.md` and `datasets/codebooks/`)
 
-- Sleep Study: Onyper, Thacher, Gilbert, & Gradess (2012), *Chronobiology International* 29(3), 318-335. Data via Lock5 (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students. The codebook (https://rdrr.io/cran/Lock5Data/man/SleepStudy.html) states no sampling method, so the site says "not a random draw from any known population". PRIMARY.
+- Adopted dogs (`datasets/adopted-dogs.xlsx`) and the random sample of adopted dogs and cats (`datasets/pets-sample.xlsx`): Austin Animal Services, Austin Animal Center Outcomes, City of Austin Open Data Portal (https://data.austintexas.gov/d/gsvs-ypi7), retrieved December 21, 2026. PRIMARY.
+- `images/07-adoption.svg` is a hand-drawn illustration. It shows no real dog, shelter page, or record.

@@ -180,41 +180,45 @@ What makes a result surprising is not that it is rare in itself, but that it is 
 
 ::: {.callout-note}
 ## About the data
-**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** whether a student had any class before 9 a.m. (`EarlyClass`), hours of sleep on an average night (`AverageSleep`), whether the student pulled an all-nighter that semester (`AllNighter`), and GPA. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+**Who:** two files from the Austin Animal Center, May 2025 to December 21, 2026. The first holds every dog adoption in those months, {{< var src.dogs.n >}} of them, a complete record and not a random sample. We treat those months as standing in for the shelter's longer run. The second is a random sample of {{< var src.pets.n >}} adoptions, half dogs and half cats. **What:** days from arrival to adoption (`DaysInShelter`), whether a dog's primary coat color is exactly black (`BlackCoat`), and whether the animal is a dog or a cat (`Species`). **Source:** {{< var src.dogs.cite >}} [City data page]({{< var src.dogs.url >}}). [Download the dogs file](../datasets/adopted-dogs.xlsx) or read its [codebook](../datasets.qmd#adopted-dogs). [Download the dogs and cats file](../datasets/pets-sample.xlsx) or read its [codebook](../datasets.qmd#pets-sample).
 :::
 
-In the [chapter on hypotheses](07-hypothesis.qmd) we left your housemate's claim hanging. She said that people with early classes do not sleep. In the Sleep Study, the {{< var ch10.early.n1 >}} students with an early class averaged {{< var ch10.early.m1 >}} hours and the {{< var ch10.early.n0 >}} without one averaged {{< var ch10.early.m0 >}}, a gap of about {{< var ch10.early.min >}} minutes. Is that more than luck?
+In the [chapter on hypotheses](07-hypothesis.qmd) we left your housemate's claim hanging. "Nobody takes the black dogs," she said. In the shelter's records, the {{< var ch10.dogs.n1 >}} black dogs waited {{< var ch10.dogs.m1 >}} days on average before adoption and the {{< var ch10.dogs.n0 >}} other dogs waited {{< var ch10.dogs.m0 >}}. Black dogs waited about {{< var ch10.dogs.gap >}} days *less*. Is that more than luck?
 
-**The hypotheses.** H₀: average nightly sleep is the same for college students with and without an early class. H₁: it is different. **The significance level.** 0.05, chosen before we look.
+**The hypotheses.** H₀: among dogs adopted from the shelter, average days until adoption are the same for black dogs and other dogs. H₁: they are different. **The significance level.** 0.05, chosen before we look.
 
-**Build the null world.** Suppose the null is true, and an early class has nothing to do with sleep. Then the label "early class" is just a sticker on each student. We could peel off all {{< var ch10.early.n1 >}} "early" stickers, mix them up with the others, and hand them out again at random. The two new groups would still have different averages, but *only* because of chance. So have a computer do that {{< var ch10.reps >}} times and write down the gap each time.
+**Build the null world.** Suppose the null is true, and coat color has nothing to do with the wait. Then the label "black" is just a sticker on each dog's record. We could peel off all {{< var ch10.dogs.n1 >}} "black" stickers, mix up the records, and hand the stickers out again at random. The two new groups would still have different averages, but *only* because of chance. So have a computer do that {{< var ch10.reps >}} times and write down the gap each time.
 
-The figure shows those {{< var ch10.reps >}} gaps, in minutes. This is what luck alone looks like with these students. The dashed line on the left is the real gap, and the one on the right is the same distance on the other side. Look at how many shuffles reached either line.
+The figure shows those {{< var ch10.reps >}} gaps, in days. This is what luck alone looks like with these dogs. The dashed line on the left is the real gap, and the one on the right is the same distance on the other side. Look at how many shuffles reached either line or went beyond it.
 
-![Gaps produced by chance alone, from shuffling the labels.](../images/10-shuffle.svg){fig-alt="Histogram of {{< var ch10.reps >}} shuffled gaps in average sleep, in minutes. It is a bell centered at zero, mostly between minus 15 and plus 15. Dashed lines mark the real gap, minus {{< var ch10.early.min >}} minutes, and the same distance on the other side. Only thin slices of the bell lie beyond the lines: {{< var ch10.early.hits >}} of {{< var ch10.reps >}} shuffles."}
+![Gaps produced by chance alone, from shuffling the labels.](../images/10-shuffle.svg){fig-alt="Histogram of {{< var ch10.reps >}} shuffled gaps in average days until adoption. It is a bell centered at zero, mostly between minus 10 and plus 10 days. Dashed lines mark the real gap, minus {{< var ch10.dogs.gap >}} days, and the same distance on the other side. Sizable parts of the bell lie beyond the lines: {{< var ch10.dogs.hits >}} of {{< var ch10.reps >}} shuffles."}
 
-**Find the p-value.** Only {{< var ch10.early.hits >}} of the {{< var ch10.reps >}} shuffles gave a gap at least that large, in either direction. So
+**Find the p-value.** {{< var ch10.dogs.hits >}} of the {{< var ch10.reps >}} shuffles gave a gap at least that large, in either direction. So
 
-**p = {{< var ch10.early.hits >}} ÷ {{< var ch10.reps >}} = {{< var ch10.early.p >}}.**
+**p = {{< var ch10.dogs.hits >}} ÷ {{< var ch10.reps >}} = {{< var ch10.dogs.p >}}.**
 
-**Decide.** {{< var ch10.early.p >}} is less than 0.05. The gap is statistically significant, and we reject the null hypothesis.
+**Decide.** {{< var ch10.dogs.p >}} is not less than 0.05. The gap is not statistically significant, and we fail to reject the null hypothesis.
 
-**Say it in words.** "Students with an early class slept about {{< var ch10.early.min >}} minutes less per night, on average, than students without one. A gap this large would come up in only about {{< var ch10.early.pct >}} percent of samples if there were no difference in the population (p = {{< var ch10.early.p >}}), so we reject the null hypothesis at the 0.05 level."
+**Say it in words.** "Black dogs were adopted about {{< var ch10.dogs.gap >}} days sooner, on average, than other dogs. A gap this large would come up about {{< var ch10.dogs.pct >}} percent of the time if coat color made no difference (p = {{< var ch10.dogs.p >}}), so we did not find clear evidence that the average wait differs."
 
-Your housemate has a point. Now read the fine print.
+Your housemate does not get support here. Now read the fine print.
 
-- **At α = 0.01, we would fail to reject**, because {{< var ch10.early.p >}} is not below 0.01. If you had promised yourself the stricter level, you would have to keep the promise.
-- **We might be wrong.** We rejected, so if we made a mistake, it is a Type I error: there is no difference, and this sample was one of the unlucky ones.
-- **It is {{< var ch10.early.min >}} minutes.** Significant tells you that chance is a poor explanation. Whether {{< var ch10.early.min >}} minutes a night is worth rearranging your degree for is your call.
-- **It is not cause.** Nobody was assigned to an 8 a.m. at random. And the students were not a random sample of all college students, so be careful how far you carry the result.
+- **"Not clear evidence" is not "no difference."** You may not write "coat color has no effect on the wait." Waits vary enormously from dog to dog, so a real difference of a few days could easily slip past. If we are wrong this time, it is a Type II error: there is a real difference, and this test did not see it.
+- **The gap points the other way.** Her claim was that black dogs do worse. In these records they were, if anything, adopted a little sooner.
+- **Only adopted dogs are in the file.** It says nothing about whether some black dogs were never taken.
+- **It is not cause.** Nobody hands out coat colors at random, and black dogs and other dogs can differ in other ways.
 
-### A result that is not significant
+How long dogs wait is a practical question for Austin, because a city shelter has only so much room. It pays to know whether a belief about which dogs wait holds up before acting on it.
 
-The second question from that chapter: do students who pulled an all-nighter have different GPAs? In the sample, the {{< var ch10.night.n1 >}} who did averaged {{< var ch10.night.m1 >}} and the {{< var ch10.night.n0 >}} who did not averaged {{< var ch10.night.m0 >}}.
+### A result that is significant
 
-Shuffle those labels {{< var ch10.reps >}} times, and {{< var ch10.night.hits >}} of the shuffles give a gap at least that large. So p = {{< var ch10.night.p >}}. If nothing were going on, more than a third of samples would look like this. We **fail to reject the null hypothesis**.
+The second question from that chapter: do dogs and cats wait different lengths of time? H₀: average days until adoption are the same for dogs and cats. H₁: they are different. In the sample, the {{< var ch10.pets.n1 >}} dogs averaged {{< var ch10.pets.m1 >}} days and the {{< var ch10.pets.n0 >}} cats averaged {{< var ch10.pets.m0 >}}, a gap of {{< var ch10.pets.gap >}} days (computed before rounding).
 
-What may you say? "We did not find clear evidence that average GPA differs between students who pulled an all-nighter and students who did not (p = {{< var ch10.night.p >}})." What may you not say? "All-nighters do not affect grades." Only {{< var ch10.night.n1 >}} students in the file pulled one, and a group that small gives a shaky average. If we are wrong this time, it is a Type II error: there is a real difference, and this study could not see it. Absence of evidence is not evidence of absence. It is certainly not a study tip.
+Shuffle the species labels {{< var ch10.reps >}} times, and {{< var ch10.pets.hits >}} of the shuffles give a gap at least that large. So **p < 0.001**. Write it that way, not "p = 0": chance can produce such a gap, only very rarely. We **reject the null hypothesis**.
+
+- **We might still be wrong.** We rejected, so if we made a mistake, it is a Type I error: there is no difference, and this sample was a freak.
+- **It is not cause.** The test does not say that being a dog makes an animal wait. Dogs and cats differ in many ways at once, such as size and age.
+- **Size matters separately.** A tiny p-value does not say the gap is large. Here you judge that from the {{< var ch10.pets.gap >}} days themselves.
 
 ::: {.box .funfact}
 ### Fun fact: the dead salmon that could read emotions
@@ -252,13 +256,13 @@ It gives the same 0.021 as counting by hand. The function works in Google Sheets
 
 Turn the significance dial and watch one kind of error shrink while the other grows.
 
-**What this shows.** The null hypothesis is that students average 8 hours of sleep. The top panel shows the sample means you would get if that is true, and the bottom panel shows the ones you would get if the true mean is lower. The vertical lines are the cutoffs: a sample mean outside them leads you to reject. The shading marks Type I errors on top and Type II errors underneath.
+**What this shows.** The null hypothesis is that the restaurants in a neighborhood average an inspection score of 90. Suppose the population standard deviation is 8 points. The top panel shows the sample means you would get if that is true, and the bottom panel shows the ones you would get if the true mean is lower. The vertical lines are the cutoffs: a sample mean outside them leads you to reject. The shading marks Type I errors on top and Type II errors underneath.
 
 **What to try.**
 
-1. Leave the difference at 15 minutes and n at 100. Change the significance level from 0.05 to 0.01, and then to 0.001. What happens to the chance of a Type II error?
+1. Leave the difference at 2 points and n at 100. Change the significance level from 0.05 to 0.01, and then to 0.001. What happens to the chance of a Type II error?
 2. Go back to 0.05 and raise the sample size to 400. Which error shrinks? Which stays exactly where it was?
-3. Set the true difference to 5 minutes. How often would a study of 100 students catch it?
+3. Set the true difference to 1 point. How often would a study of 100 restaurants catch it?
 4. Set the true difference to 0. Which kind of error is still possible?
 
 <link rel="stylesheet" href="../widgets/10-error-explorer.css">
@@ -267,7 +271,7 @@ Turn the significance dial and watch one kind of error shrink while the other gr
 
 *Keyboard: Tab moves between the controls, and the arrow keys change a slider or a menu.*
 
-**What you should have noticed.** A stricter α moves the cutoffs outward: fewer false alarms, many more misses. At 0.05, about 30 percent of studies like this miss a real 15-minute difference. At 0.001, about 79 percent do. A larger sample cuts the misses without touching the false alarms, because you set α yourself. And when there is truly no difference, there is nothing to miss, so only a Type I error is possible.
+**What you should have noticed.** A stricter α moves the cutoffs outward: fewer false alarms, many more misses. At 0.05, about 30 percent of studies like this miss a real 2-point difference. At 0.001, about 79 percent do. A larger sample cuts the misses without touching the false alarms, because you set α yourself. And when there is truly no difference, there is nothing to miss, so only a Type I error is possible.
 
 ## 7. Key ideas in review
 

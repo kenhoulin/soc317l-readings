@@ -15,4 +15,4 @@ Downloaded from Wikimedia Commons (01 to 06 on 2026-12-19, resized to 1,400 px w
 | 11-gregory-gym.jpg | 11, Gregory Gym front | https://commons.wikimedia.org/wiki/File:Gregory_Gym_-_UT_Austin_%2854984752541%29.jpg | CC BY 4.0 | Photo by Ajay Suresh, CC BY 4.0, via Wikimedia Commons |
 | 12-coffee-line.jpg | 12, coffee line, South Congress (cropped) | https://commons.wikimedia.org/wiki/File:Jo%27s_Coffee_%26_Tacos,_Austin.jpg | CC BY 2.0 | Photo by Tom Purves, CC BY 2.0, via Wikimedia Commons |
 
-Chapter 7 opens with a drawing, `images/07-registration.svg`, because UT's registration page needs a login.
+Chapter 7 opens with a drawing, `images/07-adoption.svg`: a shelter's adoption page.

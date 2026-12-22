@@ -4,6 +4,7 @@ project:
   post-render: python tools/make_pdfs.py
   render:
     - index.qmd
+    - datasets.qmd
     - chapters/*.qmd
     - exercises/*.qmd
     # author examples: kept in the repository, not published
@@ -12,6 +13,7 @@ project:
   resources:
     - widgets/*.js
     - widgets/*.css
+    - datasets/*.xlsx
 
 website:
   page-navigation: true
@@ -24,6 +26,8 @@ website:
         href: index.qmd
       - text: "Chapters"
         href: chapters/01-why-statistics.qmd
+      - text: "Data"
+        href: datasets.qmd
       - text: "Practice sets"
         menu:
           - text: "1a. Why statistics"
@@ -55,6 +59,8 @@ website:
     search: false
     contents:
       - index.qmd
+      - text: "Data and codebooks"
+        href: datasets.qmd
       - section: "Unit 1: Describing data"
         contents:
           - text: "1. Why statistics when AI exists"

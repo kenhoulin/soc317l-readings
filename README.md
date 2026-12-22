@@ -17,8 +17,8 @@ quarto preview             # live preview while writing
 `check_site.py` reports: images without alt text, pages without a language,
 broken internal links and anchors, unresolved `{{< var >}}` shortcodes, and the
 strings "TODO" or "coming soon" on any page that is not a stub chapter, and any
-`.csv`, `.tsv`, `.xls` or `.xlsx` file in `_site/` that is not listed in
-`ALLOWED_DATA_FILES` at the top of the script (the list is empty), and missing or blank PDFs (see below).
+`.csv`, `.tsv`, `.xls` or `.xlsx` file in `_site/` that is not one of the
+Excel files in `datasets/`, and missing or blank PDFs (see below).
 
 ## Explain before you show
 
@@ -67,7 +67,7 @@ this campus.
 
 **Keep it true.** Local color must never become invented fact.
 
-- Numbers about students come from the public datasets in `external-data/` (see Data and privacy) through `{{{< var >}}}`. The site never uses class data.
+- Real numbers come from the public Austin files in `datasets/` (see Data and privacy) through `{{{< var >}}}`. The site never uses class data.
 - Any real-world number (a rent figure, an attendance count, a streaming total) must come from
   a file in `data/` with its source and date recorded in `data/README.md`. Never write one from
   memory.
@@ -149,31 +149,40 @@ from a CDN.
 
 ## Data and privacy
 
-No class data, ever. No data file is re-hosted in this repository or on the built site. Figures may plot
-individual points from public datasets whose terms allow it (the Sleep Study: GPL-2, students download it themselves;
-Music & Mental Health: CC0). Speed dating and Healthyhorns are summaries only.
+No class data, ever. The readings use public data from the City of Austin, hosted in `datasets/`.
 
-- `data/sample.csv` is small synthetic data for the demo chapter (see `data/README.md`).
-- The site never uses class data. Public datasets live OUTSIDE this repository, in `../external-data/`
-  (next to this folder), or in the folder named by the environment variable `SOC317_EXTERNAL_DIR`.
-  That folder's `README.md` records each source, its terms and its citation.
-  - **Running thread:** the Sleep Study, 253 college students (`sleep-study/SleepStudy.csv`, Lock5 data from
-    Onyper et al., 2012). Students download the file themselves from lock5stat.com; the site links there and never re-hosts it.
-  - **Side examples:** the Music & Mental Health survey (`mxmh/mxmh.arff`, CC0, self-selected, any age), the
-    Columbia speed-dating experiment (`speed-dating/`, summaries only, no license) and the UT Healthyhorns
-    Issues Briefs (published percentages, quoted with a citation only).
-- `tools/compute.py` loads these files (`load_external`, which parses the ARFF file and reads the speed-dating
-  file as Windows-1252), and writes only summaries (counts, means, medians, standard deviations, minimum, maximum,
-  percentages) to `_variables.yml`. Chapter numbers live in `tools/chapters/chNN.py` (see its README). It never
-  writes a row or a list of answers.
-- `src.NAME.cite`, `.n`, `.url` and `.short` (NAME is `sleep`, `mxmh`, `dating` or `healthyhorns`) hold the citation,
-  size and link of each dataset. A chapter's "About the data" callout uses them.
-- `_variables.yml` is committed. On GitHub's build server the external folder does not exist, so `compute.py` prints a
-  notice, leaves `_variables.yml` as committed and exits 0. To update the public numbers, run `quarto render` on your own
-  computer, look at `_variables.yml`, then commit it.
-- To test the build-server case, point the script at an empty folder with the environment variable
-  `SOC317_EXTERNAL_DIR` (for example `SOC317_EXTERNAL_DIR=/some/empty/folder quarto render`).
-- `check_site.py` fails if any data file appears in `_site/`.
+- **`datasets/`** holds small, frozen Austin files (`.xlsx` with a Codebook sheet, `.csv`), a codebook for each in
+  `datasets/codebooks/`, and an index in `datasets/README.md`. The site page `datasets.qmd` ("Data and codebooks") offers
+  the Excel files and shows every codebook. The City's terms allow free use and ask for credit.
+- **Never edit these files by hand.** `tools/prepare_austin.py` makes all of them, and `datasets.qmd`, from the raw downloads in
+  `../external-data/austin/raw/` (outside this repository). It needs pandas and openpyxl and is run by hand, not during the build.
+  It removes what could identify people (race, gender, exact crash dates and places). Keep files small: only the columns the
+  chapters use, and a random sample or daily totals when the source is large.
+- **Vary the data.** No dataset runs through the whole site. `AUSTIN` in `tools/compute.py` lists the keys: `food`, `dogs`,
+  `pets`, `hoods`, `music`, `trips`, `days`, `crash`, `years`.
+
+  | Chapter | Data |
+  |---|---|
+  | 1, 11 | Restaurant inspections |
+  | 2 | Music Census, Healthyhorns, bike trips |
+  | 3 | Music Census |
+  | 4, 7, 10 | Adopted dogs (10 also uses the dogs and cats sample) |
+  | 5 | Music Census, neighborhoods, bike trips, crashes |
+  | 6, 8 | Neighborhoods |
+  | 9, 12 | Restaurant inspections, bike trips |
+
+- **Side examples** stay outside the repository in `../external-data/` (or the folder named by `SOC317_EXTERNAL_DIR`) and are never
+  hosted: the Music & Mental Health survey (CC0; figures may plot points), the Columbia speed-dating experiment (summaries only, no
+  license), and the UT Healthyhorns briefs (published percentages with a citation).
+- **Say what kind of data it is.** The Music Census is made of volunteers. Shelter, inspection, and crash files are complete records
+  of a period. The bike trips are a true random sample, and `datasets/bike-population.json` holds the true values. In the
+  neighborhood file one row is a census tract, not a person.
+- `tools/compute.py` writes summaries to `_variables.yml`; chapter numbers live in `tools/chapters/chNN.py` (see its README).
+  `python tools/compute.py --only 07` runs one chapter and lists shortcodes with no value.
+- `src.KEY.cite`, `.n`, `.url`, `.short`, `.file` and `.last` (last Excel row) describe each dataset for the "About the data" callout.
+- `_variables.yml` is committed. On GitHub's build server the external folder does not exist, so `compute.py` prints a notice and
+  leaves it unchanged. To update the numbers, run `quarto render` on your own computer, look at `_variables.yml`, then commit it.
+- `check_site.py` fails if `_site/` holds any data file other than the ones in `datasets/`.
 
 ### Saved progress
 

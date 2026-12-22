@@ -2,9 +2,10 @@
 
 variables(data) -> dict. Public data only (see load_external in ../compute.py), summaries only,
 never a row. No class data.
-  data["sleep"]  Sleep Study (college students): sample 1, LarkOwl and AllNighter.
-  data["mxmh"]   Music & Mental Health survey (self-selected, online): sample 3.
-  UT Healthyhorns Sleep brief (n = src.healthyhorns.n): sample 2, published percentages only.
+  data["music"]  2022 Austin Music Census (volunteers): sample 1, Housing and RentStruggle.
+  UT Healthyhorns Mental Health brief (n = src.healthyhorns.n): sample 2, published percentages only.
+  data["trips"]  random sample of MetroBike trips: sample 3, DayType, Pass, and Minutes.
+  data["trips_pop"] size of the population the trips were drawn from.
 Real-world constants carry their source here and in data/sources-02-data-and-samples.md.
 Made-up teaching scenarios are computed and asserted here so the prose cannot drift.
 """
@@ -22,11 +23,12 @@ def col_letter(i):
     return s
 
 
-# UT Healthyhorns Issues Brief: Sleep, fall 2023 (ACHA-NCHA III; web survey Oct 8-Nov 12, 2023;
-# 2,478 respondents; "graduate student" includes graduate and professional students).
-# The brief is one page (PDF page 1), "Met Sleep Recommendations", weeknights.
+# UT Healthyhorns Issues Brief: Mental Health, fall 2023 (ACHA-NCHA III; web survey Oct 8-Nov 12,
+# 2023; 2,478 respondents; "graduate student" includes graduate and professional students).
+# "Mental Health Service Utilization", received services in the last year.
 HH_N = 2478
-HH_MET_UG, HH_MET_GRAD = "52.6", "57.8"
+HH_SERV_UG, HH_SERV_GRAD = "29.7", "41.2"
+
 
 # UT Austin, fall 2026: https://www.utexas.edu/about/facts-and-figures (accessed 2026-12-17).
 # The survey was fall 2023, so the comparison of sizes below is a rough guide only.
@@ -35,22 +37,29 @@ UT_TOTAL = 55172
 
 
 def variables(data):
-    sleep, mxmh = data["sleep"], data["mxmh"]
-    columns = data["sleep_columns"]
+    music, trips = data["music"], data["trips"]
     out = {}
 
-    # Sample 1: the Sleep Study.
-    n_all = len(sleep)
+    # Sample 1: the Music Census.
+    n_all = len(music)
     last = n_all + 1  # header is row 1
-    out["n"] = str(n_all)
+    out["n"] = f"{n_all:,}"
     out["last_row"] = str(last)
-    owl_col = col_letter(columns.index("LarkOwl"))
-    night_col = col_letter(columns.index("AllNighter"))
-    owl = [r["LarkOwl"] for r in sleep if r["LarkOwl"].strip() != ""]
-    out["owl"] = _prop(sum(1 for v in owl if v == "Owl"), len(owl))
-    night = [float(r["AllNighter"]) for r in sleep if r["AllNighter"].strip() != ""]
-    out["night"] = _prop(sum(1 for v in night if v >= 1), len(night))
-    out["owl_col"], out["night_col"] = owl_col, night_col
+    house_col = col_letter(data["music_columns"].index("Housing"))
+    rent_col = col_letter(data["music_columns"].index("RentStruggle"))
+    house = [r["Housing"] for r in music if r["Housing"] != ""]
+    rent = [r["RentStruggle"] for r in music if r["RentStruggle"] != ""]
+    n_rent = sum(1 for v in house if v == "Renter")
+    n_yes = sum(1 for v in rent if v == "Yes")
+    out["renter"] = _prop(n_rent, len(house))
+    out["renter"]["n"] = f"{len(house):,}"
+    out["struggle"] = _prop(n_yes, len(rent))
+    out["struggle"]["n"] = f"{len(rent):,}"
+    out["struggle"]["blank"] = f"{n_all - len(rent):,}"
+    # Section 5: dividing by every row would count blanks as "no" and give a visibly lower share.
+    out["struggle"]["wrong_phat"] = f"{n_yes / n_all:.2f}"
+    assert n_yes / n_all < n_yes / len(rent) - 0.05
+    out["house_col"], out["rent_col"] = house_col, rent_col
 
     # Sample 2: UT Healthyhorns. Compare its n with UT's enrollment (graduate and professional
     # students are in the survey, so the right total is all students, not undergraduates).
@@ -61,41 +70,51 @@ def variables(data):
         "one_in": f"{round(UT_TOTAL / HH_N):,.0f}",
         "pct_of_total": f"{100 * HH_N / UT_TOTAL:.1f}",
     }
-    out["hh"] = {"met_ug": HH_MET_UG, "met_grad": HH_MET_GRAD,
-                 "gap": f"{float(HH_MET_GRAD) - float(HH_MET_UG):.1f}"}
+    out["hh"] = {"serv_ug": HH_SERV_UG, "serv_grad": HH_SERV_GRAD,
+                 "gap": f"{float(HH_SERV_GRAD) - float(HH_SERV_UG):.1f}"}
 
-    # Sample 3: the Music & Mental Health survey (self-selected online sample, any age).
-    ages = [float(r["Age"]) for r in mxmh if r["Age"].strip() != ""]
-    young = sum(1 for a in ages if 18 <= a <= 24)
-    effects = [r["Music effects"] for r in mxmh if r["Music effects"].strip() != ""]
-    improve = sum(1 for e in effects if e == "Improve")
-    assert improve / len(effects) > 0.5, "the prose says most respondents say music improves their mental health"
-    srt = sorted(ages)
-    k = len(srt)
-    out["mx"] = {
-        "n": str(len(mxmh)),
-        "n_age": str(len(ages)),
-        "age_min": f"{min(ages):.0f}", "age_max": f"{max(ages):.0f}",
-        "median_age": f"{(srt[(k - 1) // 2] + srt[k // 2]) / 2:.0f}",
-        "young_pct": f"{100 * young / len(ages):.0f}",
-        "improve": _prop(improve, len(effects)),
+    # Sample 3: the random sample of bike trips. A row is a trip, not a person.
+    n_t = len(trips)
+    pop_n = data["trips_pop"]["n"]
+    weekend = sum(1 for r in trips if r["DayType"] == "Weekend")
+    annual = sum(1 for r in trips if r["Pass"] == "Annual")
+    long_ = sum(1 for r in trips if float(r["Minutes"]) > 30)
+    assert n_t == 500 and pop_n > 100 * n_t
+    assert all(r["DayType"] and r["Pass"] and r["Minutes"] for r in trips)
+    assert annual > n_t / 2, "the prose says most sampled trips were on an annual pass"
+    min_col = col_letter(data["trips_columns"].index("Minutes"))
+    trips_last = n_t + 1
+    out["trips"] = {
+        "n": str(n_t),
+        "pop_n": f"{pop_n:,}",
+        "one_in": f"{round(pop_n / n_t):,}",
+        "weekend": _prop(weekend, n_t),
+        "annual": _prop(annual, n_t),
+        "long": _prop(long_, n_t),
+        "min_col": min_col,
+        "last_row": str(trips_last),
     }
+
+    # The "side by side" paragraph: the survey is the largest, the random sample the smallest.
+    assert HH_N > n_all > n_t
 
     # Made-up tailgate poll in the story: 40 people asked, 34 say "a lot".
     tg = _prop(34, 40)
     assert tg["phat"] == "0.85" and tg["pct"] == "85"
     out["tailgate"] = tg
 
-    # Excel formulas for section 5, on the Sleep Study file: LarkOwl in column owl_col and
-    # AllNighter in column night_col, rows 2 to last. Quotes and > are written as entities so the
-    # strings survive _variables.yml and sit inside <code> in a table.
-    b = f"{owl_col}2:{owl_col}{last}"
-    c = f"{night_col}2:{night_col}{last}"
+    # Excel formulas for section 5: Music Census (Housing, RentStruggle) and bike trips (Minutes).
+    # Quotes and > are written as entities so the strings survive _variables.yml and sit inside
+    # <code> in a table.
+    b = f"{rent_col}2:{rent_col}{last}"
+    h = f"{house_col}2:{house_col}{last}"
+    c = f"{min_col}2:{min_col}{trips_last}"
     q = "&quot;"
     out["formula_html"] = {
-        "count_yes": f"=COUNTIF({b},{q}Owl{q})",
+        "count_yes": f"=COUNTIF({b},{q}Yes{q})",
         "count_all": f"=COUNTA({b})",
-        "phat": f"=COUNTIF({b},{q}Owl{q})/COUNTA({b})",
-        "night": f"=COUNTIF({c},{q}&gt;=1{q})/COUNTA({c})",
+        "phat": f"=COUNTIF({b},{q}Yes{q})/COUNTA({b})",
+        "renter": f"=COUNTIF({h},{q}Renter{q})/COUNTA({h})",
+        "long": f"=COUNTIF({c},{q}&gt;30{q})/COUNTA({c})",
     }
     return out

@@ -23,7 +23,7 @@ All pages were accessed on 2026-12-17. Re-verify a figure before relying on it e
 
 - Ice cream sales and crime: used as an imagined city ("Picture a city where..."), the standard classroom illustration from
   the legacy lecture deck (deck 6, slide 12). No figure or real-world finding is claimed.
-- Breakfast and GPA, football games and GPA, sleep and screen time, coffee and focus, shirts and games, distance and rent:
+- Breakfast and GPA, football games and GPA, phone use and stress, coffee and focus, shirts and games, distance and rent:
   all written as scenarios ("Suppose", "made-up", "you suspect"). No real-world finding is claimed.
 - The rule of thumb for strength is the course's rule, from the instructor's legacy deck (deck 6, slide 20: values between
   -0.4 and 0.4 are weak or no correlation), as now used by lecture deck 6 and Lab 4: size of r below 0.40 "weak or none",
@@ -37,17 +37,19 @@ All pages were accessed on 2026-12-17. Re-verify a figure before relying on it e
   Check yourself and the practice set: every typed number is checked by `assert` in `tools/chapters/ch06.py`.
 - Practice question 12 uses the seven pairs from the legacy deck's last slide (deck 6, slide 34) with a made-up story.
 - The figures `images/06-*.svg` are drawn by `tools/chapters/ch06.py`. Original work for this course; no outside image is used.
-  `06-direction.svg`, `06-main-scatter.svg` and `06-pairs.svg` plot individual Sleep Study students (no names or other identifiers);
-  the others use made-up numbers or summaries.
+  `06-direction.svg` and `06-main-scatter.svg` plot Austin census tracts, and `06-pairs.svg` plots census tracts and Music & Mental Health
+  respondents (no names or other identifiers); the others use made-up numbers or summaries.
+- Not sourced: that the tracts with mostly 18 to 24 year olds are student neighborhoods (the text says "likely"). Pavement and tree shade
+  are offered as an imagined third variable, with no finding claimed.
 
 ## Dataset numbers
 
 - Everything under `ch06.main` and the other `ch06.*` groups in `_variables.yml` is a summary (count, mean, standard deviation, sum of products, correlation, group means) computed by `tools/chapters/ch06.py`. No single answer is listed; the three figures named above plot individual points.
 
-## Datasets used (summaries only; see `external-data/README.md`)
+## Datasets used
 
 Used in `tools/chapters/ch06.py`.
-- Sleep Study: Onyper, S. V., Thacher, P. V., Gilbert, J. W., & Gradess, S. G. (2012). Class start times, sleep, and academic performance in college. *Chronobiology International*, 29(3), 318-335. Data via Lock, Lock, Lock Morgan, Lock & Lock, *Statistics: Unlocking the Power of Data* (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students, 27 variables. Terms: Lock5Data package license GPL-2, no separate terms on the rows; students download it themselves, the site links and never re-hosts. Only the authors' affiliation is confirmed (Department of Psychology, St. Lawrence University); where the students were enrolled and the collection years are not, so the site does not state them. PRIMARY.
+- Levers of Economic Mobility Index, 2026 release (https://data.austintexas.gov/d/q7j6-qjnj): `datasets/neighborhoods`, a frozen copy retrieved December 21, 2026. Codebook: `datasets/codebooks/neighborhoods.md`. City of Austin Open Data terms of use (https://data.austintexas.gov/stories/s/ranj-cccq).
 - Music & Mental Health: Rasgaitis, C. (2022). Music & Mental Health Survey Results. Kaggle (https://www.kaggle.com/datasets/catherinerasgaitis/mxmh-survey-results; OpenML dataset 46348 is a copy). 736 respondents, 33 variables. Terms: CC0 Public Domain. Self-selected online sample (Reddit, Discord, posters), not students, any age. PRIMARY.
 - Speed dating: Fisman, R., Iyengar, S. S., Kamenica, E., & Simonson, I. (2006). Gender differences in mate selection: Evidence from a speed dating experiment. *Quarterly Journal of Economics*, 121(2), 673-697 (data: http://www.stat.columbia.edu/~gelman/arm/examples/speed.dating/). 8,378 dates, 2002-2004. Terms: no license found, so summaries only on the site. PRIMARY.
 

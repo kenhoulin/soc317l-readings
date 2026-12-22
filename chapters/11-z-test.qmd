@@ -6,9 +6,9 @@ description: "Carry out a one-sample Z test against a benchmark, choose one tail
 ## 1. Six in the morning at the Gregory Gym desk
 
 ::: {.story}
-You work the front desk at Gregory Gym, and you have the 6 a.m. shift. The only other people awake are you, the rowing machine crowd, and a retired professor who swims every day and has opinions. This morning's opinion is about your yawning. "I don't know what you're all complaining about," he says, scanning his card. "College students sleep eight hours a night. Always have."
+You work the front desk at Gregory Gym, and you have the 6 a.m. shift. The only other people awake are you, the rowing machine crowd, and a retired professor who swims every day and has opinions. This morning's opinion is about the restaurant scores open on your laptop. "I don't know why you all check the inspection score before you order," he says, scanning his card. "Restaurants in this town average a 90. East side, South Congress, wherever. Always have."
 
-You have been up since 5:15. You would like to disagree with evidence. You happen to know about a study of 253 college students who kept a sleep diary, and their weeknight average was a bit under 8 hours. A bit. You also know by now what a bit under might mean: nothing at all, because sample averages wobble.
+You have been up since 5:15. You would like to disagree with evidence. The City's file is right in front of you, and the average for East Austin is a bit under 90. A bit. You also know by now what a bit under might mean: nothing at all, because sample averages wobble.
 
 So here is the job. One claim about a population, one sample, one question: is the sample far enough from the claim that luck is a poor excuse? This is your first complete statistical test. You already own every piece of it.
 :::
@@ -26,9 +26,9 @@ Benchmarks are everywhere once you look.
 - **A rule or a law.** Do hourly workers in a warehouse average more than 40 hours a week, the point at which U.S. law starts to require overtime pay for most of them?
 - **A line that decides who gets help.** Is the average income of families at a food pantry above or below the federal poverty line?
 - **A promise.** The transit agency says its buses run every 15 minutes. Do they?
-- **A piece of folk wisdom.** "College students sleep eight hours."
+- **A piece of folk wisdom.** "Restaurants in this town average a 90."
 
-The benchmark comes from *outside* the sample. That is what makes it a test. If you collect data, find an average of 7.9, and then test whether the average is 7.9, you will be delighted with the result and will have learned nothing.
+The benchmark comes from *outside* the sample. That is what makes it a test. If you collect data, find an average of 89.2, and then test whether the average is 89.2, you will be delighted with the result and will have learned nothing.
 
 This is also the simplest member of a large family. The tests in the rest of the course, for two groups, three groups, correlations, and regression, all do the same thing: take the distance between what you saw and what the null expects, and divide it by a standard error. Learn it well once and you will recognize it every time.
 
@@ -36,25 +36,25 @@ This is also the simplest member of a large family. The tests in the rest of the
 
 Look at how the pieces from this unit fit together.
 
-1. **Hypotheses** ([chapter 7](07-hypothesis.qmd)). The null names the benchmark: the population mean is 8 hours.
-2. **The standard error** ([chapter 9](09-clt-standard-error.qmd)). If the null is true, sample means pile up around 8 in a normal curve, and the standard error says how wide that curve is.
+1. **Hypotheses** ([chapter 7](07-hypothesis.qmd)). The null names the benchmark: the population mean is 90 points.
+2. **The standard error** ([chapter 9](09-clt-standard-error.qmd)). If the null is true, sample means pile up around 90 in a normal curve, and the standard error says how wide that curve is.
 3. **The z-score** ([chapter 8](08-normal-distribution.qmd)). It says how far out in that curve our sample mean landed.
 4. **The p-value** ([chapter 10](10-statistical-significance.qmd)). It says how often chance alone would land that far out, and we compare it with α.
 
 In the last chapter we built the null world by shuffling. This time we do not need to. The Central Limit Theorem tells us what it looks like: a normal curve, centered on the benchmark, with a width of one standard error.
 
-The figure shows that curve for the professor's claim. Its center is 8 hours, because we are assuming he is right. The upper numbers are hours of sleep, and the lower ones count standard errors from 8. The orange marker is the average of the real students. Ask yourself whether it is somewhere ordinary or somewhere strange.
+The figure shows that curve for the professor's claim in East Austin (ZIP code 78702). Its center is 90 points, because we are assuming he is right. The upper numbers are average inspection scores, and the lower ones count standard errors from 90. The orange marker is the average of the East Austin scores. Ask yourself whether it is somewhere ordinary or somewhere strange.
 
-![If the average really were 8 hours, sample means would follow this curve.](../images/11-ruler.svg){fig-alt="A bell curve centered at 8 hours, the null hypothesis. The axis is labeled in hours and, below, in standard errors from minus 3 to 3. A marker shows the sample mean of {{< var ch11.week.mean >}} hours, {{< var ch11.week.absz >}} standard errors to the left of the center."}
+![If the average really were 90 points, sample means would follow this curve.](../images/11-ruler.svg){fig-alt="A bell curve centered at 90 points, the null hypothesis. The axis is labeled in points and, below, in standard errors from minus 3 to 3. A marker shows the sample mean of {{< var ch11.east.mean >}} points, {{< var ch11.east.absz >}} standard errors to the left of the center."}
 
 It is toward the edge but not off the map. "Toward the edge" is not a decision. We need the exact distance and the exact area, and the formula gives them.
 
 ### Two explanations, again
 
-The students averaged {{< var ch11.week.mean >}}, not 8. As always, there are two explanations.
+East Austin places averaged {{< var ch11.east.mean >}} points, not 90. As always, there are two explanations.
 
-- **Chance.** The true average is 8, and this sample happened to come out {{< var ch11.week.gapmin >}} minutes low.
-- **The claim is wrong.** The true average is not 8.
+- **Chance.** The true average is 90, and this round of inspections happened to come out {{< var ch11.east.gapabs >}} points low.
+- **The claim is wrong.** The true average is not 90.
 
 The test does not prove either one. It tells you how hard you would have to strain to believe the first.
 
@@ -121,22 +121,22 @@ The curve is symmetric, so the two tails are equal. That gives the rule you will
 
 For the gym, the area above z = 2 is 0.0228. The research hypothesis was non-directional, so p = 2 × 0.0228 = 0.0456. That is below 0.05, so we reject the claim that visits average 60 minutes. It is not below 0.01.
 
-**Step 4. Put in the numbers.** Now the professor's claim, with the weeknight sleep of the {{< var ch11.week.n >}} students in the Sleep Study:
+**Step 4. Put in the numbers.** Now the professor's claim, with the scores of the {{< var ch11.east.n >}} places in ZIP code 78702:
 
 ::: {.formula-steps}
-1. [SE]{.term .term-d} = [s]{.term .term-e} ÷ √n = {{< var ch11.week.s >}} ÷ {{< var ch11.week.root >}} = {{< var ch11.week.se3 >}} hours, about {{< var ch11.week.se_min >}} minutes.
-2. [x̄]{.term .term-b} − [μ₀]{.term .term-c} = {{< var ch11.week.mean >}} − 8 = {{< var ch11.week.gap >}} hours.
-3. [z]{.term .term-a} = {{< var ch11.week.gap >}} ÷ {{< var ch11.week.se3 >}} = {{< var ch11.week.z >}}. (Excel keeps all the decimals. With the rounded numbers printed here you get −1.78.)
-4. The area below z = {{< var ch11.week.z >}} is {{< var ch11.week.tail >}}.
-5. The research hypothesis is non-directional, so p = 2 × {{< var ch11.week.tail >}} = {{< var ch11.week.p >}}.
+1. [SE]{.term .term-d} = [s]{.term .term-e} ÷ √n = {{< var ch11.east.s >}} ÷ {{< var ch11.east.root >}} = {{< var ch11.east.se3 >}} points.
+2. [x̄]{.term .term-b} − [μ₀]{.term .term-c} = {{< var ch11.east.mean >}} − 90 = {{< var ch11.east.gap >}} points.
+3. [z]{.term .term-a} = {{< var ch11.east.gap >}} ÷ {{< var ch11.east.se3 >}} = {{< var ch11.east.z >}}. (Excel keeps all the decimals. With the rounded numbers printed here you get {{< var ch11.rounded >}}.)
+4. The area below z = {{< var ch11.east.z >}} is {{< var ch11.east.tail >}}.
+5. The research hypothesis is non-directional, so p = 2 × {{< var ch11.east.tail >}} = {{< var ch11.east.p >}}.
 :::
 
-**Step 5. What it tells you.** If the true average were 8 hours, about {{< var ch11.week.ppct >}} percent of samples this size would land at least this far from it, on one side or the other. That is above 5 percent. At α = 0.05, we fail to reject the null hypothesis.
+**Step 5. What it tells you.** If the true average were 90 points, about {{< var ch11.east.ppct >}} percent of samples this size would land at least this far from it, on one side or the other. That is above 5 percent. At α = 0.05, we fail to reject the null hypothesis.
 
 <details>
 <summary>Another way to do the same check: one tail against half of α</summary>
 
-Some courses, tables, and slides leave the tail area alone and cut the significance level in half. For a two-tailed test at α = 0.05, they compare *one* tail with 0.025. For the professor's claim, the tail is {{< var ch11.week.tail >}}, which is larger than 0.025, so we fail to reject. Doubling one side of a comparison is the same as halving the other, so the two methods always agree.
+Some courses, tables, and slides leave the tail area alone and cut the significance level in half. For a two-tailed test at α = 0.05, they compare *one* tail with 0.025. For the professor's claim, the tail is {{< var ch11.east.tail >}}, which is larger than 0.025, so we fail to reject. Doubling one side of a comparison is the same as halving the other, so the two methods always agree.
 
 Do one or the other, and never both. If a p-value is *already* two-tailed, as it is in most Excel output later in this course, compare it with α itself.
 
@@ -145,16 +145,16 @@ Do one or the other, and never both. If a p-value is *already* two-tailed, as it
 <details>
 <summary>A shortcut for two-tailed tests: 1.96 and 2.58</summary>
 
-You can make the decision straight from z. In a two-tailed test, p falls below 0.05 when z is beyond 1.96 in either direction, and below 0.01 when it is beyond 2.58. These are called **critical values**. For the professor, {{< var ch11.week.absz >}} is less than 1.96, so we fail to reject. It is a handy check on your p-value: z and p must tell the same story.
+You can make the decision straight from z. In a two-tailed test, p falls below 0.05 when z is beyond 1.96 in either direction, and below 0.01 when it is beyond 2.58. These are called **critical values**. For the professor, {{< var ch11.east.absz >}} is less than 1.96, so we fail to reject. It is a handy check on your p-value: z and p must tell the same story.
 
 </details>
 
 ::: {.box .why}
 ### Why does it matter so much whether I use one tail or two?
 
-Look at the professor's numbers again. One tail is {{< var ch11.week.tail >}}. Both tails are {{< var ch11.week.p >}}. One is below 0.05 and the other is above it. **The same data are significant with one tail and not with two.** Section 4 has a picture of this.
+Look at the professor's numbers again. One tail is {{< var ch11.east.tail >}}. Both tails are {{< var ch11.east.p >}}. One is below 0.05 and the other is above it. **The same data are significant with one tail and not with two.** Section 4 has a picture of this.
 
-That is a temptation. Somebody who gets p = {{< var ch11.week.p >}} and wishes it were smaller can decide, afterward, that the hypothesis was "less than 8" all along. But the 5 percent was a promise about how often you would raise a false alarm. If you would have been just as excited by a result on the high side, then you were really watching both tails, and your false alarm rate is double what you claim.
+That is a temptation. Somebody who gets p = {{< var ch11.east.p >}} and wishes it were smaller can decide, afterward, that the hypothesis was "less than 90" all along. But the 5 percent was a promise about how often you would raise a false alarm. If you would have been just as excited by a result on the high side, then you were really watching both tails, and your false alarm rate is double what you claim.
 
 So the choice has to come first, and it has to come from a reason. When in doubt, use two tails. This site always uses two unless it says otherwise.
 :::
@@ -173,43 +173,45 @@ The test also needs a sample that can reasonably be treated as random. No formul
 
 ::: {.callout-note}
 ## About the data
-**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** average hours of sleep on weeknights (`WeekdaySleep`) and on weekends (`WeekendSleep`), from a sleep diary kept for two weeks. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. This chapter uses the {{< var ch11.east.n >}} in ZIP code 78702 (East Austin), the {{< var ch11.south.n >}} in 78704 (South Austin, around South Congress and Zilker), and the {{< var ch11.west.n >}} in 78705 (West Campus and north of campus). **What:** the inspection score out of 100 (`Score`) at each place's latest routine inspection, December 2023 to November 2026. These are all the places in the file, not a random draw. In chapter 9 the latest scores were themselves the whole population. Here the question is about the longer run behind them: another day could have scored differently, and kitchens open and close. So we treat each ZIP code's scores as a sample from that longer run. **Source:** {{< var src.food.cite >}} [City data page]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
 :::
 
 A test always follows the same six steps. Here they are for the professor's claim, from start to finish, as you would write them in a report.
 
-1. **Research question.** Do college students average 8 hours of sleep on weeknights?
-2. **Hypotheses.** H₀: the average weeknight sleep of college students is 8 hours (μ = 8). H₁: it is not 8 hours (μ ≠ 8).
+1. **Research question.** Do East Austin restaurants average 90 points on inspections?
+2. **Hypotheses.** H₀: the average score in ZIP code 78702 is 90 (μ = 90). H₁: it is not 90 (μ ≠ 90).
 3. **Significance level.** α = 0.05, two-tailed.
-4. **Data.** n = {{< var ch11.week.n >}}, x̄ = {{< var ch11.week.mean >}}, s = {{< var ch11.week.s >}}.
-5. **Test.** SE = {{< var ch11.week.se3 >}}, z = {{< var ch11.week.z >}}, p = {{< var ch11.week.p >}}.
-6. **Decision and plain-English conclusion.** p is not less than 0.05, so we fail to reject the null hypothesis. "Students in the study averaged {{< var ch11.week.mean >}} hours on weeknights, about {{< var ch11.week.gapmin >}} minutes under 8. A difference that size is within what chance could produce, so the data are not strong enough to rule out an average of 8 hours (z = {{< var ch11.week.z >}}, p = {{< var ch11.week.p >}})."
+4. **Data.** n = {{< var ch11.east.n >}}, x̄ = {{< var ch11.east.mean >}}, s = {{< var ch11.east.s >}}.
+5. **Test.** SE = {{< var ch11.east.se3 >}}, z = {{< var ch11.east.z >}}, p = {{< var ch11.east.p >}}.
+6. **Decision and plain-English conclusion.** p is not less than 0.05, so we fail to reject the null hypothesis. "Places in ZIP code 78702 averaged {{< var ch11.east.mean >}} points, {{< var ch11.east.gapabs >}} points under 90. A difference that size is within what chance could produce, so the data are not strong enough to rule out an average of 90 (z = {{< var ch11.east.z >}}, p = {{< var ch11.east.p >}})."
 
-The professor survives. He has not been proved right. We only failed to show that he is wrong.
+The professor survives in East Austin. He has not been proved right. We only failed to show that he is wrong.
 
-Now the picture that goes with the box on tails. Both panels show the same z of {{< var ch11.week.z >}}. On the left, only the area below it is shaded. On the right, both ends are. Compare each p with 0.05.
+Now the picture that goes with the box on tails. Both panels show the same z of {{< var ch11.east.z >}}. On the left, only the area below it is shaded. On the right, both ends are. Compare each p with 0.05.
 
-![One result, two p-values.](../images/11-tails.svg){fig-alt="Two standard normal curves for the same z of {{< var ch11.week.z >}}. Left, one-tailed, less than 8: only the left tail is shaded, {{< var ch11.week.tailpct >}} percent, p equals {{< var ch11.week.tail >}}. Right, two-tailed, different from 8: both tails are shaded, {{< var ch11.week.tailpct >}} percent each, p equals {{< var ch11.week.p >}}."}
+![One result, two p-values.](../images/11-tails.svg){fig-alt="Two standard normal curves for the same z of {{< var ch11.east.z >}}. Left, one-tailed, less than 90: only the left tail is shaded, {{< var ch11.east.tailpct >}} percent, p equals {{< var ch11.east.tail >}}. Right, two-tailed, different from 90: both tails are shaded, {{< var ch11.east.tailpct >}} percent each, p equals {{< var ch11.east.p >}}."}
 
 We wrote a non-directional hypothesis, so the right-hand panel is ours.
 
-### What about weekends?
+### What about the other side of town?
 
-Same students, same benchmark, different nights. Before you read the table, make a guess: will weekend sleep be significantly different from 8? The first row is the test we just did.
+Same benchmark, different ZIP codes. Before you read the table, make a guess: will South Austin's average be significantly different from 90? The first row is the test we just did.
 
-| Claim: the average is 8 hours | Mean | s | SE | z | p (two-tailed) | At α = 0.05 | At α = 0.01 |
+| Claim: the average is 90 | Mean | s | SE | z | p (two-tailed) | At α = 0.05 | At α = 0.01 |
 |---|---|---|---|---|---|---|---|
-| Weeknights | {{< var ch11.week.mean >}} | {{< var ch11.week.s >}} | {{< var ch11.week.se3 >}} | {{< var ch11.week.z >}} | {{< var ch11.week.p >}} | Fail to reject | Fail to reject |
-| Weekends | {{< var ch11.wkend.mean >}} | {{< var ch11.wkend.s >}} | {{< var ch11.wkend.se3 >}} | {{< var ch11.wkend.z >}} | {{< var ch11.wkend.p >}} | **Reject** | Fail to reject |
-| All nights together | {{< var ch11.avg.mean >}} | {{< var ch11.avg.s >}} | {{< var ch11.avg.se3 >}} | {{< var ch11.avg.z >}} | {{< var ch11.avg.p >}} | Fail to reject | Fail to reject |
+| East Austin (78702) | {{< var ch11.east.mean >}} | {{< var ch11.east.s >}} | {{< var ch11.east.se3 >}} | {{< var ch11.east.z >}} | {{< var ch11.east.p >}} | Fail to reject | Fail to reject |
+| South Austin (78704) | {{< var ch11.south.mean >}} | {{< var ch11.south.s >}} | {{< var ch11.south.se3 >}} | {{< var ch11.south.z >}} | {{< var ch11.south.p >}} | **Reject** | **Reject** |
+| West Campus area (78705) | {{< var ch11.west.mean >}} | {{< var ch11.west.s >}} | {{< var ch11.west.se3 >}} | {{< var ch11.west.z >}} | {{< var ch11.west.p >}} | Fail to reject | Fail to reject |
 
-On weekends the students averaged {{< var ch11.wkend.mean >}} hours, {{< var ch11.wkend.gapmin >}} minutes *over* 8, and at the 0.05 level that is more than chance would explain. At the 0.01 level it is not enough. Average all the nights, and the shortfall on weeknights and the extra on weekends nearly cancel: z = {{< var ch11.avg.z >}}, about as unremarkable as a result can be.
+South Austin places averaged {{< var ch11.south.mean >}} points, {{< var ch11.south.gapabs >}} points *under* 90, and that is more than chance would explain, even at the 0.01 level. So much for "South Congress, wherever." The West Campus area sits above 90, at {{< var ch11.west.mean >}}, and z = {{< var ch11.west.z >}} is an unremarkable result.
 
 Three things to notice.
 
-- **The benchmark matters.** Test the same weeknight data against the 7 hours that sleep researchers recommend as a minimum, and z is {{< var ch11.seven.z >}}, with p less than 0.001. A test does not tell you whether students sleep "enough." It tells you how they compare with the number *you* chose, and you have to defend that choice.
-- **Look at the minutes, not only the p-value.** We are talking about {{< var ch11.week.gapmin >}} minutes on weeknights and {{< var ch11.wkend.gapmin >}} on weekends. One is "significant" and one is not, and neither would change your life. The [chapter on effect size](14-effect-size.qmd) is about this.
-- **Averages hide people.** An average near 8 hours is made up of students who get 5 and students who get 10. "Students average about 8" is no comfort if you are one of the fives.
+- **The benchmark matters.** Test the same East Austin scores against 70, the line below which the City labels a score Red, and z is {{< var ch11.red.z >}}, with p less than 0.001. A test does not tell you whether kitchens are "clean enough." It tells you how they compare with the number *you* chose, and you have to defend that choice.
+- **Look at the points, not only the p-value.** The gap is {{< var ch11.east.gapabs >}} points in East Austin and {{< var ch11.south.gapabs >}} in South Austin. One is "significant" and one is not, and the two gaps are not far apart. The [chapter on effect size](14-effect-size.qmd) is about this.
+- **Averages hide places.** East Austin scores run from {{< var ch11.min >}} to {{< var ch11.max >}}. An average near 90 says little about the one kitchen that is making your lunch.
+
+Why does this matter in Austin? An inspection score is one of the few things anyone can check about a kitchen they never see, and the City publishes it for every neighborhood to read.
 
 ::: {.box .funfact}
 ### Fun fact: 98.6 is not normal
@@ -225,21 +227,21 @@ It is this chapter in one story: a benchmark that everybody repeats, a sample, a
 
 ## 5. How to do it in Excel
 
-You can build the whole test from functions you know. In `SleepStudy.csv` (from [lock5stat.com]({{< var src.sleep.url >}})), `WeekdaySleep` is in column {{< var ch11.col >}}. Open an empty area to the right of the data. In these steps, the results go in column AD, with labels in column AC. Any empty columns will do.
+You can build the whole test from functions you know. [Download the file](../datasets/restaurants.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the Restaurants sheet, `Score` is in column {{< var ch11.col >}}. The file is sorted by ZIP code, so ZIP code 78702 is one block, rows {{< var ch11.first >}} to {{< var ch11.last >}}; check column {{< var ch11.zipcol >}} at both ends. Put the results in column H, with labels in column G.
 
 | Cell | Label | Type this | You get |
 |---|---|---|---|
-| AD1 | Benchmark | `8` | 8 |
-| AD2 | Mean | <code>{{< var ch11.x.mean >}}</code> | {{< var ch11.week.mean >}} |
-| AD3 | SD | <code>{{< var ch11.x.sd >}}</code> | {{< var ch11.week.s >}} |
-| AD4 | n | <code>{{< var ch11.x.n >}}</code> | {{< var ch11.week.n >}} |
-| AD5 | SE | `=AD3/SQRT(AD4)` | {{< var ch11.week.se3 >}} |
-| AD6 | z | `=(AD2-AD1)/AD5` | {{< var ch11.week.z >}} |
-| AD7 | p, two-tailed | `=2*(1-NORM.S.DIST(ABS(AD6),TRUE))` | {{< var ch11.week.p >}} |
+| H1 | Benchmark | `90` | 90 |
+| H2 | Mean | <code>{{< var ch11.x.mean >}}</code> | {{< var ch11.east.mean >}} |
+| H3 | SD | <code>{{< var ch11.x.sd >}}</code> | {{< var ch11.east.s >}} |
+| H4 | n | <code>{{< var ch11.x.n >}}</code> | {{< var ch11.east.n >}} |
+| H5 | SE | `=H3/SQRT(H4)` | {{< var ch11.east.se3 >}} |
+| H6 | z | `=(H2-H1)/H5` | {{< var ch11.east.z >}} |
+| H7 | p, two-tailed | `=2*(1-NORM.S.DIST(ABS(H6),TRUE))` | {{< var ch11.east.p >}} |
 
 Two details in the last two lines. The parentheses in the z formula make Excel subtract before it divides. And `ABS` drops the minus sign, so that the formula works for a z on either side: it finds the area beyond z in the right-hand tail and doubles it.
 
-To test weekend sleep, change column {{< var ch11.col >}} to column {{< var ch11.cole >}} in AD2, AD3, and AD4. Everything below updates.
+To test South Austin, change the range in H2, H3, and H4 to <code>{{< var ch11.srange >}}</code>. Everything below updates.
 
 ### The Z.TEST function, and its trap
 
@@ -249,21 +251,21 @@ Excel has a shortcut: <code>{{< var ch11.x.ztest >}}</code>, the data and then t
 
 <code>{{< var ch11.x.two >}}</code>
 
-`MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.week.p >}}, the same as your table. For a one-tailed test, use the side your hypothesis predicted.
+`MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.east.p >}}, the same as your table. For a one-tailed test, use the side your hypothesis predicted.
 
 All of this works in Google Sheets too. Build the table the first few times, even though the shortcut is faster. The table shows you the mean, the standard error, and z, and a p-value of {{< var ch11.upper >}} with no z next to it is an easy mistake to miss.
 
 ## 6. Try it yourself: interactive
 
-Change the sample and see what it takes to reject the claim that students average 8 hours.
+Change the sample and see what it takes to reject the claim that restaurants average 90 points.
 
 **What this shows.** The curve is the standard normal curve, with z along the bottom. The marker is your sample, and the shaded area is the p-value. The table gives the standard error, z, p, and the decision.
 
 **What to try.**
 
-1. The starting sample averages 7.85 hours. What is the decision? Change the significance level to 0.01. Now?
-2. Go back to 0.05. Raise only the sample standard deviation, from 1.2 to 1.6. The mean has not moved. Why does the decision change?
-3. Go back to 1.2 and set the sample mean to 7.90. Find a sample size at which that 6-minute gap becomes significant.
+1. The starting sample averages 89.1 points. What is the decision? Change the significance level to 0.01. Now?
+2. Go back to 0.05. Raise only the sample standard deviation, from 7.2 to 9.6. The mean has not moved. Why does the decision change?
+3. Go back to 7.2 and set the sample mean to 89.4. Find a sample size at which that 0.6-point gap becomes significant.
 4. With the starting values, switch to "greater than (one-tailed)." What happens to p, and why?
 
 <link rel="stylesheet" href="../widgets/11-z-explorer.css">
@@ -272,7 +274,7 @@ Change the sample and see what it takes to reject the claim that students averag
 
 *Keyboard: Tab moves between the controls, and the arrow keys change a slider or a menu.*
 
-**What you should have noticed.** The starting sample is significant at 0.05 (p = 0.048) and not at 0.01. More variety among students made the standard error larger, and z shrank from −1.98 to −1.48. A 6-minute gap is not significant with 250 students and is with 1,000, even though it is the same 6 minutes. And if you predicted "greater" and the sample came out lower, p is close to 1: you bet on the wrong side, and a one-tailed test cannot save you.
+**What you should have noticed.** The starting sample is significant at 0.05 (p = 0.048) and not at 0.01. More variety among places made the standard error larger, and z shrank from −1.98 to −1.48. A 0.6-point gap is not significant with 250 places and is with 1,000, even though it is the same 0.6 points. And if you predicted "greater" and the sample came out lower, p is close to 1: you bet on the wrong side, and a one-tailed test cannot save you.
 
 ## 7. Key ideas in review
 
@@ -283,7 +285,7 @@ Change the sample and see what it takes to reject the claim that students averag
 **The formula**
 
 - **z = (x̄ − μ₀) ÷ SE**, with SE = s ÷ √n. It is the gap you saw, measured against the gaps chance produces. (Section 3)
-- z gets farther from 0 when the gap is bigger, the sample is bigger, or people vary less. (Section 3)
+- z gets farther from 0 when the gap is bigger, the sample is bigger, or individual scores vary less. (Section 3)
 
 **From z to a decision**
 
@@ -356,12 +358,12 @@ The null uses the benchmark, not the sample mean. H₀: μ = 30. The 33 is x̄, 
 ::: {.spot}
 **Mistake 5. The professor was right**
 
-For weeknight sleep, p = {{< var ch11.week.p >}}. A student writes: "This proves that college students sleep exactly 8 hours a night." **Can you spot the mistake?**
+For East Austin, p = {{< var ch11.east.p >}}. A student writes: "This proves that restaurants in 78702 average exactly 90." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-Failing to reject is not proof. The same data would also fail to reject an average of 7.9, and they cannot both be exactly right. The honest sentence: "The data are not strong enough to rule out an average of 8 hours." The [next chapter](12-confidence-intervals.qmd) shows all the values the data cannot rule out. (Section 4)
+Failing to reject is not proof. The same data would also fail to reject an average of 89.5, and they cannot both be exactly right. The honest sentence: "The data are not strong enough to rule out an average of 90." The [next chapter](12-confidence-intervals.qmd) shows all the values the data cannot rule out. (Section 4)
 
 </details>
 :::
@@ -432,15 +434,28 @@ A sample of 225 has a standard deviation of 12. What is the standard error?
 :::
 
 ::: {.check type="mc" answer="2"}
-Weekend sleep in the Sleep Study averages {{< var ch11.wkend.mean >}} hours, with p = {{< var ch11.wkend.p >}} against a benchmark of 8. Which sentence is the best report?
+Places in ZIP code 78704 average {{< var ch11.south.mean >}} points, with p = {{< var ch11.south.p >}} against a benchmark of 90. Which sentence is the best report?
 
-- Students sleep a lot more than 8 hours on weekends.
-- On weekends the students averaged {{< var ch11.wkend.gapmin >}} minutes more than 8 hours, a difference that is statistically significant at the 0.05 level.
-- There is a {{< var ch11.wkend.ppct >}} percent chance that the average is 8.
-- Weekends cause students to sleep more.
+- South Austin restaurants are far worse than 90.
+- Places in 78704 averaged {{< var ch11.south.gapabs >}} points less than 90, a difference that is statistically significant at the 0.05 level.
+- There is a {{< var ch11.south.ppct >}} percent chance that the average is 90.
+- Being in South Austin causes restaurants to score lower.
 
 ::: {.explain}
-It gives the size, the direction, and the decision, and claims nothing more. "A lot" is not supported by {{< var ch11.wkend.gapmin >}} minutes, the third sentence misreads p, and the fourth claims a cause.
+It gives the size, the direction, and the decision, and claims nothing more. "Far worse" is not supported by a gap of {{< var ch11.south.gapabs >}} points, the third sentence misreads p, and the fourth claims a cause.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+In the West Campus area (ZIP code 78705), z = {{< var ch11.west.z >}} against the benchmark of 90. What is the two-tailed decision at the 0.05 level?
+
+- Reject, because the average is above 90
+- Reject, because z is greater than 1
+- Fail to reject, because z is between −1.96 and 1.96
+- Accept that the average is exactly 90
+
+::: {.explain}
+p = {{< var ch11.west.p >}}. An average above the benchmark is not enough: the gap has to be large compared with the standard error. And failing to reject is not accepting.
 :::
 :::
 
@@ -453,5 +468,5 @@ Continue with the [practice set for this chapter](../exercises/11-z-test.qmd).
 - Opening photo: [Gregory Gym](https://commons.wikimedia.org/wiki/File:Gregory_Gym_-_UT_Austin_%2854984752541%29.jpg), by Ajay Suresh, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.
 - Arbuthnot's paper: [*Philosophical Transactions* 27 (1710)](https://www.york.ac.uk/depts/maths/histstat/arbuthnot.htm), text at the University of York. "First significance test" and his life: [Wikipedia, John Arbuthnot](https://en.wikipedia.org/wiki/John_Arbuthnot).
 - Body temperature: Mackowiak, Wasserman, and Levine (1992), *JAMA* 268, 1578–1580, [abstract](https://europepmc.org/article/MED/1302471). The number of readings: [Shoemaker (1996), *Journal of Statistics Education*](https://jse.amstat.org/v4n2/datasets.shoemaker.html).
-- Overtime after 40 hours: [U.S. Department of Labor](https://www.dol.gov/agencies/whd/flsa). Seven or more hours of sleep for adults: [AASM and Sleep Research Society, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/).
+- Overtime after 40 hours: [U.S. Department of Labor](https://www.dol.gov/agencies/whd/flsa).
 - Excel: [Z.TEST](https://support.microsoft.com/en-us/office/z-test-function-d633d5a3-2031-4614-a016-92180ad82bee) and [NORM.S.DIST](https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88). Google Sheets: [Z.TEST](https://support.google.com/docs/answer/3094067?hl=en).

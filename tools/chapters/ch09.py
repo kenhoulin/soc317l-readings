@@ -1,5 +1,6 @@
 """Numbers and figures for chapters/09-clt-standard-error.qmd and its practice set. Summaries only.
-The 253 Sleep Study answers for Drinks play the part of a whole population, so the true mean is known."""
+Every place's latest routine inspection score is the population, so the true mean is known.
+The worked example uses the random sample of bike trips."""
 import random
 import sys
 from pathlib import Path
@@ -16,20 +17,19 @@ def sample_means(v, n, reps, rng):
 def fig_three(v, one, means):
     W, H = 720, 560
     out = []
-    mu = mean(v)
-    specs = [(v, 1, 25, "1. The population: all 253 students", BLUE, "students", -0.5),
-             (one, 1, 25, "2. One sample: 25 students drawn at random", GREEN, "students", -0.5),
-             (means, 0.25, 100, f"3. The sampling distribution: the means of {REPS:,} samples of 25", ORANGE, "samples", -0.125)]
-    for i, (vals, w, k, name, c, unit, lo) in enumerate(specs):
+    specs = [(v, 1, 54.5, 46, f"1. The population: all {len(v):,} scores", BLUE, True),
+             (one, 1, 54.5, 46, "2. One sample: 25 scores drawn at random", GREEN, False),
+             (means, 0.4, 54.48, 115, f"3. The sampling distribution: the means of {REPS:,} samples of 25", ORANGE, True)]
+    for i, (vals, w, lo, k, name, c, pop) in enumerate(specs):
         edges, cnt = bins(vals, lo, w, k)
         share = [q / len(vals) for q in cnt]
-        p = Panel(50, 690, 52 + i * 176, 160 + i * 176, -0.5, 24.5, max(share) * 1.05)
+        p = Panel(50, 690, 52 + i * 176, 160 + i * 176, 54.5, 100.5, max(share) * 1.05)
         p.bars(edges, share, c, 0.75)
-        p.axis(range(0, 25, 4), "Drinks per week" if i == 2 else None)
+        p.axis(range(55, 101, 5), "Inspection score (points)" if i == 2 else None)
         p.out.append(text(50, p.yt - 16, name, 15, "start", 700))
         m = mean(vals)
         p.out.append(line(p.sx(m), p.yt - 4, p.sx(m), p.yb, INK, 2.5, "6 4"))
-        p.out.append(text((p.sx(m) + 8, p.sx(13), p.sx(m) + 60)[i], p.yt + 12, f"mean {m:.2f}, SD {sd(vals, True) if i != 1 else sd(vals):.2f}", 14, "start", 700))
+        p.out.append(text(p.sx(62), p.yt + 30, f"mean {m:.2f}, SD {sd(vals, pop):.2f}", 14, "start", 700))
         out += p.out
     return doc(W, H, out, "Three histograms: the population, one sample and the sampling distribution of the mean")
 
@@ -38,15 +38,16 @@ def fig_n(allm):
     W, H = 720, 470
     out = [text(W / 2, 24, "Means of 10,000 samples, at three sample sizes", 16, weight=700)]
     for i, (n, vals) in enumerate(allm.items()):
-        w = 0.25
-        edges, cnt = bins([min(x, 15.99) for x in vals], -0.125, w, 65)
+        w, k = (0.5, 51) if n == 4 else (0.4, 64)
+        lo = 100.375 - w * k if n == 4 else 74.88
+        assert min(vals) >= lo and max(vals) <= lo + w * k
+        edges, cnt = bins(vals, lo, w, k)
         share = [q / len(vals) for q in cnt]
-        p = Panel(50, 690, 56 + i * 138, 140 + i * 138, -0.1, 14, max(share) * 1.05)
-        q = 0
-        p.bars(edges[:57], share[:56], [PLUM, ORANGE, BLUE][i], 0.75)
-        p.axis(range(0, 15, 2), "Sample mean, drinks per week" if i == 2 else None)
-        p.out.append(text(690, p.yt + 14, f"n = {n}", 17, "end", 700))
-        p.out.append(text(690, p.yt + 34, f"standard error {sd(vals, True):.2f}", 14, "end"))
+        p = Panel(50, 690, 56 + i * 138, 140 + i * 138, 74.5, 101, max(share) * 1.05)
+        p.bars(edges, share, [PLUM, ORANGE, BLUE][i], 0.75)
+        p.axis(range(75, 101, 5), "Sample mean, inspection score (points)" if i == 2 else None)
+        p.out.append(text(60, p.yt + 14, f"n = {n}", 17, "start", 700))
+        p.out.append(text(60, p.yt + 34, f"standard error {sd(vals, True):.2f}", 14, "start"))
         out += p.out
     return doc(W, H, out, "Three histograms of sample means that get narrower as the sample size grows")
 
@@ -54,8 +55,8 @@ def fig_n(allm):
 def fig_root(sigma):
     W, H = 720, 320
     p = Panel(80, 690, 40, 250, 0, 410, sigma * 0.55)
-    for t in (0.5, 1, 1.5, 2):
-        p.out += [line(p.x0, p.sy(t), p.x1, p.sy(t), GRID, 1), text(p.x0 - 10, p.sy(t) + 5, f"{t:.1f}", 13, "end")]
+    for t in (1, 2, 3, 4):
+        p.out += [line(p.x0, p.sy(t), p.x1, p.sy(t), GRID, 1), text(p.x0 - 10, p.sy(t) + 5, str(t), 13, "end")]
     pts = " ".join(f"{p.sx(n):.1f},{p.sy(sigma / math.sqrt(n)):.1f}" for n in range(4, 411, 2))
     p.out.append(f'<polyline points="{pts}" fill="none" stroke="{BLUE}" stroke-width="3.5"/>')
     p.axis([0, 25, 100, 200, 300, 400], "Sample size (n)")
@@ -63,13 +64,18 @@ def fig_root(sigma):
         se = sigma / math.sqrt(n)
         p.out += [f'<circle cx="{p.sx(n):.1f}" cy="{p.sy(se):.1f}" r="7" fill="{ORANGE}"/>',
                   text(p.sx(n) + (12 if n < 400 else 0), p.sy(se) - 14, f"n = {n}: SE = {se:.2f}", 14, "start" if n < 400 else "end", 700)]
-    p.out.append(text(24, 145, "Standard error (drinks)", 13, rotate=-90))
+    p.out.append(text(24, 145, "Standard error (points)", 13, rotate=-90))
     return doc(W, H, p.out, "Curve of the standard error falling quickly and then slowly as sample size grows")
 
 
+def skew(v):
+    m, s = mean(v), sd(v, True)
+    return sum((x - m) ** 3 for x in v) / len(v) / s ** 3
+
+
 def variables(data):
-    s = data["sleep"]
-    v = col(s, "Drinks")
+    food, trips = data["food"], data["trips"]
+    v = col(food, "Score")
     mu, sig = mean(v), sd(v, True)
     rng = random.Random(SEED)
     one = [float(x) for x in rng.choices(v, k=25)]
@@ -83,28 +89,44 @@ def variables(data):
     nine = [(a + b) / 2 for a in (0, 2, 4) for b in (0, 2, 4)]
     assert nine == [0, 1, 2, 1, 2, 3, 2, 3, 4] and mean(nine) == 2
     assert f"{sd(nine, True):.2f}" == "1.15" == f"{sd([0, 2, 4], True) / math.sqrt(2):.2f}" and f"{sd([0,2,4],True):.2f}" == "1.63"
-    m25 = allm[25]
-    within1 = sum(abs(x - mu) <= 1 for x in m25) / REPS
+    m25 = sorted(allm[25])
+    mid_lo, mid_hi = m25[int(0.025 * REPS)], m25[int(0.975 * REPS)]
     w196 = sum(abs(x - mu) <= 2 * sig / 5 for x in m25) / REPS
-    wk = col(s, "WeekdaySleep")
-    gp = col(s, "GPA")
-    cols = data["sleep_columns"]
-    last = len(s) + 1
-    c, cw = letter(cols, "Drinks"), letter(cols, "WeekdaySleep")
-    R = lambda q: f"{q}2:{q}{last}"
+    med = sorted(v)[len(v) // 2]
+    # claims the prose makes in words
+    assert skew(v) < -0.8 and med > mu and max(v) == 100                       # skewed left, stops at 100
+    assert abs(mean(m25) - mu) < 0.05
+    assert skew(allm[4]) < -0.35 and -0.35 < skew(allm[25]) < -0.1 and -0.15 < skew(allm[100]) < 0   # lean fades
+    assert 0.94 < w196 < 0.965
+    assert all(abs(x - mu) > 0.005 for x in five) and sum(abs(x - mu) < sig / 5 for x in five) >= 3
+    assert abs(sd(one) / 5 - sig / 5) < 0.3
+    t = col(trips, "Minutes")
+    tm, ts = mean(t), sd(t)
+    se = ts / math.sqrt(len(t))
+    true = data["trips_pop"]["mean"]
+    assert abs(tm - true) / se < 1 and tm > true                               # landed well within one SE
+    assert sorted(t)[len(t) // 2] < tm                                         # typical trip is short
+    cols = data["food_columns"]
+    c = letter(cols, "Score")
+    ct = letter(data["trips_columns"], "Minutes")
+    R = f"{ct}2:{ct}{len(t) + 1}"
+    last = len(v) + 1
+    pick = f"INDEX({c}:{c},RANDBETWEEN(2,{last}))"
     out = {
-        "mu": f(mu), "sigma": f(sig), "N": str(len(v)), "max": f(max(v), 0), "s": f(sd(v)),
+        "mu": f(mu), "sigma": f(sig), "N": f"{len(v):,}", "max": f(max(v), 0), "min": f(min(v), 0), "median": f(med, 0),
+        "top_pct": pct(sum(x >= 90 for x in v) / len(v), 0),
         "one": {"mean": f(mean(one)), "sd": f(sd(one)), "se": f(sd(one) / 5), "gap": f(abs(mean(one) - mu))},
         "five": {f"m{i + 1}": f(x) for i, x in enumerate(five)},
-        "five_lo": f(min(five)), "five_hi": f(max(five)),
         "reps": f"{REPS:,}",
-        "gpa": {"mean": f(mean(gp)), "s": f(sd(gp)), "se": f(sd(gp) / math.sqrt(len(gp)), 3)},
-        "week": {"n": str(len(wk)), "mean": f(mean(wk)), "s": f(sd(wk)), "root": f(math.sqrt(len(wk))),
-                 "se": f(sd(wk) / math.sqrt(len(wk)), 3), "se_min": f(60 * sd(wk) / math.sqrt(len(wk)), 1)},
-        "within1": pct(within1, 0), "within2se": pct(w196, 1), "two_se": f(2 * sig / 5),
-        "col": c, "colw": cw,
-        "x": {"mean": f"=AVERAGE({R(cw)})", "sd": f"=STDEV.S({R(cw)})", "n": f"=COUNT({R(cw)})",
-              "se": f"=STDEV.S({R(cw)})/SQRT(COUNT({R(cw)}))"},
+        "mid_lo": f(mid_lo, 0), "mid_hi": f(mid_hi, 0),
+        "trip": {"n": str(len(t)), "mean": f(tm), "s": f(ts), "root": f(math.sqrt(len(t))), "se": f(se),
+                 "se_sec": f(60 * se, 0), "median": f(sorted(t)[len(t) // 2], 0)},
+        "true": {"mean": f(true), "N": f"{data['trips_pop']['n']:,}", "gap": f(abs(tm - true)), "ses": f(abs(tm - true) / se)},
+        "within2se": pct(w196, 1), "two_se": f(2 * sig / 5),
+        "col": c, "colm": ct,
+        "game": "=AVERAGE(" + ",".join([pick] * 4) + ")",
+        "x": {"mean": f"=AVERAGE({R})", "sd": f"=STDEV.S({R})", "n": f"=COUNT({R})",
+              "se": f"=STDEV.S({R})/SQRT(COUNT({R}))"},
     }
     for n in (4, 25, 100):
         out[f"n{n}"] = {"mean": f(mean(allm[n])), "se": f(sd(allm[n], True)), "formula": f(sig / math.sqrt(n)),

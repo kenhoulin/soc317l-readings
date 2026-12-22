@@ -29,7 +29,7 @@ You already know how to answer that kind of question better in daily life.
 
 A **confidence interval** is that kind of answer: a range of plausible values for a population mean, built from one sample. Its two ends are called the **confidence limits**. It gives your best guess *and* how well you know it, in one line.
 
-It also fixes something about the tests in the [last chapter](11-z-test.qmd). A test takes one value, such as 8 hours, and says yes or no. The professor's 8 hours survived, but so would 7.9. An interval gives you the whole list of survivors at once.
+It also fixes something about the tests in the [last chapter](11-z-test.qmd). A test takes one value, such as 90 points, and says yes or no. The professor's 90 survived in East Austin, but so would 89.5. An interval gives you the whole list of survivors at once.
 
 ### Turning the standard error around
 
@@ -43,11 +43,11 @@ The distance you reach is the **margin of error**. The full span, from one hand 
 
 ### What "95 percent confident" means
 
-This is the most misunderstood part, so let us look at it. Once more we will borrow a population we know completely. Treat the {{< var src.sleep.n >}} students in the Sleep Study as everybody there is. Their true mean on weeknights is {{< var ch12.cover.mu >}} hours. Now draw 20 random samples of 50 students, and build a 95 percent confidence interval from each one.
+This is the most misunderstood part, so let us look at it. Once more we will use a population we know completely: the latest inspection score of every one of the {{< var src.food.n >}} places in the City's restaurant file. Their true mean is {{< var ch12.cover.mu >}} points. Now draw 20 random samples of 50 places, and build a 95 percent confidence interval from each one.
 
 In the figure, each horizontal line is one sample's interval, with a dot at the sample's mean. The dashed vertical line is the truth. Count how many intervals touch it.
 
-![Twenty samples, twenty intervals, one truth.](../images/12-coverage.svg){fig-alt="Twenty horizontal lines, each a 95 percent confidence interval for mean weeknight sleep from a random sample of 50 students. A dashed vertical line marks the true mean, {{< var ch12.cover.mu >}} hours. {{< var ch12.cover.hit >}} of the lines cross it. One, drawn thicker and labeled missed, lies entirely to the left of it."}
+![Twenty samples, twenty intervals, one truth.](../images/12-coverage.svg){fig-alt="Twenty horizontal lines, each a 95 percent confidence interval for the mean inspection score from a random sample of 50 places. A dashed vertical line marks the true mean, {{< var ch12.cover.mu >}} points. {{< var ch12.cover.hit >}} of the lines cross it. One, drawn thicker and labeled missed, lies entirely to the left of it."}
 
 In this run, {{< var ch12.cover.hit >}} of the 20 caught the truth and {{< var ch12.cover.miss >}} missed. Another run might have no misses, or three. When we did it 10,000 times, {{< var ch12.cover.pct >}} percent of the intervals caught it, very close to what was promised.
 
@@ -57,7 +57,7 @@ In real life, you throw the net once. Your one interval has either caught the tr
 
 ### Confidence costs width
 
-You are free to choose another confidence level. But there is a price. To be more confident, you need a wider net. "The average is between 0 and 24 hours" is something you can say with 100 percent confidence, and it is useless. A 90 percent interval is narrower and misses more often. A 99 percent interval is wider and hardly ever misses.
+You are free to choose another confidence level. But there is a price. To be more confident, you need a wider net. "The average score is between 0 and 100 points" is something you can say with 100 percent confidence, and it is useless. A 90 percent interval is narrower and misses more often. A 99 percent interval is wider and hardly ever misses.
 
 | Confidence level | How far to reach | Misses the truth |
 |---|---|---|
@@ -120,16 +120,16 @@ Now change one piece at a time.
 
 Everything is in the units of the data, here dollars.
 
-**Step 4. Put in the numbers.** The weeknight sleep of the {{< var ch12.week.n >}} students, now treated as a sample again:
+**Step 4. Put in the numbers.** A random sample of {{< var ch12.trips.n >}} MetroBike trips, and the question of how long a trip lasts on average:
 
 ::: {.formula-steps}
-1. [x̄]{.term .term-a} = {{< var ch12.week.mean >}} hours.
-2. [SE]{.term .term-c} = {{< var ch12.week.s >}} ÷ √{{< var ch12.week.n >}} = {{< var ch12.week.se >}} hours.
-3. Margin of error = [1.96]{.term .term-b} × {{< var ch12.week.se >}} = {{< var ch12.week.moe >}} hours, about {{< var ch12.week.moe_min >}} minutes.
-4. Lower limit: {{< var ch12.week.mean >}} − {{< var ch12.week.moe >}} = {{< var ch12.week.lo >}}. Upper limit: {{< var ch12.week.mean >}} + {{< var ch12.week.moe >}} = {{< var ch12.week.hi >}}. (Excel works with unrounded numbers, so its last digit can differ by 1 from a sum of rounded ones.)
+1. [x̄]{.term .term-a} = {{< var ch12.trips.mean >}} minutes.
+2. [SE]{.term .term-c} = {{< var ch12.trips.s >}} ÷ √{{< var ch12.trips.n >}} = {{< var ch12.trips.se >}} minutes.
+3. Margin of error = [1.96]{.term .term-b} × {{< var ch12.trips.se >}} = {{< var ch12.trips.moe >}} minutes.
+4. Lower limit: {{< var ch12.trips.mean >}} − {{< var ch12.trips.moe >}} = {{< var ch12.trips.lo >}}. Upper limit: {{< var ch12.trips.mean >}} + {{< var ch12.trips.moe >}} = {{< var ch12.trips.hi >}}. (Excel works with unrounded numbers, so its last digit can differ by 1 from a sum of rounded ones.)
 :::
 
-**Step 5. What it tells you.** We are 95 percent confident that students like these average between {{< var ch12.week.lo >}} and {{< var ch12.week.hi >}} hours on weeknights. Values inside the interval are plausible. Values well outside it are not. And the width, about {{< var ch12.week.moe_min >}} minutes each way, tells you that the average has been pinned down rather well.
+**Step 5. What it tells you.** We are 95 percent confident that the average trip lasts between {{< var ch12.trips.lo >}} and {{< var ch12.trips.hi >}} minutes. Values inside the interval are plausible. Values well outside it are not. And the width, about {{< var ch12.trips.moe >}} minutes each way, tells you that the average has been pinned down rather well.
 
 ### The same recipe for a percent
 
@@ -156,49 +156,53 @@ It is tempting, and nearly everyone says it. Here is the difference.
 
 You flip a coin and cover it with your hand. *Before* the flip, the chance of heads was 50 percent. Now it has landed. It is heads or it is tails. You do not know which, but the coin does. Nothing about it is 50-50 anymore except your knowledge.
 
-An interval is like that. Before you draw the sample, there is a 95 percent chance that the interval you are about to build will catch the truth. Afterward, the numbers are fixed. The true mean is not jumping around, so it is either between {{< var ch12.week.lo >}} and {{< var ch12.week.hi >}} or it is not. The 95 percent belongs to the procedure. So say "we are 95 percent **confident**," and mean "we used a method that catches the truth 95 percent of the time."
+An interval is like that. Before you draw the sample, there is a 95 percent chance that the interval you are about to build will catch the truth. Afterward, the numbers are fixed. The true mean is not jumping around, so it is either between {{< var ch12.trips.lo >}} and {{< var ch12.trips.hi >}} or it is not. The 95 percent belongs to the procedure. So say "we are 95 percent **confident**," and mean "we used a method that catches the truth 95 percent of the time."
 :::
 
 ::: {.box .watchout}
 ### Watch out: it is a range for the average, not for people
 
-The interval for weeknight sleep is {{< var ch12.week.lo >}} to {{< var ch12.week.hi >}} hours. It does **not** say that 95 percent of students sleep between {{< var ch12.week.lo >}} and {{< var ch12.week.hi >}} hours. That would be a strangely synchronized campus. The standard deviation is more than an hour, so individual students are spread all over, from {{< var ch12.range.min >}} hours to {{< var ch12.range.max >}}.
+The interval for trip length is {{< var ch12.trips.lo >}} to {{< var ch12.trips.hi >}} minutes. It does **not** say that 95 percent of trips last between {{< var ch12.trips.lo >}} and {{< var ch12.trips.hi >}} minutes. The standard deviation is more than 10 minutes, so individual trips are spread all over, from {{< var ch12.trips.min >}} minutes to {{< var ch12.trips.max >}}.
 
-The confidence interval is about where the *mean* is. A quick test: would the range get narrower if you asked more people? A confidence interval would. The range that holds most *students* would not.
+The confidence interval is about where the *mean* is. A quick test: would the range get narrower if you sampled more trips? A confidence interval would. The range that holds most *trips* would not.
 :::
 
 ## 4. Worked example on real data
 
 ::: {.callout-note}
 ## About the data
-**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** average hours of sleep on weeknights (`WeekdaySleep`) and on weekends (`WeekendSleep`), from a sleep diary kept for two weeks. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}). The household income figures below come from the U.S. Census Bureau.
+**Who:** two files from the City of Austin. First, {{< var src.trips.n >}} MetroBike bike-share trips, drawn at random from the {{< var ch12.pop.n >}} trips taken between September 1, 2025 and May 23, 2026 (the City's file leaves out trips under 2 minutes and staff trips, and trips over 120 minutes are left out too). Second, the latest routine inspection of {{< var src.food.n >}} places that serve food, December 2023 to November 2026, of which this section uses ZIP codes 78702 (East Austin) and 78704 (South Austin). **What:** trip length in minutes (`Minutes`) and the inspection score out of 100 (`Score`). **Source:** {{< var src.trips.cite >}} [City data page]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips). {{< var src.food.cite >}} [City data page]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants). The household income figures below come from the U.S. Census Bureau.
 :::
+
+### Did the interval catch the truth?
+
+Usually you never find out. This time you can, because the {{< var ch12.trips.n >}} trips were drawn from a file that has all {{< var ch12.pop.n >}} of them. The true mean is {{< var ch12.pop.mean >}} minutes. The interval from section 3, {{< var ch12.trips.lo >}} to {{< var ch12.trips.hi >}}, contains it. This net caught. Trip length matters in Austin to anyone planning how many shared bikes and stations riders need, and a planner with only a sample should report the range, not one number.
 
 ### Three confidence levels, one sample
 
-The table gives the interval for weeknight sleep at three levels of confidence. The mean and the standard error are the same in every row. Watch the last column, and look for the row where 8 hours is no longer inside.
+Now the inspection scores from the [last chapter](11-z-test.qmd). As in that chapter, we treat the {{< var ch12.east.n >}} scores in ZIP code 78702 as a sample from a longer run of kitchens and inspection days. The table gives the interval at three levels of confidence. The mean and the standard error are the same in every row. Watch the last column, and look for the row where 90 points is no longer inside.
 
-| Confidence | Multiplier | Margin of error | Interval | Width | Is 8 inside? |
+| Confidence | Multiplier | Margin of error | Interval | Width | Is 90 inside? |
 |---|---|---|---|---|---|
-| 90% | 1.645 | {{< var ch12.week90.moe >}} | {{< var ch12.week90.lo >}} to {{< var ch12.week90.hi >}} | {{< var ch12.week90.width >}} | No |
-| 95% | 1.96 | {{< var ch12.week.moe >}} | {{< var ch12.week.lo >}} to {{< var ch12.week.hi >}} | {{< var ch12.week.width >}} | Yes |
-| 99% | 2.576 | {{< var ch12.week99.moe >}} | {{< var ch12.week99.lo >}} to {{< var ch12.week99.hi >}} | {{< var ch12.week99.width >}} | Yes |
+| 90% | 1.645 | {{< var ch12.east90.moe >}} | {{< var ch12.east90.lo >}} to {{< var ch12.east90.hi >}} | {{< var ch12.east90.width >}} | No |
+| 95% | 1.96 | {{< var ch12.east.moe >}} | {{< var ch12.east.lo >}} to {{< var ch12.east.hi >}} | {{< var ch12.east.width >}} | Yes |
+| 99% | 2.576 | {{< var ch12.east99.moe >}} | {{< var ch12.east99.lo >}} to {{< var ch12.east99.hi >}} | {{< var ch12.east99.width >}} | Yes |
 
 ### An interval is a test in disguise
 
-In the last chapter, a two-tailed test of "the average is 8 hours" gave p = {{< var ch11.week.p >}} for weeknights, not significant at 0.05, and p = {{< var ch11.wkend.p >}} for weekends, significant. Now look at the same two results as intervals. The dashed line is at 8 hours. Which interval crosses it?
+In the last chapter, a two-tailed test of "the average is 90 points" gave p = {{< var ch12.east.p >}} for East Austin, not significant at 0.05, and p = {{< var ch12.south.p >}} for South Austin, significant. Now look at the same two results as intervals. The dashed line is at 90 points. Which interval crosses it?
 
-![95 percent confidence intervals for sleep, with the 8-hour benchmark.](../images/12-two.svg){fig-alt="Two horizontal 95 percent confidence intervals. Weeknights: {{< var ch12.week.lo >}} to {{< var ch12.week.hi >}} hours, which includes 8. Weekend nights: {{< var ch12.wkend.lo >}} to {{< var ch12.wkend.hi >}} hours, which lies entirely above 8. A dashed vertical line marks 8 hours."}
+![95 percent confidence intervals for two ZIP codes, with the 90-point benchmark.](../images/12-two.svg){fig-alt="Two horizontal 95 percent confidence intervals. East Austin, 78702: {{< var ch12.east.lo >}} to {{< var ch12.east.hi >}} points, which includes 90. South Austin, 78704: {{< var ch12.south.lo >}} to {{< var ch12.south.hi >}} points, which lies entirely below 90. A dashed vertical line marks 90 points."}
 
-The weeknight interval includes 8, and the test failed to reject 8. The weekend interval, {{< var ch12.wkend.lo >}} to {{< var ch12.wkend.hi >}}, does not include 8, and the test rejected it. That is no accident.
+The East Austin interval includes 90, and the test failed to reject 90. The South Austin interval, {{< var ch12.south.lo >}} to {{< var ch12.south.hi >}}, does not include 90, and the test rejected it. That is no accident.
 
 > A 95 percent confidence interval contains exactly the values that a two-tailed test at the 0.05 level would **fail to reject**.
 
 The pairs always match up: 95 percent with 0.05, 99 percent with 0.01, and 90 percent with 0.10. So you can run a test by looking: is the benchmark inside the interval or outside it?
 
-The interval tells you more than the test does, because it also shows the size. "Significant, p = {{< var ch11.wkend.p >}}" could describe {{< var ch11.wkend.gapmin >}} minutes or 3 hours. "Between {{< var ch12.wkend.lo >}} and {{< var ch12.wkend.hi >}} hours" makes it plain that weekend sleep is above 8 hours by somewhere between a few minutes and less than half an hour. If you may report only one thing, report the interval.
+The interval tells you more than the test does, because it also shows the size. "Significant, p = {{< var ch12.south.p >}}" could describe a gap of {{< var ch12.south.gap >}} points or of 30. "Between {{< var ch12.south.lo >}} and {{< var ch12.south.hi >}} points" makes it plain that South Austin's average is below 90 by somewhere between {{< var ch12.south.near >}} and {{< var ch12.south.far >}} points. If you may report only one thing, report the interval.
 
-**Say it in words.** "We are 95 percent confident that college students like these average between {{< var ch12.wkend.lo >}} and {{< var ch12.wkend.hi >}} hours of sleep on weekend nights." It names the confidence, the population, the variable, the range, and the units.
+**Say it in words.** "We are 95 percent confident that places like these in ZIP code 78704 average between {{< var ch12.south.lo >}} and {{< var ch12.south.hi >}} points on inspection." It names the confidence, the population, the variable, the range, and the units.
 
 ### A margin of error you can look up: income in Austin
 
@@ -225,18 +229,20 @@ The margin of error covers **one** kind of error: the luck of the draw. It assum
 
 In the [chapter on data and samples](02-data-and-samples.qmd) you met a poll in 1936 with more than two million ballots. By the formula, its margin of error would have been less than a tenth of a percentage point. It picked the wrong president. A small margin of error on a bad sample is a very precise wrong answer.
 
-The same caution applies to the students here. They were not drawn at random, so treat these intervals as the *least* uncertainty you should admit to.
+Compare the two files here. The trips were drawn at random. The restaurant scores were not: they are every place's latest inspection. Those intervals make sense only if you picture the scores as a sample from a longer run of kitchens and inspection days, and they cover no other kind of error.
 
 ## 5. How to do it in Excel
 
-`CONFIDENCE.NORM` gives the margin of error, not the interval. It takes three things: 1 minus the confidence level (so **0.05 for 95 percent**), the standard deviation, and the sample size. In `SleepStudy.csv` (from [lock5stat.com]({{< var src.sleep.url >}})), `WeekdaySleep` is in column {{< var ch12.col >}}. The results go in column AD, or in any empty column.
+`CONFIDENCE.NORM` gives the margin of error, not the interval. It takes three things: 1 minus the confidence level (so **0.05 for 95 percent**), the standard deviation, and the sample size. [Download the file](../datasets/bike-trips.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the Trips sheet, `Minutes` is in column {{< var ch12.col >}}. Put the results in column I, with labels in column H.
 
 | Cell | Label | Type this | You get |
 |---|---|---|---|
-| AD1 | Mean | <code>{{< var ch12.x.mean >}}</code> | {{< var ch12.week.mean >}} |
-| AD2 | Margin of error | <code>{{< var ch12.x.moe >}}</code> | {{< var ch12.week.moe >}} |
-| AD3 | Lower limit | `=AD1-AD2` | {{< var ch12.week.lo >}} |
-| AD4 | Upper limit | `=AD1+AD2` | {{< var ch12.week.hi >}} |
+| I1 | Mean | <code>{{< var ch12.x.mean >}}</code> | {{< var ch12.trips.mean >}} |
+| I2 | Margin of error | <code>{{< var ch12.x.moe >}}</code> | {{< var ch12.trips.moe >}} |
+| I3 | Lower limit | `=I1-I2` | {{< var ch12.trips.lo >}} |
+| I4 | Upper limit | `=I1+I2` | {{< var ch12.trips.hi >}} |
+
+For a ZIP code interval, open [restaurants.xlsx](../datasets/restaurants.xlsx) and use the same formulas on {{< var ch12.erange >}} (78702) or {{< var ch12.srange >}} (78704).
 
 - **By hand.** <code>{{< var ch12.x.hand >}}</code> gives the same margin of error. It is the formula from section 3.
 - **Other levels.** Change 0.05 to 0.10 for 90 percent or 0.01 for 99 percent.
@@ -252,7 +258,7 @@ There is also a function called `CONFIDENCE.T`, for small samples. It belongs wi
 
 Throw the net yourself, a hundred times, and count how often it catches the truth.
 
-**What this shows.** Each horizontal line is the confidence interval from one new random sample of students. The vertical line is the true mean, 8 hours, which only the computer knows. Intervals that miss it are dashed. The table counts the hits.
+**What this shows.** Each horizontal line is the confidence interval from one new random sample of students' minutes to campus. The vertical line is the true mean, 25 minutes, which only the computer knows. Intervals that miss it are dashed. The table counts the hits.
 
 **What to try.**
 
@@ -267,7 +273,7 @@ Throw the net yourself, a hundred times, and count how often it catches the trut
 
 *Keyboard: Tab moves between the controls, the arrow keys change a menu, and Enter or Space presses a button.*
 
-**What you should have noticed.** Over many samples, the percent settles near the level you chose. For a single interval, you cannot tell a hit from a miss without the vertical line, and in real life there is no vertical line. At 99 percent, the same samples give wider lines and fewer misses. And the sample size changes the *width* dramatically, from about an hour with 25 students to about a quarter of an hour with 400, while the share of hits stays about the same.
+**What you should have noticed.** Over many samples, the percent settles near the level you chose. For a single interval, you cannot tell a hit from a miss without the vertical line, and in real life there is no vertical line. At 99 percent, the same samples give wider lines and fewer misses. And the sample size changes the *width* dramatically, from about 5 minutes with 25 students to about 1 minute with 400, while the share of hits stays about the same.
 
 ## 7. Key ideas in review
 
@@ -285,7 +291,7 @@ Throw the net yourself, a hundred times, and count how often it catches the trut
 **Reading it**
 
 - **"95 percent confident"** means that the method catches the truth in 95 percent of samples. The truth stands still, and the intervals move. (Sections 2 and 3)
-- It is a range for the **mean**, not for individual people. (Section 3)
+- It is a range for the **mean**, not for individual cases. (Section 3)
 - It contains the values that a two-tailed test at the matching level would fail to reject. If the benchmark is outside, reject it. (Section 4)
 
 **Careful**

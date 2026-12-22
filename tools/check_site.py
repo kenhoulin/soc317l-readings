@@ -21,9 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site"
 
 # Data files allowed in the built site, as paths relative to _site (posix style).
-# Keep this empty unless a file is a blank template with NO student data in it,
-# for example "downloads/04-center-spread-blank.xlsx".
-ALLOWED_DATA_FILES = set()
+# Only the frozen public Austin files made by tools/prepare_austin.py. Never class data.
+ALLOWED_DATA_FILES = {p.relative_to(ROOT).as_posix() for p in (ROOT / "datasets").glob("*.xlsx")}
 DATA_SUFFIXES = {".csv", ".tsv", ".xls", ".xlsx"}
 
 

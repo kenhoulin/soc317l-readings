@@ -7,7 +7,7 @@ description: "Twelve practice questions on scatterplots, the correlation coeffic
 
 This practice set belongs to the [Correlation chapter](../chapters/06-correlation-describing.qmd). It is for practice only and is not graded. You can use paper, a calculator, or a spreadsheet.
 
-Remember from the [chapter on center and spread](../chapters/04-center-spread.qmd): the standard deviation starts from each value's distance from the mean and divides by n − 1. Questions 1 to 4 use those distances again. And remember from the [chapter on charts](../chapters/05-charts.qmd): a scatterplot shows two numeric variables, one dot per person.
+Remember from the [chapter on center and spread](../chapters/04-center-spread.qmd): the standard deviation starts from each value's distance from the mean and divides by n − 1. Questions 1 to 4 use those distances again. And remember from the [chapter on charts](../chapters/05-charts.qmd): a scatterplot shows two numeric variables, one dot per case.
 
 Questions 1 to 5 use one small group. Four students were asked how many Longhorn home football games they went to this season (x) and how many other UT sports events they went to this year (y).
 
@@ -148,4 +148,4 @@ With x in A2:A8 and y in B2:B8, `=CORREL(A2:A8,B2:B8)` returns −0.92. That is 
 
 ## Next
 
-When you finish, go on to the lab and do these calculations on the Sleep Study file in Excel (download `SleepStudy.csv` from [lock5stat.com]({{< var src.sleep.url >}})): draw the scatterplot first, then use `CORREL`.
+When you finish, open [neighborhoods.xlsx](../datasets/neighborhoods.xlsx) and repeat section 5 of the chapter: draw the scatterplot first, then use `CORREL`. Then go on to the lab.

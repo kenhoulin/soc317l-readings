@@ -113,9 +113,9 @@
     function sy(z) { return Y0 - Math.exp(-z * z / 2) * (Y0 - Y1); }
 
     var controls = el("div", { "class": "ze-controls" });
-    var nul = slider(controls, uid + "-mu", "Null value (hours)", 7, 9, 0.1, "8");
-    var mean = slider(controls, uid + "-m", "Sample mean (hours)", 7, 9, 0.05, "7.85");
-    var sd = slider(controls, uid + "-s", "Sample SD (hours)", 0.5, 2.5, 0.1, "1.2");
+    var nul = slider(controls, uid + "-mu", "Null value (points)", 85, 95, 0.5, "90");
+    var mean = slider(controls, uid + "-m", "Sample mean (points)", 85, 95, 0.1, "89.1");
+    var sd = slider(controls, uid + "-s", "Sample SD (points)", 3, 15, 0.1, "7.2");
     var size = slider(controls, uid + "-n", "Sample size (n)", 0, SIZES.length - 1, 1, 6);
     var side = select(controls, uid + "-h", "Research hypothesis: the population mean is",
       [["two", "different from (two-tailed)"], ["less", "less than (one-tailed)"], ["greater", "greater than (one-tailed)"]], "two");
@@ -123,7 +123,7 @@
     var all = [nul, mean, sd, size, side, alpha];
     var reset = el("button", { type: "button", "class": "btn btn-outline-secondary ze-reset" }, "Reset");
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "class": "ze-svg" });
-    var t = makeTable("One-sample Z test", [["se", "Standard error (hours)"], ["z", "z"], ["p", "p-value"], ["dec", "Decision"]]);
+    var t = makeTable("One-sample Z test", [["se", "Standard error (points)"], ["z", "z"], ["p", "p-value"], ["dec", "Decision"]]);
     var small = el("p", { "class": "ze-note" },
       "With a small sample and an unknown population SD, use a t test (chapter 13).");
     var desc = el("p", { "class": "ze-desc", "aria-live": "polite" });
@@ -141,7 +141,7 @@
       var decision = reject ? "Reject the null" : "Fail to reject the null";
 
       nul.out.textContent = mu.toFixed(1);
-      mean.out.textContent = m.toFixed(2);
+      mean.out.textContent = m.toFixed(1);
       sd.out.textContent = s.toFixed(1);
       size.out.textContent = String(n);
       size.input.setAttribute("aria-valuetext", "n = " + n);
@@ -152,7 +152,7 @@
       t.cells.dec.textContent = decision;
       small.hidden = n >= 30;
       var words = { two: "different from", less: "less than", greater: "greater than" }[kind];
-      desc.textContent = "Testing whether the mean is " + words + " " + mu.toFixed(1) + " hours gives z = " + num(z, 2) +
+      desc.textContent = "Testing whether the mean is " + words + " " + mu.toFixed(1) + " points gives z = " + num(z, 2) +
         " and a p-value " + (p < 0.001 ? "of less than 0.001" : "of " + pText) + ", so you " +
         (reject ? "reject" : "fail to reject") + " the null at the " + alpha.input.value + " level.";
 

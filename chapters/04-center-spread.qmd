@@ -8,7 +8,7 @@ description: "Compute the mean, median, and standard deviation in Excel and judg
 ::: {.story}
 It is Friday afternoon, and seven friends in a group chat are arguing about whether anyone here actually goes out to hear music. Someone asks, "How many live shows have you been to in Austin since August?" Six of you answer 0, 1, 1, 2, 2, and 3. The seventh friend spends most weekends at shows on Red River and has not typed a number yet.
 
-Before she answers, a new question: what one number would describe how many shows this group goes to? And how much do the answers differ from friend to friend? Those are the two questions of this chapter, and we will answer them first with show counts and then with a real survey of college students.
+Before she answers, a new question: what one number would describe how many shows this group goes to? And how much do the answers differ from friend to friend? Those are the two questions of this chapter, and we will answer them first with show counts and then with real records from Austin's city animal shelter.
 :::
 
 ![A crowd at a small club show in Austin.](../images/photos/04-live-show.jpg){fig-alt="A small, dark club in Austin seen from the back of the crowd: a guitarist, a drummer, and a keyboard player perform under white stage lights."}
@@ -79,11 +79,11 @@ The level of measurement of a variable, from the [previous chapter](03-variables
 
 | Level of measurement | Example | Mode | Median | Mean |
 |---|---|---|---|---|
-| Nominal | Lark, owl, or neither | Yes | No | No |
-| Ordinal | How much you drink (abstain, light, moderate, heavy) | Yes | Yes | No |
-| Interval or ratio | Drinks per week, shows attended | Yes | Yes | Yes |
+| Nominal | A dog's coat color | Yes | No | No |
+| Ordinal | Plans to stay in Austin (Definitely No to Definitely Yes) | Yes | Yes | No |
+| Interval or ratio | Days in the shelter, shows attended | Yes | Yes | Yes |
 
-You cannot put "lark" and "owl" in order, so there is no median. You can put "light" before "moderate" before "heavy," but you do not know how far apart the answers are, so adding them up is shaky. For now, use the median and mode for ordinal variables.
+You cannot put "black" and "brown" in order, so there is no median. You can put "Unsure" before "Maybe Yes" before "Definitely Yes," but you do not know how far apart the answers are, so adding them up is shaky. For now, use the median and mode for ordinal variables.
 
 ### Measures of spread
 
@@ -132,15 +132,15 @@ Now change one piece at a time and watch what happens.
 
 Two details are easy to miss. The mean is in the same units as the values, here shows. And the mean does not have to be a value anyone really has: a group can average 1.71 shows even though nobody can attend 1.71 of them. The bar over the x is only a label. It marks the mean of a sample.
 
-**Step 4. Put in the numbers.** Here is the mean for `Drinks`, the number of alcoholic drinks a student says they have in a typical week, from the sleep study of {{< var ch04.drinks.n >}} college students described in section 4.
+**Step 4. Put in the numbers.** Here is the mean for `DaysInShelter`, the number of days from arrival to adoption, for the {{< var ch04.days.n >}} dog adoptions described in section 4.
 
 ::: {.formula-steps}
-1. [Σx]{.term .term-b} = {{< var ch04.drinks.sum >}} drinks, added across all {{< var ch04.drinks.n >}} students.
-2. [n]{.term .term-c} = {{< var ch04.drinks.n >}} students.
-3. [x̄]{.term .term-a} = {{< var ch04.drinks.sum >}} ÷ {{< var ch04.drinks.n >}} = {{< var ch04.drinks.mean >}} drinks per week.
+1. [Σx]{.term .term-b} = {{< var ch04.days.sum >}} days, added across all {{< var ch04.days.n >}} adoptions.
+2. [n]{.term .term-c} = {{< var ch04.days.n >}} adoptions.
+3. [x̄]{.term .term-a} = {{< var ch04.days.sum >}} ÷ {{< var ch04.days.n >}} = {{< var ch04.days.mean >}} days.
 :::
 
-**Step 5. What it tells you.** If every student in the study had exactly {{< var ch04.drinks.mean >}} drinks a week, the group would have the same total. A few students with many drinks raise the total, so they raise the mean.
+**Step 5. What it tells you.** If every dog had waited exactly {{< var ch04.days.mean >}} days, the total would be the same. A few dogs with very long stays raise the total, so they raise the mean.
 
 ### The standard deviation
 
@@ -179,13 +179,13 @@ So the standard deviation starts from every value's distance from the mean and b
 
 The squared distances add to 34. Move 4: with n = 5, divide by n − 1 = 4 to get 8.5. Move 5: the square root of 8.5 is about 2.92, so s is about 2.92 shows. Compare that with the list. The values sit 1 to 4 shows away from the mean, and 2.92 is in the middle of those distances. That is a quick way to check that a standard deviation is believable.
 
-Now the sleep study, one line at a time. Excel does the arithmetic (section 5).
+Now the shelter dogs, one line at a time. Excel does the arithmetic (section 5).
 
 ::: {.formula-steps}
-1. [Σ(x − x̄)²]{.term .term-b} = {{< var ch04.drinks.ss >}}, the sum of squared distances from the mean of {{< var ch04.drinks.mean >}}.
-2. [n − 1]{.term .term-c} = {{< var ch04.drinks.n >}} − 1 = {{< var ch04.drinks.n_minus_1 >}}.
-3. Divide: {{< var ch04.drinks.ss >}} ÷ {{< var ch04.drinks.n_minus_1 >}} = {{< var ch04.drinks.var >}}.
-4. [s]{.term .term-a} = the square root of {{< var ch04.drinks.var >}} = {{< var ch04.drinks.sd >}} drinks per week.
+1. [Σ(x − x̄)²]{.term .term-b} = {{< var ch04.days.ss >}}, the sum of squared distances from the mean of {{< var ch04.days.mean >}}.
+2. [n − 1]{.term .term-c} = {{< var ch04.days.n >}} − 1 = {{< var ch04.days.n_minus_1 >}}.
+3. Divide: {{< var ch04.days.ss >}} ÷ {{< var ch04.days.n_minus_1 >}} = {{< var ch04.days.var >}}.
+4. [s]{.term .term-a} = the square root of {{< var ch04.days.var >}} = {{< var ch04.days.sd >}} days.
 :::
 
 **Step 5. What it tells you.** If every value were the same, every distance would be 0 and s would be 0. The further values scatter from the mean, the larger s gets. A far-out value is squared, so it adds a great deal.
@@ -247,9 +247,9 @@ It matters less and less as the data grow. Here are both versions for two lists.
 | List | Number of values | SD dividing by n − 1 (s) | SD dividing by n (σ) |
 |---|---|---|---|
 | 1, 2, 3, 6, 8 | {{< var nm1.list.n >}} | {{< var nm1.list.sd_s >}} | {{< var nm1.list.sd_p >}} |
-| Sleep study `Drinks` | {{< var nm1.drinks.n >}} | {{< var nm1.drinks.sd_s >}} | {{< var nm1.drinks.sd_p >}} |
+| Shelter dogs `DaysInShelter` | {{< var nm1.days.n >}} | {{< var nm1.days.sd_s >}} | {{< var nm1.days.sd_p >}} |
 
-With five values the two answers differ a lot. With {{< var nm1.drinks.n >}} values they are nearly the same.
+With five values the two answers differ a lot. With {{< var nm1.days.n >}} values they are nearly the same.
 
 **The course rule:** this course uses n − 1 unless a question says the data are the whole population.
 
@@ -265,7 +265,7 @@ $$\term{a}{s^2} = \frac{\term{b}{\sum (x - \bar{x})^2}}{\term{c}{n - 1}}$$
 - [n − 1]{.term .term-c} is the same bottom as before.
 :::
 
-The two formulas are the same except for the square root. If you know one, you know the other: the standard deviation is the square root of the variance, and the variance is the standard deviation times itself. In the tiny list the variance is 8.5, and the square root of 8.5 is the standard deviation, 2.92. The units of the variance are squared: shows squared, or dollars squared. That is hard to picture, so we report the standard deviation, which is back in ordinary units. For the sleep study, the variance of `Drinks` is {{< var ch04.drinks.var >}} and the standard deviation is {{< var ch04.drinks.sd >}} drinks per week.
+The two formulas are the same except for the square root. If you know one, you know the other: the standard deviation is the square root of the variance, and the variance is the standard deviation times itself. In the tiny list the variance is 8.5, and the square root of 8.5 is the standard deviation, 2.92. The units of the variance are squared: shows squared, or dollars squared. That is hard to picture, so we report the standard deviation, which is back in ordinary units. For the shelter dogs, the variance of `DaysInShelter` is {{< var ch04.days.var >}} days squared and the standard deviation is {{< var ch04.days.sd >}} days.
 
 ::: {.box .why}
 ### Why is the mean a balance point?
@@ -307,23 +307,25 @@ To test his mathematics, he ran a simulation by hand. He wrote the height and fi
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.sleep.n >}} college students, not a random draw of any known population, so any claim about college students in general is shaky, and they are not a sample of UT. The sources we have do not say which school they attended. **What:** the Sleep Study, in which students reported their sleep, their grades, their mood, and their drinking. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}), and section 5 uses it. Blank answers are left out of each calculation, and every number below is computed from that file.
+**Who:** {{< var src.dogs.n >}} dog adoptions from the Austin Animal Center, May 2025 to December 21, 2026: every recorded adoption since the shelter changed computer systems. It is a complete record of that period, not a random sample. One row is one adoption, so a dog that came back and was adopted again appears more than once. Transfers, returns to owners, and deaths are not in the file. **What:** each dog's color, age, and days in the shelter, among other things. **Source:** {{< var src.dogs.cite >}} [City of Austin Open Data Portal]({{< var src.dogs.url >}}). [Download the file](../datasets/adopted-dogs.xlsx) or read its [codebook](../datasets.qmd#adopted-dogs). This section also uses the 2022 Austin Music Census, a survey of people who work in Austin music. They volunteered, so it is not a random sample. **Source:** {{< var src.music.cite >}} [City of Austin Open Data Portal]({{< var src.music.url >}}). [Download the file](../datasets/music-census.xlsx) or read its [codebook](../datasets.qmd#music-census). Blank answers are left out of each calculation, and every number below is computed from these files.
 :::
 
-The `Drinks` variable is the number of alcoholic drinks a student says they have in a typical week. {{< var ch04.drinks.n >}} students answered.
+The `DaysInShelter` variable is the number of days from arrival to adoption, including time in foster care if the shelter counts it. There are {{< var ch04.days.n >}} adoptions. We treat these months as standing in for the shelter's longer run, so the standard deviation divides by n − 1.
 
-- Mode: **{{< var ch04.drinks.mode >}}** (it appears {{< var ch04.drinks.mode_n >}} times).
-- Median: **{{< var ch04.drinks.median >}}**.
-- Mean: **{{< var ch04.drinks.mean >}}**.
-- Range: from {{< var ch04.drinks.min >}} to {{< var ch04.drinks.max >}}, which is **{{< var ch04.drinks.range >}}**.
-- Standard deviation: **{{< var ch04.drinks.sd >}}**.
+- Mode: **{{< var ch04.days.mode >}}** (it appears {{< var ch04.days.mode_n >}} times).
+- Median: **{{< var ch04.days.median >}}**.
+- Mean: **{{< var ch04.days.mean >}}**.
+- Range: from {{< var ch04.days.min >}} to {{< var ch04.days.max >}}, which is **{{< var ch04.days.range >}}**.
+- Standard deviation: **{{< var ch04.days.sd >}}**.
 
-The mean is {{< var ch04.drinks.compare >}} the median. Drinks is **skewed to the right**, the same description the next chapter gives it: most students are at low values and a thin tail of a few students runs out to {{< var ch04.drinks.max >}} drinks. The tail is thin, so the pull on the mean is small (mean {{< var ch04.drinks.mean >}}, median {{< var ch04.drinks.median >}}). If the mean is well above the median, a few students with many drinks are pulling it up. Count the students above the mean: {{< var ch04.drinks.n_above_mean >}} of {{< var ch04.drinks.n >}}. If that is much less than half, the mean is not describing a typical student: report the median, give the mean too, and say why they differ. If the two are close, either one will do. Here the two are close but not equal, and the mode is a surprise: the most common answer, **{{< var ch04.drinks.mode >}}**, is the answer of the {{< var ch04.drinks.n_zero >}} students who report no drinks in a typical week, a different group from the ones who push the mean up. Three measures of center give three different answers, and each is correct for its own question.
+The mode is below the median, and the median is below the mean: days in the shelter is **skewed to the right**. Most dogs are at low values, and a long tail runs out to {{< var ch04.days.max >}} days. The tail pulls the mean to more than twice the median. Count the dogs above the mean: only {{< var ch04.days.n_above_mean >}} of {{< var ch04.days.n >}} waited longer than {{< var ch04.days.mean >}} days. That is far less than half, so the mean is not describing a typical adopted dog. Report the median, give the mean too, and say why they differ. The standard deviation gives the same warning: it is larger than the mean, and since no dog can wait fewer than 0 days, the spread has to come from the long side. Three measures of center give three different answers, and each is correct for its own question.
 
 Now the variables that are not numbers.
 
-- `LarkOwl` is **nominal**: students say whether they are a lark (a morning person), an owl (a night person), or neither. The mode is the only choice, and the most common answer is **{{< var ch04.larkowl.mode >}}**: {{< var ch04.larkowl.mode_n >}} of {{< var ch04.larkowl.n >}} students, or {{< var ch04.larkowl.mode_pct >}} percent. Notice that the mode is the answer that sounds least like a type. Larks and owls are the stories people tell, and "neither" is what most people are.
-- `AlcoholUse` is **ordinal**: Abstain, Light, Moderate, or Heavy, in that order. Use the median and the mode. Line the {{< var ch04.alcohol.n >}} answers up in order: the first {{< var ch04.alcohol.abstain_n >}} are Abstain, the next {{< var ch04.alcohol.light_n >}} are Light, and the middle answer, number {{< var ch04.alcohol.mid >}}, falls in the next group. The median answer is **{{< var ch04.alcohol.median >}}**, and the mode is **{{< var ch04.alcohol.mode >}}** ({{< var ch04.alcohol.mode_n >}} of {{< var ch04.alcohol.n >}} students).
+- `Color` is **nominal**: it is the dog's primary coat color. The mode is the only choice, and the most common color is **{{< var ch04.color.mode >}}**: {{< var ch04.color.mode_n >}} of {{< var ch04.color.n >}} adoptions, or {{< var ch04.color.mode_pct >}} percent. Notice that the mode is not a majority. Most dogs in the file are some other color.
+- `StayInAustin`, from the music census, is **ordinal**: Definitely No, Maybe No, Unsure, Maybe Yes, or Definitely Yes, in that order. Use the median and the mode. Line the {{< var ch04.stay.n >}} answers up in order: the first {{< var ch04.stay.dn_n >}} are Definitely No, the next {{< var ch04.stay.mn_n >}} are Maybe No, the next {{< var ch04.stay.un_n >}} are Unsure, and the middle answer, number {{< var ch04.stay.mid >}}, falls in the next group. The median answer is **{{< var ch04.stay.median >}}**, and the mode is **{{< var ch04.stay.mode >}}** ({{< var ch04.stay.mode_n >}} of {{< var ch04.stay.n >}} people).
+
+How long a dog waits matters in Austin, where someone has to care for every dog until it goes home. A report that gave only the mean would make the typical wait before adoption look more than twice as long as it is.
 
 ::: {.box .history}
 ### History: The average man who did not exist
@@ -337,7 +339,7 @@ The lesson for this chapter: an average describes a group. It can describe nobod
 
 ## 5. How to do it in Excel
 
-Download `SleepStudy.csv` yourself from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. This site does not host the file. Before you add anything, choose File > Save As and pick **Excel Workbook (.xlsx)**: a .csv file cannot keep charts or extra sheets. The first row holds the variable names, and the {{< var src.sleep.n >}} students are in rows 2 to {{< var ch04.drinks.last_row >}}, so `Drinks` is in column {{< var ch04.drinks.col >}}. Type each formula into an empty cell to the right of the data and press Enter. If you use a different file, check its column letters first.
+[Download the adopted dogs file](../datasets/adopted-dogs.xlsx) and open it in Excel. If Excel shows Protected View, click Enable Editing. The first row holds the variable names, and the {{< var src.dogs.n >}} adoptions are in rows 2 to {{< var ch04.days.last_row >}}. `DaysInShelter` is in column {{< var ch04.days.col >}}. Type each formula into an empty cell to the right of the data and press Enter. If you use a different file, check its column letters first.
 
 | You want | Type this |
 |---|---|

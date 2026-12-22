@@ -6,7 +6,7 @@ description: "Explain why sample means vary, compute a standard error, and say w
 ## 1. Five clipboards on Speedway
 
 ::: {.story}
-It is noon on Speedway, and five members of your student organization have spread out along the bricks with clipboards. Each one stops 25 students and asks the same question: "How many hours did you sleep last night?" At one o'clock you meet under a tree and read out your averages. 6.9. 7.4. 7.1. 6.6. 7.3.
+It is noon on Speedway, and five members of your student organization have spread out along the bricks with clipboards. Each one stops 25 students and asks the same question: "How many minutes did it take you to get here today?" At one o'clock you meet under a tree and read out your averages. 24. 29. 27. 22. 28.
 
 There is a silence. Same campus, same hour, same question, five different answers. "Somebody messed up," says the treasurer. Nobody messed up. This is what samples do. The useful question is a different one: how far apart *should* five honest answers be? If you could predict that, then you could take just one clipboard, one sample, and say how far its average is likely to be from the truth.
 
@@ -21,7 +21,7 @@ You can predict it. The number that does it is called the standard error, and ev
 
 In real research there is one sample. One poll, one survey, one study. It gives one average, and you will never see the other averages it could have been. That is an uncomfortable position.
 
-- **A poll says 7.1 hours.** Would another poll the next day have said 6.6? If polls bounce around that much, the 7.1 should not make headlines.
+- **A poll says the trip to campus takes 27 minutes.** Would another poll the next day have said 22? If polls bounce around that much, the 27 should not make headlines.
 - **Two neighborhoods report average rents \$60 apart.** Is that a difference between the neighborhoods, or the kind of gap two samples from the *same* neighborhood would show?
 - **A news story says average commutes got two minutes longer.** Longer, or did the survey reach slightly different people this year?
 
@@ -29,19 +29,19 @@ Each one asks the same thing: how much does a sample average move around, just b
 
 ### Three distributions, and why people mix them up
 
-To see sampling variability, we need something we almost never have, which is a population we know completely. So let us borrow one. For the next few pages, treat the {{< var ch09.N >}} students in the Sleep Study as an entire population, and look at how many alcoholic drinks they have per week. We can compute the true mean, because everybody is there: {{< var ch09.mu >}} drinks. Then we can play the clipboard game with a computer, as many times as we like, and see how the samples do. (The computer may pick the same student more than once, so that a small population behaves like a very large one.)
+To see sampling variability, we need something we almost never have, which is a population we know completely. Here we have one. The City of Austin inspects places that serve food and gives each a score out of 100. Take the latest routine inspection of all {{< var ch09.N >}} places as the population. We can compute the true mean, because every score is there: {{< var ch09.mu >}} points. Then we can play the clipboard game with a computer, as many times as we like, and see how the samples do.
 
 There are three different distributions in this game, and nearly every confusion in this chapter comes from mixing them up. The figure shows all three on the same scale. As you go down, ask what **one unit** is in each: what is being counted by the bars?
 
-![Three distributions, all in drinks per week.](../images/09-three.svg){fig-alt="Three histograms on the same axis from 0 to 24 drinks per week. Top, the population of {{< var ch09.N >}} students: skewed right with a tall bar at zero, mean {{< var ch09.mu >}}, standard deviation {{< var ch09.sigma >}}. Middle, one random sample of 25 students: ragged, mean {{< var ch09.one.mean >}}, standard deviation {{< var ch09.one.sd >}}. Bottom, the means of {{< var ch09.reps >}} samples of 25: a narrow, symmetric bell centered at {{< var ch09.n25.mean >}} with standard deviation {{< var ch09.n25.se >}}."}
+![Three distributions, all in inspection points.](../images/09-three.svg){fig-alt="Three histograms on the same axis from 55 to 100 points. Top, the population of {{< var ch09.N >}} inspection scores: skewed left, piled up near 100 with a long, thin tail running down toward 55 that is barely visible below 70, mean {{< var ch09.mu >}}, standard deviation {{< var ch09.sigma >}}. Middle, one random sample of 25 scores: ragged, mean {{< var ch09.one.mean >}}, standard deviation {{< var ch09.one.sd >}}. Bottom, the means of {{< var ch09.reps >}} samples of 25: a narrow, nearly symmetric bell centered at {{< var ch09.n25.mean >}} with standard deviation {{< var ch09.n25.se >}}."}
 
-1. **The population distribution.** One unit is one student. It is lumpy and skewed right: many students at zero and a long tail. In real life you do not get to see it.
-2. **The sample distribution.** One unit is still one student, but only the 25 who were picked. It looks like a rough sketch of the population. Its mean is {{< var ch09.one.mean >}}, which misses the truth by {{< var ch09.one.gap >}} drinks. In real life, this is all you have.
+1. **The population distribution.** One unit is one place. It is lopsided, skewed left: {{< var ch09.top_pct >}} percent score 90 or more, nothing can go above {{< var ch09.max >}}, and a long tail runs down to {{< var ch09.min >}}. In real life you usually do not get to see it.
+2. **The sample distribution.** One unit is still one place, but only the 25 that were picked. It looks like a rough sketch of the population. Its mean is {{< var ch09.one.mean >}}, which misses the truth by {{< var ch09.one.gap >}} points. In real life, this is all you have.
 3. **The sampling distribution of the mean.** One unit is now a whole *sample*. Each of {{< var ch09.reps >}} samples was boiled down to its average, and the bars count those averages. In real life you never see this one either, because you take only one sample. But it is the one that tells you how far to trust it.
 
-The names are unfortunate. The **sample** distribution is made of people. The **sampling** distribution is made of averages.
+The names are unfortunate. The **sample** distribution is made of individuals. The **sampling** distribution is made of averages.
 
-Here are the first five averages from another run of the game, five clipboards of 25 students each: {{< var ch09.five.m1 >}}, {{< var ch09.five.m2 >}}, {{< var ch09.five.m3 >}}, {{< var ch09.five.m4 >}}, and {{< var ch09.five.m5 >}}. The truth is {{< var ch09.mu >}}. None of them hit it exactly. Most came close.
+Here are the first five averages from another run of the game, five samples of 25 scores each: {{< var ch09.five.m1 >}}, {{< var ch09.five.m2 >}}, {{< var ch09.five.m3 >}}, {{< var ch09.five.m4 >}}, and {{< var ch09.five.m5 >}}. The truth is {{< var ch09.mu >}}. None of them hit it exactly. Most came close.
 
 ### The Central Limit Theorem
 
@@ -49,23 +49,23 @@ Look at the bottom panel again and compare it with the top one. Three things hap
 
 **The center is right.** The averages pile up around the true mean. Some samples are too high and some are too low, and over many samples the misses balance out: the mean of all {{< var ch09.reps >}} averages is {{< var ch09.n25.mean >}}, against a true mean of {{< var ch09.mu >}}.
 
-**The spread is much smaller.** Individual students range from 0 to {{< var ch09.max >}} drinks. Averages of 25 students mostly fall between 4 and 7. An average is harder to push around than a person is. To get a sample average of 15, you would have to pick a whole sample of heavy drinkers, and that hardly ever happens. In an ordinary sample, the students at 0 and the student at 15 pull against each other.
+**The spread is much smaller.** Individual scores range from {{< var ch09.min >}} to {{< var ch09.max >}}. Averages of 25 scores mostly fall between {{< var ch09.mid_lo >}} and {{< var ch09.mid_hi >}}. An average is harder to push around than a single score is. To get a sample average of 70, you would have to pick a whole sample of poor scores, and that hardly ever happens. In an ordinary sample, a 72 and a few 98s pull against each other.
 
-**The shape is a bell.** This is the surprise. The population is nothing like a bell, and we did nothing to straighten it out. Yet the averages follow the normal distribution from the [previous chapter](08-normal-distribution.qmd). If the samples are large, that happens **whatever the shape of the population**: skewed, flat, two-humped, anything.
+**The shape is a bell.** This is the surprise. The population is nothing like a bell: it is crowded against a hard stop at 100. We did nothing to straighten it out. Yet the averages come close to the normal distribution from the [previous chapter](08-normal-distribution.qmd). If the samples are large, that happens **whatever the shape of the population**: skewed, flat, two-humped, anything.
 
-That is why the normal curve matters so much in this course. It is not because people are normally distributed. Often they are not. It is because *averages of samples* are.
+That is why the normal curve matters so much in this course. It is not because individuals are normally distributed. Often they are not. It is because *averages of samples* are close to it.
 
-How large is "large"? A common rule of thumb is 30 or more. If the population is close to a bell already, far fewer will do. If it is extremely skewed, 30 is not enough. The next figure shows the drinks population again at three sample sizes. Watch the shape and the width.
+How large is "large"? A common rule of thumb is 30 or more. If the population is close to a bell already, far fewer will do. If it is extremely skewed, 30 is not enough. The next figure shows the inspection scores again at three sample sizes. Watch the shape and the width.
 
-![Sample means at three sample sizes.](../images/09-sizes.svg){fig-alt="Three histograms of 10,000 sample means each, on the same axis from 0 to 14 drinks. With samples of 4, the histogram is wide, with a longer tail on the right, and a standard error of {{< var ch09.n4.se >}}. With samples of 25, it is a narrower bell, standard error {{< var ch09.n25.se >}}. With samples of 100, a narrow bell, standard error {{< var ch09.n100.se >}}. All three are centered near {{< var ch09.mu >}}."}
+![Sample means at three sample sizes.](../images/09-sizes.svg){fig-alt="Three histograms of 10,000 sample means each, on the same axis from 75 to 100 points. With samples of 4, the histogram is wide, with a longer tail on the left, and a standard error of {{< var ch09.n4.se >}}. With samples of 25, it is a narrower bell with a slight left lean, standard error {{< var ch09.n25.se >}}. With samples of 100, a narrow bell, standard error {{< var ch09.n100.se >}}. All three are centered near {{< var ch09.mu >}}."}
 
-With 4 students per sample, the averages still lean a little to the right, a leftover of the skew in the population. By 25, the lean is hard to see. By 100, it is gone, and the averages are packed tightly around the truth.
+With 4 scores per sample, the averages still lean to the left, a leftover of the skew in the population. By 25, the lean is slight. By 100, it is hard to see, and the averages are packed tightly around the truth.
 
 ### The standard error
 
 The spread of the sampling distribution is so useful that it gets its own name. The **standard error of the mean**, or just **standard error**, is the standard deviation of the sampling distribution. In plain words, it says **how far a sample average typically lands from the true average**.
 
-For samples of 25 students, it is {{< var ch09.n25.se >}} drinks. Because the averages follow a normal curve, the 68-95-99.7 rule applies to them: about 95 percent of samples of 25 will have an average within 2 standard errors of the truth, which here is about {{< var ch09.two_se >}} drinks (before rounding). When we counted, {{< var ch09.within2se >}} percent of the {{< var ch09.reps >}} samples did.
+For samples of 25 scores, it is {{< var ch09.n25.se >}} points. Because the averages follow a normal curve, the 68-95-99.7 rule applies to them: about 95 percent of samples of 25 will have an average within 2 standard errors of the truth, which here is about {{< var ch09.two_se >}} points (before rounding). When we counted, {{< var ch09.within2se >}} percent of the {{< var ch09.reps >}} samples did.
 
 Stop on that for a moment. We could say how accurate a sample average is likely to be, and the only trouble is that we needed {{< var ch09.reps >}} samples to find out. The next section removes the trouble. There is a formula, and it works from one.
 
@@ -78,7 +78,7 @@ From the [chapter on data and samples](02-data-and-samples.qmd): the population 
 ::: {.box .watchout}
 ### Watch out: the Central Limit Theorem does not make your data normal
 
-It is easy to read this section as "with a big sample, the data become normal." They do not. Collect 10,000 students' weekly drinks and the histogram is just as skewed as it was with 25, only smoother. What becomes normal is the distribution of the *averages* you would get from many samples. So the theorem does not let you use the normal curve to find the share of *students* above 10 drinks. It lets you use it to say how unusual a sample *average* is.
+It is easy to read this section as "with a big sample, the data become normal." They do not. Collect all {{< var ch09.N >}} inspection scores and the histogram is still lopsided, only smoother than a sample of 25. What becomes normal is the distribution of the *averages* you would get from many samples. So the theorem does not let you use the normal curve to find the share of *places* that scored below 70. It lets you use it to say how unusual a sample *average* is.
 :::
 
 ## 3. The formula, piece by piece
@@ -91,14 +91,14 @@ It is easy to read this section as "with a big sample, the data become normal." 
 $$\term{a}{SE} = \frac{\term{b}{\sigma}}{\sqrt{\term{c}{n}}}$$
 
 - [SE]{.term .term-a} is the **standard error of the mean**: how far a sample average typically lands from the true average. This is the number we want.
-- [σ]{.term .term-b} is the **standard deviation** of the population: how much individuals differ from each other. More variety among people makes averages less steady. When σ is unknown, which is nearly always, we use the sample's own standard deviation, [s]{.term .term-b}, in its place.
+- [σ]{.term .term-b} is the **standard deviation** of the population: how much individuals differ from each other. More variety among them makes averages less steady. When σ is unknown, which is nearly always, we use the sample's own standard deviation, [s]{.term .term-b}, in its place.
 - [n]{.term .term-c} is the **sample size**. It is on the bottom, so a larger sample gives a smaller standard error, and it is under a square root, so the gain slows down.
 :::
 
 **Step 3. How the pieces work together.** Two forces decide how far a sample average can stray.
 
-1. **How different are the people? (σ)** If everyone slept exactly 7 hours, every sample would average 7, and the standard error would be 0. The more people differ, the more it matters whom you happened to pick.
-2. **How many did you ask? (n)** With one person, your "average" is that person, and it strays as far as people do: the formula gives σ ÷ √1 = σ. With more people, high and low values cancel, and the average settles down.
+1. **How different are the individuals? (σ)** If every place scored exactly 90, every sample would average 90, and the standard error would be 0. The more the scores differ, the more it matters which ones you happened to pick.
+2. **How many did you ask? (n)** With one person, your "average" is that person, and it strays as far as individuals do: the formula gives σ ÷ √1 = σ. With more, high and low values cancel, and the average settles down.
 
 Now the square root, which is the part worth remembering. Take σ = 4.
 
@@ -111,25 +111,25 @@ Now the square root, which is the part worth remembering. Take σ = 4.
 
 Each row has **four times** the people of the row before it and **half** the standard error. To cut the uncertainty in half, you must quadruple the sample. The first hundred people you interview teach you a great deal. The next hundred teach you less.
 
-The figure draws the same thing for the drinks data. The curve is the standard error at every sample size, and three sizes are marked. See how steeply it falls on the left and how flat it is on the right.
+The figure draws the same thing for the inspection scores. The curve is the standard error at every sample size, and three sizes are marked. See how steeply it falls on the left and how flat it is on the right.
 
-![The standard error at every sample size, drinks per week.](../images/09-root-n.svg){fig-alt="A curve of the standard error against sample size from 0 to 400. It falls steeply at first and then flattens. Three points are marked: n equals 25, standard error {{< var ch09.n25.formula >}}; n equals 100, {{< var ch09.n100.formula >}}; n equals 400, {{< var ch09.n400.formula >}}."}
+![The standard error at every sample size, inspection points.](../images/09-root-n.svg){fig-alt="A curve of the standard error against sample size from 0 to 400. It falls steeply at first and then flattens. Three points are marked: n equals 25, standard error {{< var ch09.n25.formula >}}; n equals 100, {{< var ch09.n100.formula >}}; n equals 400, {{< var ch09.n400.formula >}}."}
 
 That flat stretch explains something about the world: why national polls so often stop at around a thousand people. Going from 1,000 to 4,000 would cost four times as much and cut the standard error only in half.
 
-The standard error is in the same units as the data: drinks, hours, dollars.
+The standard error is in the same units as the data: points, minutes, dollars.
 
-**Step 4. Put in the numbers.** First, does the formula agree with the computer game? For samples of 25 from the drinks population:
+**Step 4. Put in the numbers.** First, does the formula agree with the computer game? For samples of 25 inspection scores:
 
 ::: {.formula-steps}
-1. [σ]{.term .term-b} = {{< var ch09.sigma >}} drinks, the standard deviation of all {{< var ch09.N >}} students.
+1. [σ]{.term .term-b} = {{< var ch09.sigma >}} points, the standard deviation of all {{< var ch09.N >}} scores.
 2. √[n]{.term .term-c} = √25 = {{< var ch09.n25.root >}}.
-3. [SE]{.term .term-a} = {{< var ch09.sigma >}} ÷ {{< var ch09.n25.root >}} = {{< var ch09.n25.formula >}} drinks.
+3. [SE]{.term .term-a} = {{< var ch09.sigma >}} ÷ {{< var ch09.n25.root >}} = {{< var ch09.n25.formula >}} points.
 :::
 
 The game, with {{< var ch09.reps >}} real samples, gave {{< var ch09.n25.se >}}. One line of arithmetic did the work of {{< var ch09.reps >}} clipboards.
 
-Now the realistic version, where you do not know σ. Suppose you had drawn only the one sample in the middle panel of the first figure. Its standard deviation is {{< var ch09.one.sd >}}, so your standard error is {{< var ch09.one.sd >}} ÷ 5 = {{< var ch09.one.se >}}. You never saw the population, and your estimate is still in the neighborhood of the true {{< var ch09.n25.formula >}}. With only 25 people, s itself is a bit off. Larger samples pin it down better.
+Now the realistic version, where you do not know σ. Suppose you had drawn only the one sample in the middle panel of the first figure. Its standard deviation is {{< var ch09.one.sd >}}, so your standard error is {{< var ch09.one.sd >}} ÷ 5 = {{< var ch09.one.se >}}. You never saw the population, and your estimate is still in the neighborhood of the true {{< var ch09.n25.formula >}}. With only 25 scores, s itself is a bit off. Larger samples pin it down better.
 
 **Step 5. What it tells you.** A small standard error means that another sample would probably have given nearly the same average. A large one means that your average owes a lot to luck. It does **not** tell you whether the sample was chosen well. If all five clipboards had stood outside a coffee shop, the averages could agree beautifully with each other and all be wrong. The formula covers the luck of the draw and nothing else.
 
@@ -172,31 +172,37 @@ So the allowance was far too generous. Wainer points out that somebody who under
 
 ::: {.callout-note}
 ## About the data
-**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** `Drinks`, alcoholic drinks per week, played the part of a population in sections 2 and 3. This section goes back to treating the students as a sample and uses `WeekdaySleep`, average hours of sleep on weeknights. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+**Who:** a random sample of {{< var ch09.trip.n >}} trips from the {{< var ch09.true.N >}} MetroBike trips taken between September 1, 2025 and May 23, 2026. One row is a trip, not a person. **What:** `Minutes`, the length of the trip (trips longer than 120 minutes are left out). **Source:** {{< var src.trips.cite >}} [City of Austin Open Data]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips).
+
+The population in sections 2 and 3 was every score in {{< var src.food.short >}}. **Source:** {{< var src.food.cite >}} [City of Austin Open Data]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
 :::
 
-Back to real life, with one sample and no answer key. The {{< var ch09.week.n >}} students averaged {{< var ch09.week.mean >}} hours of sleep on weeknights, with a standard deviation of {{< var ch09.week.s >}} hours. How far is that average likely to be from the average for all students like these?
+Back to real life, with one sample and no answer key, at least for a moment. The {{< var ch09.trip.n >}} trips lasted {{< var ch09.trip.mean >}} minutes on average, with a standard deviation of {{< var ch09.trip.s >}} minutes. How far is that average likely to be from the average for all the trips?
 
 ::: {.formula-steps}
-1. [s]{.term .term-b} = {{< var ch09.week.s >}} hours. We use s because nobody knows σ.
-2. √[n]{.term .term-c} = √{{< var ch09.week.n >}} = {{< var ch09.week.root >}}.
-3. [SE]{.term .term-a} = {{< var ch09.week.s >}} ÷ {{< var ch09.week.root >}} = {{< var ch09.week.se >}} hours, or about {{< var ch09.week.se_min >}} minutes.
+1. [s]{.term .term-b} = {{< var ch09.trip.s >}} minutes. We use s because, so far, we do not know σ.
+2. √[n]{.term .term-c} = √{{< var ch09.trip.n >}} = {{< var ch09.trip.root >}}.
+3. [SE]{.term .term-a} = {{< var ch09.trip.s >}} ÷ {{< var ch09.trip.root >}} = {{< var ch09.trip.se >}} minutes, or about {{< var ch09.trip.se_sec >}} seconds.
 :::
 
-**Read the two spreads side by side.** The standard deviation is {{< var ch09.week.s >}} hours. The standard error is {{< var ch09.week.se >}}. They answer different questions.
+**Read the two spreads side by side.** The standard deviation is {{< var ch09.trip.s >}} minutes. The standard error is {{< var ch09.trip.se >}}. They answer different questions.
 
 | | Standard deviation (s) | Standard error (SE) |
 |---|---|---|
-| **Describes** | How much *students* differ from each other | How much *sample averages* would differ from each other |
-| **Here** | {{< var ch09.week.s >}} hours, more than an hour | {{< var ch09.week.se >}} hours, about {{< var ch09.week.se_min >}} minutes |
-| **With a much larger sample** | Stays about the same. People do not become more alike because you asked more of them | Shrinks |
-| **Use it to say** | "Students vary a lot in how much they sleep" | "We know the average quite precisely" |
+| **Describes** | How much *trips* differ from each other | How much *sample averages* would differ from each other |
+| **Here** | {{< var ch09.trip.s >}} minutes | {{< var ch09.trip.se >}} minutes, about {{< var ch09.trip.se_sec >}} seconds |
+| **With a much larger sample** | Stays about the same. Trips do not become more alike because you drew more of them | Shrinks |
+| **Use it to say** | "Trips vary a lot in length" | "We know the average quite precisely" |
 
-Both sentences in the last row are true at once. We are unsure about any one student and quite sure about the average.
+Both sentences in the last row are true at once. We are unsure about any one trip and quite sure about the average.
 
-**Say it in words.** "Students in the study averaged {{< var ch09.week.mean >}} hours of sleep on weeknights (s = {{< var ch09.week.s >}}, n = {{< var ch09.week.n >}}, standard error = {{< var ch09.week.se >}} hours). If the sample can be treated as random, an average like this typically lands within about {{< var ch09.week.se_min >}} minutes of the population average."
+**Say it in words.** "A random sample of MetroBike trips averaged {{< var ch09.trip.mean >}} minutes (s = {{< var ch09.trip.s >}}, n = {{< var ch09.trip.n >}}, standard error = {{< var ch09.trip.se >}} minutes). An average like this typically lands within about {{< var ch09.trip.se_sec >}} seconds of the average for all trips."
 
-**Say what it does not cover.** The *if* in that sentence is doing real work. The standard error assumes that students got into the sample by chance. These students were not drawn at random from all college students, so the true gap could be larger than any formula shows. The standard error is the *smallest* uncertainty you should admit to, not all of it.
+**Now open the answer key.** This time we can. The average of all {{< var ch09.true.N >}} trips is {{< var ch09.true.mean >}} minutes. Our sample missed it by {{< var ch09.true.gap >}} minutes, which is {{< var ch09.true.ses >}} standard errors (before rounding): well within what the standard error led us to expect.
+
+**Say what it does not cover.** The sample was drawn at random from trips in that period, so it speaks for those trips. The standard error says nothing about summer, other years, or how people get around without these bikes. It covers the luck of the draw and no more.
+
+Why this matters in Austin: the typical trip is short (the median is about {{< var ch09.trip.median >}} minutes), which is useful to know for anyone thinking about where bike stations should go, and the standard error says how far to trust an average from a sample.
 
 ### The same idea, for places
 
@@ -216,14 +222,14 @@ The Gates Foundation moved away from the strategy in 2005. A look at the bottom 
 
 ## 5. How to do it in Excel
 
-Excel has no function called "standard error." You build it from three you already know. In `SleepStudy.csv` (download it from [lock5stat.com]({{< var src.sleep.url >}})), `WeekdaySleep` is in column {{< var ch09.colw >}}.
+Excel has no function called "standard error." You build it from three you already know. Download [`bike-trips.xlsx`](../datasets/bike-trips.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `Minutes` is in column {{< var ch09.colm >}} of the `Trips` sheet.
 
 | You want | Type this | You get |
 |---|---|---|
-| The mean | <code>{{< var ch09.x.mean >}}</code> | {{< var ch09.week.mean >}} |
-| The standard deviation | <code>{{< var ch09.x.sd >}}</code> | {{< var ch09.week.s >}} |
-| The sample size | <code>{{< var ch09.x.n >}}</code> | {{< var ch09.week.n >}} |
-| The standard error | <code>{{< var ch09.x.se >}}</code> | {{< var ch09.week.se >}} |
+| The mean | <code>{{< var ch09.x.mean >}}</code> | {{< var ch09.trip.mean >}} |
+| The standard deviation | <code>{{< var ch09.x.sd >}}</code> | {{< var ch09.trip.s >}} |
+| The sample size | <code>{{< var ch09.x.n >}}</code> | {{< var ch09.trip.n >}} |
+| The standard error | <code>{{< var ch09.x.se >}}</code> | {{< var ch09.trip.se >}} |
 
 `SQRT` takes a square root. The last formula is the standard error exactly as section 3 writes it: the standard deviation, a slash, and the square root of n. All of it works in Google Sheets.
 
@@ -231,7 +237,7 @@ Excel has no function called "standard error." You build it from three you alrea
 - Watch the parentheses. `=STDEV.S(...)/SQRT(COUNT(...))` divides by the square root. `=SQRT(STDEV.S(...)/COUNT(...))` is a different number and is wrong.
 - If your standard error is larger than your standard deviation, stop. That can never happen.
 
-**Play the clipboard game yourself.** In an empty cell, type <code>=AVERAGE(INDEX({{< var ch09.col >}}:{{< var ch09.col >}},RANDBETWEEN(2,254)),INDEX({{< var ch09.col >}}:{{< var ch09.col >}},RANDBETWEEN(2,254)),INDEX({{< var ch09.col >}}:{{< var ch09.col >}},RANDBETWEEN(2,254)),INDEX({{< var ch09.col >}}:{{< var ch09.col >}},RANDBETWEEN(2,254)))</code>. It picks four students at random from column {{< var ch09.col >}}, which is `Drinks`, and averages them. Copy it down 200 rows, select those cells, and insert a histogram. Every time you press F9, you get 200 new samples and a new bell.
+**Play the clipboard game yourself.** Open [`restaurants.xlsx`](../datasets/restaurants.xlsx), where `Score` is in column {{< var ch09.col >}}. In an empty cell, type <code>{{< var ch09.game >}}</code>. It picks four scores at random and averages them. Copy it down 200 rows, select those cells, and insert a histogram. Every time you press F9, you get 200 new samples. With only four scores each, the pile still leans left.
 
 ## 6. Try it yourself: interactive
 
@@ -273,7 +279,7 @@ Draw hundreds of samples in a few seconds and watch the bell appear, whatever th
 
 - **SE = σ ÷ √n**, with s in place of σ when σ is unknown. It is the standard deviation of the sampling distribution: how far a sample average typically lands from the truth. (Section 3)
 - To cut it in half, take **four times** the sample. (Section 3)
-- The standard deviation describes people. The standard error describes averages, and it shrinks as n grows. (Section 4)
+- The standard deviation describes individuals: people, trips, or places. The standard error describes averages, and it shrinks as n grows. (Section 4)
 - Small groups produce the most extreme averages, at both ends. (Section 4)
 - It covers the luck of the draw and not a badly chosen sample. (Sections 3 and 4)
 
@@ -357,7 +363,7 @@ SE = s ÷ √n = 18 ÷ √36 = 18 ÷ 6 = 3 minutes.
 :::
 
 ::: {.check type="mc" answer="3"}
-Which distribution is made up of averages, not people?
+Which distribution is made up of averages, not individuals?
 
 - The population distribution
 - The sample distribution
@@ -365,7 +371,7 @@ Which distribution is made up of averages, not people?
 - All three
 
 ::: {.explain}
-In the sampling distribution, each unit is the mean of one whole sample. In the other two, each unit is one person.
+In the sampling distribution, each unit is the mean of one whole sample. In the other two, each unit is one individual.
 :::
 :::
 

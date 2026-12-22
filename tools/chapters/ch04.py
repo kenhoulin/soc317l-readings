@@ -1,7 +1,8 @@
 """Numbers for chapters/04-center-spread.qmd (key ch04). Public data only, summaries only.
 
 variables(data) -> dict, where data comes from load_external() in ../compute.py:
-  data["sleep"]  Sleep Study rows (Lock5 SleepStudy.csv, 253 college students)
+  data["dogs"]   Austin Animal Center dog adoptions (datasets/adopted-dogs)
+  data["music"]  2022 Austin Music Census (volunteers)
   data["mxmh"]   Music & Mental Health survey rows (736 respondents)
 No class data is used. Nothing here is a row; every value is a string.
 Excel column letters are worked out from the real column order of each file, so the formulas
@@ -15,7 +16,7 @@ from pathlib import Path
 
 IMAGES = Path(__file__).resolve().parent.parent.parent / "images"
 
-ALCOHOL_ORDER = ["Abstain", "Light", "Moderate", "Heavy"]
+STAY_ORDER = ["Definitely No", "Maybe No", "Unsure", "Maybe Yes", "Definitely Yes"]
 BPM_BAD = 1000  # no song, or heartbeat, runs this many beats per minute
 
 
@@ -161,64 +162,65 @@ def bpm_figure(bpm, clean, bad):
 
 
 def variables(data):
-    sleep, mxmh = data["sleep"], data["mxmh"]
+    dogs, music, mxmh = data["dogs"], data["music"], data["mxmh"]
     out = {}
 
-    # --- Drinks per week (sleep study): ratio, whole numbers, skewed right
-    drinks = [float(r["Drinks"]) for r in sleep if r["Drinks"].strip() != ""]
-    n = len(drinks)
-    mean, med = st.mean(drinks), st.median(drinks)
-    ss = sum((v - mean) ** 2 for v in drinks)
+    # --- Days in the shelter (adopted dogs): ratio, whole days, skewed right
+    days = [float(r["DaysInShelter"]) for r in dogs if r["DaysInShelter"].strip() != ""]
+    n = len(days)
+    mean, med = st.mean(days), st.median(days)
+    ss = sum((v - mean) ** 2 for v in days)
     var = ss / (n - 1)
+    sd = math.sqrt(var)
     counts = {}
-    for v in drinks:
+    for v in days:
         counts[v] = counts.get(v, 0) + 1
     top = max(counts.values())
     modes = sorted(v for v, c in counts.items() if c == top)
-    # same rule as the claim in the prose: mean above median means a tail to the right
-    assert mean > med, "Drinks: the prose says the mean is above the median"
-    # the prose says: the mode is 0 (the students who do not drink), the mean is above the median
-    assert modes == [0.0], "Drinks: the prose says the mode is 0"
-    col = col_letter(data["sleep_columns"].index("Drinks"))
+    n_above = sum(1 for v in days if v > mean)
+    assert n == len(dogs), "the prose says every dog in the file has a number of days"
+    assert modes == [7.0] and modes[0] < med < mean, "prose: mode 7 < median < mean"
+    assert mean > 2 * med, "prose: the mean is more than twice the median"
+    assert sd > mean, "prose: the standard deviation is larger than the mean"
+    assert n_above < n / 3, "prose: fewer than a third of the dogs waited longer than the mean"
+    assert min(days) >= 0, "prose: days cannot be below 0"
+    col = col_letter(data["dogs_columns"].index("DaysInShelter"))
     rng = f"{col}2:{col}{n + 1}"
-    out["drinks"] = {
-        "n": str(n), "n_minus_1": str(n - 1), "sum": commas(sum(drinks)),
-        "mean": f"{mean:.2f}", "median": plain(med), "ss": f"{ss:.2f}", "var": f"{var:.2f}",
-        "sd": f"{math.sqrt(var):.2f}", "sd_pop": f"{st.pstdev(drinks):.2f}",
-        "min": plain(min(drinks)), "max": plain(max(drinks)), "range": plain(max(drinks) - min(drinks)),
-        "mode": " and ".join(plain(v) for v in modes), "mode_n": str(top), "n_modes": str(len(modes)),
-        "n_above_mean": str(sum(1 for v in drinks if v > mean)),
-        "n_zero": str(counts.get(0.0, 0)),
-        "col": col, "range_cells": rng, "last_row": str(n + 1),
-        "compare": "above" if mean - med > 0.005 else "below" if med - mean > 0.005 else "about the same as",
+    out["days"] = {
+        "n": commas(n), "n_minus_1": commas(n - 1), "sum": commas(sum(days)),
+        "mean": f"{mean:.2f}", "median": plain(med), "ss": commas(ss), "var": commas(var, 2),
+        "sd": f"{sd:.2f}", "min": plain(min(days)), "max": commas(max(days)), "range": commas(max(days) - min(days)),
+        "mode": plain(modes[0]), "mode_n": str(top), "n_above_mean": commas(n_above),
+        "col": col, "last_row": str(n + 1),
     }
 
-    # --- LarkOwl: nominal, so the mode only
-    lo = [r["LarkOwl"] for r in sleep if r["LarkOwl"].strip() != ""]
-    lc = {c: lo.count(c) for c in sorted(set(lo))}
-    ltop = max(lc, key=lambda c: lc[c])
-    out["larkowl"] = {
-        "n": str(len(lo)), "mode": ltop, "mode_n": str(lc[ltop]),
-        "mode_pct": f"{100 * lc[ltop] / len(lo):.0f}", "n_categories": str(len(lc)),
-        "owl_n": str(lc["Owl"]), "lark_n": str(lc["Lark"]),
-    }
+    # --- Color of the dog's coat: nominal, so the mode only
+    colors = [r["Color"] for r in dogs if r["Color"].strip() != ""]
+    cc = {}
+    for c in colors:
+        cc[c] = cc.get(c, 0) + 1
+    ctop = max(sorted(cc), key=lambda c: cc[c])
+    assert ctop == "Black" and cc[ctop] < len(colors) / 2, "prose: Black is the mode, and most dogs are another color"
+    out["color"] = {"n": commas(len(colors)), "mode": ctop, "mode_n": commas(cc[ctop]),
+                    "mode_pct": f"{100 * cc[ctop] / len(colors):.0f}"}
 
-    # --- AlcoholUse: ordinal, so the median by position in the order, and the mode
-    au = [r["AlcoholUse"] for r in sleep if r["AlcoholUse"].strip() != ""]
-    srt = sorted(au, key=ALCOHOL_ORDER.index)
+    # --- StayInAustin (music census): ordinal, so the median by position in the order, and the mode
+    au = [r["StayInAustin"] for r in music if r["StayInAustin"].strip() != ""]
+    srt = sorted(au, key=STAY_ORDER.index)
     k = len(srt)
     lo_c, hi_c = srt[(k - 1) // 2], srt[k // 2]
-    ac = {c: au.count(c) for c in ALCOHOL_ORDER}
-    atop = max(ALCOHOL_ORDER, key=lambda c: ac[c])
-    out["alcohol"] = {
-        "n": str(k),
+    ac = {c: au.count(c) for c in STAY_ORDER}
+    atop = max(STAY_ORDER, key=lambda c: ac[c])
+    out["stay"] = {
+        "n": commas(k),
         "median": lo_c if lo_c == hi_c else f"between {lo_c} and {hi_c}",
-        "mode": atop, "mode_n": str(ac[atop]), "mode_pct": f"{100 * ac[atop] / k:.0f}",
-        "abstain_n": str(ac["Abstain"]), "light_n": str(ac["Light"]),
+        "mode": atop, "mode_n": str(ac[atop]),
+        "dn_n": str(ac["Definitely No"]), "mn_n": str(ac["Maybe No"]), "un_n": str(ac["Unsure"]),
         "mid": str(k // 2 + 1),  # position of the middle answer in the sorted list
     }
-
-    assert ltop == "Neither" and atop == "Moderate" and lo_c == "Moderate", "prose names these"
+    assert k % 2 == 1 and lo_c == "Maybe Yes" and atop == "Definitely Yes", "prose names these"
+    before = ac["Definitely No"] + ac["Maybe No"] + ac["Unsure"]
+    assert before < k // 2 + 1 <= before + ac["Maybe Yes"], "prose: the middle answer is in the Maybe Yes group"
 
     # --- BPM (Music & Mental Health survey): blanks and a data-entry error
     bcol = data["mxmh_columns"].index("BPM")

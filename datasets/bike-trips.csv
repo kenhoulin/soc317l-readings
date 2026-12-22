@@ -1,0 +1,501 @@
+Date,Weekday,DayType,Hour,Pass,StartStation,Minutes
+2025-09-01,Monday,Weekday,19,31 Day Pass,Rainey/Cummings,14.7
+2025-09-02,Tuesday,Weekday,5,Annual,W 23rd/San Gabriel,5.2
+2025-09-03,Wednesday,Weekday,8,Annual,Dean Keeton/Whitis,5.3
+2025-09-03,Wednesday,Weekday,8,Pay as you ride,E 5th/Broadway,27.1
+2025-09-03,Wednesday,Weekday,17,Annual,W 28th/Rio Grande,6.4
+2025-09-03,Wednesday,Weekday,18,Annual,W 21st/University,9.0
+2025-09-03,Wednesday,Weekday,19,Annual,Nash Hernandez/East @ RBJ South,22.8
+2025-09-04,Thursday,Weekday,12,Annual,Dean Keeton/Park Place,4.9
+2025-09-04,Thursday,Weekday,21,1 Day Pass,Plaza Saltillo,12.1
+2025-09-04,Thursday,Weekday,21,Annual,Dean Keeton/Speedway,2.4
+2025-09-05,Friday,Weekday,10,Annual,W 23rd/San Gabriel,3.9
+2025-09-05,Friday,Weekday,18,Annual,E 21st/Speedway @ PCL,6.9
+2025-09-06,Saturday,Weekend,10,Annual,Lakeshore/Lady Bird Ln.,15.7
+2025-09-06,Saturday,Weekend,22,Annual,E 8th/Lavaca,16.0
+2025-09-07,Sunday,Weekend,17,Annual,Plaza Saltillo,12.8
+2025-09-07,Sunday,Weekend,21,Annual,W 21st/Guadalupe,9.5
+2025-09-08,Monday,Weekday,15,Annual,Dean Keeton/Whitis,2.9
+2025-09-09,Tuesday,Weekday,8,Annual,W 21st/University,12.2
+2025-09-09,Tuesday,Weekday,9,31 Day Pass,Electric Drive @ Pfluger Ped Bridge,25.3
+2025-09-09,Tuesday,Weekday,10,Annual,E 21st/Speedway @ PCL,3.4
+2025-09-09,Tuesday,Weekday,12,Annual,W 22nd/Pearl,5.7
+2025-09-10,Wednesday,Weekday,14,Annual,E 23rd/San Jacinto @ DKR Stadium,3.3
+2025-09-10,Wednesday,Weekday,14,Annual,E 21st/Speedway @ PCL,2.6
+2025-09-10,Wednesday,Weekday,18,Annual,Dean Keeton/Speedway,6.5
+2025-09-10,Wednesday,Weekday,19,Annual,Guadalupe/West Mall @ University Co-op,10.4
+2025-09-10,Wednesday,Weekday,23,Annual,W 28th/Rio Grande,4.2
+2025-09-11,Thursday,Weekday,12,Annual,E 21st/Speedway @ PCL,8.1
+2025-09-11,Thursday,Weekday,17,Annual,W 21st/Guadalupe,3.9
+2025-09-12,Friday,Weekday,8,Annual,Zilker Park,28.2
+2025-09-12,Friday,Weekday,15,Annual,Dean Keeton/Robert Dedman Dr,8.2
+2025-09-13,Saturday,Weekend,20,Annual,E 21st/Speedway @ PCL,3.4
+2025-09-14,Sunday,Weekend,16,Annual,W 22.5/Rio Grande,5.3
+2025-09-14,Sunday,Weekend,19,Annual,Dean Keeton/Speedway,3.8
+2025-09-14,Sunday,Weekend,19,Annual,Electric Drive @ Pfluger Ped Bridge,2.9
+2025-09-15,Monday,Weekday,11,31 Day Pass,E 8th/Lavaca,4.7
+2025-09-15,Monday,Weekday,19,Annual,Dean Keeton/Whitis,2.2
+2025-09-16,Tuesday,Weekday,19,Annual,Dean Keeton/Park Place,9.9
+2025-09-16,Tuesday,Weekday,20,31 Day Pass,W 3rd/West,2.4
+2025-09-17,Wednesday,Weekday,14,Annual,W 26th/Nueces,3.2
+2025-09-17,Wednesday,Weekday,16,Annual,W 26th/Nueces,6.6
+2025-09-17,Wednesday,Weekday,16,Annual,W 26th/Nueces,4.8
+2025-09-19,Friday,Weekday,8,Annual,W 22nd/Pearl,3.1
+2025-09-19,Friday,Weekday,11,Annual,W 2nd/Lavaca @ City Hall,22.2
+2025-09-19,Friday,Weekday,13,Annual,W 23rd/San Gabriel,4.0
+2025-09-19,Friday,Weekday,18,Annual,Guadalupe/West Mall @ University Co-op,2.6
+2025-09-20,Saturday,Weekend,16,31 Day Pass,S 1st/Riverside @ Long Center,2.8
+2025-09-21,Sunday,Weekend,0,1 Day Pass,Electric Drive @ Pfluger Ped Bridge,14.1
+2025-09-21,Sunday,Weekend,8,31 Day Pass,E 8th/Red River,8.3
+2025-09-21,Sunday,Weekend,9,Annual,W 26th/Nueces,3.6
+2025-09-23,Tuesday,Weekday,8,Annual,Rainey/Cummings,20.8
+2025-09-23,Tuesday,Weekday,9,Pay as you ride,W 22.5/Rio Grande,14.5
+2025-09-23,Tuesday,Weekday,17,Annual,W 28th/Rio Grande,5.7
+2025-09-23,Tuesday,Weekday,18,Annual,Rainey/Cummings,25.2
+2025-09-24,Wednesday,Weekday,8,Annual,W 22nd/Pearl,4.8
+2025-09-24,Wednesday,Weekday,16,Annual,Dean Keeton/Speedway,4.2
+2025-09-24,Wednesday,Weekday,20,Annual,W 26th/Nueces,5.4
+2025-09-25,Thursday,Weekday,9,Annual,Dean Keeton/Whitis,2.1
+2025-09-25,Thursday,Weekday,20,Annual,W 22nd/Pearl,7.1
+2025-09-26,Friday,Weekday,17,1 Day Pass,Dean Keeton/Whitis,4.9
+2025-09-26,Friday,Weekday,18,Annual,W 26th/Nueces,13.0
+2025-09-27,Saturday,Weekend,0,31 Day Pass,W 4th/Congress,23.3
+2025-09-27,Saturday,Weekend,20,31 Day Pass,W 21st/Guadalupe,5.2
+2025-09-28,Sunday,Weekend,0,1 Day Pass,Rainey/Driskill,11.2
+2025-09-29,Monday,Weekday,8,31 Day Pass,Electric Drive @ Pfluger Ped Bridge,10.4
+2025-09-29,Monday,Weekday,10,31 Day Pass,Cesar Chavez/Congress,6.4
+2025-09-29,Monday,Weekday,18,Annual,W 11th/Congress @ The Texas Capitol,11.0
+2025-09-30,Tuesday,Weekday,10,Annual,W 22nd/Pearl,2.5
+2025-09-30,Tuesday,Weekday,20,Annual,E 23rd/San Jacinto @ DKR Stadium,24.8
+2025-10-01,Wednesday,Weekday,9,31 Day Pass,E 11th/San Marcos,12.6
+2025-10-01,Wednesday,Weekday,17,Annual,30th/Whitis,3.0
+2025-10-02,Thursday,Weekday,10,Annual,W 26th/Nueces,3.8
+2025-10-02,Thursday,Weekday,12,Annual,W 22nd/Pearl,4.2
+2025-10-03,Friday,Weekday,11,1 Day Pass,E 13th/Trinity @ Waterloo Greenway,11.1
+2025-10-03,Friday,Weekday,21,31 Day Pass,Rainey/Cummings,12.1
+2025-10-04,Saturday,Weekend,14,Annual,W 5th/Bowie,12.8
+2025-10-04,Saturday,Weekend,20,31 Day Pass,Barton Springs/Azie Morton,28.9
+2025-10-04,Saturday,Weekend,22,1 Day Pass,S 1st/Riverside @ Long Center,22.2
+2025-10-05,Sunday,Weekend,17,Annual,W 28th/Rio Grande,6.4
+2025-10-06,Monday,Weekday,12,Annual,W 8th/Congress,2.8
+2025-10-06,Monday,Weekday,16,1 Day Pass,Barton Springs/Azie Morton,72.3
+2025-10-07,Tuesday,Weekday,9,Annual,W 26th/Nueces,4.8
+2025-10-07,Tuesday,Weekday,16,Annual,E 2nd/Pedernales,5.7
+2025-10-07,Tuesday,Weekday,18,Annual,W 23rd/San Gabriel,5.7
+2025-10-08,Wednesday,Weekday,9,31 Day Pass,Rainey/Cummings,10.8
+2025-10-08,Wednesday,Weekday,12,Annual,W 22nd/Pearl,4.0
+2025-10-08,Wednesday,Weekday,18,Annual,Veterans/Atlanta @ MoPac Ped Bridge,23.5
+2025-10-09,Thursday,Weekday,7,Annual,W 28th/Rio Grande,5.0
+2025-10-09,Thursday,Weekday,12,Annual,W 26th/Nueces,3.5
+2025-10-09,Thursday,Weekday,14,Annual,W 21st/Guadalupe,5.3
+2025-10-09,Thursday,Weekday,21,Annual,E 21st/Speedway @ PCL,21.9
+2025-10-10,Friday,Weekday,12,Annual,W 16th/San Antonio,12.2
+2025-10-12,Sunday,Weekend,14,Annual,W 23rd/San Gabriel,28.6
+2025-10-12,Sunday,Weekend,17,Annual,Guadalupe/West Mall @ University Co-op,4.8
+2025-10-12,Sunday,Weekend,19,Annual,W 22nd/Pearl,7.7
+2025-10-13,Monday,Weekday,14,1 Day Pass,Lakeshore/Lady Bird Ln.,22.9
+2025-10-13,Monday,Weekday,16,Annual,Dean Keeton/Robert Dedman Dr,3.9
+2025-10-13,Monday,Weekday,17,1 Day Pass,Rainey/Cummings,54.2
+2025-10-14,Tuesday,Weekday,12,Annual,Guadalupe/West Mall @ University Co-op,12.0
+2025-10-14,Tuesday,Weekday,17,Annual,Dean Keeton/Speedway,2.8
+2025-10-15,Wednesday,Weekday,15,Annual,W 21st/University,5.4
+2025-10-16,Thursday,Weekday,9,Annual,W 21st/University,3.2
+2025-10-16,Thursday,Weekday,12,Annual,W 26th/Nueces,3.9
+2025-10-16,Thursday,Weekday,13,Annual,W 26th/Nueces,4.6
+2025-10-16,Thursday,Weekday,16,Annual,W 22.5/Rio Grande,4.7
+2025-10-16,Thursday,Weekday,17,Annual,Dean Keeton/Whitis,8.7
+2025-10-16,Thursday,Weekday,21,Annual,W 22nd/Pearl,2.3
+2025-10-17,Friday,Weekday,8,Annual,W 22nd/Pearl,2.2
+2025-10-17,Friday,Weekday,9,Pay as you ride,W 26th/Nueces,9.3
+2025-10-17,Friday,Weekday,17,Pay as you ride,E 5th/Shady @ Eastside Bus Plaza,14.3
+2025-10-17,Friday,Weekday,17,Annual,W 26th/Nueces,3.3
+2025-10-19,Sunday,Weekend,17,31 Day Pass,Rainey/Cummings,4.0
+2025-10-20,Monday,Weekday,7,Annual,W 22nd/Pearl,3.2
+2025-10-20,Monday,Weekday,13,Annual,Dean Keeton/Speedway,5.0
+2025-10-20,Monday,Weekday,13,Annual,W 3rd/West,4.1
+2025-10-20,Monday,Weekday,14,Annual,E 21st/Speedway @ PCL,5.8
+2025-10-20,Monday,Weekday,15,Annual,W 26th/Nueces,9.1
+2025-10-20,Monday,Weekday,18,Annual,W 28th/Rio Grande,11.5
+2025-10-20,Monday,Weekday,20,31 Day Pass,W 4th/Congress,6.8
+2025-10-21,Tuesday,Weekday,13,Annual,E 21st/Speedway @ PCL,4.4
+2025-10-21,Tuesday,Weekday,18,Annual,W 26th/Nueces,4.6
+2025-10-22,Wednesday,Weekday,15,Annual,E 21st/Speedway @ PCL,4.5
+2025-10-23,Thursday,Weekday,11,Annual,E 21st/Speedway @ PCL,6.2
+2025-10-23,Thursday,Weekday,12,Annual,E 21st/Speedway @ PCL,4.6
+2025-10-23,Thursday,Weekday,12,Annual,W 26th/Nueces,3.3
+2025-10-23,Thursday,Weekday,23,Annual,W 21st/Guadalupe,5.0
+2025-10-24,Friday,Weekday,13,Annual,W 21st/Guadalupe,5.2
+2025-10-24,Friday,Weekday,16,1 Day Pass,Rainey/Cummings,41.7
+2025-10-25,Saturday,Weekend,11,Pay as you ride,E 11th/Waller,87.2
+2025-10-25,Saturday,Weekend,18,Annual,Rainey/Driskill,5.4
+2025-10-25,Saturday,Weekend,20,Annual,Dean Keeton/Whitis,3.1
+2025-10-26,Sunday,Weekend,12,1 Day Pass,30th/Whitis,34.5
+2025-10-26,Sunday,Weekend,13,Annual,W 2nd/Lavaca @ City Hall,6.8
+2025-10-27,Monday,Weekday,18,Annual,W 5th/Bowie,4.2
+2025-10-29,Wednesday,Weekday,12,Annual,Dean Keeton/Speedway,4.4
+2025-10-29,Wednesday,Weekday,13,Annual,E 23rd/San Jacinto @ DKR Stadium,6.1
+2025-10-29,Wednesday,Weekday,15,Annual,W 26th/Nueces,8.5
+2025-10-30,Thursday,Weekday,12,31 Day Pass,Dean Keeton/Speedway,6.5
+2025-10-30,Thursday,Weekday,13,Annual,Dean Keeton/Whitis,4.2
+2025-10-30,Thursday,Weekday,19,31 Day Pass,E 4th/Chicon,22.2
+2025-10-31,Friday,Weekday,9,Annual,30th/Whitis,5.9
+2025-10-31,Friday,Weekday,19,Annual,E 21st/Speedway @ PCL,7.6
+2025-11-01,Saturday,Weekend,15,1 Day Pass,Nash Hernandez/East @ RBJ South,29.2
+2025-11-02,Sunday,Weekend,12,1 Day Pass,W 11th/Congress @ The Texas Capitol,27.9
+2025-11-02,Sunday,Weekend,14,1 Day Pass,W 2nd/Lavaca @ City Hall,10.3
+2025-11-03,Monday,Weekday,8,Annual,W 16th/San Antonio,3.1
+2025-11-03,Monday,Weekday,10,1 Day Pass,Riverside/South Lamar,12.5
+2025-11-03,Monday,Weekday,13,Annual,W 9th/Henderson,7.8
+2025-11-04,Tuesday,Weekday,1,Annual,Dean Keeton/Whitis,8.3
+2025-11-04,Tuesday,Weekday,9,Annual,Dean Keeton/Whitis,5.9
+2025-11-04,Tuesday,Weekday,10,Annual,Dean Keeton/Speedway,6.7
+2025-11-04,Tuesday,Weekday,10,Annual,W 26th/Nueces,4.2
+2025-11-04,Tuesday,Weekday,12,Annual,W 21st/University,4.3
+2025-11-04,Tuesday,Weekday,15,1 Day Pass,Plaza Saltillo,11.5
+2025-11-04,Tuesday,Weekday,18,Pay as you ride,South Congress/Barton Springs,13.2
+2025-11-05,Wednesday,Weekday,10,31 Day Pass,E 11th/Waller,6.1
+2025-11-05,Wednesday,Weekday,12,Annual,W 26th/Nueces,7.8
+2025-11-06,Thursday,Weekday,6,Annual,Lakeshore/Lady Bird Ln.,14.8
+2025-11-06,Thursday,Weekday,9,1 Day Pass,Riverside/South Lamar,11.4
+2025-11-06,Thursday,Weekday,18,31 Day Pass,W 3rd/West,13.5
+2025-11-07,Friday,Weekday,16,Annual,E 21st/Speedway @ PCL,11.8
+2025-11-07,Friday,Weekday,16,31 Day Pass,W 3rd/Nueces,12.4
+2025-11-07,Friday,Weekday,17,31 Day Pass,W 6th/Lavaca,11.6
+2025-11-08,Saturday,Weekend,2,Annual,E 8th/Trinity,6.9
+2025-11-08,Saturday,Weekend,17,Annual,W 22nd/Pearl,4.8
+2025-11-08,Saturday,Weekend,23,31 Day Pass,Plaza Saltillo,25.4
+2025-11-09,Sunday,Weekend,15,Annual,E 21st/Speedway @ PCL,7.8
+2025-11-10,Monday,Weekday,10,31 Day Pass,Lake Austin Blvd/Deep Eddy,9.4
+2025-11-10,Monday,Weekday,11,31 Day Pass,E 2nd/Congress,15.4
+2025-11-10,Monday,Weekday,17,Annual,Dean Keeton/Speedway,6.5
+2025-11-11,Tuesday,Weekday,14,Annual,Guadalupe/West Mall @ University Co-op,5.7
+2025-11-11,Tuesday,Weekday,15,Annual,W 26th/Nueces,3.5
+2025-11-12,Wednesday,Weekday,8,Annual,Dean Keeton/Speedway,4.7
+2025-11-12,Wednesday,Weekday,9,Annual,W 22nd/Pearl,5.1
+2025-11-13,Thursday,Weekday,7,31 Day Pass,Hollow Creek/Barton Hills,8.2
+2025-11-13,Thursday,Weekday,16,Annual,Dean Keeton/Speedway,5.2
+2025-11-13,Thursday,Weekday,17,Annual,W 21st/Guadalupe,19.2
+2025-11-14,Friday,Weekday,8,Annual,Rainey/Cummings,10.3
+2025-11-14,Friday,Weekday,13,31 Day Pass,Barton Springs/Bouldin@ Palmer Auditorium,15.2
+2025-11-14,Friday,Weekday,14,1 Day Pass,Barton Springs/Kinney,6.9
+2025-11-14,Friday,Weekday,18,Annual,E 21st/Speedway @ PCL,2.9
+2025-11-15,Saturday,Weekend,20,Annual,E 23rd/San Jacinto @ DKR Stadium,5.6
+2025-11-16,Sunday,Weekend,14,Annual,W 23rd/San Gabriel,16.3
+2025-11-17,Monday,Weekday,9,Annual,W 22nd/Pearl,4.2
+2025-11-17,Monday,Weekday,12,Annual,W 22.5/Rio Grande,4.6
+2025-11-17,Monday,Weekday,13,Annual,E 21st/Speedway @ PCL,12.5
+2025-11-17,Monday,Weekday,22,Annual,E 21st/Speedway @ PCL,20.9
+2025-11-18,Tuesday,Weekday,8,Annual,Cesar Chavez/Congress,16.3
+2025-11-18,Tuesday,Weekday,10,Annual,W 21st/University,4.3
+2025-11-19,Wednesday,Weekday,9,Annual,W 21st/Guadalupe,3.8
+2025-11-19,Wednesday,Weekday,14,Annual,Dean Keeton/Speedway,5.0
+2025-11-19,Wednesday,Weekday,20,Annual,W 26th/Nueces,4.0
+2025-11-20,Thursday,Weekday,10,Annual,Plaza Saltillo,7.2
+2025-11-20,Thursday,Weekday,11,Annual,E 21st/Speedway @ PCL,4.5
+2025-11-21,Friday,Weekday,16,Annual,W 6th/Lavaca,5.8
+2025-11-22,Saturday,Weekend,9,31 Day Pass,Hollow Creek/Barton Hills,9.6
+2025-11-22,Saturday,Weekend,16,31 Day Pass,Dean Keeton/Park Place,16.4
+2025-11-24,Monday,Weekday,12,1 Day Pass,W 11th/Congress @ The Texas Capitol,11.0
+2025-11-26,Wednesday,Weekday,7,Annual,W 26th/Nueces,5.5
+2025-11-26,Wednesday,Weekday,10,31 Day Pass,W 9th/Henderson,23.5
+2025-11-28,Friday,Weekday,9,31 Day Pass,Nash Hernandez/East @ RBJ South,4.2
+2025-11-28,Friday,Weekday,17,Annual,E 21st/Speedway @ PCL,6.5
+2025-11-28,Friday,Weekday,19,1 Day Pass,E 23rd/San Jacinto @ DKR Stadium,6.0
+2025-11-29,Saturday,Weekend,19,31 Day Pass,W 5th/Bowie,11.5
+2025-11-30,Sunday,Weekend,13,1 Day Pass,Rainey/Cummings,43.0
+2025-12-01,Monday,Weekday,11,Annual,W 26th/Nueces,3.4
+2025-12-01,Monday,Weekday,13,Annual,W 23rd/San Gabriel,4.3
+2025-12-02,Tuesday,Weekday,22,Annual,E 21st/Speedway @ PCL,4.5
+2025-12-03,Wednesday,Weekday,11,Annual,Dean Keeton/Speedway,3.6
+2025-12-04,Thursday,Weekday,10,31 Day Pass,Cesar Chavez/Congress,6.5
+2025-12-04,Thursday,Weekday,18,Annual,E 23rd/San Jacinto @ DKR Stadium,7.3
+2025-12-04,Thursday,Weekday,19,Annual,E 21st/Speedway @ PCL,2.1
+2025-12-06,Saturday,Weekend,14,Annual,W 26th/Nueces,3.4
+2025-12-07,Sunday,Weekend,1,Annual,W 21st/Guadalupe,18.7
+2025-12-07,Sunday,Weekend,14,1 Day Pass,Barton Springs/Kinney,9.8
+2025-12-07,Sunday,Weekend,16,Annual,Guadalupe/West Mall @ University Co-op,3.0
+2025-12-08,Monday,Weekday,15,Annual,E 4th/Chicon,18.7
+2025-12-10,Wednesday,Weekday,15,Annual,One Texas Center,6.9
+2025-12-10,Wednesday,Weekday,15,Annual,W 22nd/Pearl,4.0
+2025-12-11,Thursday,Weekday,14,Annual,Dean Keeton/Speedway,5.0
+2025-12-11,Thursday,Weekday,22,Annual,W 23rd/San Gabriel,3.9
+2025-12-12,Friday,Weekday,10,Annual,E 21st/Speedway @ PCL,3.6
+2025-12-12,Friday,Weekday,16,31 Day Pass,Rainey/Driskill,22.7
+2025-12-12,Friday,Weekday,17,Annual,E 21st/Speedway @ PCL,3.3
+2025-12-12,Friday,Weekday,17,Annual,W 22nd/Pearl,5.4
+2025-12-13,Saturday,Weekend,19,Annual,Barton Springs Pool,5.0
+2025-12-14,Sunday,Weekend,16,Annual,Lake Austin Blvd/Deep Eddy,14.2
+2025-12-15,Monday,Weekday,0,Annual,E 23rd/San Jacinto @ DKR Stadium,5.4
+2025-12-16,Tuesday,Weekday,18,31 Day Pass,One Texas Center,7.0
+2025-12-17,Wednesday,Weekday,16,Pay as you ride,E 5th/Neches @ Downtown Station,5.4
+2025-12-18,Thursday,Weekday,17,Annual,E 2nd/Congress,12.4
+2025-12-21,Sunday,Weekend,17,Pay as you ride,E Cesar Chavez/Pleasant Valley,11.8
+2025-12-25,Thursday,Weekday,13,Annual,W 23rd/San Gabriel,7.0
+2025-12-28,Sunday,Weekend,11,31 Day Pass,E 5th/Shady @ Eastside Bus Plaza,24.7
+2025-12-28,Sunday,Weekend,15,1 Day Pass,Veterans/Atlanta @ MoPac Ped Bridge,35.0
+2025-12-28,Sunday,Weekend,19,Annual,W 28th/Rio Grande,29.4
+2026-01-01,Thursday,Weekday,12,Pay as you ride,Nash Hernandez/East @ RBJ South,46.4
+2026-01-01,Thursday,Weekday,14,Annual,Plaza Saltillo,8.7
+2026-01-03,Saturday,Weekend,11,31 Day Pass,Cesar Chavez/Congress,8.2
+2026-01-03,Saturday,Weekend,17,Annual,Riverside/South Lamar,16.4
+2026-01-06,Tuesday,Weekday,14,Annual,E 8th/Lavaca,15.2
+2026-01-07,Wednesday,Weekday,17,1 Day Pass,E 21st/Speedway @ PCL,23.2
+2026-01-08,Thursday,Weekday,16,Annual,W 7th/Congress,6.5
+2026-01-10,Saturday,Weekend,5,Annual,W 16th/San Antonio,10.7
+2026-01-10,Saturday,Weekend,12,1 Day Pass,E 6th/Medina,6.9
+2026-01-10,Saturday,Weekend,14,Annual,W 21st/University,3.0
+2026-01-12,Monday,Weekday,10,Annual,W 21st/Guadalupe,2.8
+2026-01-12,Monday,Weekday,13,Annual,W 26th/Nueces,9.9
+2026-01-12,Monday,Weekday,22,31 Day Pass,E 8th/San Jacinto,14.7
+2026-01-13,Tuesday,Weekday,11,Annual,W 21st/Guadalupe,2.1
+2026-01-13,Tuesday,Weekday,21,Annual,E 21st/Speedway @ PCL,18.9
+2026-01-15,Thursday,Weekday,8,31 Day Pass,Lakeshore/Lady Bird Ln.,22.1
+2026-01-15,Thursday,Weekday,9,Annual,30th/Whitis,6.7
+2026-01-15,Thursday,Weekday,18,Annual,Electric Drive @ Pfluger Ped Bridge,10.5
+2026-01-15,Thursday,Weekday,18,Annual,Dean Keeton/Whitis,4.3
+2026-01-18,Sunday,Weekend,14,1 Day Pass,Lake Austin Blvd/Deep Eddy,27.9
+2026-01-18,Sunday,Weekend,19,Annual,E 21st/Speedway @ PCL,7.8
+2026-01-19,Monday,Weekday,17,Annual,W 4th/Congress,4.3
+2026-01-19,Monday,Weekday,19,Annual,E 21st/Speedway @ PCL,4.0
+2026-01-20,Tuesday,Weekday,14,Annual,W 21st/Guadalupe,3.7
+2026-01-20,Tuesday,Weekday,15,31 Day Pass,Plaza Saltillo,7.2
+2026-01-21,Wednesday,Weekday,8,Annual,Rainey/Driskill,4.6
+2026-01-21,Wednesday,Weekday,12,Annual,W 22nd/Pearl,2.9
+2026-01-21,Wednesday,Weekday,15,1 Day Pass,W 16th/San Antonio,4.7
+2026-01-21,Wednesday,Weekday,17,31 Day Pass,Electric Drive @ Pfluger Ped Bridge,11.3
+2026-01-22,Thursday,Weekday,17,Annual,E 6th/Medina,6.2
+2026-01-24,Saturday,Weekend,15,Annual,Dean Keeton/Speedway,8.2
+2026-01-28,Wednesday,Weekday,15,Pay as you ride,W 22nd/Pearl,7.7
+2026-01-30,Friday,Weekday,8,Annual,E 21st/Speedway @ PCL,5.0
+2026-01-30,Friday,Weekday,20,Annual,W 28th/Rio Grande,9.0
+2026-02-01,Sunday,Weekend,21,Annual,W 28th/Rio Grande,3.2
+2026-02-02,Monday,Weekday,11,Annual,Guadalupe/West Mall @ University Co-op,2.4
+2026-02-02,Monday,Weekday,21,Annual,W 21st/Guadalupe,2.5
+2026-02-03,Tuesday,Weekday,11,Annual,Dean Keeton/Speedway,2.3
+2026-02-03,Tuesday,Weekday,12,Annual,E 11th/San Marcos,10.3
+2026-02-03,Tuesday,Weekday,16,Annual,W 28th/Rio Grande,6.7
+2026-02-04,Wednesday,Weekday,23,Annual,E 21st/Speedway @ PCL,5.6
+2026-02-05,Thursday,Weekday,8,Annual,E 21st/Speedway @ PCL,4.5
+2026-02-05,Thursday,Weekday,18,Annual,E 23rd/San Jacinto @ DKR Stadium,2.1
+2026-02-07,Saturday,Weekend,14,Annual,W 22nd/Pearl,19.2
+2026-02-07,Saturday,Weekend,17,1 Day Pass,Lake Austin Blvd/Deep Eddy,18.1
+2026-02-08,Sunday,Weekend,15,31 Day Pass,Rainey/Cummings,13.0
+2026-02-09,Monday,Weekday,8,Annual,Dean Keeton/Whitis,2.2
+2026-02-09,Monday,Weekday,8,Annual,W 23rd/San Gabriel,2.4
+2026-02-10,Tuesday,Weekday,10,Annual,W 5th/Campbell,17.8
+2026-02-10,Tuesday,Weekday,11,Annual,W 22nd/Pearl,16.0
+2026-02-10,Tuesday,Weekday,12,Annual,W 21st/Guadalupe,3.0
+2026-02-10,Tuesday,Weekday,14,Annual,W 22.5/Rio Grande,2.4
+2026-02-10,Tuesday,Weekday,16,Annual,W 7th/Congress,5.6
+2026-02-11,Wednesday,Weekday,8,Annual,W 5th/Campbell,16.1
+2026-02-11,Wednesday,Weekday,13,1 Day Pass,W 2nd/Lavaca @ City Hall,19.2
+2026-02-11,Wednesday,Weekday,13,Annual,Guadalupe/West Mall @ University Co-op,2.0
+2026-02-11,Wednesday,Weekday,16,Annual,Nash Hernandez/East @ RBJ South,10.8
+2026-02-12,Thursday,Weekday,22,Annual,W 3rd/West,9.0
+2026-02-13,Friday,Weekday,13,Annual,W 23rd/San Gabriel,3.5
+2026-02-13,Friday,Weekday,13,31 Day Pass,One Texas Center,26.8
+2026-02-13,Friday,Weekday,13,1 Day Pass,Lake Austin Blvd/Deep Eddy,12.3
+2026-02-13,Friday,Weekday,13,Annual,Dean Keeton/Whitis,5.5
+2026-02-14,Saturday,Weekend,0,Annual,W 23rd/San Gabriel,4.2
+2026-02-15,Sunday,Weekend,8,Pay as you ride,W 3rd/West,34.6
+2026-02-15,Sunday,Weekend,17,Annual,W 26th/Nueces,20.6
+2026-02-15,Sunday,Weekend,18,Annual,Guadalupe/West Mall @ University Co-op,3.6
+2026-02-17,Tuesday,Weekday,19,Annual,E 21st/Speedway @ PCL,7.2
+2026-02-17,Tuesday,Weekday,20,Annual,E 23rd/San Jacinto @ DKR Stadium,9.9
+2026-02-17,Tuesday,Weekday,22,Annual,W 23rd/San Gabriel,7.4
+2026-02-18,Wednesday,Weekday,8,31 Day Pass,W 5th/Bowie,10.1
+2026-02-18,Wednesday,Weekday,12,31 Day Pass,W 21st/University,7.0
+2026-02-18,Wednesday,Weekday,19,Annual,Cesar Chavez/Congress,5.6
+2026-02-18,Wednesday,Weekday,22,Annual,E 21st/Speedway @ PCL,5.4
+2026-02-19,Thursday,Weekday,13,Annual,E 21st/Speedway @ PCL,6.1
+2026-02-20,Friday,Weekday,9,Pay as you ride,W 3rd/West,3.1
+2026-02-21,Saturday,Weekend,10,Annual,W 22nd/Pearl,17.8
+2026-02-21,Saturday,Weekend,14,Annual,E Cesar Chavez/Pleasant Valley,29.9
+2026-02-21,Saturday,Weekend,17,Annual,W 28th/Rio Grande,4.6
+2026-02-22,Sunday,Weekend,16,1 Day Pass,Lakeshore/Lady Bird Ln.,27.5
+2026-02-23,Monday,Weekday,6,1 Day Pass,Lakeshore/Pleasant Valley,32.9
+2026-02-24,Tuesday,Weekday,9,Annual,W 21st/Guadalupe,3.0
+2026-02-24,Tuesday,Weekday,12,1 Day Pass,Zilker Park,30.7
+2026-02-25,Wednesday,Weekday,10,Annual,W 21st/University,3.1
+2026-02-25,Wednesday,Weekday,17,Annual,W 5th/Bowie,22.0
+2026-02-26,Thursday,Weekday,12,Annual,W 21st/University,5.0
+2026-02-26,Thursday,Weekday,12,Annual,E 23rd/San Jacinto @ DKR Stadium,5.2
+2026-02-26,Thursday,Weekday,14,31 Day Pass,Barton Springs/Azie Morton,6.7
+2026-02-26,Thursday,Weekday,15,Annual,Dean Keeton/Speedway,4.4
+2026-02-26,Thursday,Weekday,16,Annual,W 23rd/San Gabriel,4.0
+2026-02-27,Friday,Weekday,11,Annual,E 21st/Speedway @ PCL,3.8
+2026-02-27,Friday,Weekday,14,Pay as you ride,E 2nd/Pedernales,26.2
+2026-02-27,Friday,Weekday,15,Annual,Riverside/South Lamar,23.8
+2026-02-28,Saturday,Weekend,2,Annual,E 8th/San Jacinto,7.6
+2026-02-28,Saturday,Weekend,9,1 Day Pass,Veterans/Atlanta @ MoPac Ped Bridge,21.3
+2026-02-28,Saturday,Weekend,15,1 Day Pass,W 6th/Lavaca,22.9
+2026-02-28,Saturday,Weekend,15,1 Day Pass,E 8th/Red River,11.2
+2026-02-28,Saturday,Weekend,17,Annual,W 5th/Bowie,14.0
+2026-03-01,Sunday,Weekend,10,Annual,Dean Keeton/Whitis,3.4
+2026-03-01,Sunday,Weekend,14,Annual,Electric Drive @ Pfluger Ped Bridge,21.5
+2026-03-01,Sunday,Weekend,14,31 Day Pass,W 5th/Bowie,5.5
+2026-03-01,Sunday,Weekend,16,Pay as you ride,Electric Drive @ Pfluger Ped Bridge,80.2
+2026-03-01,Sunday,Weekend,17,Annual,W 23rd/San Gabriel,4.5
+2026-03-02,Monday,Weekday,8,Annual,W 22.5/Rio Grande,9.7
+2026-03-02,Monday,Weekday,11,Annual,E 23rd/San Jacinto @ DKR Stadium,7.8
+2026-03-02,Monday,Weekday,14,Annual,Dean Keeton/Whitis,5.3
+2026-03-03,Tuesday,Weekday,8,Annual,W 23rd/San Gabriel,2.3
+2026-03-03,Tuesday,Weekday,17,Annual,South Congress @ Bouldin Creek,7.7
+2026-03-04,Wednesday,Weekday,19,Annual,W 28th/Rio Grande,13.4
+2026-03-05,Thursday,Weekday,20,Annual,W 28th/Rio Grande,4.3
+2026-03-06,Friday,Weekday,11,Annual,Dean Keeton/Speedway,3.1
+2026-03-06,Friday,Weekday,11,1 Day Pass,South Congress/Elizabeth,31.4
+2026-03-06,Friday,Weekday,19,Annual,Guadalupe/West Mall @ University Co-op,4.2
+2026-03-06,Friday,Weekday,21,Annual,E 11th/Waller,11.0
+2026-03-07,Saturday,Weekend,14,Annual,Rainey/Driskill,6.2
+2026-03-08,Sunday,Weekend,12,Annual,E 21st/Speedway @ PCL,3.3
+2026-03-08,Sunday,Weekend,14,31 Day Pass,Lakeshore/Lady Bird Ln.,24.9
+2026-03-09,Monday,Weekday,13,Annual,E 5th/Neches @ Downtown Station,5.8
+2026-03-09,Monday,Weekday,16,Annual,Riverside/South Lamar,7.9
+2026-03-09,Monday,Weekday,17,Annual,Dean Keeton/Park Place,7.0
+2026-03-09,Monday,Weekday,18,Annual,W 21st/University,5.7
+2026-03-10,Tuesday,Weekday,14,1 Day Pass,W 3rd/Nueces,16.2
+2026-03-11,Wednesday,Weekday,9,Annual,W 26th/Nueces,3.5
+2026-03-11,Wednesday,Weekday,11,Annual,W 23rd/San Gabriel,2.8
+2026-03-11,Wednesday,Weekday,13,Annual,Barton Springs/Bouldin@ Palmer Auditorium,6.6
+2026-03-11,Wednesday,Weekday,17,Annual,W 21st/University,11.7
+2026-03-11,Wednesday,Weekday,18,Annual,Lakeshore/Pleasant Valley,26.0
+2026-03-12,Thursday,Weekday,16,Annual,W 22.5/Rio Grande,2.2
+2026-03-13,Friday,Weekday,18,Pay as you ride,Lakeshore/Lady Bird Ln.,15.0
+2026-03-14,Saturday,Weekend,0,31 Day Pass,E 10th/Red River,12.6
+2026-03-14,Saturday,Weekend,19,Annual,Rainey/Driskill,6.2
+2026-03-15,Sunday,Weekend,13,Annual,E 10th/Red River,12.2
+2026-03-15,Sunday,Weekend,15,31 Day Pass,E 5th/Neches @ Downtown Station,8.8
+2026-03-15,Sunday,Weekend,15,Annual,2nd/Pedernales,4.8
+2026-03-15,Sunday,Weekend,16,1 Day Pass,Lakeshore/Lady Bird Ln.,11.4
+2026-03-17,Tuesday,Weekday,18,Annual,W 4th/Congress,8.3
+2026-03-18,Wednesday,Weekday,7,Annual,W 3rd/West,3.8
+2026-03-18,Wednesday,Weekday,21,1 Day Pass,Electric Drive @ Pfluger Ped Bridge,17.7
+2026-03-19,Thursday,Weekday,18,31 Day Pass,Barton Springs/Azie Morton,20.1
+2026-03-20,Friday,Weekday,8,Pay as you ride,E 6th/Medina,7.4
+2026-03-20,Friday,Weekday,9,Annual,W 28th/Rio Grande,4.8
+2026-03-21,Saturday,Weekend,13,Annual,E 4th/Chicon,22.1
+2026-03-21,Saturday,Weekend,14,1 Day Pass,Nash Hernandez/East @ RBJ South,32.9
+2026-03-22,Sunday,Weekend,10,Annual,E 6th/Medina,8.2
+2026-03-22,Sunday,Weekend,16,1 Day Pass,W 11th/Congress @ The Texas Capitol,11.8
+2026-03-22,Sunday,Weekend,20,Annual,South Congress/Barton Springs,9.3
+2026-03-23,Monday,Weekday,7,Annual,E 21st/Speedway @ PCL,3.5
+2026-03-23,Monday,Weekday,15,Annual,Guadalupe/West Mall @ University Co-op,3.8
+2026-03-25,Wednesday,Weekday,7,Annual,Rainey/Cummings,7.8
+2026-03-26,Thursday,Weekday,9,Annual,W 7th/Congress,5.8
+2026-03-26,Thursday,Weekday,11,Annual,W 23rd/San Gabriel,7.3
+2026-03-26,Thursday,Weekday,15,Annual,W 22.5/Rio Grande,6.4
+2026-03-26,Thursday,Weekday,17,1 Day Pass,Guadalupe/West Mall @ University Co-op,29.0
+2026-03-28,Saturday,Weekend,12,Annual,E 21st/Speedway @ PCL,3.8
+2026-03-29,Sunday,Weekend,0,Annual,W 4th/Congress,14.7
+2026-03-29,Sunday,Weekend,13,Annual,W 28th/Rio Grande,7.7
+2026-03-29,Sunday,Weekend,15,Annual,W 26th/Nueces,3.9
+2026-03-29,Sunday,Weekend,19,31 Day Pass,W 22nd/Pearl,22.8
+2026-03-30,Monday,Weekday,10,Annual,30th/Whitis,3.0
+2026-03-30,Monday,Weekday,11,Annual,W 22nd/Pearl,5.5
+2026-03-30,Monday,Weekday,15,Annual,E 21st/Speedway @ PCL,4.2
+2026-03-30,Monday,Weekday,16,Annual,Dean Keeton/Speedway,4.2
+2026-03-30,Monday,Weekday,18,Annual,W 21st/Guadalupe,3.3
+2026-03-31,Tuesday,Weekday,9,31 Day Pass,Lakeshore/Lady Bird Ln.,6.1
+2026-03-31,Tuesday,Weekday,15,Annual,W 26th/Nueces,4.8
+2026-04-01,Wednesday,Weekday,12,Annual,Dean Keeton/Speedway,4.0
+2026-04-01,Wednesday,Weekday,17,Annual,Barton Springs Pool,19.3
+2026-04-01,Wednesday,Weekday,19,Annual,W 21st/University,7.5
+2026-04-02,Thursday,Weekday,17,Annual,Guadalupe/West Mall @ University Co-op,13.9
+2026-04-02,Thursday,Weekday,18,Annual,W 21st/Guadalupe,3.1
+2026-04-02,Thursday,Weekday,19,Annual,W 22.5/Rio Grande,4.3
+2026-04-02,Thursday,Weekday,22,Annual,W 4th/Congress,9.6
+2026-04-03,Friday,Weekday,14,Annual,W 3rd/Nueces,7.0
+2026-04-03,Friday,Weekday,18,31 Day Pass,Riverside/South Lamar,19.7
+2026-04-04,Saturday,Weekend,9,Annual,W 23rd/San Gabriel,3.2
+2026-04-06,Monday,Weekday,15,1 Day Pass,South Congress/Barton Springs,15.6
+2026-04-06,Monday,Weekday,16,Annual,W 8th/Congress,18.8
+2026-04-07,Tuesday,Weekday,9,Annual,W 22nd/Pearl,4.8
+2026-04-07,Tuesday,Weekday,9,Annual,W 21st/Guadalupe,4.4
+2026-04-07,Tuesday,Weekday,12,Annual,Dean Keeton/Robert Dedman Dr,11.2
+2026-04-07,Tuesday,Weekday,14,Annual,E 23rd/San Jacinto @ DKR Stadium,3.0
+2026-04-08,Wednesday,Weekday,8,Annual,Dean Keeton/Speedway,3.2
+2026-04-09,Thursday,Weekday,10,Annual,Electric Drive @ Pfluger Ped Bridge,16.5
+2026-04-09,Thursday,Weekday,10,Pay as you ride,Rainey/Cummings,21.6
+2026-04-09,Thursday,Weekday,11,Annual,W 26th/Nueces,4.8
+2026-04-09,Thursday,Weekday,21,Annual,E 21st/Speedway @ PCL,5.0
+2026-04-10,Friday,Weekday,13,Annual,E 21st/Speedway @ PCL,3.1
+2026-04-11,Saturday,Weekend,10,Annual,E 6th/Pedernales,20.5
+2026-04-11,Saturday,Weekend,19,31 Day Pass,E 4th/Chicon,20.5
+2026-04-12,Sunday,Weekend,18,Annual,E 21st/Speedway @ PCL,2.5
+2026-04-13,Monday,Weekday,23,Annual,E 21st/Speedway @ PCL,3.4
+2026-04-14,Tuesday,Weekday,10,Annual,Dean Keeton/Speedway,3.9
+2026-04-14,Tuesday,Weekday,18,Annual,W 23rd/San Gabriel,3.5
+2026-04-14,Tuesday,Weekday,19,Annual,W 22nd/Pearl,5.1
+2026-04-15,Wednesday,Weekday,11,1 Day Pass,Lakeshore/Lady Bird Ln.,21.6
+2026-04-15,Wednesday,Weekday,15,Annual,Dean Keeton/Speedway,7.6
+2026-04-15,Wednesday,Weekday,15,Annual,W 21st/Guadalupe,6.5
+2026-04-15,Wednesday,Weekday,17,31 Day Pass,E 5th/Neches @ Downtown Station,7.3
+2026-04-15,Wednesday,Weekday,21,Annual,E 5th/Shady @ Eastside Bus Plaza,20.8
+2026-04-16,Thursday,Weekday,17,Annual,W 23rd/San Gabriel,3.0
+2026-04-17,Friday,Weekday,15,Annual,W 22nd/Pearl,9.8
+2026-04-22,Wednesday,Weekday,10,Annual,W 16th/San Antonio,6.5
+2026-04-22,Wednesday,Weekday,10,Annual,W 22nd/Pearl,7.6
+2026-04-22,Wednesday,Weekday,16,31 Day Pass,W 21st/Guadalupe,2.8
+2026-04-23,Thursday,Weekday,13,Annual,W 22.5/Rio Grande,4.6
+2026-04-23,Thursday,Weekday,19,Annual,Dean Keeton/Whitis,3.0
+2026-04-23,Thursday,Weekday,20,Annual,E 21st/Speedway @ PCL,7.2
+2026-04-24,Friday,Weekday,14,Annual,Barton Springs/Bouldin@ Palmer Auditorium,12.4
+2026-04-25,Saturday,Weekend,11,Annual,W 23rd/San Gabriel,7.6
+2026-04-25,Saturday,Weekend,12,1 Day Pass,E 6th/Medina,3.2
+2026-04-25,Saturday,Weekend,18,Annual,Dean Keeton/Speedway,5.1
+2026-04-25,Saturday,Weekend,19,Annual,Dean Keeton/Whitis,3.4
+2026-04-26,Sunday,Weekend,8,Pay as you ride,Lakeshore/Pleasant Valley,38.7
+2026-04-26,Sunday,Weekend,12,1 Day Pass,Lakeshore/Lady Bird Ln.,21.8
+2026-04-26,Sunday,Weekend,12,1 Day Pass,Lakeshore/Pleasant Valley,9.5
+2026-04-26,Sunday,Weekend,13,Annual,Dean Keeton/Speedway,2.8
+2026-04-26,Sunday,Weekend,20,31 Day Pass,Barton Springs/Bouldin@ Palmer Auditorium,15.3
+2026-04-27,Monday,Weekday,3,Annual,Guadalupe/West Mall @ University Co-op,11.8
+2026-04-27,Monday,Weekday,10,Annual,Dean Keeton/Speedway,4.3
+2026-04-27,Monday,Weekday,13,Annual,E 21st/Speedway @ PCL,5.5
+2026-04-27,Monday,Weekday,17,Annual,W 3rd/Nueces,6.4
+2026-04-27,Monday,Weekday,19,Annual,E 5th/Neches @ Downtown Station,14.1
+2026-04-28,Tuesday,Weekday,12,1 Day Pass,South Congress/Mary,9.4
+2026-04-28,Tuesday,Weekday,13,Annual,E 23rd/San Jacinto @ DKR Stadium,10.7
+2026-04-28,Tuesday,Weekday,13,Annual,E 21st/Speedway @ PCL,5.0
+2026-04-28,Tuesday,Weekday,18,31 Day Pass,W 3rd/West,14.0
+2026-04-29,Wednesday,Weekday,23,Annual,E 5th/Broadway,11.6
+2026-04-30,Thursday,Weekday,19,Annual,E 5th/Broadway,12.6
+2026-05-01,Friday,Weekday,2,Annual,E 21st/Speedway @ PCL,2.4
+2026-05-03,Sunday,Weekend,10,Annual,Guadalupe/West Mall @ University Co-op,3.6
+2026-05-03,Sunday,Weekend,12,Annual,Rainey/Cummings,18.0
+2026-05-03,Sunday,Weekend,12,1 Day Pass,W 11th/Congress @ The Texas Capitol,13.0
+2026-05-04,Monday,Weekday,10,Annual,E 21st/Speedway @ PCL,4.7
+2026-05-05,Tuesday,Weekday,10,31 Day Pass,Hollow Creek/Barton Hills,12.4
+2026-05-05,Tuesday,Weekday,20,Annual,W 21st/Guadalupe,7.8
+2026-05-06,Wednesday,Weekday,16,1 Day Pass,E 8th/Trinity,25.0
+2026-05-06,Wednesday,Weekday,23,Annual,E 6th/Pedernales,11.7
+2026-05-08,Friday,Weekday,1,Annual,W 23rd/San Gabriel,6.2
+2026-05-08,Friday,Weekday,12,1 Day Pass,E 23rd/San Jacinto @ DKR Stadium,24.2
+2026-05-10,Sunday,Weekend,13,Pay as you ride,Zilker Park,39.8
+2026-05-11,Monday,Weekday,11,Pay as you ride,Electric Drive @ Pfluger Ped Bridge,44.0
+2026-05-11,Monday,Weekday,13,Annual,Guadalupe/West Mall @ University Co-op,3.8
+2026-05-11,Monday,Weekday,19,Annual,W 6th/Lavaca,29.9
+2026-05-12,Tuesday,Weekday,13,Annual,Hollow Creek/Barton Hills,23.0
+2026-05-13,Wednesday,Weekday,13,Annual,Dean Keeton/Speedway,8.7
+2026-05-13,Wednesday,Weekday,17,1 Day Pass,South Congress/Academy,17.2
+2026-05-14,Thursday,Weekday,14,1 Day Pass,Cesar Chavez/Congress,20.4
+2026-05-14,Thursday,Weekday,17,Pay as you ride,Rainey/Cummings,9.4
+2026-05-15,Friday,Weekday,8,Annual,Rainey/Cummings,9.4
+2026-05-15,Friday,Weekday,9,Annual,W 26th/Nueces,4.0
+2026-05-15,Friday,Weekday,17,1 Day Pass,W 3rd/Nueces,25.0
+2026-05-15,Friday,Weekday,20,31 Day Pass,Barton Springs/Azie Morton,7.9
+2026-05-16,Saturday,Weekend,20,Annual,E 11th/San Marcos,6.1
+2026-05-17,Sunday,Weekend,17,1 Day Pass,Riverside/South Lamar,90.2
+2026-05-17,Sunday,Weekend,17,Annual,W 9th/Henderson,27.5
+2026-05-18,Monday,Weekday,8,Annual,W 23rd/San Gabriel,28.3
+2026-05-18,Monday,Weekday,10,Annual,Lake Austin Blvd/Deep Eddy,18.3
+2026-05-18,Monday,Weekday,16,Annual,Rainey/Cummings,13.5
+2026-05-18,Monday,Weekday,17,31 Day Pass,W 22.5/Rio Grande,21.7
+2026-05-19,Tuesday,Weekday,13,Annual,E 7th/Pleasant Valley,10.8
+2026-05-20,Wednesday,Weekday,15,Annual,Plaza Saltillo,14.5
+2026-05-21,Thursday,Weekday,17,31 Day Pass,W 6th/West,15.0
+2026-05-22,Friday,Weekday,13,31 Day Pass,Barton Springs/Kinney,21.3
+2026-05-22,Friday,Weekday,17,Annual,W 3rd/West,10.3
+2026-05-23,Saturday,Weekend,15,1 Day Pass,Veterans/Atlanta @ MoPac Ped Bridge,12.4
+2026-05-23,Saturday,Weekend,16,Annual,Rainey/Driskill,23.5

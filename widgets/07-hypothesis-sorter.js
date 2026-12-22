@@ -13,24 +13,24 @@
   var ORDER = ["nul", "nondir", "dir", "not"];
 
   var ITEMS = [
-    { s: "Among college students, average nightly sleep is the same for those with and without an early class.", key: "nul",
-      why: "It says there is no difference between the two groups in the whole population of college students. A statement of no difference is a null hypothesis." },
-    { s: "Among college students, those with an early class sleep less on average than those without one.", key: "dir",
-      why: "It predicts a difference and says which way it goes: the early-class group sleeps less." },
-    { s: "Among college students, average nightly sleep differs between those with and without an early class.", key: "nondir",
-      why: "It predicts a difference but does not say which group sleeps more." },
+    { s: "Among dogs adopted from a city shelter, the average wait is the same for black dogs and other dogs.", key: "nul",
+      why: "It says there is no difference between the two groups in the whole population of adopted dogs. A statement of no difference is a null hypothesis." },
+    { s: "Among dogs adopted from a city shelter, black dogs wait longer on average than other dogs.", key: "dir",
+      why: "It predicts a difference and says which way it goes: the black dogs wait longer." },
+    { s: "Among dogs adopted from a city shelter, the average wait differs between black dogs and other dogs.", key: "nondir",
+      why: "It predicts a difference but does not say which group waits longer." },
     { s: "In our sample of 40 riders, the 801 was late more often than the 642.", key: "not",
       why: "It only describes the sample, so you can just count. A hypothesis makes a claim about a population you have not seen in full." },
     { s: "Among Austin renters, average rent is no different in neighborhoods with and without a rail stop.", key: "nul",
       why: "\u201cNo different\u201d is a claim of no difference among all Austin renters, so it is a null hypothesis." },
-    { s: "UT students should get more sleep.", key: "not",
+    { s: "Every UT student should foster a shelter dog.", key: "not",
       why: "This is an opinion about what ought to happen. No data could settle it." },
     { s: "First-generation students at Texas public universities work more paid hours per week, on average, than other students.", key: "dir",
       why: "It says which group is higher: first-generation students work more hours." },
     { s: "Among Texas voters, turnout differs between renters and homeowners.", key: "nondir",
       why: "It says turnout is not the same for the two groups, but not which group votes more." },
-    { s: "The average weeknight sleep of college students is 8 hours.", key: "nul",
-      why: "It sets the population mean equal to one value. A null hypothesis can name a benchmark value such as 8 hours." },
+    { s: "Restaurants in East Austin's 78702 average a score of 90.", key: "nul",
+      why: "It sets the population mean equal to one value. A null hypothesis can name a benchmark value such as 90 points." },
     { s: "Does the average price of a taco on South Congress differ from the price on Riverside?", key: "not",
       why: "It is a question, not a statement. It could become: \u201cThe average price of a taco on South Congress differs from the average price on Riverside.\u201d" }
   ];

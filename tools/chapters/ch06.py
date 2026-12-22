@@ -1,10 +1,10 @@
 """Numbers and figures for chapters/06-correlation-describing.qmd and its practice set.
 
 variables(data) returns SUMMARIES ONLY (counts, means, standard deviations, correlations),
-from the public datasets in data (see load_external in ../compute.py): the Sleep Study, the
-Music & Mental Health survey and the speed-dating file. No row is ever written to
+from the public datasets in data (see load_external in ../compute.py): the Austin neighborhood
+data, the Music & Mental Health survey and the speed-dating file. No row is ever written to
 _variables.yml. Figures: the teaching figures use made-up data from a fixed seed; real_figures plots
-individual points from the Sleep Study and Music & Mental Health files only (public, terms allow it).
+individual points from the neighborhood and Music & Mental Health files only (public, terms allow it).
 Speed dating (no license) appears as summaries only, never as points.
 The site uses no class data.
 
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 IMAGES = ROOT / "images"
 
 MINUS = "−"
+YOUNG_CUT = 50        # tracts where more than this percent of residents are 18 to 24
 
 
 # ---------------------------------------------------------------- arithmetic
@@ -196,72 +197,66 @@ def col_letter(i):
     return s
 
 
-def clock(h):
-    """Hours past midnight (24.85) as a clock time, '12:51 a.m.'."""
-    h = h % 24
-    hh, mm = int(h), int(round((h - int(h)) * 60))
-    if mm == 60:
-        hh, mm = hh + 1, 0
-    hh %= 24
-    suffix = "a.m." if hh < 12 else "p.m."
-    return f"{(hh % 12) or 12}:{mm:02d} {suffix}"
-
-
-MAIN_X, MAIN_Y = "WeekdayBed", "AverageSleep"
+MAIN_X, MAIN_Y = "MedianIncome", "SurfaceTempF"
 
 
 def real_numbers(data):
-    sleep, mxmh, dating = data["sleep"], data["mxmh"], data["dating"]
+    hoods, mxmh, dating = data["hoods"], data["mxmh"], data["dating"]
     out = {}
-    xs, ys = pairs(sleep, MAIN_X, MAIN_Y)
+    xs, ys = pairs(hoods, MAIN_X, MAIN_Y)
     p = parts(xs, ys)
     main = {
         "n": str(p["n"]),
         "n_minus_1": str(p["n"] - 1),
-        "mean_x": f"{p['mx']:.2f}",
-        "mean_x_clock": clock(p["mx"]),
-        "mean_y": f"{p['my']:.2f}",
-        "sd_x": f"{p['sx']:.2f}",
+        "n_blank": str(len(hoods) - p["n"]),
+        "mean_x": f"{p['mx']:,.0f}",
+        "mean_y": f"{p['my']:.1f}",
+        "sd_x": f"{p['sx']:,.0f}",
         "sd_y": f"{p['sy']:.2f}",
-        "sp": f"{p['sp']:,.2f}".replace("-", MINUS),
-        "cov": f"{p['cov']:.2f}".replace("-", MINUS),
-        "bottom": f"{(p['n'] - 1) * p['sx'] * p['sy']:,.2f}",
+        "sp": f"{p['sp']:,.0f}".replace("-", MINUS),
+        "bottom": f"{(p['n'] - 1) * p['sx'] * p['sy']:,.0f}",
         "r": r2(p["r"]),
         "reading": reading(p["r"]),
-        "direction": "positive" if p["r"] > 0 else "negative",
-        "strength": strength(p["r"]),
     }
     # the prose says: a moderate negative relationship
     assert p["r"] < 0 and strength(p["r"]) == "moderate", "section 4 prose: moderate negative"
 
-    # Mean sleep in three groups of students. A group is shown only if it has 5 or more students.
-    groups = [("Before midnight", lambda x: x < 24),
-              ("Midnight to before 1 a.m.", lambda x: 24 <= x < 25),
-              ("1 a.m. or later", lambda x: x >= 25)]
+    # Mean temperature in three income groups of census tracts.
+    groups = [lambda x: x < 75000, lambda x: 75000 <= x < 125000, lambda x: x >= 125000]
     means = []
-    for i, (label, test) in enumerate(groups, start=1):
+    for i, test in enumerate(groups, start=1):
         g = [y for x, y in zip(xs, ys) if test(x)]
-        ok = len(g) >= 5
-        assert ok, "each bedtime group needs 5 or more students"
+        assert len(g) >= 5, "each income group needs 5 or more tracts"
         means.append(mean(g))
-        main[f"g{i}"] = {"label": label, "n": str(len(g)), "mean": f"{mean(g):.2f}"}
-    assert means[0] > means[1] > means[2], "section 4 prose: mean sleep falls as bedtime gets later"
+        main[f"g{i}"] = {"n": str(len(g)), "mean": f"{mean(g):.1f}"}
+    assert means[0] > means[1] > means[2], "section 4 prose: mean temperature falls as income rises"
     out["main"] = main
 
-    # The pairs table in section 4: (key, dataset, rows, x, y, expected strength)
-    spec = [("stress_anx", sleep, "StressScore", "AnxietyScore", "strong"),
-            ("happy_dep", sleep, "Happiness", "DepressionScore", "moderate"),
-            ("sleep_gpa", sleep, "AverageSleep", "GPA", "weak or none"),
-            ("drinks_gpa", sleep, "Drinks", "GPA", "weak or none"),
+    # The pairs table in section 4: (key, rows, x, y, expected strength)
+    spec = [("diploma_unins", hoods, "NoDiplomaPct", "UninsuredPct", "strong"),
+            ("income_unins", hoods, "MedianIncome", "UninsuredPct", "moderate"),
+            ("young_poverty", hoods, "Age18to24Pct", "PovertyPct", "moderate"),
+            ("pop_temp", hoods, "Population", "SurfaceTempF", "weak or none"),
+            ("female_temp", hoods, "FemalePct", "SurfaceTempF", "weak or none"),
             ("hours_anx", mxmh, "Hours per day", "Anxiety", "weak or none")]
     for key, rows, a, b, want in spec:
         xa, yb = pairs(rows, a, b)
         r = pearson(xa, yb)
         assert strength(r) == want, f"{key}: prose says {want}, got r = {r:.3f}"
         out[key] = {"n": f"{len(xa):,}", "r": r2(r), "reading": reading(r)}
-    assert pearson(*pairs(sleep, "StressScore", "AnxietyScore")) > 0
-    assert pearson(*pairs(sleep, "Happiness", "DepressionScore")) < 0
-    assert abs(pearson(*pairs(sleep, "AverageSleep", "GPA"))) < 0.10
+    assert pearson(*pairs(hoods, "NoDiplomaPct", "UninsuredPct")) > 0
+    assert pearson(*pairs(hoods, "MedianIncome", "UninsuredPct")) < 0
+    assert pearson(*pairs(hoods, "Age18to24Pct", "PovertyPct")) > 0
+    assert abs(pearson(*pairs(hoods, "Population", "SurfaceTempF"))) < 0.05
+    assert abs(pearson(*pairs(hoods, "FemalePct", "SurfaceTempF"))) < 0.10
+
+    # The far-out student tracts: r with and without the tracts that are mostly 18 to 24.
+    young = [r for r in hoods if float(r["Age18to24Pct"]) > YOUNG_CUT]
+    rest = [r for r in hoods if float(r["Age18to24Pct"]) <= YOUNG_CUT]
+    r_rest = pearson(*pairs(rest, "Age18to24Pct", "PovertyPct"))
+    assert 3 <= len(young) <= 10 and all(float(r["PovertyPct"]) > 50 for r in young)
+    assert strength(r_rest) == "weak or none" and r_rest > 0
+    out["young"] = {"n": str(len(young)), "n_rest": str(len(rest)), "cut": str(YOUNG_CUT), "r_rest": r2(r_rest)}
 
     # Speed dating: summaries only, across date rows (the same person appears in many rows).
     ax, lk = pairs(dating, "attr", "like")
@@ -280,25 +275,19 @@ def real_numbers(data):
         d[f"b{i}"] = {"label": label, "n": f"{len(g):,}", "mean": f"{mean(g):.2f}"}
     out["dating"] = d
 
-    # Excel (section 5): the real column letters of the two variables in the sleep-study file.
-    last = len(sleep) + 1
-    header = data["sleep_columns"]
-    ix, iy = header.index(MAIN_X), header.index(MAIN_Y)
-    lx, ly = col_letter(ix), col_letter(iy)
+    # Excel (section 5): the real column letters of the two variables in neighborhoods.xlsx. CORREL skips a pair
+    # when either cell is empty, the same pairwise rule as pairs() above.
+    last = len(hoods) + 1
+    header = data["hoods_columns"]
+    lx, ly = col_letter(header.index(MAIN_X)), col_letter(header.index(MAIN_Y))
     bx, cy = f"${lx}$2:${lx}${last}", f"${ly}$2:${ly}${last}"
-    if iy == ix + 1:
-        both = f"{lx}1:{ly}{last}"
-    else:   # not side by side: select the first, then hold Ctrl and select the second
-        both = f"{lx}1:{lx}{last}, then hold Ctrl and select {ly}1:{ly}{last}"
     out["col_x"], out["col_y"] = lx, ly
     f = {
         "correl": f"=CORREL({bx},{cy})",
         "count": f"=COUNT({bx})",
-        "mean_x": f"=AVERAGE({bx})",
         "sd_x": f"=STDEV.S({bx})",
         "sd_y": f"=STDEV.S({cy})",
-        "range_x": bx, "range_y": cy,
-        "both": both,
+        "both": f"{lx}1:{lx}{last}, then hold Ctrl and select {ly}1:{ly}{last}",
     }
     out["last_row"] = str(last)
     out["formula_html"] = {k: v.replace("$", "&#36;") for k, v in f.items()}
@@ -491,12 +480,13 @@ def fig_traps():
                    "Two scatterplots: a curved pattern with r of zero, and a cloud with one far-out point")
 
 
-def bed_fmt(t):
-    return {22: "10 p.m.", 24: "midnight", 26: "2 a.m.", 28: "4 a.m."}.get(t, str(t))
+def k_fmt(t):
+    return f"${t // 1000}k" if t else "$0"
 
 
 def real_panel(x, y, w, h, data_xy, xr, yr, xticks, yticks, xl, yl, title, xfmt=str, dot=3.6, left=58, bottom=52):
     xs, ys = data_xy
+    assert all(xr[0] <= a <= xr[1] for a in xs) and all(yr[0] <= b <= yr[1] for b in ys), title
     p = Panel(x, y, w, h, xr, yr, left=left, bottom=bottom, top=36, right=12)
     p.frame(xl, yl, title, xticks=xticks, yticks=yticks, xfmt=xfmt)
     p.dots(xs, ys, r=dot, opacity=0.45)
@@ -504,43 +494,47 @@ def real_panel(x, y, w, h, data_xy, xr, yr, xticks, yticks, xl, yl, title, xfmt=
 
 
 def real_figures(data):
-    """Scatterplots of the PUBLIC Sleep Study and Music & Mental Health files. (Not speed dating.)"""
-    sleep, mxmh = data["sleep"], data["mxmh"]
+    """Scatterplots of the PUBLIC neighborhood and Music & Mental Health files. (Not speed dating.)"""
+    hoods, mxmh = data["hoods"], data["mxmh"]
     figs = {}
-    bs = pairs(sleep, "WeekdayBed", "AverageSleep")
-    pm = parts(*bs)
-    p = real_panel(0, 0, 640, 380, bs, (21.5, 29.5), (4.5, 11), [22, 24, 26, 28], [5, 6, 7, 8, 9, 10],
-                   "Usual weeknight bedtime", "Hours of sleep on an average night",
-                   f"Bedtime and sleep, {pm['n']} students: r = {r2(pm['r'])}", xfmt=bed_fmt, dot=4.5,
+    main = pairs(hoods, MAIN_X, MAIN_Y)
+    pm = parts(*main)
+    p = real_panel(0, 0, 640, 380, main, (0, 260000), (107, 127), [0, 50000, 100000, 150000, 200000, 250000],
+                   [110, 115, 120, 125], "Median household income of the census tract",
+                   "Summer surface temperature (°F)",
+                   f"Income and ground temperature, {pm['n']} census tracts: r = {r2(pm['r'])}", xfmt=k_fmt, dot=4.5,
                    left=62, bottom=58)
     o = p.out
     o.append(f'<line x1="{p.sx(pm["mx"]):.1f}" y1="{p.y0:.1f}" x2="{p.sx(pm["mx"]):.1f}" y2="{p.y1:.1f}" stroke="{ACCENT}" stroke-width="2" stroke-dasharray="6 4"/>')
     o.append(f'<line x1="{p.x0:.1f}" y1="{p.sy(pm["my"]):.1f}" x2="{p.x1:.1f}" y2="{p.sy(pm["my"]):.1f}" stroke="{ACCENT}" stroke-width="2" stroke-dasharray="6 4"/>')
-    o.append(text(p.sx(pm["mx"]) + 6, p.y1 + 14, f"mean bedtime {clock(pm['mx'])}", 13, "start", 700, ACCENT))
-    o.append(text(p.x1 - 4, p.sy(pm["my"]) - 7, f"mean sleep {pm['my']:.2f} h", 13, "end", 700, ACCENT))
-    figs["06-main-scatter.svg"] = svg_doc(640, 380, p.svg(), f"Scatterplot of bedtime and hours of sleep for {pm['n']} students")
+    o.append(text(p.sx(pm["mx"]) + 6, p.y1 + 14, f"mean income ${pm['mx']:,.0f}", 13, "start", 700, ACCENT))
+    o.append(text(p.x1 - 4, p.sy(pm["my"]) - 7, f"mean {pm['my']:.1f} °F", 13, "end", 700, ACCENT))
+    figs["06-main-scatter.svg"] = svg_doc(640, 380, p.svg(), f"Scatterplot of median household income and summer surface temperature for {pm['n']} census tracts")
 
-    def one(a, b, rows=sleep):
+    def one(a, b, rows=hoods):
         xs, ys = pairs(rows, a, b)
         return (xs, ys), pearson(xs, ys), len(xs)
-    specs = [("StressScore", "AnxietyScore", "Positive", "Stress score", "Anxiety score", (-1, 38), (-1, 27), [0, 10, 20, 30], [0, 10, 20], str),
-             (None, None, "Negative", "Bedtime", "Hours of sleep", (21.5, 29.5), (4.5, 11), [24, 28], [6, 8, 10], bed_fmt),
-             ("AverageSleep", "GPA", "No relationship", "Hours of sleep", "GPA", (4.5, 11), (1.8, 4.2), [5, 7, 9], [2, 3, 4], str)]
+    specs = [("NoDiplomaPct", "UninsuredPct", "Positive", "No diploma (%)", "Uninsured (%)", (-2, 63), (-2, 63), [0, 30, 60], [0, 30, 60], str),
+             (MAIN_X, MAIN_Y, "Negative", "Median income", "Surface temp. (°F)", (0, 260000), (107, 127), [50000, 150000, 250000], [110, 115, 120, 125], k_fmt),
+             ("FemalePct", "SurfaceTempF", "Near zero", "Female (%)", "Surface temp. (°F)", None, (107, 127), None, [110, 115, 120, 125], str)]
     body = []
     for i, (a, b, name, xl, yl, xr, yr, xt, yt, xf) in enumerate(specs):
-        xy, r, n = one(a, b) if a else (bs, pm["r"], pm["n"])
+        xy, r, n = one(a, b)
+        if xr is None:
+            lo, hi = int(min(xy[0]) // 10 * 10), int(-(-max(xy[0]) // 10) * 10)
+            xr, xt = (lo, hi), list(range(lo, hi + 1, 20))
         body.append(real_panel(i * 250 + 4, 0, 250, 270, xy, xr, yr, xt, yt, xl, yl, f"{name}: r = {r2(r)}", xf).svg())
-    figs["06-direction.svg"] = svg_doc(760, 270, "\n".join(body), "Three scatterplots of real students: a positive, a negative and no relationship")
+    figs["06-direction.svg"] = svg_doc(760, 270, "\n".join(body), "Three scatterplots of Austin neighborhoods: a positive, a negative and a near-zero relationship")
 
-    specs = [(sleep, "Happiness", "DepressionScore", "Happiness score", "Depression score", (-2, 38), (-2, 38), [0, 10, 20, 30], [0, 10, 20, 30]),
-             (sleep, "Drinks", "GPA", "Drinks per week", "GPA", (-1, 25), (1.8, 4.2), [0, 5, 10, 15, 20], [2, 3, 4]),
-             (mxmh, "Hours per day", "Anxiety", "Hours of music per day", "Anxiety (0 to 10)", (-1, 25), (-0.5, 10.5), [0, 6, 12, 18, 24], [0, 5, 10])]
+    specs = [(hoods, MAIN_X, "UninsuredPct", "Median income", "Uninsured (%)", (0, 260000), (-2, 60), [50000, 150000, 250000], [0, 30, 60], k_fmt),
+             (hoods, "Age18to24Pct", "PovertyPct", "Aged 18 to 24 (%)", "Below poverty (%)", (-3, 100), (-3, 95), [0, 50, 100], [0, 40, 80], str),
+             (mxmh, "Hours per day", "Anxiety", "Hours of music per day", "Anxiety (0 to 10)", (-1, 25), (-0.5, 10.5), [0, 6, 12, 18, 24], [0, 5, 10], str)]
     body = []
-    for i, (rows, a, b, xl, yl, xr, yr, xt, yt) in enumerate(specs):
+    for i, (rows, a, b, xl, yl, xr, yr, xt, yt, xf) in enumerate(specs):
         xy, r, n = one(a, b, rows)
-        title = f"r = {r2(r)}" + ("" if rows is sleep else " (survey)")
-        body.append(real_panel(i * 250 + 4, 0, 250, 270, xy, xr, yr, xt, yt, xl, yl, title).svg())
-    figs["06-pairs.svg"] = svg_doc(760, 270, "\n".join(body), "Three scatterplots of real pairs: happiness and depression, drinks and GPA, music hours and anxiety")
+        title = f"r = {r2(r)}" + ("" if rows is hoods else " (survey)")
+        body.append(real_panel(i * 250 + 4, 0, 250, 270, xy, xr, yr, xt, yt, xl, yl, title, xf).svg())
+    figs["06-pairs.svg"] = svg_doc(760, 270, "\n".join(body), "Three scatterplots of real pairs: income and uninsured, young residents and poverty, music hours and anxiety")
     return figs
 
 

@@ -13,7 +13,7 @@
   ];
 
   var LEVELS = {
-    nominal: { name: "Nominal", says: "The answers are names. You can say two students are the same or different, and nothing more.",
+    nominal: { name: "Nominal", says: "The answers are names. You can say two people are the same or different, and nothing more.",
                use: "Count the answers and report the mode. No median, no mean." },
     ordinal: { name: "Ordinal", says: "The answers have an order, but the steps between them are not known to be equal.",
                use: "Count the answers and report the mode or the median. No mean for now." },
@@ -24,28 +24,28 @@
   };
 
   // key: the right answer to each question that gets asked (true = yes). why: one line per step.
-  // "Sleep Study" items describe a column of the Sleep Study data and "Music & Mental Health" items a column
-  // of that survey (see "About the data" in section 4); the others are made-up cases marked as not from either.
+  // "Music census" items describe a column of the 2022 Austin Music Census and "Music & Mental Health" items a column
+  // of that survey (see "About the data" in section 4); the others are cases marked as not from either.
   var ITEMS = [
-    { source: "Sleep Study, variable LarkOwl", q: "Are you a morning person (a lark), a night person (an owl), or neither?",
-      a: "Lark; Neither; Owl", level: "nominal", key: [false],
-      why: ["No. A lark is not more or less than an owl. Any order you put the three choices in would be your own invention."] },
-    { source: "Sleep Study, variable AlcoholUse", q: "How would you describe your drinking?",
-      a: "Abstain; Light; Moderate; Heavy", level: "ordinal", key: [true, false],
-      why: ["Yes. Each choice means more drinking than the one before it.",
-            "No. The answers are words, not numbers in a unit. Nobody knows whether the step from \"Light\" to \"Moderate\" is as big as the step from \"Moderate\" to \"Heavy\"."] },
-    { source: "Sleep Study, variable Drinks", q: "How many alcoholic drinks do you have in a typical week?",
-      a: "A whole number from 0 up", level: "ratio", key: [true, true, true],
-      why: ["Yes. 5 drinks is more than 2 drinks.",
-            "Yes. The unit is one drink, and every extra drink adds the same amount.",
-            "Yes. 0 means no drinks at all, so 6 drinks really is twice as many as 3."] },
+    { source: "Music census, variable Housing", q: "Are you a homeowner, a renter, or something else?",
+      a: "Homeowner; Renter; Other", level: "nominal", key: [false],
+      why: ["No. A renter is not more or less than a homeowner. Any order you put the three choices in would be your own invention."] },
+    { source: "Music census, variable StayInAustin", q: "Do you plan to stay in Austin?",
+      a: "Definitely No; Maybe No; Unsure; Maybe Yes; Definitely Yes", level: "ordinal", key: [true, false],
+      why: ["Yes. Each choice is a stronger plan to stay than the one before it.",
+            "No. The answers are words, not numbers in a unit. Nobody knows whether the step from \"Unsure\" to \"Maybe Yes\" is as big as the step from \"Maybe Yes\" to \"Definitely Yes.\""] },
+    { source: "Music census, variable DistanceMiles", q: "How far away is your home, in miles?",
+      a: "A number of miles from 0 up", level: "ratio", key: [true, true, true],
+      why: ["Yes. 5 miles is farther than 2 miles.",
+            "Yes. The unit is one mile, and every extra mile adds the same distance.",
+            "Yes. 0 miles means no distance at all, so 6 miles really is twice as far as 3."] },
     { source: "Not from either dataset", q: "What number is on your favorite Longhorn's jersey?",
       a: "A whole number from 0 to 99", level: "nominal", key: [false],
       why: ["No. The answers are digits, but number 11 does not have more of anything than number 7. A jersey number is a name."] },
-    { source: "Sleep Study, variable ClassYear", q: "What year are you in college?",
-      a: "1 (first-year); 2; 3; 4 (senior)", level: "ordinal", key: [true, false],
-      why: ["Yes. The choices run from the least time in college to the most.",
-            "No. The answers are digits, but they number four ranked groups. Nothing says the step from year 1 to year 2 is the same kind of step as the step from year 3 to year 4."] },
+    { source: "Music census, variable YearsExperience", q: "How many years have you worked in music?",
+      a: "Less than 3; 3 to 5; 6 to 10; More than 10", level: "ordinal", key: [true, false],
+      why: ["Yes. The choices run from the least experience to the most.",
+            "No. The answers are ranges of years, and the ranges are different widths. You know who has worked longer, not how much longer."] },
     { source: "Not from either dataset", q: "What was the temperature at kickoff, in degrees Fahrenheit?",
       a: "A number such as 68 or 101", level: "interval", key: [true, true, false],
       why: ["Yes. 101 degrees is hotter than 68.",

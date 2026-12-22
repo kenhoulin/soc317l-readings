@@ -1,0 +1,2060 @@
+Role,YearsExperience,Housing,RentStruggle,HealthInsurance,StayInAustin,LivesInAustin,DistanceMiles,AgeGroup
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,40.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,22.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,35.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,30.0,25 to 39
+Creative,More than 10,Other,No,Yes,Maybe Yes,No,30.0,55 to 64
+Creative,More than 10,Other,Yes,Yes,Definitely Yes,No,30.0,25 to 39
+Creative,More than 10,,,,,No,30.0,
+Creative,3 to 5,Other,No,Yes,Unsure,No,35.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,32.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,More than 10,Other,Yes,No,Definitely Yes,No,25.0,40 to 54
+Creative,Less than 3,Renter,No,Yes,Unsure,No,36.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,35.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Unsure,No,32.0,55 to 64
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,No,26.0,40 to 54
+Creative,More than 10,Homeowner,No,No,Unsure,No,24.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,No,20.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,21.0,65 or more
+Creative,More than 10,Homeowner,Yes,No,Definitely Yes,No,19.0,25 to 39
+Creative,More than 10,Other,No,Yes,Definitely Yes,No,24.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,18.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,No,24.0,
+Creative,More than 10,Other,Yes,Yes,Definitely No,No,25.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely No,No,30.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,65 or more
+Creative,More than 10,,,,Maybe Yes,No,24.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,No,26.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,42.0,55 to 64
+Creative,More than 10,,,Yes,Definitely Yes,No,48.0,
+Creative,More than 10,Other,Yes,Yes,Unsure,No,38.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,37.0,40 to 54
+Creative,More than 10,Homeowner,Yes,No,Unsure,No,50.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Maybe No,No,45.0,55 to 64
+Creative,6 to 10,Other,Yes,Yes,Maybe No,No,35.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Maybe Yes,No,44.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Unsure,No,25.0,40 to 54
+Industry,More than 10,,,Yes,Definitely Yes,No,30.0,
+Industry,6 to 10,Homeowner,No,Yes,Unsure,No,35.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,55 to 64
+Industry,3 to 5,Renter,Yes,No,Definitely Yes,No,35.0,25 to 39
+Industry,More than 10,Renter,Yes,Yes,Maybe Yes,No,35.0,40 to 54
+Industry,6 to 10,Homeowner,No,Yes,Maybe Yes,No,20.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,65 or more
+Industry,6 to 10,Renter,Yes,No,Maybe Yes,No,25.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,No,50.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Definitely Yes,No,20.0,65 or more
+Creative,More than 10,,,,Definitely Yes,No,35.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,No,35.0,25 to 39
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,No,25.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,55 to 64
+Creative,More than 10,,,,Definitely Yes,No,30.0,
+Creative,Less than 3,Homeowner,No,Yes,Definitely Yes,No,30.0,40 to 54
+Creative,6 to 10,,,,Definitely Yes,No,30.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,55 to 64
+Creative,More than 10,,,,,No,30.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,60.0,40 to 54
+Creative,More than 10,,,,Unsure,No,60.0,
+Creative,6 to 10,Renter,Yes,Yes,Definitely No,No,40.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,No,45.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,38.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,No,30.0,
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,No,32.0,25 to 39
+Creative,6 to 10,,,,,Yes,6.0,
+Industry,Less than 3,Other,Yes,Yes,Definitely Yes,No,15.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,65 or more
+Industry,6 to 10,Homeowner,No,No,Definitely Yes,No,35.0,25 to 39
+Industry,6 to 10,Homeowner,Yes,No,Definitely Yes,No,35.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely No,No,35.0,55 to 64
+Industry,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,30.0,40 to 54
+Industry,6 to 10,Renter,Yes,No,Unsure,No,30.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Definitely No,No,35.0,25 to 39
+Industry,More than 10,Homeowner,Yes,No,Unsure,No,35.0,25 to 39
+Venue,More than 10,Renter,Yes,No,Definitely Yes,No,15.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,12.0,
+Creative,More than 10,,,,Maybe Yes,No,15.0,
+Creative,3 to 5,Other,No,Yes,Definitely Yes,No,12.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,65 or more
+Creative,More than 10,Renter,No,Yes,Definitely Yes,No,10.0,55 to 64
+Creative,6 to 10,Renter,Yes,No,Unsure,No,15.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,15.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,65 or more
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,No,18.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,3.0,65 or more
+Creative,6 to 10,Renter,Yes,Yes,Definitely No,No,15.0,40 to 54
+Creative,6 to 10,Homeowner,Yes,Yes,Unsure,No,17.0,25 to 39
+Creative,3 to 5,Renter,Yes,No,Maybe No,No,17.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,65 or more
+Creative,3 to 5,Renter,Yes,No,Maybe Yes,No,15.0,18 to 24
+Creative,3 to 5,Renter,Yes,No,Definitely Yes,No,15.0,25 to 39
+Creative,6 to 10,,,,,No,10.0,
+Creative,,,,,,No,15.0,
+Creative,6 to 10,Renter,Yes,Yes,Unsure,No,10.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Definitely Yes,No,15.0,
+Creative,6 to 10,,,,Definitely Yes,No,20.0,
+Creative,More than 10,Homeowner,No,No,Definitely Yes,No,12.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,16.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,20.0,55 to 64
+Creative,More than 10,,,,Maybe Yes,No,20.0,
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,More than 10,,,,Unsure,No,18.0,
+Creative,More than 10,Homeowner,Yes,No,Definitely Yes,No,16.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,23.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,
+Creative,3 to 5,,,,Maybe Yes,No,7.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely No,No,20.0,55 to 64
+Creative,,,,,,No,30.0,
+Creative,6 to 10,,,,Maybe Yes,No,20.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,20.0,
+Creative,6 to 10,Renter,Yes,No,Unsure,No,20.0,25 to 39
+Creative,3 to 5,Renter,No,Yes,Maybe No,No,20.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,25.0,40 to 54
+Creative,3 to 5,Renter,Yes,No,Maybe Yes,No,25.0,18 to 24
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,No,22.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,25.0,25 to 39
+Creative,More than 10,Homeowner,No,No,Definitely Yes,No,20.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,No,20.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Definitely Yes,No,12.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Definitely Yes,No,15.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Maybe No,No,35.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Unsure,No,20.0,25 to 39
+Creative,More than 10,Renter,No,No,Definitely Yes,No,30.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,35.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,No,33.0,25 to 39
+Creative,6 to 10,,,,Unsure,No,30.0,
+Creative,More than 10,,,,Definitely Yes,No,38.0,
+Creative,3 to 5,,,,Unsure,No,25.0,
+Creative,,,,,,No,30.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,30.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,30.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,30.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,36.0,55 to 64
+Creative,,,,,Definitely Yes,No,31.0,
+Creative,More than 10,,,,Unsure,No,30.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,38.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,No,25.0,18 to 24
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,25.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,No,35.0,18 to 24
+Creative,More than 10,Renter,No,No,Definitely Yes,No,18.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,25.0,65 or more
+Creative,More than 10,,,,Definitely Yes,No,32.0,
+Creative,6 to 10,Other,Yes,Yes,Definitely Yes,No,25.0,25 to 39
+Creative,Less than 3,,,,Maybe Yes,No,40.0,
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,No,35.0,25 to 39
+Creative,3 to 5,Other,Yes,Yes,Definitely Yes,No,30.0,18 to 24
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,No,30.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Maybe Yes,No,30.0,25 to 39
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,No,30.0,25 to 39
+Creative,3 to 5,Renter,Yes,Yes,Unsure,No,30.0,25 to 39
+Creative,More than 10,,,,,No,33.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,31.0,65 or more
+Creative,More than 10,Other,Yes,,Definitely Yes,No,25.0,55 to 64
+Creative,3 to 5,,,,Maybe Yes,No,20.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,31.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Definitely Yes,No,20.0,18 to 24
+Creative,3 to 5,Other,Yes,Yes,Definitely Yes,No,20.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,55 to 64
+Creative,More than 10,Other,Yes,No,Definitely Yes,No,35.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,55 to 64
+Creative,More than 10,Homeowner,No,No,Definitely Yes,No,23.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,30.0,65 or more
+Creative,More than 10,,,,,No,37.0,
+Creative,More than 10,,,,Definitely Yes,No,35.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,44.0,25 to 39
+Creative,More than 10,,,,,No,30.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,No,39.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Maybe Yes,No,30.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,Yes,14.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,11.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,17.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,17.0,
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,20.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Definitely Yes,No,50.0,25 to 39
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,15.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,17.0,65 or more
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,3.0,65 or more
+Industry,6 to 10,Renter,Yes,No,Unsure,No,15.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,No,17.0,55 to 64
+Industry,More than 10,Renter,No,Yes,Unsure,No,15.0,
+Industry,Less than 3,Renter,No,Yes,Definitely Yes,No,10.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Definitely Yes,No,15.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Definitely Yes,No,13.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Industry,6 to 10,Homeowner,No,Yes,Maybe No,No,25.0,55 to 64
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,No,30.0,65 or more
+Industry,6 to 10,Renter,Yes,Yes,Definitely No,No,25.0,25 to 39
+Industry,3 to 5,Other,Yes,Yes,Definitely No,No,25.0,25 to 39
+Industry,6 to 10,Renter,No,No,Definitely Yes,No,35.0,25 to 39
+Industry,6 to 10,Homeowner,No,Yes,Unsure,No,30.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,No,30.0,65 or more
+Industry,Less than 3,,,,Definitely Yes,No,30.0,
+Industry,Less than 3,Renter,Yes,No,Unsure,No,35.0,18 to 24
+Industry,More than 10,,,,Definitely Yes,No,50.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,18.0,55 to 64
+Venue,6 to 10,Homeowner,No,Yes,Definitely Yes,No,20.0,55 to 64
+Venue,,,,,,No,20.0,
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,No,27.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,3.0,65 or more
+Creative,More than 10,,,,Definitely No,Yes,10.0,
+Creative,More than 10,,,,Maybe Yes,Yes,8.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,15.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,3 to 5,Homeowner,No,Yes,Definitely Yes,No,21.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,25.0,40 to 54
+Creative,6 to 10,Homeowner,No,Yes,Unsure,No,12.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,10.0,18 to 24
+Creative,6 to 10,Renter,No,No,Unsure,No,12.0,25 to 39
+Creative,3 to 5,Renter,Yes,No,Unsure,No,22.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Unsure,No,20.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Unsure,No,15.0,25 to 39
+Creative,3 to 5,Renter,Yes,No,Maybe No,No,15.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,12.0,
+Creative,6 to 10,Homeowner,No,No,Definitely Yes,No,15.0,25 to 39
+Creative,3 to 5,,,,,No,20.0,
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,No,20.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,No,30.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,65 or more
+Creative,Less than 3,Renter,Yes,No,Maybe Yes,No,10.0,18 to 24
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,30.0,25 to 39
+Creative,6 to 10,,,,Unsure,No,25.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,35.0,65 or more
+Creative,6 to 10,,,,,No,15.0,
+Creative,More than 10,Homeowner,No,No,Definitely Yes,No,20.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,12.0,25 to 39
+Creative,,,,,,No,30.0,
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,55 to 64
+Creative,6 to 10,Renter,Yes,No,Unsure,No,10.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Maybe No,No,12.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,14.0,40 to 54
+Creative,3 to 5,,,,Definitely Yes,No,16.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,No,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,10.0,40 to 54
+Creative,6 to 10,Homeowner,No,Yes,Unsure,No,17.0,40 to 54
+Creative,6 to 10,Homeowner,Yes,Yes,Definitely No,No,17.0,25 to 39
+Creative,More than 10,,,Yes,Definitely Yes,No,14.0,
+Creative,6 to 10,Renter,Yes,No,Unsure,No,20.0,25 to 39
+Creative,More than 10,Homeowner,Yes,No,Unsure,No,12.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Unsure,No,20.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,No,15.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,16.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,20.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,No,19.0,40 to 54
+Creative,3 to 5,Renter,Yes,No,Definitely Yes,No,10.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,16.0,65 or more
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,More than 10,,,,Maybe Yes,No,10.0,
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,No,16.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,No,16.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,20.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,10.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,No,28.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,14.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,No,15.0,25 to 39
+Creative,Less than 3,Other,No,,Unsure,No,15.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Definitely Yes,No,16.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Unsure,No,17.0,
+Creative,More than 10,Other,Yes,Yes,Definitely Yes,No,15.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,No,14.0,
+Creative,6 to 10,Renter,Yes,Yes,Unsure,No,20.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,13.0,40 to 54
+Creative,Less than 3,Other,Yes,Yes,Unsure,No,14.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,15.0,
+Creative,More than 10,,,,Unsure,No,15.0,
+Creative,3 to 5,Renter,Yes,Yes,Maybe No,No,20.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,10.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Unsure,No,25.0,25 to 39
+Creative,3 to 5,Renter,Yes,No,Definitely Yes,No,17.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,10.0,40 to 54
+Creative,3 to 5,Homeowner,Yes,Yes,Maybe Yes,No,18.0,25 to 39
+Creative,More than 10,,,Yes,Definitely No,No,20.0,
+Creative,More than 10,Renter,No,No,Definitely Yes,No,15.0,40 to 54
+Creative,More than 10,,,,,No,18.0,
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,12.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,No,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,15.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,No,20.0,25 to 39
+Creative,More than 10,,,,,No,25.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,25 to 39
+Creative,Less than 3,Renter,Yes,No,Maybe Yes,No,20.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Maybe No,Yes,20.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,18.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Unsure,No,18.0,55 to 64
+Creative,3 to 5,Other,No,Yes,Maybe Yes,No,8.0,55 to 64
+Creative,More than 10,,,,Unsure,No,35.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,28.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,No,35.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Unsure,No,28.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,21.0,55 to 64
+Creative,6 to 10,Renter,No,Yes,Unsure,No,20.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Unsure,No,20.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Unsure,No,22.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,22.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,20.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Unsure,No,22.0,18 to 24
+Creative,6 to 10,Renter,Yes,Yes,Maybe No,No,22.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Unsure,No,22.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Maybe Yes,No,17.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,0.0,40 to 54
+Creative,6 to 10,Other,No,Yes,Definitely Yes,Yes,0.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Maybe No,Yes,0.0,25 to 39
+Creative,,,,,,Yes,1.0,
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,2.0,25 to 39
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,0.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,1.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,1.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,1.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,65 or more
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,3.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,3.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,1.0,55 to 64
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Creative,3 to 5,,,,,Yes,5.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,3.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,More than 10,Other,Yes,No,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,Yes,1.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,1.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,1.0,25 to 39
+Creative,,,,,,Yes,2.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,55 to 64
+Creative,More than 10,Other,Yes,No,Unsure,Yes,4.0,65 or more
+Creative,More than 10,Renter,Yes,Yes,Definitely No,Yes,2.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,2.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,0.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,2.0,25 to 39
+Creative,Less than 3,,,No,Maybe Yes,Yes,3.0,
+Creative,6 to 10,,,,,Yes,2.0,
+Creative,More than 10,,,,Definitely Yes,Yes,2.0,
+Creative,Less than 3,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,6 to 10,,,,Maybe No,Yes,7.0,
+Creative,,,,,,Yes,3.0,
+Creative,Less than 3,,No,Yes,Unsure,Yes,1.0,
+Creative,6 to 10,,,,,Yes,1.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,2.0,25 to 39
+Creative,3 to 5,Renter,Yes,Yes,Definitely No,Yes,2.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,1.0,25 to 39
+Creative,More than 10,Other,Yes,No,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,2.0,40 to 54
+Creative,Less than 3,Renter,Yes,Yes,Definitely Yes,Yes,0.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,3.0,55 to 64
+Creative,More than 10,,No,Yes,Unsure,Yes,3.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,65 or more
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,4.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Maybe No,Yes,2.0,65 or more
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,1.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,More than 10,Other,No,Yes,Unsure,Yes,2.0,55 to 64
+Creative,More than 10,,,,Definitely Yes,Yes,1.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,65 or more
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,3.0,65 or more
+Creative,More than 10,Other,No,Yes,Unsure,Yes,1.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,3.0,
+Creative,,,,,,Yes,7.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,1.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,2.0,40 to 54
+Creative,More than 10,,,,Maybe No,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,55 to 64
+Creative,More than 10,,,,Unsure,Yes,4.0,
+Creative,,,,,,Yes,1.0,
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,1.0,55 to 64
+Creative,Less than 3,,,,Definitely No,Yes,3.0,
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,5.0,40 to 54
+Creative,3 to 5,Renter,No,Yes,Maybe No,Yes,4.0,25 to 39
+Creative,Less than 3,Other,No,Yes,Maybe Yes,Yes,3.0,18 to 24
+Creative,More than 10,,,,Definitely Yes,Yes,2.0,
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Creative,6 to 10,Renter,No,No,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,0.0,40 to 54
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,,,,,,Yes,10.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,Yes,3.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,15.0,65 or more
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,6.0,55 to 64
+Creative,3 to 5,,,,Definitely Yes,Yes,2.0,
+Creative,More than 10,,,,Definitely Yes,Yes,3.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,55 to 64
+Creative,More than 10,,,,Definitely Yes,Yes,3.0,
+Creative,More than 10,Renter,No,No,Maybe Yes,Yes,2.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,1.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Maybe Yes,Yes,1.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,4.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,3.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,2.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,3.0,40 to 54
+Creative,More than 10,,,,Unsure,Yes,2.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,3.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Creative,,,,,,Yes,3.0,
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,1.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,2.0,
+Creative,Less than 3,Renter,Yes,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,6 to 10,Renter,No,No,Definitely Yes,Yes,2.0,25 to 39
+Creative,,,,,,Yes,2.0,
+Creative,More than 10,,,,,Yes,1.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,3.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,1.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,3.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,55 to 64
+Creative,More than 10,Other,No,No,Definitely Yes,Yes,2.0,65 or more
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Creative,3 to 5,Other,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Creative,More than 10,,,,,Yes,3.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,55 to 64
+Creative,6 to 10,Renter,No,No,Maybe Yes,Yes,10.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,6.0,
+Creative,6 to 10,,,,Maybe Yes,Yes,0.0,
+Creative,More than 10,,,,,Yes,3.0,
+Creative,More than 10,,,,Unsure,Yes,4.0,
+Creative,3 to 5,Renter,No,No,Definitely Yes,Yes,4.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,4.0,40 to 54
+Creative,More than 10,,,,Definitely No,Yes,2.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Maybe Yes,Yes,4.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Creative,6 to 10,Other,Yes,No,Maybe No,Yes,4.0,40 to 54
+Creative,,,,,,Yes,1.0,
+Creative,More than 10,,,,Unsure,Yes,1.0,
+Creative,3 to 5,Renter,No,Yes,Unsure,Yes,4.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,55 to 64
+Creative,3 to 5,Renter,No,Yes,Unsure,Yes,2.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,3.0,40 to 54
+Creative,More than 10,,,,,Yes,2.0,
+Creative,More than 10,Renter,Yes,No,Maybe No,Yes,4.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,5.0,
+Creative,6 to 10,Renter,Yes,No,Definitely Yes,Yes,2.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,3.0,55 to 64
+Creative,More than 10,,,,Definitely Yes,Yes,3.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,5.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,65 or more
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,2.0,65 or more
+Creative,3 to 5,,,,Unsure,Yes,3.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,Less than 3,Other,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,2.0,18 to 24
+Creative,3 to 5,Renter,Yes,Yes,Maybe Yes,Yes,2.0,18 to 24
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,2.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Maybe Yes,Yes,2.0,
+Creative,6 to 10,Other,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Maybe Yes,Yes,2.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,3.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,1.0,55 to 64
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,Yes,2.0,40 to 54
+Creative,3 to 5,Renter,No,Yes,Unsure,Yes,2.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,1.0,
+Creative,Less than 3,Renter,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Creative,6 to 10,,,,,Yes,4.0,
+Creative,Less than 3,Renter,No,Yes,Maybe Yes,Yes,1.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,3 to 5,,,,,Yes,3.0,
+Creative,Less than 3,Renter,Yes,Yes,Unsure,Yes,2.0,18 to 24
+Creative,6 to 10,,,Yes,Maybe Yes,Yes,3.0,
+Creative,6 to 10,Renter,Yes,No,Unsure,Yes,1.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Maybe No,Yes,3.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,1.0,
+Creative,3 to 5,,No,Yes,Maybe No,Yes,1.0,
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,Yes,2.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Definitely No,Yes,3.0,25 to 39
+Creative,More than 10,Renter,No,No,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,6.0,
+Creative,More than 10,,,,Definitely Yes,Yes,2.0,
+Creative,3 to 5,Renter,No,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,7.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,4.0,25 to 39
+Creative,More than 10,Other,No,Yes,Maybe Yes,Yes,4.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,4.0,40 to 54
+Creative,3 to 5,,,,Unsure,Yes,4.0,
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,2.0,25 to 39
+Creative,More than 10,Renter,No,No,Unsure,Yes,3.0,55 to 64
+Creative,More than 10,,,,Definitely Yes,Yes,2.0,
+Creative,Less than 3,Homeowner,No,No,Definitely Yes,Yes,4.0,25 to 39
+Creative,3 to 5,Renter,No,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,3.0,
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,1.0,40 to 54
+Creative,More than 10,,,,Definitely No,Yes,1.0,
+Creative,More than 10,,,,Definitely Yes,Yes,2.0,
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,2.0,40 to 54
+Creative,Less than 3,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,3.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,2.0,65 or more
+Creative,3 to 5,Other,Yes,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,4.0,65 or more
+Creative,More than 10,,,,Maybe Yes,Yes,2.0,
+Creative,Less than 3,Renter,No,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,2.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Maybe No,Yes,1.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,55 to 64
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,Less than 3,,,No,Unsure,Yes,3.0,
+Creative,More than 10,,,,Unsure,Yes,1.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,2.0,18 to 24
+Creative,More than 10,,,,Definitely Yes,Yes,2.0,
+Creative,More than 10,,,,Definitely Yes,Yes,2.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,2.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,3.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,4.0,40 to 54
+Creative,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,15.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,10.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,65 or more
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,5.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,25 to 39
+Creative,Less than 3,Renter,Yes,Yes,Unsure,Yes,2.0,25 to 39
+Creative,Less than 3,Other,Yes,Yes,Unsure,Yes,4.0,18 to 24
+Creative,More than 10,Other,Yes,Yes,Maybe No,Yes,6.0,25 to 39
+Creative,More than 10,,,Yes,Maybe Yes,Yes,8.0,
+Creative,More than 10,,,,,Yes,5.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Maybe No,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,Yes,No,Definitely Yes,Yes,6.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,4.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,6.0,65 or more
+Creative,Less than 3,Renter,No,No,Maybe No,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,8.0,65 or more
+Creative,Less than 3,Homeowner,No,Yes,Maybe Yes,Yes,2.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,Yes,8.0,
+Creative,6 to 10,Other,No,Yes,Definitely Yes,Yes,6.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,,,,,Yes,6.0,
+Creative,More than 10,,,,Maybe Yes,Yes,8.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Maybe No,Yes,5.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,7.0,
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,,,,Maybe Yes,Yes,4.0,
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,25 to 39
+Creative,Less than 3,Renter,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Creative,6 to 10,,,,,Yes,3.0,
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,More than 10,Other,No,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,,,,,,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,3.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,3.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,3 to 5,Other,Yes,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,4.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,6.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,4.0,
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,5.0,40 to 54
+Creative,Less than 3,,,,Unsure,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,4.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,8.0,55 to 64
+Creative,More than 10,,,,Unsure,Yes,8.0,
+Creative,More than 10,,,,Definitely Yes,Yes,8.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe No,Yes,6.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Maybe Yes,Yes,7.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Maybe No,Yes,6.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,9.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,6 to 10,,,,Definitely Yes,Yes,10.0,
+Creative,6 to 10,,,,Unsure,Yes,8.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,18.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,30.0,40 to 54
+Creative,More than 10,Renter,No,No,Definitely Yes,Yes,12.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,18.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,15.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Unsure,Yes,16.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,18.0,55 to 64
+Creative,Less than 3,,,,,Yes,10.0,
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,Yes,18.0,25 to 39
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,Yes,12.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,15.0,40 to 54
+Creative,6 to 10,,No,Yes,Maybe Yes,Yes,16.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,15.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Maybe No,Yes,10.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,3.0,
+Creative,More than 10,,,,,Yes,15.0,
+Creative,More than 10,Other,Yes,Yes,Definitely Yes,Yes,13.0,65 or more
+Creative,3 to 5,,,,,Yes,20.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,14.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,11.0,
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,13.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,15.0,
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,15.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,12.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely No,Yes,15.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,6 to 10,Homeowner,Yes,Yes,Maybe No,Yes,10.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,14.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,11.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,14.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,10.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,55 to 64
+Creative,More than 10,,,,,Yes,7.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,55 to 64
+Creative,6 to 10,Other,No,Yes,Unsure,Yes,16.0,18 to 24
+Creative,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,15.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,No,13.0,
+Creative,Less than 3,Other,No,Yes,Definitely Yes,Yes,14.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,15.0,40 to 54
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,15.0,55 to 64
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,15.0,18 to 24
+Creative,More than 10,Renter,No,No,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,
+Creative,Less than 3,Renter,No,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,Less than 3,Other,No,Yes,Maybe Yes,Yes,15.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,13.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,10.0,55 to 64
+Creative,More than 10,,,,,Yes,17.0,
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,12.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,17.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,17.0,40 to 54
+Creative,More than 10,,,,Maybe Yes,Yes,13.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,55 to 64
+Creative,More than 10,Renter,Yes,,Definitely Yes,Yes,4.0,18 to 24
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,4.0,18 to 24
+Creative,6 to 10,Renter,No,No,Maybe No,Yes,5.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Definitely Yes,Yes,0.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,65 or more
+Creative,More than 10,Renter,Yes,No,Maybe Yes,No,6.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,Yes,8.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,7.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,4.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,7.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,,,,,,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,65 or more
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,55 to 64
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,7.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,55 to 64
+Creative,6 to 10,,,,Definitely Yes,Yes,6.0,
+Creative,Less than 3,Other,Yes,No,Maybe Yes,Yes,10.0,18 to 24
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,6 to 10,,,,Definitely Yes,Yes,8.0,
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,3.0,18 to 24
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,6 to 10,,,,,No,20.0,
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,25.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,10.0,
+Creative,3 to 5,,,,Unsure,Yes,15.0,
+Creative,Less than 3,Other,No,Yes,Definitely Yes,Yes,12.0,25 to 39
+Creative,,,,,,No,30.0,
+Creative,6 to 10,,,No,Maybe Yes,Yes,7.0,
+Creative,More than 10,,,,Definitely Yes,No,10.0,
+Creative,6 to 10,Renter,No,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,No,10.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,8.0,55 to 64
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,12.0,55 to 64
+Creative,More than 10,Other,Yes,Yes,Definitely Yes,No,11.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,16.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,23.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,22.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,16.0,55 to 64
+Creative,3 to 5,,,,,Yes,15.0,
+Creative,More than 10,,,,Unsure,No,20.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,No,22.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,20.0,65 or more
+Creative,Less than 3,Renter,Yes,Yes,Maybe Yes,Yes,9.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,7.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,55 to 64
+Creative,Less than 3,Renter,Yes,No,Unsure,Yes,6.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,7.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,10.0,65 or more
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,8.0,65 or more
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,9.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,12.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,17.0,55 to 64
+Creative,6 to 10,,,,Definitely Yes,Yes,15.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,12.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,10.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,9.0,25 to 39
+Creative,More than 10,,,,Unsure,No,25.0,
+Creative,More than 10,Renter,No,Yes,Unsure,No,14.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,65 or more
+Creative,6 to 10,,,,Maybe Yes,No,18.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,20.0,
+Creative,6 to 10,,,,,No,12.0,
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,No,40.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,20.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,18.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,7.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,11.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely No,Yes,15.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,7.0,25 to 39
+Creative,6 to 10,Other,No,Yes,Maybe No,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,14.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,1.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,3.0,25 to 39
+Creative,Less than 3,Other,Yes,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,2.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,More than 10,,,,Maybe Yes,Yes,3.0,
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,7.0,40 to 54
+Creative,3 to 5,Renter,No,No,Maybe Yes,Yes,2.0,25 to 39
+Creative,Less than 3,,,,,Yes,3.0,
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,4.0,55 to 64
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,2.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,55 to 64
+Creative,6 to 10,Renter,No,Yes,Maybe Yes,Yes,4.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,3.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,2.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,2.0,65 or more
+Creative,3 to 5,,,No,Definitely Yes,Yes,5.0,
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,6.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,,,,,,Yes,3.0,
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,1.0,25 to 39
+Creative,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,3 to 5,Renter,Yes,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,2.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Maybe Yes,Yes,2.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,6 to 10,,,,,Yes,5.0,
+Creative,6 to 10,,,,Unsure,Yes,4.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Maybe No,Yes,4.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,3.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Creative,6 to 10,Other,No,Yes,Definitely Yes,Yes,4.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,1.0,
+Creative,,,,,,Yes,4.0,
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,6.0,25 to 39
+Creative,More than 10,,,,,Yes,5.0,
+Creative,,,,,,Yes,10.0,
+Creative,Less than 3,,,,Definitely Yes,Yes,15.0,
+Creative,3 to 5,Renter,Yes,No,Maybe No,No,12.0,18 to 24
+Creative,More than 10,,,,Definitely Yes,Yes,8.0,
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,4.0,40 to 54
+Creative,,,,,,Yes,6.0,
+Creative,6 to 10,,,,Unsure,Yes,9.0,
+Creative,More than 10,Homeowner,Yes,No,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,6.0,55 to 64
+Creative,Less than 3,Renter,Yes,Yes,Definitely Yes,Yes,8.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,6 to 10,,,,Definitely Yes,Yes,8.0,
+Creative,More than 10,,,,Maybe No,Yes,10.0,
+Creative,More than 10,Renter,Yes,Yes,Definitely No,Yes,6.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,10.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,3.0,40 to 54
+Creative,More than 10,Other,No,Yes,Maybe Yes,Yes,6.0,25 to 39
+Creative,,,,,,Yes,7.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,8.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,13.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,65 or more
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,5.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,10.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely No,No,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,6.0,40 to 54
+Creative,More than 10,Other,No,Yes,Maybe No,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,65 or more
+Creative,More than 10,,,,,Yes,5.0,
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,,,,Unsure,Yes,4.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,4.0,65 or more
+Creative,,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,15.0,40 to 54
+Creative,More than 10,,,,Maybe Yes,Yes,3.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,0.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,7.0,65 or more
+Creative,More than 10,Other,Yes,No,Maybe No,Yes,3.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,11.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,,,,,,Yes,4.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,Less than 3,Homeowner,Yes,Yes,Unsure,Yes,7.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,9.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,2.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,3 to 5,,,,,Yes,5.0,
+Creative,3 to 5,,,,Definitely Yes,Yes,7.0,
+Creative,3 to 5,Other,Yes,No,Maybe Yes,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,55 to 64
+Creative,Less than 3,,,,Definitely Yes,Yes,7.0,
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,5.0,55 to 64
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,6 to 10,,,,Maybe Yes,Yes,6.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,12.0,25 to 39
+Creative,3 to 5,Other,Yes,No,Maybe No,Yes,7.0,
+Creative,More than 10,,,,Unsure,Yes,5.0,
+Creative,More than 10,Other,Yes,Yes,Definitely Yes,Yes,5.0,65 or more
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,6.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,5.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,11.0,
+Creative,3 to 5,,,,Definitely Yes,Yes,6.0,
+Creative,More than 10,Other,Yes,Yes,Definitely Yes,Yes,4.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,65 or more
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,10.0,65 or more
+Creative,6 to 10,,,,Maybe Yes,Yes,5.0,
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,8.0,40 to 54
+Creative,More than 10,,,,Maybe No,Yes,7.0,
+Creative,More than 10,,,,Unsure,No,8.0,
+Creative,More than 10,,,,Maybe No,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,65 or more
+Creative,More than 10,Homeowner,No,No,Definitely Yes,Yes,3.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,25 to 39
+Creative,Less than 3,,,,Maybe Yes,Yes,5.0,
+Creative,More than 10,Other,No,No,Definitely Yes,Yes,6.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,15.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely No,Yes,4.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,65 or more
+Creative,More than 10,,,,Unsure,Yes,10.0,
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,4.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,4.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,25 to 39
+Creative,3 to 5,Renter,Yes,No,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Maybe No,Yes,1.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,Yes,9.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,2.0,65 or more
+Creative,More than 10,Renter,No,No,Definitely Yes,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,Yes,No,Definitely Yes,Yes,0.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,6.0,18 to 24
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,5.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely No,Yes,7.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,5.0,
+Creative,6 to 10,,,,Definitely No,Yes,8.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,Yes,6.0,40 to 54
+Creative,,,,,,Yes,7.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,Less than 3,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,7.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,Less than 3,Other,Yes,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,3 to 5,,,,Unsure,Yes,5.0,
+Creative,6 to 10,,,,,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,9.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Definitely No,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,7.0,40 to 54
+Creative,3 to 5,,,,Definitely Yes,Yes,5.0,
+Creative,6 to 10,,,,Maybe Yes,Yes,3.0,
+Creative,6 to 10,,,,Maybe Yes,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,More than 10,,,,Unsure,Yes,4.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,65 or more
+Creative,Less than 3,Renter,No,Yes,Maybe No,Yes,7.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,11.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,10.0,65 or more
+Creative,6 to 10,,,Yes,Unsure,Yes,5.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,,,,,Yes,15.0,
+Creative,6 to 10,Homeowner,No,Yes,Unsure,Yes,7.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,4.0,25 to 39
+Creative,Less than 3,Homeowner,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,5.0,55 to 64
+Creative,Less than 3,Homeowner,No,Yes,Definitely Yes,No,3.0,40 to 54
+Creative,More than 10,,,,,Yes,10.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,,,,,,Yes,4.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,10.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,No,Definitely Yes,Yes,7.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,7.0,40 to 54
+Creative,More than 10,Homeowner,Yes,No,Maybe No,Yes,9.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,No,Unsure,Yes,8.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,8.0,40 to 54
+Creative,3 to 5,Homeowner,Yes,Yes,Definitely No,Yes,11.0,55 to 64
+Creative,6 to 10,Other,No,No,Unsure,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,Yes,10.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,15.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,12.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,10.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,8.0,55 to 64
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,6 to 10,,,,,Yes,12.0,
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,9.0,65 or more
+Creative,3 to 5,Renter,Yes,Yes,Definitely No,Yes,15.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,10.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,3 to 5,Renter,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,Less than 3,,,,Unsure,Yes,9.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,3 to 5,Renter,No,No,Unsure,Yes,10.0,25 to 39
+Creative,Less than 3,,,,,Yes,9.0,
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,65 or more
+Creative,,,,,,Yes,5.0,
+Creative,More than 10,,,,Definitely Yes,Yes,12.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,9.0,40 to 54
+Creative,More than 10,Other,No,Yes,Maybe Yes,Yes,5.0,65 or more
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,12.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,25 to 39
+Creative,3 to 5,,,,,Yes,10.0,
+Creative,More than 10,Homeowner,No,No,Definitely Yes,Yes,7.0,40 to 54
+Creative,More than 10,Other,Yes,No,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,More than 10,,,,,Yes,15.0,
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,40 to 54
+Creative,,,,,,Yes,11.0,
+Creative,,,,,,Yes,8.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,15.0,25 to 39
+Creative,3 to 5,Renter,No,No,Definitely No,Yes,13.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,12.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,9.0,
+Creative,Less than 3,Other,No,,Definitely Yes,Yes,7.0,
+Creative,Less than 3,Other,Yes,Yes,Definitely Yes,Yes,10.0,18 to 24
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,More than 10,Homeowner,Yes,No,Maybe No,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe No,Yes,5.0,65 or more
+Creative,,,,,,Yes,10.0,
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,15.0,55 to 64
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,Yes,15.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,20.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,6 to 10,,,,Definitely Yes,Yes,8.0,
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,Yes,11.0,18 to 24
+Creative,3 to 5,,,,Maybe Yes,Yes,13.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,Less than 3,,,,,Yes,8.0,
+Creative,3 to 5,Other,Yes,Yes,Definitely Yes,Yes,5.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,10.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,9.0,65 or more
+Creative,6 to 10,Renter,No,Yes,Maybe No,Yes,10.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,9.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,6.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,10.0,55 to 64
+Creative,More than 10,,,,Maybe No,Yes,10.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,65 or more
+Creative,More than 10,Renter,No,No,Definitely Yes,Yes,11.0,40 to 54
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,15.0,65 or more
+Creative,More than 10,Renter,No,Yes,Definitely No,Yes,12.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,12.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Maybe Yes,Yes,8.0,40 to 54
+Creative,More than 10,,,,,Yes,7.0,
+Creative,More than 10,Renter,No,No,Definitely Yes,Yes,10.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,10.0,55 to 64
+Creative,Less than 3,Renter,No,Yes,Definitely Yes,Yes,3.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Maybe Yes,Yes,5.0,25 to 39
+Creative,6 to 10,,,,Maybe Yes,Yes,9.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,6.0,25 to 39
+Creative,More than 10,,,,Maybe No,Yes,8.0,
+Creative,More than 10,,,Yes,Maybe Yes,Yes,9.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,4.0,55 to 64
+Creative,More than 10,Other,No,,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Definitely No,Yes,7.0,40 to 54
+Creative,Less than 3,Other,Yes,Yes,Unsure,Yes,15.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,14.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,10.0,55 to 64
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,16.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,22.0,55 to 64
+Creative,More than 10,Other,Yes,No,Maybe Yes,Yes,11.0,25 to 39
+Creative,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,,,,Definitely No,Yes,1.0,
+Creative,More than 10,,,,Maybe No,Yes,1.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,2.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Maybe No,Yes,5.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,4.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,4.0,65 or more
+Creative,6 to 10,,,,Maybe Yes,Yes,4.0,
+Creative,Less than 3,,,,Definitely Yes,Yes,5.0,
+Creative,More than 10,,,Yes,Maybe No,Yes,4.0,
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,2.0,40 to 54
+Creative,More than 10,,,,,Yes,4.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,3.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Maybe No,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,4.0,
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,4.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,3.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Maybe No,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,3.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,Yes,No,Definitely No,Yes,3.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Maybe No,Yes,5.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,6.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,4.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,55 to 64
+Creative,More than 10,,,,Definitely No,Yes,2.0,
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Maybe Yes,Yes,2.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Definitely No,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,3.0,
+Creative,More than 10,,,,,Yes,2.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,0.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely No,Yes,5.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,6 to 10,,Yes,Yes,Definitely Yes,Yes,5.0,
+Creative,3 to 5,,,,,Yes,2.0,
+Creative,6 to 10,Other,Yes,Yes,Unsure,Yes,2.0,18 to 24
+Creative,More than 10,,,,Unsure,Yes,5.0,
+Creative,More than 10,Other,No,No,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Other,No,Yes,Unsure,Yes,2.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,5.0,
+Creative,More than 10,Renter,No,No,Definitely Yes,Yes,5.0,40 to 54
+Creative,Less than 3,Renter,No,No,Definitely Yes,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,5.0,
+Creative,Less than 3,Other,Yes,No,Maybe Yes,Yes,5.0,18 to 24
+Creative,More than 10,Renter,Yes,No,Definitely Yes,Yes,3.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,6.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,5.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,Yes,6.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,4.0,
+Creative,3 to 5,Renter,Yes,No,Unsure,Yes,6.0,18 to 24
+Creative,3 to 5,Renter,Yes,No,Unsure,Yes,7.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,4.0,55 to 64
+Creative,3 to 5,Other,Yes,Yes,Unsure,Yes,4.0,18 to 24
+Creative,3 to 5,,,,,Yes,6.0,
+Creative,,,,,,Yes,6.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,7.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,10.0,
+Creative,More than 10,,,Yes,Maybe No,Yes,4.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,55 to 64
+Creative,More than 10,,,,Definitely Yes,Yes,3.0,
+Creative,3 to 5,Other,No,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,6.0,40 to 54
+Creative,3 to 5,Other,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,7.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,11.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,11.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Maybe Yes,Yes,6.0,25 to 39
+Creative,More than 10,Other,No,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,8.0,
+Creative,3 to 5,Renter,Yes,No,Maybe Yes,Yes,6.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,9.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,9.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,12.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,Less than 3,,,,Unsure,Yes,10.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,7.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,Other,Yes,Yes,Definitely No,Yes,12.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,10.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,8.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,Yes,4.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,,,,,,Yes,15.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,9.0,25 to 39
+Creative,,Renter,Yes,Yes,Definitely Yes,Yes,5.0,65 or more
+Creative,More than 10,,,,,Yes,7.0,
+Creative,More than 10,,,,,Yes,7.0,
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely No,Yes,7.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,6 to 10,,,,,Yes,10.0,
+Creative,6 to 10,Renter,Yes,No,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,10.0,
+Creative,3 to 5,Renter,Yes,Yes,Unsure,Yes,10.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,9.0,55 to 64
+Creative,Less than 3,Renter,No,No,Definitely Yes,Yes,3.0,
+Creative,More than 10,,,,Definitely Yes,Yes,5.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,,,,,,Yes,5.0,
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,3.0,55 to 64
+Creative,More than 10,,,,Unsure,Yes,5.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,2.0,55 to 64
+Creative,More than 10,Other,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Creative,6 to 10,Other,No,Yes,Unsure,Yes,4.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,65 or more
+Creative,More than 10,,,,Definitely Yes,Yes,5.0,
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,3.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,Less than 3,Renter,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,8.0,40 to 54
+Creative,6 to 10,Homeowner,No,No,Unsure,Yes,6.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely No,Yes,8.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,20.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,10.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,6.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Maybe Yes,Yes,9.0,
+Creative,More than 10,,,,Definitely Yes,Yes,10.0,
+Creative,6 to 10,Renter,Yes,Yes,Maybe No,Yes,8.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Maybe No,Yes,10.0,40 to 54
+Creative,More than 10,,,,,Yes,2.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,4.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,10.0,25 to 39
+Creative,More than 10,,,,Unsure,Yes,6.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,
+Creative,,,,,,Yes,5.0,
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Creative,6 to 10,Homeowner,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,3 to 5,Renter,Yes,No,Unsure,Yes,9.0,25 to 39
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,8.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,8.0,18 to 24
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,8.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,Yes,5.0,
+Creative,6 to 10,Other,Yes,Yes,Maybe Yes,Yes,5.0,18 to 24
+Creative,6 to 10,Renter,No,Yes,Definitely No,Yes,5.0,25 to 39
+Creative,3 to 5,Other,No,Yes,Maybe No,Yes,5.0,25 to 39
+Creative,More than 10,,,Yes,Definitely Yes,Yes,10.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe No,Yes,9.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,40 to 54
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,6.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,6 to 10,Renter,Yes,Yes,Maybe No,Yes,8.0,18 to 24
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,Yes,7.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Creative,,,,,,Yes,5.0,
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,Yes,9.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Maybe No,Yes,8.0,40 to 54
+Creative,More than 10,,,,Maybe Yes,Yes,11.0,
+Creative,,,,,,Yes,10.0,
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,9.0,40 to 54
+Creative,More than 10,,,,Unsure,Yes,11.0,
+Creative,More than 10,,,,Definitely Yes,Yes,7.0,
+Creative,More than 10,,,,Definitely Yes,Yes,7.0,
+Creative,More than 10,Other,No,No,Unsure,Yes,9.0,25 to 39
+Creative,Less than 3,Renter,Yes,Yes,Unsure,Yes,12.0,25 to 39
+Creative,6 to 10,,,,,Yes,7.0,
+Creative,3 to 5,Renter,No,No,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,9.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,9.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,,,,,,Yes,3.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,,,,Maybe Yes,Yes,8.0,
+Creative,Less than 3,,,,,Yes,5.0,
+Creative,More than 10,,,,,Yes,9.0,
+Creative,3 to 5,Renter,No,Yes,Unsure,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,8.0,40 to 54
+Creative,6 to 10,Other,Yes,Yes,Maybe No,Yes,8.0,25 to 39
+Creative,6 to 10,Homeowner,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Creative,More than 10,Renter,Yes,No,Maybe Yes,Yes,4.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,11.0,55 to 64
+Creative,6 to 10,,,,Unsure,Yes,10.0,
+Creative,More than 10,Renter,No,No,Unsure,Yes,20.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,Other,Yes,Yes,Unsure,Yes,6.0,40 to 54
+Creative,More than 10,,,,Unsure,Yes,5.0,
+Creative,,,,,,Yes,8.0,
+Creative,More than 10,Renter,No,Yes,Maybe No,Yes,12.0,25 to 39
+Creative,,,,,,Yes,8.0,
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,15.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Unsure,Yes,17.0,25 to 39
+Creative,,,,,,Yes,9.0,
+Creative,3 to 5,Renter,No,Yes,Maybe Yes,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,11.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,10.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,No,6.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,10.0,55 to 64
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,15.0,40 to 54
+Creative,More than 10,,,,,Yes,10.0,
+Creative,6 to 10,,,,Definitely Yes,Yes,5.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,65 or more
+Creative,Less than 3,Homeowner,No,Yes,Definitely Yes,No,10.0,55 to 64
+Creative,More than 10,,,,Maybe Yes,No,10.0,
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,15.0,
+Creative,More than 10,Other,Yes,Yes,Definitely Yes,Yes,10.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,10.0,65 or more
+Creative,More than 10,Renter,Yes,No,Maybe Yes,Yes,6.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,12.0,
+Creative,More than 10,,,,Definitely Yes,Yes,9.0,
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,11.0,40 to 54
+Creative,6 to 10,,,,Maybe Yes,Yes,3.0,
+Creative,3 to 5,Renter,Yes,,Definitely Yes,Yes,8.0,
+Creative,6 to 10,,,,,Yes,0.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,11.0,40 to 54
+Creative,More than 10,,,,Unsure,Yes,10.0,
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,10.0,55 to 64
+Creative,3 to 5,Other,Yes,No,Definitely Yes,Yes,3.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,19.0,40 to 54
+Industry,More than 10,,,,Definitely Yes,Yes,12.0,
+Industry,6 to 10,Renter,Yes,No,Unsure,No,10.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,14.0,40 to 54
+Industry,6 to 10,Homeowner,Yes,Yes,Unsure,No,20.0,25 to 39
+Industry,More than 10,,,,Maybe No,Yes,10.0,
+Industry,More than 10,Homeowner,No,Yes,Unsure,No,23.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,21.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,55 to 64
+Industry,More than 10,Homeowner,No,No,Definitely Yes,No,45.0,25 to 39
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,10.0,55 to 64
+Industry,6 to 10,Homeowner,No,Yes,Unsure,No,12.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Maybe No,No,12.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,10.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,10.0,55 to 64
+Industry,6 to 10,Renter,Yes,No,Unsure,No,16.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Maybe No,No,15.0,25 to 39
+Industry,3 to 5,Homeowner,No,Yes,Definitely Yes,No,20.0,25 to 39
+Industry,6 to 10,Renter,Yes,No,Maybe Yes,No,20.0,18 to 24
+Industry,More than 10,,,,Definitely Yes,No,17.0,
+Industry,More than 10,Homeowner,No,Yes,Unsure,No,10.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,No,12.0,65 or more
+Industry,6 to 10,Renter,No,Yes,Maybe Yes,No,20.0,25 to 39
+Industry,6 to 10,Renter,Yes,No,Definitely No,No,22.0,25 to 39
+Industry,3 to 5,Other,Yes,No,Definitely Yes,Yes,20.0,18 to 24
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Industry,Less than 3,Homeowner,No,Yes,Unsure,No,20.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,16.0,65 or more
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,No,16.0,55 to 64
+Industry,3 to 5,,,Yes,Unsure,No,12.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,22.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,65 or more
+Industry,More than 10,Homeowner,No,Yes,Unsure,No,25.0,40 to 54
+Industry,3 to 5,Renter,Yes,Yes,Maybe No,No,20.0,18 to 24
+Industry,6 to 10,Renter,No,Yes,Unsure,No,25.0,25 to 39
+Industry,6 to 10,Renter,No,Yes,Definitely No,No,22.0,40 to 54
+Industry,6 to 10,,,,,Yes,1.0,
+Industry,More than 10,,,,,Yes,0.0,
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,0.0,40 to 54
+Industry,Less than 3,,No,Yes,Maybe Yes,Yes,0.0,
+Industry,3 to 5,,,,Maybe No,Yes,1.0,
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,0.0,55 to 64
+Industry,3 to 5,Homeowner,Yes,Yes,Unsure,Yes,2.0,40 to 54
+Industry,Less than 3,Homeowner,No,Yes,Maybe Yes,Yes,2.0,25 to 39
+Industry,Less than 3,Renter,No,No,Definitely Yes,Yes,2.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,0.0,65 or more
+Industry,More than 10,Renter,No,Yes,Unsure,Yes,1.0,40 to 54
+Industry,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,2.0,25 to 39
+Industry,More than 10,Renter,Yes,No,Definitely No,Yes,1.0,40 to 54
+Industry,More than 10,Other,Yes,Yes,Maybe No,Yes,2.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Definitely No,Yes,1.0,25 to 39
+Industry,3 to 5,Renter,No,Yes,Maybe Yes,Yes,3.0,25 to 39
+Industry,6 to 10,Renter,No,Yes,Unsure,Yes,2.0,25 to 39
+Industry,Less than 3,Other,No,Yes,Unsure,Yes,4.0,18 to 24
+Industry,3 to 5,Renter,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,Less than 3,,,,Unsure,Yes,3.0,
+Industry,Less than 3,Renter,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,2.0,40 to 54
+Industry,Less than 3,Renter,No,No,Definitely Yes,Yes,1.0,25 to 39
+Industry,6 to 10,Renter,No,Yes,Maybe No,Yes,2.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,1.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Maybe No,Yes,2.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,1.0,40 to 54
+Industry,More than 10,Renter,Yes,Yes,Unsure,Yes,2.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Industry,More than 10,Homeowner,No,No,Maybe No,Yes,2.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Unsure,Yes,1.0,55 to 64
+Industry,Less than 3,Homeowner,Yes,Yes,Maybe Yes,Yes,1.0,40 to 54
+Industry,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,1.0,25 to 39
+Industry,3 to 5,Renter,Yes,Yes,Maybe No,Yes,2.0,25 to 39
+Industry,Less than 3,,,,,Yes,3.0,
+Industry,Less than 3,,,,,Yes,1.0,
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,1.0,40 to 54
+Industry,3 to 5,,,,,Yes,3.0,
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,55 to 64
+Industry,Less than 3,Renter,No,Yes,Definitely Yes,Yes,0.0,25 to 39
+Industry,,,,,,Yes,1.0,
+Industry,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,0.0,25 to 39
+Industry,More than 10,Other,Yes,Yes,Unsure,Yes,2.0,
+Industry,More than 10,,,,Definitely Yes,Yes,2.0,
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Industry,More than 10,Renter,No,No,Definitely No,No,1.0,40 to 54
+Industry,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,3.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,55 to 64
+Industry,6 to 10,Renter,No,Yes,Unsure,Yes,1.0,25 to 39
+Industry,More than 10,Homeowner,Yes,Yes,Maybe No,Yes,1.0,55 to 64
+Industry,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,1.0,65 or more
+Industry,3 to 5,,,,Unsure,Yes,2.0,
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,2.0,55 to 64
+Industry,More than 10,,,,Definitely Yes,Yes,2.0,
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,10.0,25 to 39
+Industry,More than 10,Renter,Yes,Yes,Unsure,Yes,2.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,65 or more
+Industry,3 to 5,Renter,No,Yes,Unsure,Yes,1.0,25 to 39
+Industry,Less than 3,Renter,Yes,Yes,Maybe Yes,Yes,2.0,25 to 39
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Industry,More than 10,Other,No,Yes,Unsure,Yes,2.0,25 to 39
+Industry,Less than 3,Other,No,Yes,Definitely Yes,Yes,3.0,18 to 24
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Industry,6 to 10,Renter,No,Yes,Unsure,Yes,3.0,25 to 39
+Industry,6 to 10,Renter,No,Yes,Unsure,Yes,2.0,25 to 39
+Industry,More than 10,Renter,No,No,Unsure,Yes,4.0,
+Industry,More than 10,Renter,No,No,Unsure,Yes,3.0,55 to 64
+Industry,More than 10,,,,Definitely Yes,Yes,2.0,
+Industry,More than 10,Homeowner,Yes,Yes,Unsure,Yes,1.0,40 to 54
+Industry,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Industry,3 to 5,Homeowner,No,Yes,Unsure,Yes,1.0,55 to 64
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Industry,More than 10,Other,Yes,,Unsure,Yes,5.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,7.0,40 to 54
+Industry,,Homeowner,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Industry,3 to 5,,,,,Yes,2.0,
+Industry,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,2.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,2.0,25 to 39
+Industry,Less than 3,,,,Maybe Yes,Yes,3.0,
+Industry,Less than 3,Renter,Yes,No,Unsure,Yes,2.0,18 to 24
+Industry,,,,,,Yes,1.0,
+Industry,3 to 5,,,,Definitely Yes,Yes,3.0,
+Industry,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,55 to 64
+Industry,,,,,,Yes,1.0,
+Industry,More than 10,Other,Yes,No,Maybe No,Yes,4.0,40 to 54
+Industry,More than 10,Other,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Industry,More than 10,Renter,No,No,Definitely Yes,Yes,3.0,55 to 64
+Industry,More than 10,Renter,Yes,Yes,Unsure,Yes,1.0,40 to 54
+Industry,3 to 5,Renter,No,Yes,Definitely Yes,Yes,3.0,25 to 39
+Industry,,,,,,Yes,3.0,
+Industry,Less than 3,Renter,Yes,Yes,Definitely Yes,Yes,1.0,18 to 24
+Industry,Less than 3,,,,Maybe Yes,Yes,1.0,
+Industry,Less than 3,Other,No,Yes,Unsure,Yes,1.0,18 to 24
+Industry,Less than 3,Other,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,3 to 5,Renter,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,Less than 3,Renter,Yes,No,Unsure,Yes,2.0,18 to 24
+Industry,More than 10,,,,Definitely Yes,Yes,2.0,
+Industry,3 to 5,,,,Definitely Yes,Yes,5.0,
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Industry,Less than 3,Homeowner,Yes,Yes,Maybe No,Yes,2.0,40 to 54
+Industry,3 to 5,Renter,Yes,No,Maybe Yes,Yes,3.0,25 to 39
+Industry,More than 10,Homeowner,Yes,No,Definitely Yes,Yes,3.0,25 to 39
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Industry,Less than 3,Homeowner,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,3.0,40 to 54
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,1.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Maybe Yes,Yes,2.0,40 to 54
+Industry,More than 10,Renter,Yes,Yes,Unsure,Yes,4.0,25 to 39
+Industry,,,,,,Yes,6.0,
+Industry,More than 10,Other,Yes,Yes,Maybe Yes,Yes,10.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,55 to 64
+Industry,3 to 5,Renter,Yes,Yes,Maybe No,Yes,5.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,4.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,More than 10,Renter,Yes,No,Definitely No,Yes,4.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Maybe Yes,Yes,6.0,25 to 39
+Industry,More than 10,Homeowner,Yes,Yes,Definitely No,Yes,3.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,
+Industry,More than 10,Renter,No,Yes,Maybe Yes,Yes,5.0,25 to 39
+Industry,More than 10,,,Yes,Unsure,Yes,3.0,
+Industry,,,,,,Yes,3.0,
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,40 to 54
+Industry,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,25 to 39
+Industry,6 to 10,,No,Yes,Unsure,Yes,9.0,
+Industry,6 to 10,,,,Definitely Yes,Yes,4.0,
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,6 to 10,,,Yes,Maybe No,Yes,5.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Industry,6 to 10,,,,Unsure,Yes,5.0,
+Industry,More than 10,Homeowner,No,No,Maybe Yes,Yes,1.0,55 to 64
+Industry,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,6 to 10,Homeowner,Yes,Yes,Unsure,Yes,5.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Industry,3 to 5,Other,Yes,No,Definitely Yes,Yes,4.0,25 to 39
+Industry,More than 10,,,,,Yes,3.0,
+Industry,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,15.0,40 to 54
+Industry,Less than 3,Other,Yes,Yes,Definitely Yes,Yes,11.0,18 to 24
+Industry,More than 10,Other,No,Yes,Definitely Yes,No,8.0,40 to 54
+Industry,More than 10,Other,No,Yes,Maybe No,Yes,19.0,65 or more
+Industry,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,7.0,40 to 54
+Industry,6 to 10,Renter,No,Yes,Definitely No,Yes,5.0,25 to 39
+Industry,6 to 10,Renter,Yes,No,Maybe No,Yes,8.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,18.0,65 or more
+Industry,3 to 5,,,,Unsure,Yes,20.0,
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,17.0,65 or more
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,55 to 64
+Industry,Less than 3,Renter,Yes,No,Unsure,Yes,10.0,18 to 24
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,11.0,40 to 54
+Industry,6 to 10,Other,Yes,No,Definitely Yes,Yes,19.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely No,Yes,12.0,40 to 54
+Industry,3 to 5,Other,Yes,Yes,Maybe Yes,Yes,11.0,18 to 24
+Industry,More than 10,,,,,Yes,17.0,
+Industry,More than 10,,No,Yes,Maybe Yes,Yes,20.0,
+Industry,,,,,,Yes,4.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Unsure,Yes,7.0,25 to 39
+Industry,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,8.0,40 to 54
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,6 to 10,Other,No,Yes,Definitely Yes,Yes,5.0,18 to 24
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,55 to 64
+Industry,3 to 5,,,,Unsure,Yes,6.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,9.0,55 to 64
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,15.0,40 to 54
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,No,10.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,13.0,40 to 54
+Industry,More than 10,Homeowner,No,No,Definitely Yes,No,20.0,55 to 64
+Industry,More than 10,Renter,No,Yes,Definitely Yes,No,25.0,65 or more
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Industry,More than 10,,,,Maybe No,Yes,4.0,
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,18.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,8.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,65 or more
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Industry,Less than 3,,,,,Yes,9.0,
+Industry,3 to 5,,,,,Yes,12.0,
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,8.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,17.0,65 or more
+Industry,More than 10,Homeowner,No,Yes,Maybe No,No,12.0,
+Industry,3 to 5,Homeowner,No,Yes,Definitely Yes,No,18.0,65 or more
+Industry,Less than 3,Other,No,Yes,Definitely Yes,Yes,16.0,18 to 24
+Industry,Less than 3,Other,No,Yes,Definitely Yes,No,15.0,55 to 64
+Industry,,,,,,Yes,10.0,
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,15.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,17.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,15.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,13.0,25 to 39
+Industry,,,,,,Yes,10.0,
+Industry,3 to 5,Renter,No,Yes,Definitely Yes,Yes,3.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,3.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,25 to 39
+Industry,3 to 5,Other,Yes,Yes,Unsure,Yes,1.0,18 to 24
+Industry,More than 10,Renter,Yes,Yes,Maybe No,Yes,3.0,25 to 39
+Industry,More than 10,,,,Definitely Yes,Yes,5.0,
+Industry,,,,,,Yes,4.0,
+Industry,6 to 10,Renter,No,Yes,Unsure,Yes,3.0,25 to 39
+Industry,6 to 10,Homeowner,No,Yes,Unsure,Yes,1.0,25 to 39
+Industry,Less than 3,Renter,Yes,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,Less than 3,Renter,No,Yes,Maybe Yes,Yes,3.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,65 or more
+Industry,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,,,,,,Yes,1.0,
+Industry,3 to 5,Renter,Yes,No,Unsure,Yes,3.0,18 to 24
+Industry,3 to 5,Renter,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,,,,,,Yes,2.0,
+Industry,3 to 5,Other,Yes,Yes,Maybe No,Yes,2.0,25 to 39
+Industry,More than 10,Renter,No,No,Unsure,Yes,4.0,40 to 54
+Industry,More than 10,Renter,Yes,No,Definitely Yes,Yes,2.0,40 to 54
+Industry,More than 10,,,,,Yes,5.0,
+Industry,,,,,,Yes,3.0,
+Industry,Less than 3,,,,,Yes,5.0,
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,7.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,7.0,55 to 64
+Industry,Less than 3,Renter,Yes,Yes,Definitely Yes,Yes,7.0,55 to 64
+Industry,Less than 3,Renter,Yes,Yes,Definitely Yes,Yes,12.0,25 to 39
+Industry,Less than 3,,,,Maybe No,Yes,5.0,
+Industry,,,,,,Yes,5.0,
+Industry,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,7.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,10.0,25 to 39
+Industry,Less than 3,Renter,No,No,Maybe Yes,Yes,5.0,18 to 24
+Industry,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,7.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,4.0,65 or more
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,5.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,10.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Industry,3 to 5,,Yes,No,Unsure,Yes,7.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Maybe No,No,14.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,20.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,65 or more
+Industry,6 to 10,Renter,Yes,Yes,Definitely No,Yes,4.0,40 to 54
+Industry,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,5.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,25 to 39
+Industry,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,10.0,25 to 39
+Industry,6 to 10,Other,No,Yes,Definitely Yes,Yes,8.0,25 to 39
+Industry,6 to 10,Renter,Yes,Yes,Definitely Yes,Yes,7.0,25 to 39
+Industry,3 to 5,Other,Yes,Yes,Definitely Yes,Yes,6.0,40 to 54
+Industry,6 to 10,Renter,No,,Maybe Yes,Yes,5.0,25 to 39
+Industry,Less than 3,,,,Maybe No,Yes,10.0,
+Industry,More than 10,Renter,No,Yes,Unsure,Yes,8.0,40 to 54
+Industry,3 to 5,Other,Yes,Yes,Maybe No,Yes,10.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,7.0,65 or more
+Industry,More than 10,,,,,Yes,15.0,
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,12.0,65 or more
+Industry,More than 10,Renter,Yes,Yes,Maybe Yes,Yes,4.0,40 to 54
+Industry,More than 10,,,,,Yes,4.0,
+Industry,3 to 5,,,,,Yes,4.0,
+Industry,6 to 10,Homeowner,Yes,Yes,Unsure,Yes,8.0,25 to 39
+Industry,6 to 10,Renter,No,Yes,Definitely Yes,Yes,4.0,65 or more
+Industry,6 to 10,Renter,No,No,Maybe Yes,Yes,12.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Maybe Yes,Yes,8.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,10.0,40 to 54
+Industry,6 to 10,Renter,Yes,No,Maybe Yes,Yes,5.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Industry,,,,,,Yes,4.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,10.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,7.0,65 or more
+Industry,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,55 to 64
+Industry,More than 10,Renter,Yes,No,Unsure,Yes,10.0,40 to 54
+Industry,3 to 5,Renter,Yes,Yes,Maybe Yes,Yes,5.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Unsure,Yes,4.0,55 to 64
+Industry,,,,,,Yes,6.0,
+Industry,More than 10,,,No,Definitely No,Yes,10.0,
+Industry,3 to 5,Renter,No,Yes,Maybe Yes,Yes,2.0,25 to 39
+Industry,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Industry,Less than 3,Homeowner,No,Yes,Definitely Yes,Yes,3.0,55 to 64
+Industry,,,,,,Yes,5.0,
+Industry,More than 10,,,,Definitely No,No,6.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,5.0,55 to 64
+Industry,6 to 10,Renter,No,Yes,Definitely No,Yes,5.0,25 to 39
+Industry,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,5.0,18 to 24
+Industry,More than 10,Renter,Yes,No,Unsure,Yes,15.0,40 to 54
+Industry,More than 10,Other,No,No,Unsure,Yes,6.0,25 to 39
+Industry,6 to 10,Renter,Yes,No,Definitely No,No,20.0,25 to 39
+Industry,More than 10,Renter,Yes,No,Unsure,Yes,10.0,25 to 39
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,7.0,55 to 64
+Industry,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,9.0,25 to 39
+Industry,Less than 3,Renter,No,Yes,Definitely Yes,Yes,10.0,25 to 39
+Industry,More than 10,,,,Unsure,Yes,8.0,
+Industry,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,14.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,7.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Unsure,Yes,10.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,14.0,25 to 39
+Industry,More than 10,Renter,Yes,No,Maybe Yes,Yes,9.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,65 or more
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,55 to 64
+Industry,Less than 3,,,No,Definitely Yes,Yes,20.0,
+Industry,6 to 10,,,Yes,Maybe No,Yes,7.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,55 to 64
+Industry,More than 10,Renter,Yes,Yes,Maybe No,Yes,10.0,40 to 54
+Industry,Less than 3,Homeowner,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Industry,3 to 5,Renter,No,Yes,Definitely Yes,Yes,5.0,25 to 39
+Industry,More than 10,Homeowner,Yes,No,Definitely Yes,Yes,8.0,40 to 54
+Industry,6 to 10,Renter,No,Yes,Definitely Yes,Yes,6.0,40 to 54
+Industry,More than 10,Homeowner,Yes,Yes,Definitely No,Yes,4.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,12.0,55 to 64
+Industry,More than 10,,,,Unsure,Yes,11.0,
+Industry,3 to 5,,,,,Yes,18.0,
+Industry,3 to 5,Renter,Yes,No,Maybe No,Yes,8.0,25 to 39
+Industry,More than 10,Homeowner,No,No,Definitely Yes,Yes,6.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,20.0,40 to 54
+Industry,More than 10,,,,Maybe Yes,Yes,8.0,
+Industry,3 to 5,,,,Unsure,Yes,10.0,
+Industry,,,,,,Yes,8.0,
+Industry,More than 10,Other,Yes,Yes,Definitely No,Yes,3.0,55 to 64
+Industry,6 to 10,Renter,Yes,No,Definitely No,Yes,5.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,12.0,40 to 54
+Industry,6 to 10,,,,Maybe Yes,Yes,8.0,
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Industry,More than 10,Other,No,No,Maybe Yes,Yes,10.0,40 to 54
+Industry,More than 10,Renter,No,No,Maybe No,Yes,3.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,65 or more
+Industry,Less than 3,Renter,Yes,Yes,Unsure,Yes,4.0,18 to 24
+Industry,Less than 3,,No,Yes,Maybe Yes,Yes,3.0,
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Industry,3 to 5,Homeowner,No,Yes,Maybe Yes,Yes,5.0,25 to 39
+Industry,3 to 5,,,,Maybe Yes,Yes,5.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,65 or more
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,7.0,25 to 39
+Industry,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,7.0,25 to 39
+Industry,,,,,,No,6.0,
+Industry,3 to 5,Homeowner,No,Yes,Unsure,Yes,4.0,25 to 39
+Industry,More than 10,,,,,Yes,4.0,
+Industry,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,25 to 39
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Industry,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,9.0,25 to 39
+Industry,3 to 5,,,,Maybe No,Yes,7.0,
+Industry,More than 10,Renter,No,Yes,Unsure,Yes,7.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,6 to 10,Renter,Yes,Yes,Unsure,Yes,11.0,25 to 39
+Industry,6 to 10,,,,Maybe Yes,Yes,5.0,
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,5.0,40 to 54
+Industry,More than 10,Renter,Yes,Yes,Definitely No,Yes,6.0,40 to 54
+Industry,More than 10,Renter,Yes,No,Unsure,Yes,3.0,55 to 64
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,6.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Unsure,Yes,8.0,25 to 39
+Industry,,,,,,Yes,5.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,65 or more
+Industry,Less than 3,Other,Yes,Yes,Unsure,Yes,8.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Unsure,Yes,7.0,40 to 54
+Industry,More than 10,Renter,Yes,Yes,Unsure,Yes,4.0,25 to 39
+Industry,Less than 3,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Industry,,,,,,Yes,6.0,
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,8.0,65 or more
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,11.0,
+Industry,6 to 10,Homeowner,No,Yes,Unsure,No,20.0,25 to 39
+Industry,More than 10,Homeowner,No,No,Definitely Yes,Yes,9.0,40 to 54
+Industry,More than 10,Other,No,No,Definitely No,Yes,6.0,25 to 39
+Industry,More than 10,Renter,No,Yes,Maybe No,Yes,11.0,40 to 54
+Industry,6 to 10,Renter,No,Yes,Maybe Yes,Yes,9.0,25 to 39
+Industry,More than 10,Other,Yes,Yes,Definitely Yes,Yes,11.0,25 to 39
+Industry,3 to 5,,,,Maybe No,Yes,7.0,
+Industry,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,9.0,40 to 54
+Industry,More than 10,Renter,No,Yes,Definitely Yes,Yes,0.0,65 or more
+Industry,,,,,,Yes,8.0,
+Industry,More than 10,Renter,No,Yes,Maybe No,Yes,7.0,40 to 54
+Venue,More than 10,Homeowner,Yes,Yes,Unsure,No,20.0,40 to 54
+Venue,Less than 3,Homeowner,No,Yes,Maybe Yes,No,15.0,40 to 54
+Venue,,,,,,Yes,1.0,
+Venue,6 to 10,Renter,No,Yes,Maybe Yes,Yes,1.0,25 to 39
+Venue,3 to 5,Renter,No,Yes,Definitely Yes,Yes,1.0,25 to 39
+Venue,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Venue,More than 10,Renter,No,Yes,Maybe Yes,Yes,3.0,40 to 54
+Venue,3 to 5,Renter,Yes,No,Maybe Yes,Yes,2.0,25 to 39
+Venue,More than 10,Homeowner,Yes,Yes,Definitely Yes,Yes,1.0,40 to 54
+Venue,6 to 10,Renter,No,Yes,Maybe Yes,Yes,3.0,25 to 39
+Venue,6 to 10,,,,,Yes,2.0,
+Venue,6 to 10,Renter,No,No,Maybe Yes,Yes,1.0,25 to 39
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,2.0,40 to 54
+Venue,Less than 3,,,,Definitely Yes,Yes,4.0,
+Venue,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,2.0,55 to 64
+Venue,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,3.0,25 to 39
+Venue,More than 10,,,,Unsure,Yes,2.0,
+Venue,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,2.0,25 to 39
+Venue,More than 10,,,,Maybe Yes,Yes,2.0,
+Venue,More than 10,Homeowner,No,Yes,Maybe No,Yes,2.0,40 to 54
+Venue,More than 10,,,,Unsure,Yes,3.0,
+Venue,,,,,,Yes,3.0,
+Venue,6 to 10,,,,Maybe No,Yes,3.0,
+Venue,6 to 10,Renter,No,Yes,Maybe Yes,Yes,2.0,25 to 39
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,8.0,65 or more
+Venue,3 to 5,Renter,No,Yes,Maybe Yes,Yes,6.0,25 to 39
+Venue,More than 10,,,,Definitely Yes,Yes,0.0,
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,55 to 64
+Venue,,,,,,Yes,0.0,
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,3.0,40 to 54
+Venue,6 to 10,Renter,Yes,No,Maybe Yes,Yes,6.0,25 to 39
+Venue,More than 10,Homeowner,No,Yes,Unsure,Yes,6.0,40 to 54
+Venue,More than 10,Homeowner,No,Yes,Unsure,Yes,6.0,40 to 54
+Venue,More than 10,,,,Maybe Yes,Yes,7.0,
+Venue,3 to 5,,,,Definitely Yes,Yes,7.0,
+Venue,6 to 10,Renter,No,Yes,Maybe No,Yes,6.0,25 to 39
+Venue,Less than 3,Homeowner,No,Yes,Definitely Yes,Yes,4.0,40 to 54
+Venue,6 to 10,Renter,No,Yes,Unsure,Yes,6.0,25 to 39
+Venue,Less than 3,Other,No,,Unsure,Yes,3.0,18 to 24
+Venue,More than 10,,,,Maybe Yes,Yes,5.0,
+Venue,,,,,,Yes,2.0,
+Venue,6 to 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,65 or more
+Venue,3 to 5,,,,Unsure,Yes,3.0,
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,No,13.0,55 to 64
+Venue,More than 10,,,Yes,Definitely Yes,No,14.0,
+Venue,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,8.0,25 to 39
+Venue,More than 10,,,,,No,10.0,
+Venue,More than 10,Renter,No,Yes,Definitely Yes,Yes,10.0,55 to 64
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,No,10.0,65 or more
+Venue,6 to 10,Renter,Yes,Yes,Definitely No,Yes,3.0,25 to 39
+Venue,6 to 10,,,,Definitely Yes,Yes,3.0,
+Venue,6 to 10,Renter,No,No,Definitely Yes,Yes,2.0,25 to 39
+Venue,More than 10,,,,,Yes,4.0,
+Venue,3 to 5,Renter,No,No,Definitely Yes,Yes,3.0,25 to 39
+Venue,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,7.0,25 to 39
+Venue,6 to 10,,,,Definitely Yes,Yes,12.0,
+Venue,Less than 3,Renter,Yes,Yes,Definitely Yes,Yes,6.0,25 to 39
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,5.0,40 to 54
+Venue,Less than 3,Renter,Yes,No,Maybe Yes,Yes,5.0,25 to 39
+Venue,,,,,,Yes,10.0,
+Venue,More than 10,Other,No,Yes,Maybe Yes,Yes,8.0,40 to 54
+Venue,6 to 10,Homeowner,No,Yes,Maybe Yes,Yes,9.0,25 to 39
+Venue,More than 10,Renter,Yes,Yes,Definitely No,Yes,5.0,25 to 39
+Venue,More than 10,,,,,Yes,5.0,
+Venue,More than 10,Renter,No,Yes,Unsure,Yes,7.0,55 to 64
+Venue,3 to 5,Renter,Yes,Yes,Maybe No,Yes,3.0,25 to 39
+Venue,More than 10,,,,Definitely Yes,Yes,6.0,
+Venue,More than 10,Renter,Yes,Yes,Unsure,Yes,5.0,40 to 54
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,4.0,65 or more
+Venue,6 to 10,Other,Yes,Yes,Definitely Yes,Yes,4.0,25 to 39
+Venue,More than 10,Renter,Yes,Yes,Unsure,Yes,3.0,25 to 39
+Venue,More than 10,Homeowner,No,Yes,Unsure,Yes,7.0,65 or more
+Venue,3 to 5,Renter,No,Yes,Maybe No,Yes,5.0,25 to 39
+Venue,More than 10,Other,No,Yes,Maybe Yes,Yes,9.0,40 to 54
+Venue,6 to 10,Renter,Yes,No,Maybe Yes,Yes,5.0,25 to 39
+Venue,More than 10,Homeowner,Yes,Yes,Unsure,Yes,6.0,40 to 54
+Venue,3 to 5,,,,Maybe Yes,Yes,8.0,
+Venue,More than 10,Renter,No,Yes,Definitely Yes,Yes,1.0,40 to 54
+Venue,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,6.0,55 to 64
+Venue,More than 10,Homeowner,Yes,No,Unsure,Yes,4.0,55 to 64
+Venue,Less than 3,Homeowner,No,Yes,Unsure,Yes,12.0,55 to 64
+Venue,More than 10,Renter,No,Yes,Definitely Yes,Yes,12.0,55 to 64
+Venue,More than 10,Renter,Yes,Yes,Unsure,Yes,8.0,40 to 54
+Venue,More than 10,Renter,Yes,No,Definitely Yes,Yes,3.0,25 to 39
+Venue,6 to 10,Renter,No,Yes,Maybe No,Yes,3.0,25 to 39
+Venue,3 to 5,Other,Yes,No,Definitely Yes,Yes,5.0,18 to 24
+Venue,6 to 10,Renter,No,No,Unsure,Yes,4.0,25 to 39
+Venue,More than 10,Renter,No,Yes,Definitely Yes,Yes,13.0,40 to 54
+Venue,More than 10,Renter,Yes,No,Unsure,Yes,7.0,25 to 39
+Venue,More than 10,,No,No,Maybe Yes,Yes,9.0,
+Venue,More than 10,,,,,Yes,9.0,
+Venue,,,,,,Yes,8.0,
+Venue,6 to 10,,,,Unsure,Yes,3.0,
+Venue,3 to 5,,,,Maybe Yes,Yes,4.0,
+Venue,More than 10,Homeowner,No,Yes,Unsure,Yes,8.0,40 to 54
+Venue,Less than 3,Renter,Yes,Yes,Unsure,Yes,10.0,18 to 24
+Venue,More than 10,Homeowner,Yes,Yes,Definitely No,Yes,8.0,40 to 54
+Venue,6 to 10,Homeowner,No,Yes,Maybe No,Yes,7.0,40 to 54
+Creative,6 to 10,Homeowner,Yes,Yes,Definitely Yes,No,29.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,35.0,40 to 54
+Creative,More than 10,Homeowner,No,No,Unsure,No,30.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,19.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,19.0,55 to 64
+Creative,6 to 10,Homeowner,Yes,Yes,Unsure,No,25.0,25 to 39
+Creative,6 to 10,Renter,No,Yes,Definitely Yes,No,20.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,25.0,25 to 39
+Creative,3 to 5,Other,Yes,Yes,Maybe Yes,No,17.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,15.0,40 to 54
+Creative,Less than 3,Other,No,Yes,Maybe Yes,No,20.0,18 to 24
+Creative,More than 10,Other,No,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,20.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,20.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,13.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,28.0,25 to 39
+Creative,More than 10,Homeowner,No,No,Definitely No,No,15.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Unsure,No,18.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,55 to 64
+Creative,More than 10,Renter,No,Yes,Definitely Yes,No,12.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Maybe No,No,20.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Maybe Yes,No,22.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,10.0,55 to 64
+Creative,6 to 10,,,,Definitely Yes,No,15.0,
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,8.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,25.0,40 to 54
+Creative,More than 10,,,,Maybe No,No,20.0,
+Creative,6 to 10,Renter,Yes,Yes,Unsure,No,28.0,40 to 54
+Creative,More than 10,Other,No,Yes,Definitely Yes,No,30.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Unsure,No,32.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,25 to 39
+Creative,Less than 3,,,,Definitely No,No,31.0,
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,45.0,55 to 64
+Creative,6 to 10,,,,Maybe Yes,No,25.0,
+Creative,6 to 10,Renter,Yes,No,Unsure,No,28.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Maybe Yes,No,25.0,18 to 24
+Creative,Less than 3,,,,Definitely Yes,No,29.0,
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,25.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,65 or more
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,No,25.0,55 to 64
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,24.0,65 or more
+Creative,6 to 10,,,,Unsure,No,15.0,
+Creative,6 to 10,Other,No,Yes,Maybe Yes,No,36.0,18 to 24
+Creative,More than 10,Renter,No,No,Definitely Yes,No,30.0,40 to 54
+Creative,Less than 3,Homeowner,No,Yes,Definitely Yes,No,24.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,25.0,65 or more
+Creative,,,,,,No,35.0,
+Creative,More than 10,Homeowner,No,No,Definitely Yes,No,23.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,30.0,65 or more
+Creative,,,,,,No,23.0,
+Creative,More than 10,,,,Definitely Yes,No,30.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,18.0,65 or more
+Creative,More than 10,Renter,Yes,Yes,Maybe Yes,No,20.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,30.0,40 to 54
+Creative,6 to 10,Renter,No,Yes,Unsure,No,26.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,No,20.0,
+Creative,6 to 10,Renter,No,No,Definitely Yes,No,22.0,40 to 54
+Creative,6 to 10,Homeowner,No,Yes,Definitely Yes,No,26.0,55 to 64
+Creative,More than 10,Other,No,Yes,Definitely Yes,No,10.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,No,30.0,25 to 39
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,30.0,25 to 39
+Creative,6 to 10,,,,Definitely Yes,No,40.0,
+Creative,6 to 10,Renter,Yes,No,Unsure,No,30.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Unsure,No,30.0,25 to 39
+Creative,6 to 10,Renter,No,No,Unsure,No,25.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,No,15.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,15.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,More than 10,,,,Unsure,No,20.0,
+Creative,Less than 3,Other,No,Yes,Definitely Yes,No,19.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Unsure,No,27.0,18 to 24
+Creative,More than 10,Renter,Yes,No,Definitely Yes,No,21.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,25.0,55 to 64
+Creative,More than 10,,,,Unsure,No,20.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe No,No,20.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,12.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,20.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,15.0,40 to 54
+Creative,More than 10,Renter,Yes,No,Unsure,Yes,18.0,40 to 54
+Creative,6 to 10,Other,Yes,Yes,Maybe Yes,No,22.0,25 to 39
+Creative,3 to 5,Homeowner,No,Yes,Definitely Yes,No,16.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,6 to 10,Homeowner,No,Yes,Maybe No,No,22.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Unsure,No,26.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,21.0,40 to 54
+Creative,More than 10,Other,Yes,No,Definitely Yes,No,23.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,30.0,25 to 39
+Creative,,,,,,No,25.0,
+Creative,Less than 3,,,,Definitely Yes,No,13.0,
+Creative,More than 10,,,,Definitely Yes,Yes,20.0,
+Creative,3 to 5,Renter,No,No,Unsure,No,27.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Definitely Yes,No,20.0,25 to 39
+Creative,More than 10,,,,Definitely Yes,No,25.0,
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,19.0,25 to 39
+Creative,6 to 10,Other,Yes,No,Unsure,No,20.0,25 to 39
+Creative,More than 10,Homeowner,No,No,Definitely Yes,No,25.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,22.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Unsure,No,25.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Maybe Yes,No,25.0,25 to 39
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,No,26.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,No,20.0,25 to 39
+Creative,Less than 3,Homeowner,No,No,Definitely Yes,Yes,30.0,40 to 54
+Creative,More than 10,Renter,No,Yes,Unsure,No,20.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,65 or more
+Creative,More than 10,,,,Definitely Yes,No,20.0,
+Creative,More than 10,Other,No,Yes,Definitely Yes,No,25.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,17.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Unsure,No,18.0,65 or more
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,16.0,55 to 64
+Creative,More than 10,,,,,No,20.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe No,No,17.0,40 to 54
+Creative,More than 10,,,,Definitely Yes,No,15.0,
+Creative,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,24.0,40 to 54
+Creative,3 to 5,,,,Definitely Yes,No,30.0,
+Creative,3 to 5,Other,Yes,No,Maybe Yes,No,14.0,25 to 39
+Creative,6 to 10,Renter,No,No,Unsure,No,25.0,25 to 39
+Creative,6 to 10,Renter,Yes,No,Unsure,No,25.0,18 to 24
+Creative,6 to 10,Homeowner,Yes,Yes,Maybe No,No,20.0,40 to 54
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,28.0,25 to 39
+Creative,3 to 5,Renter,Yes,Yes,Unsure,No,25.0,18 to 24
+Creative,More than 10,,,,Definitely Yes,Yes,15.0,
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,15.0,55 to 64
+Creative,3 to 5,Other,No,Yes,Unsure,Yes,27.0,18 to 24
+Creative,More than 10,,,,,Yes,15.0,
+Creative,6 to 10,Other,No,Yes,Unsure,Yes,20.0,25 to 39
+Creative,More than 10,,,,Maybe Yes,Yes,15.0,
+Creative,3 to 5,,,,Definitely Yes,Yes,10.0,
+Creative,More than 10,Homeowner,Yes,Yes,Maybe Yes,Yes,20.0,40 to 54
+Creative,3 to 5,Renter,No,Yes,Definitely Yes,Yes,10.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,18.0,40 to 54
+Creative,More than 10,Other,No,Yes,Definitely Yes,Yes,8.0,40 to 54
+Creative,,,,,,Yes,10.0,
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,No,9.0,25 to 39
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,Yes,14.0,40 to 54
+Creative,3 to 5,Renter,Yes,Yes,Definitely No,Yes,15.0,25 to 39
+Creative,More than 10,Renter,No,No,Unsure,Yes,12.0,
+Creative,3 to 5,Renter,Yes,No,Definitely Yes,Yes,22.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,16.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,15.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Maybe Yes,Yes,12.0,25 to 39
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,15.0,55 to 64
+Creative,More than 10,Renter,Yes,Yes,Unsure,Yes,9.0,40 to 54
+Creative,More than 10,Homeowner,Yes,Yes,Unsure,Yes,17.0,40 to 54
+Creative,More than 10,Homeowner,No,Yes,Unsure,Yes,10.0,40 to 54
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,20.0,40 to 54
+Creative,3 to 5,,,,Maybe No,Yes,20.0,
+Creative,6 to 10,Homeowner,No,Yes,Unsure,Yes,14.0,25 to 39
+Creative,More than 10,,,,Unsure,No,20.0,
+Creative,Less than 3,,,,,No,12.0,
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,20.0,55 to 64
+Industry,3 to 5,Other,No,Yes,Unsure,No,20.0,25 to 39
+Industry,3 to 5,Renter,Yes,Yes,Maybe Yes,No,30.0,25 to 39
+Industry,Less than 3,Renter,Yes,Yes,Definitely Yes,No,30.0,25 to 39
+Industry,3 to 5,Renter,Yes,No,Maybe Yes,No,37.0,40 to 54
+Industry,3 to 5,,,,Definitely Yes,No,25.0,
+Industry,6 to 10,Homeowner,No,Yes,Definitely Yes,No,30.0,65 or more
+Industry,More than 10,Homeowner,Yes,No,Definitely No,No,25.0,40 to 54
+Industry,More than 10,,,,Definitely Yes,No,20.0,
+Industry,More than 10,Renter,No,Yes,Unsure,No,20.0,25 to 39
+Industry,,,,,,No,30.0,
+Industry,More than 10,Homeowner,No,Yes,Maybe No,No,20.0,40 to 54
+Industry,More than 10,Homeowner,Yes,Yes,Definitely Yes,No,25.0,40 to 54
+Industry,6 to 10,Renter,Yes,No,Maybe Yes,No,20.0,25 to 39
+Industry,3 to 5,Other,Yes,Yes,Definitely Yes,No,14.0,25 to 39
+Industry,,,,,,No,25.0,
+Industry,6 to 10,Renter,Yes,Yes,Maybe Yes,No,25.0,40 to 54
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,21.0,40 to 54
+Industry,6 to 10,Homeowner,No,Yes,Definitely No,No,25.0,40 to 54
+Industry,6 to 10,Renter,Yes,Yes,Maybe No,No,28.0,25 to 39
+Industry,More than 10,Homeowner,No,Yes,Maybe Yes,No,20.0,40 to 54
+Industry,,,,,,No,16.0,
+Industry,More than 10,Homeowner,No,Yes,Definitely Yes,No,20.0,55 to 64
+Industry,,,,,,No,20.0,
+Industry,More than 10,Homeowner,Yes,No,Definitely Yes,No,20.0,25 to 39
+Industry,More than 10,Other,No,Yes,Definitely Yes,No,20.0,25 to 39
+Industry,,,,,,No,25.0,
+Industry,More than 10,Homeowner,No,Yes,Unsure,No,25.0,40 to 54
+Industry,6 to 10,Renter,Yes,Yes,Unsure,No,27.0,25 to 39
+Industry,6 to 10,Renter,No,No,Unsure,No,25.0,25 to 39
+Industry,6 to 10,Other,No,No,Maybe Yes,Yes,20.0,25 to 39
+Industry,,,,,,Yes,18.0,
+Industry,6 to 10,Renter,Yes,Yes,Unsure,No,27.0,25 to 39
+Industry,3 to 5,Renter,Yes,Yes,Maybe Yes,Yes,13.0,40 to 54
+Industry,3 to 5,Other,Yes,Yes,Maybe Yes,Yes,18.0,18 to 24
+Venue,More than 10,Homeowner,No,Yes,Definitely Yes,No,6.0,65 or more
+Venue,3 to 5,Homeowner,No,Yes,Maybe Yes,No,12.0,65 or more
+Venue,Less than 3,Other,No,Yes,Definitely No,No,45.0,18 to 24
+Venue,3 to 5,Homeowner,No,Yes,Definitely Yes,No,16.0,40 to 54
+Venue,More than 10,Homeowner,No,Yes,Unsure,No,16.0,40 to 54

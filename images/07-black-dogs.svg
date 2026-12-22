@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Two histograms of days from arrival to adoption: black dogs and other dogs</title>
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="360.0" y="26.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">Days from arrival to adoption, black dogs and other dogs</text>
+<rect x="70.5" y="75.2" width="42.3" height="109.8" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="113.8" y="114.3" width="42.3" height="70.7" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="157.2" y="134.7" width="42.3" height="50.3" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="200.5" y="153.2" width="42.3" height="31.8" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="243.8" y="163.1" width="42.3" height="21.9" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="287.2" y="168.4" width="42.3" height="16.6" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="330.5" y="168.8" width="42.3" height="16.2" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="373.8" y="171.9" width="42.3" height="13.1" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="417.2" y="176.1" width="42.3" height="8.9" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="460.5" y="179.1" width="42.3" height="5.9" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="503.8" y="177.8" width="42.3" height="7.2" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<rect x="547.2" y="180.3" width="42.3" height="4.7" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<line x1="70.0" y1="185.0" x2="590.0" y2="185.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="70.0" y1="185.0" x2="70.0" y2="190.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="70.0" y="204.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<line x1="156.7" y1="185.0" x2="156.7" y2="190.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="156.7" y="204.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">20</text>
+<line x1="243.3" y1="185.0" x2="243.3" y2="190.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="243.3" y="204.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">40</text>
+<line x1="330.0" y1="185.0" x2="330.0" y2="190.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="330.0" y="204.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">60</text>
+<line x1="416.7" y1="185.0" x2="416.7" y2="190.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="416.7" y="204.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">80</text>
+<line x1="503.3" y1="185.0" x2="503.3" y2="190.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="503.3" y="204.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">100</text>
+<line x1="590.0" y1="185.0" x2="590.0" y2="190.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="590.0" y="204.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">120</text>
+<line x1="625.0" y1="185.0" x2="685.0" y2="185.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="632.0" y="126.3" width="46.0" height="58.7" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
+<text x="655.0" y="204.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">120+</text>
+<line x1="329.0" y1="76.0" x2="329.0" y2="185.0" stroke="#1f2933" stroke-width="3"/>
+<text x="337.0" y="90.0" font-size="14" text-anchor="start" font-weight="700" fill="#1f2933">mean 59.8 days</text>
+<text x="590.0" y="66.0" font-size="14" text-anchor="end" font-weight="700" fill="#1f2933">Other dogs (n = 3,166)</text>
+<text x="28.0" y="123.5" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560" transform="rotate(-90 28.0 123.5)">% of group</text>
+<rect x="70.5" y="241.0" width="42.3" height="109.0" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="113.8" y="284.1" width="42.3" height="65.9" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="157.2" y="299.2" width="42.3" height="50.8" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="200.5" y="311.5" width="42.3" height="38.5" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="243.8" y="323.4" width="42.3" height="26.6" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="287.2" y="330.4" width="42.3" height="19.6" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="330.5" y="336.1" width="42.3" height="13.9" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="373.8" y="338.4" width="42.3" height="11.6" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="417.2" y="337.7" width="42.3" height="12.3" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="460.5" y="343.5" width="42.3" height="6.5" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="503.8" y="345.8" width="42.3" height="4.2" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<rect x="547.2" y="343.1" width="42.3" height="6.9" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<line x1="70.0" y1="350.0" x2="590.0" y2="350.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="70.0" y1="350.0" x2="70.0" y2="355.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="70.0" y="369.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<line x1="156.7" y1="350.0" x2="156.7" y2="355.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="156.7" y="369.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">20</text>
+<line x1="243.3" y1="350.0" x2="243.3" y2="355.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="243.3" y="369.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">40</text>
+<line x1="330.0" y1="350.0" x2="330.0" y2="355.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="330.0" y="369.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">60</text>
+<line x1="416.7" y1="350.0" x2="416.7" y2="355.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="416.7" y="369.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">80</text>
+<line x1="503.3" y1="350.0" x2="503.3" y2="355.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="503.3" y="369.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">100</text>
+<line x1="590.0" y1="350.0" x2="590.0" y2="355.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="590.0" y="369.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">120</text>
+<text x="330.0" y="389.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">Days from arrival to adoption</text>
+<line x1="625.0" y1="350.0" x2="685.0" y2="350.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="632.0" y="299.9" width="46.0" height="50.1" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<text x="655.0" y="369.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">120+</text>
+<line x1="310.1" y1="241.0" x2="310.1" y2="350.0" stroke="#1f2933" stroke-width="3"/>
+<text x="318.1" y="255.0" font-size="14" text-anchor="start" font-weight="700" fill="#1f2933">mean 55.4 days</text>
+<text x="590.0" y="231.0" font-size="14" text-anchor="end" font-weight="700" fill="#1f2933">Black dogs (n = 1,080)</text>
+<text x="28.0" y="288.5" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560" transform="rotate(-90 28.0 288.5)">% of group</text>
+</svg>

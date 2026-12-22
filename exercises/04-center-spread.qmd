@@ -113,4 +113,4 @@ The sum of squared distances is still 20. For a population, divide by N = 4 inst
 
 ## Next
 
-When you finish, go on to lab 3 and do these calculations in Excel on the sleep-study file (`SleepStudy.csv`, linked in section 5 of the chapter).
+When you finish, do these calculations in Excel on the adopted dogs file (`adopted-dogs.xlsx`, linked in section 5 of the chapter). Then go on to lab 3.

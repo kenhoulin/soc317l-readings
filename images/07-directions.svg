@@ -12,14 +12,14 @@
 <line x1="371.0" y1="170.0" x2="650.0" y2="170.0" stroke="#b45309" stroke-width="10"/>
 <polygon points="666,170 646,159 646,181" fill="#b45309"/>
 <circle cx="360" cy="170" r="9" fill="#ffffff" stroke="#b45309" stroke-width="3"/>
-<text x="60.0" y="224.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933"><tspan font-weight="700">Directional research hypothesis:</tspan> early-class students sleep less</text>
+<text x="60.0" y="224.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933"><tspan font-weight="700">Directional research hypothesis:</tspan> black dogs wait longer</text>
 <line x1="60.0" y1="248.0" x2="660.0" y2="248.0" stroke="#d5dbe1" stroke-width="4"/>
-<line x1="70.0" y1="248.0" x2="349.0" y2="248.0" stroke="#8a1c4f" stroke-width="10"/>
-<polygon points="54,248 74,237 74,259" fill="#8a1c4f"/>
+<line x1="371.0" y1="248.0" x2="650.0" y2="248.0" stroke="#8a1c4f" stroke-width="10"/>
+<polygon points="666,248 646,237 646,259" fill="#8a1c4f"/>
 <circle cx="360" cy="248" r="9" fill="#ffffff" stroke="#8a1c4f" stroke-width="3"/>
 <line x1="60.0" y1="278.0" x2="660.0" y2="278.0" stroke="#1f2933" stroke-width="1.5"/>
 <line x1="360.0" y1="272.0" x2="360.0" y2="284.0" stroke="#1f2933" stroke-width="2"/>
 <text x="360.0" y="301.0" font-size="13" text-anchor="middle" font-weight="700" fill="#1f2933">0 (no difference)</text>
-<text x="60.0" y="301.0" font-size="13" text-anchor="start" font-weight="400" fill="#1f2933">Early class: less sleep</text>
-<text x="660.0" y="301.0" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">Early class: more sleep</text>
+<text x="60.0" y="301.0" font-size="13" text-anchor="start" font-weight="400" fill="#1f2933">Black dogs: fewer days</text>
+<text x="660.0" y="301.0" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">Black dogs: more days</text>
 </svg>

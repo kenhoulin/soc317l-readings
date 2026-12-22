@@ -29,7 +29,7 @@ This chapter only describes the relationship in the data you have. Two later cha
 
 ### Start with the picture
 
-Before any number, draw the picture. A **scatterplot** shows two numeric variables for the same people. Each person is one dot. The dot's position left to right is the person's value on the first variable (x), and its height is the value on the second (y). You met the scatterplot in the [chapter on charts](05-charts.qmd).
+Before any number, draw the picture. A **scatterplot** shows two numeric variables for the same people, places, or things. Each one is a dot. For people, the dot's position left to right is the person's value on the first variable (x), and its height is the value on the second (y). You met the scatterplot in the [chapter on charts](05-charts.qmd).
 
 The first figure is the scatterplot of the five friends from the Jester table. Nights out last week runs along the bottom, and dollars spent over the weekend runs up the side. Each dot is one friend, labeled with what that friend spent. Look for the overall drift of the dots as you move from left to right, and for the one friend who breaks the pattern.
 
@@ -45,9 +45,9 @@ The dots climb from lower left to upper right. The friend with three nights out 
 
 "Negative" here does not mean bad. It only names the direction.
 
-The next figure shows three small scatterplots side by side, each drawn from the real Sleep Study (described in section 4), one dot per student. From left to right they show a positive relationship, a negative one, and almost none. In each, follow the dots from left to right and ask whether they rise, fall, or do neither.
+The next figure shows three small scatterplots side by side, each drawn from Austin neighborhood data (described in section 4), one dot per neighborhood. From left to right they show a positive relationship, a negative one, and almost none. In each, follow the dots from left to right and ask whether they rise, fall, or do neither.
 
-![Direction of a relationship, Sleep Study.](../images/06-direction.svg){fig-alt="Three scatterplots of Sleep Study students, {{< var ch06.main.n >}} dots each. Left, labeled Positive: stress score on the horizontal axis and anxiety score on the vertical axis, dots rising from lower left to upper right, r equals {{< var ch06.stress_anx.r >}}. Middle, labeled Negative: bedtime and hours of sleep, dots falling from upper left to lower right, r equals {{< var ch06.main.r >}}. Right, labeled No relationship: hours of sleep and GPA, a shapeless cloud, r equals {{< var ch06.sleep_gpa.r >}}."}
+![Direction of a relationship, Austin neighborhoods.](../images/06-direction.svg){fig-alt="Three scatterplots of Austin census tracts, one dot per tract. Left, labeled Positive: percent of adults without a high school diploma on the horizontal axis and percent without health insurance on the vertical axis, dots rising from lower left to upper right, r equals {{< var ch06.diploma_unins.r >}}. Middle, labeled Negative: median household income and summer surface temperature, dots falling from upper left to lower right, r equals {{< var ch06.main.r >}}. Right, labeled Near zero: percent female and summer surface temperature, no tilt to speak of, r equals {{< var ch06.female_temp.r >}}."}
 
 You can often guess the direction before you see any data. You would expect study time and exam scores, or years of education and income, to be positively related. You would expect neighborhood poverty rate and high school graduation rate, or afternoon temperature and hot coffee sales, to be negatively related. A guess is only a guess, though. The scatterplot is the check.
 
@@ -101,7 +101,7 @@ The classic classroom example is ice cream and crime. Picture a city where the m
 When you see a correlation between A and B, there are four possible stories.
 
 1. **A causes B.** Going out more nights really does make you spend more.
-2. **B causes A.** The arrow points the other way. Suppose students who sleep less have more screen time. Does the phone keep them up, or do people who cannot sleep pick up the phone?
+2. **B causes A.** The arrow points the other way. Suppose students who use their phone more feel more stressed. Does the phone stress them, or do stressed people pick up the phone?
 3. **A third variable causes both.** Suppose students who go to more football games have more burnt-orange shirts. Buying shirts does not get you into games. Being a fan drives both.
 4. **Coincidence.** Compare enough pairs of variables and some will line up by chance. The [chapter on testing a correlation](16-correlation-inference.qmd) deals with this one.
 
@@ -110,7 +110,7 @@ A correlation is where a causal question starts, never where it ends. To show ca
 ::: {.box .remember}
 ### Remember: the scatterplot, the mean and the standard deviation
 
-Three earlier ideas carry this chapter. From the [chapter on charts](05-charts.qmd): a scatterplot shows two numeric variables, one dot per person. From the [chapter on center and spread](04-center-spread.qmd): the **mean** is the balance point of a list, and the **standard deviation** says how far values tend to fall from the mean. The correlation coefficient is built from distances from the mean, the same distances you squared to get a standard deviation.
+Three earlier ideas carry this chapter. From the [chapter on charts](05-charts.qmd): a scatterplot shows two numeric variables, one dot per case. From the [chapter on center and spread](04-center-spread.qmd): the **mean** is the balance point of a list, and the **standard deviation** says how far values tend to fall from the mean. The correlation coefficient is built from distances from the mean, the same distances you squared to get a standard deviation.
 :::
 
 ::: {.box .history}
@@ -179,13 +179,13 @@ Now the pieces.
 
 So r = 0.87 for the five friends: a strong positive relationship. You can see move 4 on its own, too. The covariance is 240 ÷ 4 = 60 night-dollars, a number nobody can interpret. Dividing it by 1.58 × 43.59 = 68.87 gives the same 0.87.
 
-Now real students, one line at a time. The numbers come from the Sleep Study, described in section 4. The two variables are `WeekdayBed`, the hour a student goes to bed on a weeknight, and `AverageSleep`, the hours of sleep the student gets on an average night. Bedtime is stored as hours since midnight at the start of that evening, so 23 is 11:00 p.m. and 24.85 is 12:51 a.m. Excel does the arithmetic (section 5), and section 4 reads the result.
+Now real data, one line at a time. The numbers come from the City of Austin's neighborhood data, described in section 4, where one row is a neighborhood (a census tract). The two variables are `MedianIncome`, the median household income of the tract in dollars, and `SurfaceTempF`, the highest ground temperature there in summer 2024, in degrees Fahrenheit. Excel does the arithmetic (section 5), and section 4 reads the result.
 
 ::: {.formula-steps}
-1. [Σ(x − x̄)(y − ȳ)]{.term .term-b} = {{< var ch06.main.sp >}}, added across {{< var ch06.main.n >}} students.
+1. [Σ(x − x̄)(y − ȳ)]{.term .term-b} = {{< var ch06.main.sp >}}, added across {{< var ch06.main.n >}} census tracts.
 2. [(n − 1)]{.term .term-c} = {{< var ch06.main.n >}} − 1 = {{< var ch06.main.n_minus_1 >}}.
-3. [s~x~]{.term .term-d} = {{< var ch06.main.sd_x >}} hours of bedtime.
-4. [s~y~]{.term .term-e} = {{< var ch06.main.sd_y >}} hours of sleep.
+3. [s~x~]{.term .term-d} = {{< var ch06.main.sd_x >}} dollars of income.
+4. [s~y~]{.term .term-e} = {{< var ch06.main.sd_y >}} degrees.
 5. The bottom: {{< var ch06.main.n_minus_1 >}} × s~x~ × s~y~ = {{< var ch06.main.bottom >}}. (Excel multiplies the unrounded standard deviations, so the rounded ones shown here give a slightly different product.)
 6. [r]{.term .term-a} = {{< var ch06.main.sp >}} ÷ {{< var ch06.main.bottom >}} = {{< var ch06.main.r >}}.
 :::
@@ -253,46 +253,46 @@ It also does not say how much y changes when x goes up by one. An r of 0.60 betw
 
 ::: {.callout-note}
 ## About the data
-**Who:** the students in {{< var src.sleep.short >}}, not a random draw of any known population, so any claim about college students in general is shaky, and they are not a sample of UT. The sources we have do not say which school they attended. **What:** the students reported when they go to bed, how much they sleep, their grades, their mood, and their drinking. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}), and section 5 uses it. Two side examples below come from other public files. The Music & Mental Health survey ({{< var src.mxmh.n >}} people) was filled in online by volunteers of any age, so it is self-selected and is not a sample of students. The speed-dating file ({{< var src.dating.n >}} date rows) comes from an experiment at Columbia University in 2002 to 2004. Blank answers are left out of each calculation, and every number below is computed from those files.
+**Who:** {{< var src.hoods.n >}} census tracts that lie wholly or partly in Austin. One row is a neighborhood of roughly 4,000 people, not a person. **What:** income, poverty, insurance, education, age, sex, and population, with the highest ground temperature in summer 2024 measured from satellite images. The Census Bureau figures are survey estimates, so each has a margin of error. An income of 250,001 means more than \$250,000. **Source:** {{< var src.hoods.cite >}} [Portal page]({{< var src.hoods.url >}}). [Download the file](../datasets/neighborhoods.xlsx) or read its [codebook](../datasets.qmd#neighborhoods). Two side examples below come from other public files. The Music & Mental Health survey ({{< var src.mxmh.n >}} people) was filled in online by volunteers of any age, so it is self-selected and is not a sample of students. The speed-dating file ({{< var src.dating.n >}} date rows) comes from an experiment at Columbia University in 2002 to 2004. Blank answers are left out of each calculation, and every number below is computed from those files.
 :::
 
-The Jester table was about going out late. The Sleep Study records the matching facts about a weeknight: the hour a student usually goes to bed (`WeekdayBed`) and the hours of sleep the student averages (`AverageSleep`). Do later bedtimes go with less sleep? {{< var ch06.main.n >}} students answered both.
+The Jester table was about money and nights out. Money also differs from one part of a city to another, and so does summer heat. Are Austin neighborhoods with higher incomes cooler or hotter? {{< var ch06.main.n >}} tracts have both values. The other {{< var ch06.main.n_blank >}} have a blank income.
 
-**Plot first.** The scatterplot below has one dot per student: bedtime across the bottom, hours of sleep up the side. The two dashed lines mark the mean bedtime and the mean sleep, the same two means that the quadrant figure in section 3 drew for the five friends. Look for which quarters hold most of the dots.
+**Plot first.** The scatterplot below has one dot per census tract: median household income across the bottom, summer surface temperature up the side. The two dashed lines mark the mean income and the mean temperature, the same two means that the quadrant figure in section 3 drew for the five friends. Look for which quarters hold most of the dots.
 
-![Bedtime and hours of sleep, Sleep Study.](../images/06-main-scatter.svg){fig-alt="Scatterplot of {{< var ch06.main.n >}} Sleep Study students. Usual weeknight bedtime runs along the bottom from before 10 p.m. to after 4 a.m.; hours of sleep on an average night run up the side from 5 to 10. The dots drift from upper left to lower right. Dashed lines mark the mean bedtime, {{< var ch06.main.mean_x_clock >}}, and the mean sleep, {{< var ch06.main.mean_y >}} hours. r equals {{< var ch06.main.r >}}."}
+![Income and ground temperature, Austin neighborhoods.](../images/06-main-scatter.svg){fig-alt="Scatterplot of {{< var ch06.main.n >}} Austin census tracts. Median household income runs along the bottom from about 18 thousand to about 250 thousand dollars; summer surface temperature runs up the side from about 109 to 126 degrees Fahrenheit. The dots drift from upper left to lower right in a wide band. Dashed lines mark the mean income, {{< var ch06.main.mean_x >}} dollars, and the mean temperature, {{< var ch06.main.mean_y >}} degrees. r equals {{< var ch06.main.r >}}."}
 
-Most dots sit in the upper-left and lower-right quarters, where the product is negative, so the sum of products is negative. The table gives the same picture in numbers. It splits the students into three groups by bedtime and gives the mean hours of sleep in each. If the relationship is negative, the mean should fall as you read down.
+The upper-left and lower-right quarters, where the product is negative, outweigh the other two, so the sum of products is negative. The table gives the same picture in numbers. It splits the tracts into three groups by income and gives the mean temperature in each. If the relationship is negative, the mean should fall as you read down.
 
-| Usual weeknight bedtime | Students | Mean hours of sleep |
+| Median household income of the tract | Tracts | Mean surface temperature (°F) |
 |---|---|---|
-| {{< var ch06.main.g1.label >}} | {{< var ch06.main.g1.n >}} | {{< var ch06.main.g1.mean >}} |
-| {{< var ch06.main.g2.label >}} | {{< var ch06.main.g2.n >}} | {{< var ch06.main.g2.mean >}} |
-| {{< var ch06.main.g3.label >}} | {{< var ch06.main.g3.n >}} | {{< var ch06.main.g3.mean >}} |
+| Under \$75,000 | {{< var ch06.main.g1.n >}} | {{< var ch06.main.g1.mean >}} |
+| \$75,000 up to \$125,000 | {{< var ch06.main.g2.n >}} | {{< var ch06.main.g2.mean >}} |
+| \$125,000 or more | {{< var ch06.main.g3.n >}} | {{< var ch06.main.g3.mean >}} |
 
-**Compute second.** The average bedtime is {{< var ch06.main.mean_x >}} on the hours-since-midnight scale described in section 4, which is {{< var ch06.main.mean_x_clock >}}, with a standard deviation of {{< var ch06.main.sd_x >}} hours. Sleep averages {{< var ch06.main.mean_y >}} hours a night, with a standard deviation of {{< var ch06.main.sd_y >}} hours. The sum of products is {{< var ch06.main.sp >}}, and step 4 of section 3 turned those numbers into
+**Compute second.** The average tract income is \${{< var ch06.main.mean_x >}}, with a standard deviation of \${{< var ch06.main.sd_x >}}. Surface temperature averages {{< var ch06.main.mean_y >}} degrees, with a standard deviation of {{< var ch06.main.sd_y >}} degrees. The sum of products is {{< var ch06.main.sp >}}, and step 4 of section 3 turned those numbers into
 
 **r = {{< var ch06.main.r >}}.**
 
-**Say it in words.** By the rule of thumb in section 2, that is {{< var ch06.main.reading >}}. A full sentence for a report would be: "Among the {{< var ch06.main.n >}} students in the Sleep Study, bedtime and average nightly sleep have {{< var ch06.main.reading >}} (r = {{< var ch06.main.r >}})." Notice what the sentence contains: who was measured, both variables, the direction, the strength, and the number.
+**Say it in words.** By the rule of thumb in section 2, that is {{< var ch06.main.reading >}}. A full sentence for a report would be: "Among the {{< var ch06.main.n >}} Austin census tracts with both values, median household income and summer surface temperature have {{< var ch06.main.reading >}} (r = {{< var ch06.main.r >}})." Notice what the sentence contains: what was measured, both variables, the direction, the strength, and the number.
 
-**Say what it does not show.** The correlation describes the students as a whole. It does not say that every student who goes to bed later sleeps less. It does not say how many minutes one later hour costs. And on its own it does not prove that the late bedtime is what causes the shorter sleep. Here story 1 from section 2 is believable, because an early class or a morning job ends the night at the same hour no matter when you fell asleep. But a third variable is easy to imagine too: a heavy course load or a late shift could both delay bedtime and cut sleep short.
+**Say what it does not show.** The correlation describes the tracts as a whole. It does not say that every higher-income tract is cooler. It does not say how many degrees go with another \$10,000. And on its own it does not prove that income is what cools the ground. A third variable is easy to imagine: how much of a neighborhood is pavement and how much is shaded by trees. Last, each dot is a neighborhood, so this r is about neighborhoods and not about people. It does not say how closely one person's income goes with the temperature at that person's home, and it could be quite different. Heat is a public issue in Austin, and a pattern like this is a reason to ask which neighborhoods get hottest.
 
-**More pairs.** The table below gives r for five more pairs, so you can practice reading the sign and the size. For each row, say the direction and the strength to yourself before you read the last column. The first four are from the Sleep Study. The last is from the Music & Mental Health survey: hours of music listened to per day, against a 0 to 10 anxiety score, from volunteers of any age.
+**More pairs.** The table below gives r for five more pairs, so you can practice reading the sign and the size. For each row, say the direction and the strength to yourself before you read the last column. The first four are from the neighborhood data. The last is from the Music & Mental Health survey: hours of music listened to per day, against a 0 to 10 anxiety score, from volunteers of any age.
 
-| Pair of variables | People | r | In words |
+| Pair of variables | Cases | r | In words |
 |---|---|---|---|
-| Stress score and anxiety score (Sleep Study) | {{< var ch06.stress_anx.n >}} | {{< var ch06.stress_anx.r >}} | {{< var ch06.stress_anx.reading >}} |
-| Happiness score and depression score (Sleep Study) | {{< var ch06.happy_dep.n >}} | {{< var ch06.happy_dep.r >}} | {{< var ch06.happy_dep.reading >}} |
-| Average nightly sleep and GPA (Sleep Study) | {{< var ch06.sleep_gpa.n >}} | {{< var ch06.sleep_gpa.r >}} | {{< var ch06.sleep_gpa.reading >}} |
-| Drinks per week and GPA (Sleep Study) | {{< var ch06.drinks_gpa.n >}} | {{< var ch06.drinks_gpa.r >}} | {{< var ch06.drinks_gpa.reading >}} |
-| Hours of music per day and anxiety score (Music & Mental Health) | {{< var ch06.hours_anx.n >}} | {{< var ch06.hours_anx.r >}} | {{< var ch06.hours_anx.reading >}} |
+| No high school diploma (%) and uninsured (%) (tracts) | {{< var ch06.diploma_unins.n >}} | {{< var ch06.diploma_unins.r >}} | {{< var ch06.diploma_unins.reading >}} |
+| Median income and uninsured (%) (tracts) | {{< var ch06.income_unins.n >}} | {{< var ch06.income_unins.r >}} | {{< var ch06.income_unins.reading >}} |
+| Aged 18 to 24 (%) and below poverty (%) (tracts) | {{< var ch06.young_poverty.n >}} | {{< var ch06.young_poverty.r >}} | {{< var ch06.young_poverty.reading >}} |
+| Population and surface temperature (tracts) | {{< var ch06.pop_temp.n >}} | {{< var ch06.pop_temp.r >}} | {{< var ch06.pop_temp.reading >}} |
+| Hours of music per day and anxiety score (people, Music & Mental Health) | {{< var ch06.hours_anx.n >}} | {{< var ch06.hours_anx.r >}} | {{< var ch06.hours_anx.reading >}} |
 
-The next figure draws three of these pairs, again one dot per person: happiness and depression, drinks and GPA, and, from the self-selected music survey, hours of music and anxiety. Many dots land on the same spot because the scores are whole numbers, so darker spots mean more people.
+The next figure draws three of these pairs, one dot for each tract or person: income and uninsured, young residents and poverty, and, from the self-selected music survey, hours of music and anxiety. In the third plot many dots land on the same spot, so darker spots mean more people.
 
-![Three more real pairs.](../images/06-pairs.svg){fig-alt="Three scatterplots. Left: happiness score and depression score for {{< var ch06.happy_dep.n >}} Sleep Study students, dots falling from upper left to lower right, r equals {{< var ch06.happy_dep.r >}}. Middle: drinks per week and GPA for {{< var ch06.drinks_gpa.n >}} students, a loose downward tilt, r equals {{< var ch06.drinks_gpa.r >}}. Right: hours of music per day and anxiety from 0 to 10 for {{< var ch06.hours_anx.n >}} volunteer survey respondents of any age, no pattern, r equals {{< var ch06.hours_anx.r >}}."}
+![Three more real pairs.](../images/06-pairs.svg){fig-alt="Three scatterplots. Left: median household income and percent uninsured for {{< var ch06.income_unins.n >}} census tracts, dots falling from upper left to lower right, r equals {{< var ch06.income_unins.r >}}. Middle: percent aged 18 to 24 and percent below poverty for {{< var ch06.young_poverty.n >}} tracts, most dots bunched at the left and a few far out at the upper right and two high on the left, r equals {{< var ch06.young_poverty.r >}}. Right: hours of music per day and anxiety from 0 to 10 for {{< var ch06.hours_anx.n >}} volunteer survey respondents of any age, no pattern, r equals {{< var ch06.hours_anx.r >}}."}
 
-Two of these deserve a second look. Sleep and GPA is the one many students expect to be strong, and it is close to 0 in this sample. And the happiness and depression scores are both mood questionnaires, so it is no surprise that they move in opposite directions. Each of these describes straight-line patterns only, so each one deserves a scatterplot before you believe it. A value near 0 could be a shapeless cloud, or it could be a curve.
+The middle plot deserves a second look. In {{< var ch06.young.n >}} tracts, more than {{< var ch06.young.cut >}} percent of residents are aged 18 to 24, and more than half are below the poverty line. These are likely student neighborhoods, and students living off campus are counted. Among the other {{< var ch06.young.n_rest >}} tracts, r is only {{< var ch06.young.r_rest >}}. A handful of far-out points supplies much of the {{< var ch06.young_poverty.r >}}, as the superfan did in section 2. The first plot bends, so a straight line does not tell its whole story either. Each r describes straight-line patterns only, so each one deserves a scatterplot before you believe it. A value near 0 could be a shapeless cloud, or it could be a curve.
 
 **A livelier pair: do looks predict liking?** In the Columbia speed-dating experiment, people met a string of partners for a few minutes each. After every date, each person rated the partner from 1 to 10 on several things, including attractiveness (`attr`) and "how much did you like this person overall?" (`like`). Across {{< var ch06.dating.n >}} date rows where both ratings were filled in, r = {{< var ch06.dating.r >}}, which is {{< var ch06.dating.reading >}}. The table groups the dates by the attractiveness rating and shows the mean liking in each group, again so that no individual rating is printed.
 
@@ -314,26 +314,26 @@ In 2012 the *New England Journal of Medicine* published a short note by Franz Me
 
 So should you eat chocolate before the final? Go through the four stories from section 2. Chocolate might make people smarter (story 1). Messerli himself pointed out story 2, that clever people may simply eat more chocolate. For Sweden, one explanation offered is that the committee that awards the prizes sits in Stockholm. And story 3 needs no help: one guess, ours and not the paper's, is that a rich country can afford both a lot of chocolate and a lot of research laboratories.
 
-Notice also what the dots are. They are countries, not people. Even a strong correlation between countries says nothing about whether the chocolate eaters inside a country are the ones winning the prizes.
+Notice also what the dots are. They are countries, not people, just as the dots in section 4 are neighborhoods. Even a strong correlation between countries says nothing about whether the chocolate eaters inside a country are the ones winning the prizes.
 :::
 
 ## 5. How to do it in Excel
 
-Download `SleepStudy.csv` yourself from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. This site does not host the file. Before you add anything, choose File > Save As and pick **Excel Workbook (.xlsx)**: a .csv file cannot keep charts or extra sheets. Excel computes r with one function, `CORREL`. It takes two ranges, one for each variable, and the order of the two does not matter.
+Download [neighborhoods.xlsx](../datasets/neighborhoods.xlsx) and open it in Excel. If Excel shows Protected View, click **Enable Editing**. Excel computes r with one function, `CORREL`. It takes two ranges, one for each variable, and the order of the two does not matter.
 
-In the file, `WeekdayBed` is in column {{< var ch06.col_x >}} and `AverageSleep` is in column {{< var ch06.col_y >}}, with the names in row 1 and the {{< var src.sleep.n >}} students in rows 2 to {{< var ch06.last_row >}}. If you use a different file, check the column letters first. Type the formula into an empty cell to the right of the data and press Enter.
+In the **Neighborhoods** sheet, `MedianIncome` is in column {{< var ch06.col_x >}} and `SurfaceTempF` is in column {{< var ch06.col_y >}}, with the names in row 1 and the {{< var src.hoods.n >}} tracts in rows 2 to {{< var ch06.last_row >}}. If you use a different file, check the column letters first. Type the formula into an empty cell to the right of the data and press Enter.
 
 | You want | Type this |
 |---|---|
 | The correlation coefficient r | <code>{{< var ch06.formula_html.correl >}}</code> |
-| A check on how many answers there are | <code>{{< var ch06.formula_html.count >}}</code> |
+| A check on how many tracts have an income | <code>{{< var ch06.formula_html.count >}}</code> |
 | The standard deviation of each variable | <code>{{< var ch06.formula_html.sd_x >}}</code> and <code>{{< var ch06.formula_html.sd_y >}}</code> |
 
-With the Sleep Study file, the first formula returns {{< var ch06.main.r >}}, the value from section 4. `CORREL` works the same way in Google Sheets.
+The first formula returns {{< var ch06.main.r >}}, the value from section 4. The second returns {{< var ch06.main.n >}}. `CORREL` skips a tract when either of its two cells is blank. The standard deviation formula for temperature uses every tract, so it can differ slightly from the one in section 3. `CORREL` works the same way in Google Sheets.
 
 A few things to know:
 
-- The two ranges must be the same size and must line up, so that row 2 of one is the same student as row 2 of the other. If the two ranges have different numbers of cells, Excel shows #N/A.
+- The two ranges must be the same size and must line up, so that row 2 of one is the same tract as row 2 of the other. If the two ranges have different numbers of cells, Excel shows #N/A.
 - A blank cell is skipped. A cell with 0 in it is not blank, and it counts. So never type 0 into a blank answer.
 - If every value in one column is the same, that column's standard deviation is 0, and Excel shows #DIV/0!. There is no correlation to compute when one variable never changes.
 - If Excel returns a number above 1 or below −1, it did not come from `CORREL`. Check what you typed.
@@ -389,7 +389,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 **Reading the picture**
 
-- A **scatterplot** shows two numeric variables, one dot per person. Plot first, compute second. (Sections 2 and 5)
+- A **scatterplot** shows two numeric variables, one dot per case (a person or a place). Plot first, compute second. (Sections 2 and 5)
 - **Direction:** in a **positive** correlation the variables move the same way, and in a **negative** correlation they move opposite ways. (Section 2)
 - **Strength** is how tightly the dots follow a straight line. It is not how steep the line is. (Section 2)
 
@@ -404,6 +404,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 **What r does not show**
 
+- A correlation between neighborhoods is not a correlation between people. (Section 4)
 - r measures **straight-line** relationships only. A clear curve can have r = 0. (Section 2)
 - One **outlier** can create a correlation or hide one. (Sections 2 and 6)
 - **Correlation is not causation.** A and B may be correlated because A causes B, because B causes A, because a **third variable** drives both, or by coincidence. (Sections 2 and 4)
@@ -415,12 +416,12 @@ Each answer below contains a mistake that is easy to make in this chapter. Read 
 ::: {.spot}
 **Mistake 1. The minus sign**
 
-In one survey, hours worked and hours of sleep have r = −0.75. Football games attended and other sports events attended have r = 0.40. A student writes: "Games and other sports are more strongly related, because 0.40 is bigger than −0.75." **Can you spot the mistake?**
+In one survey, hours worked and nights out have r = −0.75. Football games attended and other sports events attended have r = 0.40. A student writes: "Games and other sports are more strongly related, because 0.40 is bigger than −0.75." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-The sign is the direction, not the strength. To compare strength, ignore the sign: 0.75 is further from 0 than 0.40. So work and sleep have the stronger relationship (strong and negative), and games and other sports the weaker one (moderate and positive). (Section 2)
+The sign is the direction, not the strength. To compare strength, ignore the sign: 0.75 is further from 0 than 0.40. So work and nights out have the stronger relationship (strong and negative), and games and other sports the weaker one (moderate and positive). (Section 2)
 
 </details>
 :::
@@ -433,7 +434,7 @@ A campus survey finds that students who eat breakfast more days a week have high
 <details>
 <summary>Show the mistake</summary>
 
-A correlation alone cannot show cause. A third variable could drive both: students with regular schedules and enough sleep may be more likely to eat breakfast and also more likely to keep up with classes. The arrow could even point the other way. The honest sentence is: "Breakfast and GPA have a weak positive relationship at most (r = 0.35). This does not show that breakfast causes higher grades." (Sections 2 and 4)
+A correlation alone cannot show cause. A third variable could drive both: students with regular schedules may be more likely to eat breakfast and also more likely to keep up with classes. The arrow could even point the other way. The honest sentence is: "Breakfast and GPA have a weak positive relationship at most (r = 0.35). This does not show that breakfast causes higher grades." (Sections 2 and 4)
 
 </details>
 :::
@@ -506,7 +507,7 @@ Strength is the distance from 0, ignoring the sign. 0.82 is the furthest from 0,
 :::
 
 ::: {.check type="mc" answer="2"}
-On a scatterplot of hours worked per week (x) and hours of sleep (y), the dots drift downward from left to right in a wide, loose band. Which value of r fits best?
+On a scatterplot of hours worked per week (x) and nights out per month (y), the dots drift downward from left to right in a wide, loose band. Which value of r fits best?
 
 - r = 0.90
 - r = −0.30
@@ -519,10 +520,10 @@ Downward drift means r is negative. A wide, loose band means the relationship is
 :::
 
 ::: {.check type="num" answer="-10" tolerance="0.01"}
-Three students went out 0, 2 and 4 nights last week and slept 9, 5 and 4 hours on Sunday night. The means are 2 nights and 6 hours. What is the sum of products, Σ(x − x̄)(y − ȳ)?
+Three students went out 0, 2, and 4 nights last week and studied 9, 5, and 4 hours on Sunday. The means are 2 nights and 6 hours. What is the sum of products, Σ(x − x̄)(y − ȳ)?
 
 ::: {.explain}
-The distances from the mean of x are −2, 0 and 2. The distances from the mean of y are 3, −1 and −2. The products are −6, 0 and −4, which add to −10. It is negative because the students above the mean on nights out are below the mean on sleep. (The correlation works out to −0.94.)
+The distances from the mean of x are −2, 0, and 2. The distances from the mean of y are 3, −1, and −2. The products are −6, 0, and −4, which add to −10. It is negative because the students above the mean on nights out are below the mean on study hours. (The correlation works out to −0.94.)
 :::
 :::
 

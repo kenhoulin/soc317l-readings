@@ -1,9 +1,11 @@
 """Numbers and figures for chapters/05-charts.qmd and exercises/05-charts.qmd (top-level key ch05).
 
 variables(data) returns strings only. data comes from load_external() in ../compute.py:
-  data["sleep"]  Sleep Study rows (Lock5 SleepStudy.csv, 253 college students)
-  data["mxmh"]   Music & Mental Health survey rows (736 respondents, self-selected, any age)
-  data["sleep_columns"]  the real column order of SleepStudy.csv, for the Excel column letters
+  data["music"]  Austin Music Census rows (volunteers)       data["music_columns"]  column order, for Excel letters
+  data["hoods"]  Austin neighborhoods, one row per census tract
+  data["trips"]  random sample of MetroBike trips            data["trips_columns"]
+  data["crash"]  people killed or seriously injured          data["years"]  crashes added up by year
+  data["mxmh"]   Music & Mental Health survey rows (self-selected, any age)
 Two kinds of result:
   - numbers for the prose (counts, bin edges, percentages), and
   - figures: each chart is drawn here as an inline SVG string from the same numbers, so a chart
@@ -12,9 +14,8 @@ Two kinds of result:
     For that to work an SVG string must contain no backtick, no double quote and no backslash
     (attributes use single quotes).
 
-Privacy: only summaries leave this file (category counts, histogram bin counts, n, mean, median,
-smallest and largest value for the bin arithmetic). No dot plot or scatterplot of the datasets is
-drawn, because those show every answer. No class data is used. Everything else is made up for
+Only summaries leave this file (category counts, histogram bin counts, percentages, yearly totals, n,
+mean, median, smallest and largest value for the bin arithmetic). No class data is used. Everything else is made up for
 teaching; charts carry no "made up" label (index.qmd says it once). Standard library only.
 """
 import math
@@ -129,7 +130,8 @@ def columns(x, y, w, h, cats, vals, title, ytitle, xtitle, ymin=0, ymax=None, st
     return "".join(out)
 
 
-def hbars(x, y, w, h, cats, vals, title, xtitle, labelw=210):
+def hbars(x, y, w, h, cats, vals, title, xtitle, labelw=210, fmt=None):
+    fmt = fmt or plain
     """Bar chart with horizontal bars: good for long category names."""
     step = nice_step(max(vals))
     top = math.ceil(max(vals) / step - 1e-9) * step
@@ -147,7 +149,7 @@ def hbars(x, y, w, h, cats, vals, title, xtitle, labelw=210):
         by = T + i * band + (band - bh) / 2
         out.append(rect(L, by, sx(val) - L, bh))
         out.append(text(L - 8, by + bh / 2 + 5, c, 13, "end"))
-        out.append(text(sx(val) + 6, by + bh / 2 + 5, plain(val), 13, "start", 700))
+        out.append(text(sx(val) + 6, by + bh / 2 + 5, fmt(val), 13, "start", 700))
     out.append(line(L, T, L, B, INK, 2))
     out.append(text((L + R) / 2, y + h - 8, xtitle, 13, "middle", None, MUTED))
     return "".join(out)
@@ -279,6 +281,32 @@ def pie(x, y, w, h, labels, vals, title, r=None, wrapw=16):
         for j, ln in enumerate(lines):
             out.append(text(lx, ly + 16 * j, ln, 13, anchor))
         a = b
+    return "".join(out)
+
+
+def year_line(x, y, w, h, years, vals, title, ytitle):
+    """One value per year, joined by a line; the vertical axis starts at 0."""
+    step = nice_step(max(vals))
+    top = math.ceil(max(vals) / step - 1e-9) * step
+    L, R, T, B = x + 66, x + w - 26, y + 52, y + h - 52
+    sx = lambda i: L + 12 + i / (len(years) - 1) * (R - L - 24)
+    sy = lambda v: B - v / top * (B - T)
+    out = [text(x + w / 2, y + 22, title, 15, "middle", 700)]
+    v = 0
+    while v <= top + 1e-9:
+        out.append(line(L, sy(v), R, sy(v), GRID, 1))
+        out.append(text(L - 8, sy(v) + 5, plain(v), 13, "end"))
+        v += step
+    out.append(line(L, B, R, B, INK, 2))
+    out.append(line(L, T - 6, L, B, INK, 1.5))
+    for i in range(len(vals) - 1):
+        out.append(line(sx(i), sy(vals[i]), sx(i + 1), sy(vals[i + 1]), BAR, 2.5))
+    for i, (yr, v) in enumerate(zip(years, vals)):
+        out.append(f"<circle cx='{num(sx(i))}' cy='{num(sy(v))}' r='4' fill='{BAR}'/>")
+        out.append(text(sx(i), sy(v) - 10, plain(v), 12, "middle", 700))
+        out.append(text(sx(i), B + 18, str(yr), 11, "middle"))
+    out.append(text(x + 18, (T + B) / 2, ytitle, 13, "middle", None, MUTED, rotate=True))
+    out.append(text((L + R) / 2, y + h - 8, "Year", 13, "middle", None, MUTED))
     return "".join(out)
 
 
@@ -419,15 +447,19 @@ EX_FOOD = (["Brisket", "Tacos", "Nachos", "Hot dog", "Pretzel"], [14, 12, 8, 4, 
 EX_LISTEN = ([0, 30, 60, 90, 120, 150, 180, 210], [2, 5, 9, 7, 4, 2, 1])
 EX_FOLLOW = {"a": 400, "b": 420, "start": 380}
 
-ALCOHOL_ORDER = ["Abstain", "Light", "Moderate", "Heavy"]
+STAY_ORDER = ["Definitely No", "Maybe No", "Unsure", "Maybe Yes", "Definitely Yes"]
 # Primary streaming service: shorter names for the chart labels (the file's own wording is long)
 STREAM_LABEL = {"I do not use a streaming service.": "No streaming service",
                 "Other streaming service": "Other service"}
-FAR_DRINKS = 14        # "far-out" cut for the drinks prose: this many drinks a week or more
+FAR_MINUTES = 45       # "far-out" cut for the trip prose: this many minutes or more
 
 
 def pct(a, b, d=0):
     return f"{100 * a / b:.{d}f}"
+
+
+def str_c(x):
+    return f"{x:,}"
 
 
 def col_letter(i):
@@ -439,7 +471,7 @@ def col_letter(i):
 
 
 def variables(data):
-    sleep, mxmh = data["sleep"], data["mxmh"]
+    mxmh = data["mxmh"]
     out, fig = {}, {}
 
     # ---- the flyer (made up): two rents, axis cut off at 1,160
@@ -610,111 +642,153 @@ def variables(data):
                             f"Pie chart of the same answers with {len(kinds)} slices and no numbers. "
                             f"{s_labels[0]} is by far the largest slice; {s_labels[3]} and {s_labels[4]} are almost the same size.")
 
-    # AlcoholUse (Sleep Study): ordinal. Columns in the order of the scale.
-    au = [r["AlcoholUse"].strip() for r in sleep if r["AlcoholUse"].strip() != ""]
-    a_counts = [au.count(c) for c in ALCOHOL_ORDER]
-    assert sum(a_counts) == len(au), "an AlcoholUse answer is not in ALCOHOL_ORDER"
-    atop = ALCOHOL_ORDER[a_counts.index(max(a_counts))]
-    hi2 = a_counts[2] + a_counts[3]
-    # the median answer, by position in the order of the scale
-    srt = sorted(au, key=ALCOHOL_ORDER.index)
-    amed = srt[(len(srt) - 1) // 2]
-    assert srt[(len(srt) - 1) // 2] == srt[len(srt) // 2], "an even split between two answers: reword the prose"
-    out["alcohol"] = {"n": str(len(au)), "top": atop, "top_n": str(max(a_counts)),
-                      "hi2_n": str(hi2), "hi2_pct": pct(hi2, len(au)),
-                      "low_n": str(a_counts[0]), "low_pct": pct(a_counts[0], len(au)),
-                      "median": amed}
-    fig["alcohol"] = svg(560, 330, columns(0, 0, 560, 330, ALCOHOL_ORDER, a_counts,
-                                           "Alcohol use of Sleep Study students",
-                                           "Number of students", "Answer, from least to most"),
-                         "Column chart, in the order of the scale: "
-                         + ", ".join(f"{c} {v}" for c, v in zip(ALCOHOL_ORDER, a_counts)) + ".")
+    # StayInAustin (music census): ordinal. Columns in the order of the scale.
+    music = data["music"]
+    st_ans = [r["StayInAustin"].strip() for r in music if r["StayInAustin"].strip() != ""]
+    s_vals = [st_ans.count(c) for c in STAY_ORDER]
+    assert sum(s_vals) == len(st_ans), "a StayInAustin answer is not in STAY_ORDER"
+    stop_cat = STAY_ORDER[s_vals.index(max(s_vals))]
+    yes2, no2 = s_vals[3] + s_vals[4], s_vals[0] + s_vals[1]
+    srt = sorted(st_ans, key=STAY_ORDER.index)
+    smed = srt[(len(srt) - 1) // 2]
+    assert smed == srt[len(srt) // 2], "an even split between two answers: reword the prose"
+    assert stop_cat == "Definitely Yes" and smed == "Maybe Yes" and s_vals.index(min(s_vals)) == 0
+    assert s_vals[2] > s_vals[3], "prose: the counts do not rise steadily; Unsure is above Maybe Yes"
+    out["stay"] = {"n": str_c(len(st_ans)), "n_blank": str_c(len(music) - len(st_ans)), "top": stop_cat,
+                   "top_n": str_c(max(s_vals)), "top_pct": pct(max(s_vals), len(st_ans)),
+                   "yes_n": str_c(yes2), "yes_pct": pct(yes2, len(st_ans)),
+                   "no_n": str_c(no2), "no_pct": pct(no2, len(st_ans)),
+                   "unsure_n": str_c(s_vals[2]), "maybe_yes_n": str_c(s_vals[3]), "median": smed}
+    fig["stay"] = svg(600, 340, columns(0, 0, 600, 340, STAY_ORDER, s_vals,
+                                        "Do you plan to stay in Austin? Music census", "Number of people",
+                                        "Answer, from Definitely No to Definitely Yes", wrapw=10),
+                      "Column chart, in the order of the scale: "
+                      + ", ".join(f"{c} {v}" for c, v in zip(STAY_ORDER, s_vals)) + ".")
 
-    # AverageSleep (Sleep Study): ratio, continuous. Bins from the method in section 3.
-    sl = [float(r["AverageSleep"]) for r in sleep if r["AverageSleep"].strip() != ""]
-    sp = bin_plan(sl)
-    stop = sp["counts"].index(max(sp["counts"]))
-    sl_mean, sl_med = st.mean(sl), st.median(sl)
-    out["avgsleep"] = {
-        "n": str(sp["n"]), "min": f"{min(sl):.2f}", "max": f"{max(sl):.2f}", "range": f"{sp['rng']:.2f}",
-        "sqrt_n": f"{math.sqrt(sp['n']):.2f}", "k": str(sp["k"]), "raw": f"{sp['raw']:.2f}",
-        "width": plain(sp["width"]), "start": plain(sp["edges"][0]), "end": plain(sp["edges"][-1]),
-        "nbins": str(len(sp["counts"])), "first_bin": bin_label(sp["edges"], 0),
-        "first_n": str(sp["counts"][0]),
-        "top_bin": bin_label(sp["edges"], stop), "top_n": str(sp["counts"][stop]),
-        "top_pct": pct(sp["counts"][stop], sp["n"]),
-        "mean": f"{sl_mean:.2f}", "median": f"{sl_med:.2f}", "shape": shape_word(sl),
-        "shape_sentence": describe_shape(sp, sl, "hours"),
-        "compare": "above" if sl_mean - sl_med > 0.05 else "below" if sl_med - sl_mean > 0.05 else "about the same as",
-        "under_n": str(sum(1 for v in sl if v < sp["edges"][stop + 1])),
-        "under_edge": plain(sp["edges"][stop + 1]),
+    # SurfaceTempF (neighborhoods): interval, one row per census tract. Bins from the method in section 3.
+    tp = [float(r["SurfaceTempF"]) for r in data["hoods"] if r["SurfaceTempF"].strip() != ""]
+    k = math.ceil(math.sqrt(len(tp)))
+    raw = (max(tp) - min(tp)) / k
+    width = 2                                   # raw is just over 1; 1-degree bins are jagged (section 3)
+    assert 1 < raw < 2
+    edges, counts = make_bins(tp, width)
+    sp = {"n": len(tp), "edges": edges, "counts": counts}
+    stop = counts.index(max(counts))
+    t_mean, t_med = st.mean(tp), st.median(tp)
+    assert shape_word(tp) == "roughly symmetric" and second_peak(counts) is None
+    assert abs(t_mean - t_med) < 0.2 and t_med - min(tp) > max(tp) - t_med, "prose: left side reaches farther"
+    under_n = sum(1 for v in tp if v < edges[stop + 1])
+    narrow = make_bins(tp, 1)[1]
+    assert second_peak(narrow) is not None, "prose: 1-degree bins show a bump"
+    out["temp"] = {
+        "n": str(len(tp)), "min": f"{min(tp):.1f}", "max": f"{max(tp):.1f}", "range": f"{max(tp) - min(tp):.1f}",
+        "sqrt_n": f"{math.sqrt(len(tp)):.2f}", "k": str(k), "raw": f"{raw:.2f}", "width": plain(width),
+        "start": plain(edges[0]), "end": plain(edges[-1]), "nbins": str(len(counts)),
+        "top_bin": bin_label(edges, stop), "top_n": str(counts[stop]), "top_pct": pct(counts[stop], len(tp)),
+        "mean": f"{t_mean:.1f}", "median": f"{t_med:.1f}", "shape_sentence": describe_shape(sp, tp, "degrees"),
+        "under_n": str(under_n), "under_pct": pct(under_n, len(tp)), "under_edge": plain(edges[stop + 1]),
     }
-    out["avgsleep"]["under_pct"] = pct(int(out["avgsleep"]["under_n"]), sp["n"])
-    if out["avgsleep"]["shape"] != "roughly symmetric":
-        print("ch05.py: WARNING: AverageSleep is no longer roughly symmetric. "
-              "Review section 4 of chapters/05-charts.qmd.", file=sys.stderr)
-    fig["avgsleep"] = svg(640, 340, histogram(0, 0, 640, 340, sp["edges"], sp["counts"],
-                                              "Average nightly sleep of Sleep Study students",
-                                              "Hours of sleep", "Number of students"),
-                          f"Histogram of average nightly sleep for {sp['n']} students in bins {plain(sp['width'])} hours wide. "
-                          + bins_sentence(sp["edges"], sp["counts"], "hours") + ".")
+    fig["temp"] = svg(640, 340, histogram(0, 0, 640, 340, edges, counts,
+                                          "Summer ground temperature of Austin neighborhoods",
+                                          "Highest surface temperature, summer 2024 (degrees F)",
+                                          "Number of census tracts"),
+                      f"Histogram of summer surface temperature for {len(tp)} census tracts in bins {width} degrees wide. "
+                      + bins_sentence(edges, counts, "degrees") + ".")
 
-    # Same AverageSleep values, three bin widths: too narrow, the section 3 width, too wide. One shared horizontal range.
-    bw_lo, bw_hi = 3, 12
-    bw_widths = [0.2, sp["width"], 3]
-    bw_body, bw_parts = [], []
-    for i, wd in enumerate(bw_widths):
-        be, bc = make_bins(sl, wd, bw_lo)
-        assert sum(bc) == sp["n"] and be[-1] <= bw_hi + 1e-9
-        bw_body.append(mini_hist(i * 253, 0, 253, 300, be, bc, f"Bins {plain(wd)} hours wide", bw_lo, bw_hi,
-                                 [3, 6, 9, 12], "Hours of sleep", "Students"))
-        bw_parts.append(f"bins {plain(wd)} hours wide, {len([c for c in bc if c])} bins with students, tallest bar {max(bc)}")
+    # Same temperatures, three bin widths: too narrow, the section 3 width, too wide. One shared horizontal range.
+    bw_lo, bw_hi = 108, 126
+    bw_body, bw_parts, bw_counts = [], [], []
+    for i, wd in enumerate([0.5, width, 6]):
+        be, bc = make_bins(tp, wd, bw_lo)
+        assert sum(bc) == len(tp) and be[-1] <= bw_hi + 1e-9
+        bw_counts.append(bc)
+        bw_body.append(mini_hist(i * 253, 0, 253, 300, be, bc, f"Bins {plain(wd)} degrees wide", bw_lo, bw_hi,
+                                 [108, 114, 120, 126], "Degrees F", "Tracts"))
+        bw_parts.append(f"bins {plain(wd)} degrees wide, {len([c for c in bc if c])} bins with tracts, tallest bar {max(bc)}")
+    assert len(bw_counts[2]) == 3
     fig["binwidths"] = svg(760, 300, "".join(bw_body),
-                           f"Three histograms of the same {sp['n']} students’ average nightly sleep, with the same horizontal range: "
-                           + "; ".join(bw_parts) + ".")
+                           f"Three histograms of the same {len(tp)} census tracts’ summer surface temperatures, with the "
+                           "same horizontal range: " + "; ".join(bw_parts) + ".")
 
-    # Drinks (Sleep Study): ratio, whole numbers, long thin tail to the right. Mean and median drawn on the chart.
-    dr = [float(r["Drinks"]) for r in sleep if r["Drinks"].strip() != ""]
-    dp = bin_plan(dr)
-    d_mean, d_med = st.mean(dr), st.median(dr)
+    # Minutes (random sample of bike trips): ratio, long tail to the right. Mean and median drawn on the chart.
+    mn = [float(r["Minutes"]) for r in data["trips"] if r["Minutes"].strip() != ""]
+    dp = bin_plan(mn)
+    m_mean, m_med = st.mean(mn), st.median(mn)
     dtop = dp["counts"].index(max(dp["counts"]))
-    out["drinks"] = {
+    far_n = sum(1 for v in mn if v >= FAR_MINUTES)
+    assert shape_word(mn) == "skewed to the right" and m_mean - m_med > 2 and far_n < 0.05 * len(mn) and dtop == 0
+    assert second_peak(dp["counts"]) is not None or dp["counts"][4] > dp["counts"][3], "prose: a small bump"
+    out["ride"] = {
         "n": str(dp["n"]), "k": str(dp["k"]), "width": plain(dp["width"]), "nbins": str(len(dp["counts"])),
         "start": plain(dp["edges"][0]), "end": plain(dp["edges"][-1]),
         "top_bin": bin_label(dp["edges"], dtop), "top_n": str(dp["counts"][dtop]),
         "top_pct": pct(dp["counts"][dtop], dp["n"]),
-        "mean": f"{d_mean:.2f}", "median": plain(d_med), "shape": shape_word(dr),
-        "compare": "above" if d_mean - d_med > 0.005 else "below" if d_med - d_mean > 0.005 else "about the same as",
-        "far_cut": str(FAR_DRINKS), "far_n": str(sum(1 for v in dr if v >= FAR_DRINKS)),
-        "max": plain(max(dr)),
-        "col": col_letter(data["sleep_columns"].index("Drinks")),
+        "mean": f"{m_mean:.1f}", "median": f"{m_med:.1f}", "shape": shape_word(mn),
+        "compare": "above" if m_mean > m_med else "below",
+        "far_cut": str(FAR_MINUTES), "far_n": str(far_n), "max": f"{max(mn):.1f}",
     }
-    if out["drinks"]["shape"] != "skewed to the right":
-        print("ch05.py: WARNING: Drinks is no longer skewed right. "
-              "Review section 4 of chapters/05-charts.qmd.", file=sys.stderr)
-    fig["drinks"] = svg(640, 340, histogram(0, 0, 640, 340, dp["edges"], dp["counts"],
-                                            "Drinks in a typical week, Sleep Study students", "Drinks per week",
-                                            "Number of students",
-                                            marks=[(d_med, "Median " + plain(d_med), INK, "6 4"),
-                                                   (d_mean, f"Mean {d_mean:.2f}", ACCENT, None)]),
-                        f"Histogram of drinks per week for {dp['n']} students in bins {plain(dp['width'])} drinks wide. "
-                        + bins_sentence(dp["edges"], dp["counts"], "drinks")
-                        + f". A dashed line marks the median, {plain(d_med)}, and a solid line marks the mean, {d_mean:.2f}.")
+    fig["ride"] = svg(640, 340, histogram(0, 0, 640, 340, dp["edges"], dp["counts"],
+                                          "Length of 500 MetroBike trips", "Minutes", "Number of trips",
+                                          marks=[(m_med, f"Median {m_med:.1f}", INK, "6 4"),
+                                                 (m_mean, f"Mean {m_mean:.1f}", ACCENT, None)]),
+                      f"Histogram of trip length for {dp['n']} bike trips in bins {plain(dp['width'])} minutes wide. "
+                      + bins_sentence(dp["edges"], dp["counts"], "minutes")
+                      + f". A dashed line marks the median, {m_med:.1f}, and a solid line marks the mean, {m_mean:.1f}.")
 
-    # Excel: the Sleep Study file as students download it (sheet SleepStudy, header in row 1)
-    last = len(sleep) + 1
-    e = col_letter(data["sleep_columns"].index("AlcoholUse"))
-    b = col_letter(data["sleep_columns"].index("Drinks"))
-    z = col_letter(data["sleep_columns"].index("AverageSleep"))
-    xl = {"countif": f"=COUNTIF(SleepStudy!${e}$2:${e}${last},A2)", "sum": f"=SUM(B2:B{len(ALCOHOL_ORDER) + 1})",
-          "drinks_range": f"{b}1:{b}{last}", "sleep_range": f"{z}1:{z}{last}"}
-    out["xl"] = {k: v.replace("$", "&#36;") for k, v in xl.items()}
-    out["xl"]["last_row"] = str(last)
-    out["xl"]["alc_col"] = e
-    out["xl"]["drinks_col"] = b
-    out["xl"]["sleep_col"] = z
-    out["xl"]["n"] = str(len(sleep))
-    out["xl"]["last_cat_row"] = str(len(ALCOHOL_ORDER) + 1)
+    # Serious crash victims: percent killed by how the person was traveling (nominal: sorted bars).
+    crash = data["crash"]
+    modes = {}
+    for r in crash:
+        a = modes.setdefault(r["Mode"], [0, 0])
+        a[0] += 1
+        a[1] += r["Outcome"] == "Killed"
+    rows = sorted(((100 * k_ / n_, m, k_, n_) for m, (n_, k_) in modes.items()), reverse=True)
+    labels, rates = [m for _p, m, _k, _n in rows], [p for p, _m, _k, _n in rows]
+    killed = sum(k_ for _n, k_ in modes.values())
+    ped = modes["Pedestrian"]
+    assert labels[0] == "Pedestrian" and rates[0] > 2 * rates[1] and labels[-1] == "Other"
+    assert modes["Car"][0] == max(n_ for n_, _k in modes.values()) and ped[1] > modes["Car"][1]
+    out["crash"] = {"n": str_c(len(crash)), "killed": str_c(killed), "all_pct": pct(killed, len(crash)),
+                    "first": str_c(min(int(r["Year"]) for r in crash)).replace(",", ""),
+                    "last": str(max(int(r["Year"]) for r in crash)),
+                    "ped_n": str_c(ped[0]), "ped_killed": str_c(ped[1]), "ped_pct": pct(ped[1], ped[0]),
+                    "car_n": str_c(modes["Car"][0]), "car_killed": str_c(modes["Car"][1]),
+                    "car_pct": pct(modes["Car"][1], modes["Car"][0]),
+                    "second": labels[1], "second_pct": f"{rates[1]:.0f}",
+                    "scooter_n": str(modes["E-scooter"][0])}
+    fig["crash"] = svg(640, 330, hbars(0, 0, 640, 330, labels, rates,
+                                       "Percent killed among people killed or seriously injured",
+                                       "Percent killed, Austin, " + out["crash"]["first"] + " to " + out["crash"]["last"],
+                                       labelw=150, fmt=lambda v: f"{v:.0f}%"),
+                       "Bar chart of the percent killed among serious crash victims by how they were traveling, "
+                       "largest first: " + ", ".join(f"{a} {b:.0f} percent" for a, b in zip(labels, rates)) + ".")
+
+    # Deaths by year: the same list, two starting years.
+    years = [int(r["Year"]) for r in data["years"]]
+    deaths = [int(r["Deaths"]) for r in data["years"]]
+    dy = dict(zip(years, deaths))
+    up_from, down_from, end = 2010, 2022, 2025
+    assert years[0] == up_from and years[-1] == end and dy[down_from] == max(deaths) and dy[up_from] == min(deaths)
+    up, down = 100 * (dy[end] - dy[up_from]) / dy[up_from], 100 * (dy[down_from] - dy[end]) / dy[down_from]
+    assert up > 50 and down > 10
+    out["deaths"] = {"first": str(up_from), "mid": str(down_from), "last": str(end),
+                     "n_first": str(dy[up_from]), "n_mid": str(dy[down_from]), "n_last": str(dy[end]),
+                     "up": f"{up:.0f}", "down": f"{down:.0f}"}
+    fig["deaths"] = svg(640, 330, year_line(0, 0, 640, 330, years, deaths, "People killed in Austin traffic crashes",
+                                            "Number of people"),
+                        "Line chart of people killed in Austin crashes each year: "
+                        + ", ".join(f"{a} {b}" for a, b in zip(years, deaths)) + ". The vertical axis starts at 0.")
+
+    # Excel: the two files as students download them (header in row 1)
+    last_m, last_t = len(music) + 1, len(data["trips"]) + 1
+    e = col_letter(data["music_columns"].index("StayInAustin"))
+    g = col_letter(data["trips_columns"].index("Minutes"))
+    out["xl"] = {"countif": f"=COUNTIF(MusicCensus!&#36;{e}&#36;2:&#36;{e}&#36;{last_m},A2)",
+                 "sum": f"=SUM(B2:B{len(STAY_ORDER) + 1})",
+                 "stay_col": e, "min_col": g, "min_range": f"{g}1:{g}{last_t}",
+                 "music_last": str(last_m), "trips_last": str(last_t),
+                 "table": f"A1 to B{len(STAY_ORDER) + 1}", "last_cat": f"A{len(STAY_ORDER) + 1}",
+                 "last_b": f"B{len(STAY_ORDER) + 1}"}
 
     # ================================================================ practice set (made up)
     fcats, fvals = EX_FOOD

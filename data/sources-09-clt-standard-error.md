@@ -15,9 +15,10 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 
 ## Dataset numbers
 
-- Everything under `ch09.*` in `_variables.yml` that comes from students is a summary computed by `tools/chapters/ch09.py` from the Sleep Study. Typed numbers in hand-worked examples and in the practice set are checked by `assert` in the same file.
+- Everything under `ch09.*` in `_variables.yml` that comes from a dataset is a summary computed by `tools/chapters/ch09.py` from `datasets/restaurants.csv`, `datasets/bike-trips.csv`, and `datasets/bike-population.json`. Typed numbers in hand-worked examples and in the practice set are checked by `assert` in the same file.
 - The figures `images/09-*.svg` are drawn by the same script. Original work for this course; no outside image is used.
 
-## Dataset used (see `external-data/README.md`)
+## Datasets used (see `datasets/codebooks/`)
 
-- Sleep Study: Onyper, Thacher, Gilbert, & Gradess (2012), *Chronobiology International* 29(3), 318-335. Data via Lock5 (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students. The codebook (https://rdrr.io/cran/Lock5Data/man/SleepStudy.html) states no sampling method, so the site says "not a random draw from any known population". PRIMARY.
+- Austin Public Health. Food Establishment Inspection Scores. City of Austin, Texas Open Data Portal, https://data.austintexas.gov/d/ecmv-9xxi. Retrieved December 21, 2026. PRIMARY.
+- Austin Transportation and Public Works. Austin MetroBike Trips. City of Austin, Texas Open Data Portal, https://data.austintexas.gov/d/tyfh-5r8s. Retrieved December 21, 2026. PRIMARY.

@@ -66,7 +66,7 @@
 
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
-  var MU = 8, SIGMA = 1.2, XMIN = 7, XMAX = 9, SHOWN = 50;
+  var MU = 25, SIGMA = 6, XMIN = 20, XMAX = 30, SHOWN = 50;
   var Z = { "90": 1.645, "95": 1.96, "99": 2.576 };
 
   function normal() {
@@ -89,7 +89,7 @@
     function sx(v) { return X0 + (Math.max(XMIN, Math.min(XMAX, v)) - XMIN) / (XMAX - XMIN) * (X1 - X0); }
     var samples = [];
 
-    var intro = el("p", { "class": "ci-intro" }, "Population: hours of sleep, normal, true mean 8, SD 1.2.");
+    var intro = el("p", { "class": "ci-intro" }, "Population: minutes it takes students to get to campus, normal, true mean 25, SD 6.");
     var controls = el("div", { "class": "ci-controls" });
     var level = select(controls, uid + "-c", "Confidence level", [["90", "90%"], ["95", "95%"], ["99", "99%"]], "95");
     var size = select(controls, uid + "-n", "Sample size (n)", [["25", "25"], ["100", "100"], ["400", "400"]], "100");
@@ -107,9 +107,9 @@
     });
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "class": "ci-svg" });
     var key = el("p", { "class": "ci-key" },
-      "Solid blue line, round dot: the interval contains 8. Thick dashed orange line, x: it misses 8. The chart shows the last 50, newest at the bottom.");
-    var t = makeTable("Results", [["k", "Intervals drawn"], ["hit", "Number that contain 8"], ["pct", "Percent that contain 8"],
-      ["width", "Average width (hours)"], ["last", "Most recent interval (low, high)"]]);
+      "Solid blue line, round dot: the interval contains 25. Thick dashed orange line, x: it misses 25. The chart shows the last 50, newest at the bottom.");
+    var t = makeTable("Results", [["k", "Intervals drawn"], ["hit", "Number that contain 25"], ["pct", "Percent that contain 25"],
+      ["width", "Average width (minutes)"], ["last", "Most recent interval (low, high)"]]);
     var desc = el("p", { "class": "ci-desc", "aria-live": "polite" });
     [intro, controls, buttons, svg, key, t.table, desc].forEach(function (n) { root.appendChild(n); });
 
@@ -140,19 +140,19 @@
       var lv = level.input.value + "%";
       desc.textContent = total
         ? "At " + lv + " confidence, " + hits + " of your " + total + " interval" + (total === 1 ? "" : "s") + " (" + pct + ") " +
-          (hits === 1 ? "contains" : "contain") + " the true mean of 8."
+          (hits === 1 ? "contains" : "contain") + " the true mean of 25."
         : "You have not drawn any samples yet.";
 
       clear(svg);
       add(svg, "rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" });
       line(svg, sx(MU), TOP - 8, sx(MU), BASE, "#1f2933", 1.5);
-      label(svg, sx(MU), 20, "True mean: 8", "middle", 16, "#1f2933", 700);
+      label(svg, sx(MU), 20, "True mean: 25", "middle", 16, "#1f2933", 700);
       line(svg, X0, BASE, X1, BASE, "#1f2933", 1.5);
-      [7, 7.5, 8, 8.5, 9].forEach(function (v) {
+      [20, 22.5, 25, 27.5, 30].forEach(function (v) {
         line(svg, sx(v), BASE, sx(v), BASE + 5, "#1f2933", 1);
         label(svg, sx(v), BASE + 21, String(v));
       });
-      label(svg, W / 2, BASE + 40, "Hours of sleep");
+      label(svg, W / 2, BASE + 40, "Minutes to campus");
       if (!total) {
         add(svg, "rect", { x: 130, y: 190, width: 280, height: 56, fill: "#ffffff", stroke: "#5b6770" });
         label(svg, W / 2, 214, "No samples yet.");
@@ -171,8 +171,8 @@
           line(g, x - 4.5, y + 4.5, x + 4.5, y - 4.5, color, 2.5);
         }
       }
-      svg.setAttribute("aria-label", "Confidence intervals on an axis from 7 to 9 hours, with a line at the true mean, 8. " +
-        (total ? total + " intervals drawn, " + hits + " contain 8 (" + pct + "). Most recent " + lastText + "."
+      svg.setAttribute("aria-label", "Confidence intervals on an axis from 20 to 30 minutes, with a line at the true mean, 25. " +
+        (total ? total + " intervals drawn, " + hits + " contain 25 (" + pct + "). Most recent " + lastText + "."
                : "No intervals drawn yet."));
     }
 

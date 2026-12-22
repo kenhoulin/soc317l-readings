@@ -21,7 +21,7 @@ Why take a statistics course when a spreadsheet or an AI can do the arithmetic f
 
 - **You are about to sign a lease.** A chatbot, a leasing agent, or a website gives you an "average rent." If that number comes from the wrong buildings, or is the wrong kind of average, you can sign a bad deal and feel good about it. By the end of this chapter you will see how one building can honestly produce an average of \${{< var ch01.bld.mean >}} when almost nobody in it pays that much.
 - **An influencer tells you that "9 out of 10 students" love a study app.** Nine out of which ten? Who was asked, and who did the asking? The number can be perfectly true and still tell you nothing about whether the app will work for you.
-- **Your team has a report due.** In this course you will work with real answers from real students in Excel. Excel will give you a number for anything you ask, including things that make no sense. Your grade depends on asking for the right thing, noticing when the output is wrong, and saying in plain words what it means.
+- **Your team has a report due.** In this course you will work with real data about Austin and about students in Excel. Excel will give you a number for anything you ask, including things that make no sense. Your grade depends on asking for the right thing, noticing when the output is wrong, and saying in plain words what it means.
 
 That third situation is also your future job. Whatever you do after UT, someone will hand you a number that a machine produced and ask, "Can we trust this?" The person who can answer is useful. That is what the rest of this course builds, one tool at a time: how to describe a group (chapters 2 to 6), and then how to decide whether a pattern is real or just luck (the rest of the course).
 
@@ -49,7 +49,7 @@ Can an AI help with these three jobs? Yes, and you may find it useful. But to br
 
 ### Why a sociology student needs this
 
-Sociology asks about groups. Do students who work for pay sleep less? Do people who grew up in Texas plan to stay in Austin? Are first-year students lonelier than seniors? You cannot answer any of these from one person's story, including your own. You need many people, and the moment you have many people you have data that must be summarized and claims that must be defended.
+Sociology asks about groups. Do students who work for pay take fewer classes? Do people who grew up in Texas plan to stay in Austin? Are first-year students lonelier than seniors? You cannot answer any of these from one person's story, including your own. You need many people, and the moment you have many people you have data that must be summarized and claims that must be defended.
 
 It runs the other way too. Much of what you will read in sociology, and in the news about society, is a statistical claim: a percent, an average, a gap between two groups. If you cannot judge those claims, you have to take them on trust.
 
@@ -178,81 +178,83 @@ The judge's order does not say "never use a chatbot." It says there is nothing w
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.sleep.n >}} college students, not a random draw of any known population, so any claim about college students in general is shaky, and they are not a sample of UT. The sources we have do not say which school they attended. **What:** the Sleep Study, in which students reported when they went to bed and got up, their grades, their mood, and their drinking. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}), and section 5 uses it. Blank answers are left out of each calculation, and every number below is computed from that file, except two percentages near the end that UT published itself: {{< var src.healthyhorns.cite >}} ([Healthyhorns Issues Briefs]({{< var src.healthyhorns.url >}})).
+**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. **What:** each place's most recent routine inspection, with its score out of 100, from inspections made from December 2023 to November 2026. These are complete records of that period, not a random sample. **Source:** {{< var src.food.cite >}} ([City of Austin data]({{< var src.food.url >}})). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
 :::
 
-Now the same path on real students, with a question that matters to anyone who has pulled a late night in the PCL: how much do college students sleep?
+Now the same path on real data, with a claim you might hear over dinner: "Austin restaurants are filthy." Is that true?
 
-**The [question]{.term .term-a}.** Do the students in this study get the 7 to 9 hours a night that the National Sleep Foundation recommends for adults? This is a question about a group, and a number can answer it.
+**The [question]{.term .term-a}.** "Filthy" is not something a number can answer yet. The City scores each inspection out of 100 and sorts the scores into color bands: Green is 90 or more, Yellow is 70 to 89, and Red is under 70. So ask: at their latest routine inspection, how many places scored in each band?
 
-**The [data]{.term .term-b}.** The file has a variable called `AverageSleep`: each student's average hours of sleep per night over a whole week, five weeknights and two weekend nights. {{< var ch01.sl.n >}} students have a value. {{< var ch01.sl.blank_sentence >}} Nobody's name is attached to a row.
+**The [data]{.term .term-b}.** The file has a variable called `Score`: one inspection score for each of the {{< var ch01.food.n >}} places. Blank scores, and a few scores of 0 that look like missing entries, were left out when the file was made.
 
-**The [summary]{.term .term-c}.** Nobody can read {{< var ch01.sl.n >}} separate numbers and see a pattern, so we sort the students into three groups (under 7 hours, 7 to 9 hours, and over 9 hours) and turn each count into a percent of the {{< var ch01.sl.n >}} students. The table that follows has one row for each group. The middle column is the count and the last column is the percent. Look for where the students pile up.
+**The [summary]{.term .term-c}.** Nobody can read {{< var ch01.food.n >}} separate scores and see a pattern, so we sort the places into the City's three bands and turn each count into a percent of all the places. The table that follows has one row for each band. The middle column is the count and the last column is the percent. Look for where the places pile up.
 
-| Average sleep per night | Students | Percent of all students |
+| Inspection score | Places | Percent of all places |
 |---|---|---|
-| Under 7 hours | {{< var ch01.sl.low_n >}} | {{< var ch01.sl.low_pct >}} |
-| 7 to 9 hours | {{< var ch01.sl.mid_n >}} | {{< var ch01.sl.mid_pct >}} |
-| Over 9 hours | {{< var ch01.sl.high_n >}} | {{< var ch01.sl.high_pct >}} |
-| **Total** | **{{< var ch01.sl.n >}}** | **100** |
+| 90 or more (Green) | {{< var ch01.food.green_n >}} | {{< var ch01.food.green_pct >}} |
+| 70 to 89 (Yellow) | {{< var ch01.food.yellow_n >}} | {{< var ch01.food.yellow_pct >}} |
+| Under 70 (Red) | {{< var ch01.food.red_n >}} | {{< var ch01.food.red_pct >}} |
+| **Total** | **{{< var ch01.food.n >}}** | **100** |
 
-Each percent is rounded to a whole number, so the column may add to 99 or 101.
+The percents are rounded, so the column may not add to exactly 100.
 
-The biggest group is {{< var ch01.sl.top >}}, with {{< var ch01.sl.top_n >}} students. Here is the percent formula from section 3 for the group that falls short of the recommendation, one line at a time.
+The biggest group is Green, with {{< var ch01.food.green_n >}} places. Here is the percent formula from section 3 for that group, one line at a time.
 
 ::: {.formula-steps}
-1. [count]{.term .term-b} = {{< var ch01.sl.low_n >}} students who averaged under 7 hours.
-2. [total]{.term .term-c} = {{< var ch01.sl.n >}} students.
-3. Divide: {{< var ch01.sl.low_n >}} ÷ {{< var ch01.sl.n >}} = {{< var ch01.sl.low_frac >}}.
-4. [percent]{.term .term-a} = {{< var ch01.sl.low_frac >}} × 100 = about {{< var ch01.sl.low_pct >}} percent.
+1. [count]{.term .term-b} = {{< var ch01.food.green_n >}} places that scored 90 or more.
+2. [total]{.term .term-c} = {{< var ch01.food.n >}} places.
+3. Divide: {{< var ch01.food.green_n >}} ÷ {{< var ch01.food.n >}} = {{< var ch01.food.green_frac >}}.
+4. [percent]{.term .term-a} = {{< var ch01.food.green_frac >}} × 100 = about {{< var ch01.food.green_pct >}} percent.
 :::
 
-Done the same way, {{< var ch01.sl.mid_pct >}} percent averaged 7 to 9 hours ({{< var ch01.sl.mid_n >}} students), and {{< var ch01.sl.high_pct >}} percent averaged more than 9 ({{< var ch01.sl.high_n >}} students).
+Done the same way, {{< var ch01.food.yellow_pct >}} percent scored 70 to 89 ({{< var ch01.food.yellow_n >}} places), and {{< var ch01.food.red_pct >}} percent scored under 70 ({{< var ch01.food.red_n >}} places).
 
-**The [claim]{.term .term-d}.** In this study, most students ({{< var ch01.sl.top_pct >}} percent) averaged 7 to 9 hours a night, and {{< var ch01.sl.low_pct >}} percent averaged less. If your own nights run short, you have company, though not as much as you might think.
+**The [claim]{.term .term-d}.** At their latest routine inspection, {{< var ch01.food.green_pct >}} percent of the places in this file scored 90 or more, and only {{< var ch01.food.red_pct >}} percent scored under 70. That does not fit "Austin restaurants are filthy." It does not mean every kitchen is in the top band either: {{< var ch01.food.below_pct >}} percent, about one place in three, scored below 90.
 
 Now check the claim against the path, as section 3 taught.
 
-- **It is about these students, in one study.** It is not about UT students, and because nobody was drawn at random, any wider claim about college students in general is shaky. Whether a group like this can stand in for a larger one is the subject of the [next chapter](02-data-and-samples.qmd).
-- **It is about an average.** `AverageSleep` blends weeknights and weekends. A student who sleeps 5 hours Monday to Friday and 10 on Saturday and Sunday lands near 6 and a half hours, and the average hides both kinds of night. The cutoffs of 7 and 9 are also our choice, taken from the recommendation. Choose different cutoffs and the percents change.
-- **It cannot be lined up with UT's own numbers without care.** In UT's fall 2023 Healthyhorns survey, {{< var ch01.hh.under6 >}} percent of students averaged under 6 hours on weeknights, and {{< var ch01.hh.met_ug >}} percent of undergraduates met the 7 to 9 hour recommendation on weeknights. That is a different group (UT students), a different measure (weeknights only), and different cutoffs (under 6, not under 7). The numbers are not supposed to match, and noticing why is the skill. [Chapter 3](03-variables-measurement.qmd) explains what kind of measurement hours of sleep is and what you can do with it.
+- **It is about these places, at one inspection each.** The file holds school kitchens, clubs, and stores along with restaurants. An inspection is a snapshot, and another day could have scored differently.
+- **It is about a score.** A score records what an inspection found. It is not a measure of everything a person might mean by "filthy." The cutoffs of 90 and 70 are the City's color bands. Choose different cutoffs and the percents change.
+- **It is about a period.** These inspections run from December 2023 to November 2026. The claim does not reach next year. [Chapter 3](03-variables-measurement.qmd) explains how to tell what kind of measurement a number is and what you can do with it.
 
-Excel could produce every number in this section in under a second. It could not have told you to choose the 7-hour cutoff, to leave the blanks out, or to stop the claim at the edge of the study.
+Food safety matters to anyone in Austin who eats food that someone else prepared, including students in school kitchens. A claim about it is worth checking before you repeat it.
+
+Excel could produce every number in this section in under a second. It could not have told you what "filthy" should mean, which bands to use, or to stop the claim at the edge of the file.
 
 ## 5. How to do it in Excel
 
-The Sleep Study file is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. When you open the downloaded file in Excel, the sheet takes the name of the file, **SleepStudy**. Choose File > Save As and pick **Excel Workbook (.xlsx)** before you add your own work: a .csv file cannot keep charts or extra sheets.
+The inspection file is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. Download the file and open it. If Excel shows Protected View, click Enable Editing. The data are on the sheet named **Restaurants**, and a second sheet holds the codebook.
 
-- **Each row is one student.** Row 1 is different: it holds the names of the columns. So the first student is in row 2, and a file of {{< var ch01.sl.n_rows >}} students ends in row {{< var ch01.sl.last_row >}}.
-- **Each column is one variable,** which means one thing recorded about every student. The file has {{< var ch01.sl.n_cols >}} columns. Column A is `Gender`, column B is `ClassYear`, column C is `LarkOwl`, and column {{< var ch01.sl.col >}} is `AverageSleep`.
-- **Each cell is one student's value for one variable.** Cell {{< var ch01.sl.col >}}2 is the first student's average sleep.
+- **Each row is one place.** Row 1 is different: it holds the names of the columns. So the first place is in row 2, and a file of {{< var ch01.food.n >}} places ends in row {{< var ch01.food.last_row >}}.
+- **Each column is one variable,** which means one thing recorded about every place. The file has {{< var ch01.food.n_cols >}} columns. Column A is `Restaurant`, column B is `ZIP`, column C is `InspectionDate`, and column {{< var ch01.food.col >}} is `Score`.
+- **Each cell is one place's value for one variable.** Cell {{< var ch01.food.col >}}2 is the first place's score.
 
-The small table that follows shows what the first three columns of such a sheet look like. Read across a row to see one student. Read down a column to see one variable.
+The small table that follows shows how the first four columns of such a sheet are laid out. Read across a row to see one place. Read down a column to see one variable.
 
-| | A | B | C |
-|---|---|---|---|
-| **1** | Gender | ClassYear | LarkOwl |
-| **2** | 1 | 2 | Owl |
-| **3** | 0 | 4 | Neither |
-| **4** | 0 | 1 | Lark |
+| | A | B | C | D |
+|---|---|---|---|---|
+| **1** | Restaurant | ZIP | InspectionDate | Score |
+| **2** | first place's name | its ZIP code | its inspection date | its score |
+| **3** | second place's name | its ZIP code | its inspection date | its score |
+| **4** | third place's name | its ZIP code | its inspection date | its score |
 
-Now one formula. The question: how many hours a night does a student in the study sleep, on average?
+Now one formula. The question: what is the average inspection score?
 
 1. Click an empty cell, on the same sheet to the right of the data or on a new sheet.
-2. Type <code>{{< var ch01.sl.formula_mean >}}</code> and press Enter.
-3. Read the result. For the study it is {{< var ch01.sl.mean >}} hours.
+2. Type <code>{{< var ch01.food.formula_mean >}}</code> and press Enter.
+3. Read the result. For this file it is {{< var ch01.food.mean >}}.
 
 Take the formula apart the way section 3 takes apart every formula.
 
 - **The equals sign** tells Excel that this is a calculation and not a word. Leave it out and Excel shows exactly what you typed.
 - **AVERAGE** is the name of a function, a calculation Excel already knows. This one finds the mean: it adds the values up and divides by how many there are.
-- **SleepStudy!** means "on the sheet named SleepStudy."
-- **{{< var ch01.sl.col >}}2:{{< var ch01.sl.col >}}{{< var ch01.sl.last_row >}}** is a range: every cell from {{< var ch01.sl.col >}}2 down to {{< var ch01.sl.col >}}{{< var ch01.sl.last_row >}}. That is every student's average sleep, without the column name in row 1. The dollar signs in the formula keep the range from shifting if you copy the formula somewhere else.
+- **Restaurants!** means "on the sheet named Restaurants."
+- **{{< var ch01.food.col >}}2:{{< var ch01.food.col >}}{{< var ch01.food.last_row >}}** is a range: every cell from {{< var ch01.food.col >}}2 down to {{< var ch01.food.col >}}{{< var ch01.food.last_row >}}. That is every place's score, without the column name in row 1. The dollar signs in the formula keep the range from shifting if you copy the formula somewhere else.
 
-Excel did the summary step: {{< var ch01.sl.sum >}} hours added up and divided by {{< var ch01.sl.n >}} students. Everything else on the path was your work. You chose the question, you chose column {{< var ch01.sl.col >}} and not another column, you told it where the data start and stop, and you are the one who has to say what {{< var ch01.sl.mean >}} means. Three checks are worth making every time:
+Excel did the summary step: {{< var ch01.food.sum >}} points added up and divided by {{< var ch01.food.n >}} places. Everything else on the path was your work. You chose the question, you chose column {{< var ch01.food.col >}} and not another column, you told it where the data start and stop, and you are the one who has to say what {{< var ch01.food.mean >}} means. The average is in the Green band, yet about one place in three scored below 90. Three checks are worth making every time:
 
-- **Does the range cover all the rows and only the rows?** A range that stops at row {{< var ch01.sl.short_stop >}} quietly drops the last ten students. Excel will not complain.
-- **Is the answer believable?** Nobody sleeps 70 hours a night. Here the shortest average in the file is {{< var ch01.sl.min >}} hours and the longest is {{< var ch01.sl.max >}}, so a mean of {{< var ch01.sl.mean >}} sits comfortably between them. If the mean came out as 70, something would be wrong with the data or the range.
+- **Does the range cover all the rows and only the rows?** A range that stops at row {{< var ch01.food.short_stop >}} quietly drops the last ten places. Excel will not complain.
+- **Is the answer believable?** No score can be above 100. Here the lowest score in the file is {{< var ch01.food.min >}} and the highest is {{< var ch01.food.max >}}, so a mean of {{< var ch01.food.mean >}} sits between them. If the mean came out as 900, something would be wrong with the data or the range.
 - **What about blanks?** `AVERAGE` skips empty cells. A cell with 0 typed in it is not empty, and it counts.
 
 The same formula works in Google Sheets.
@@ -314,11 +316,11 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 **Two tools you already have**
 
 - A **percent** is a count divided by a total, times 100. Always ask what the total is. (Section 3)
-- In a data sheet, each **row** is one person, each **column** is one variable, and a formula such as <code>=AVERAGE({{< var ch01.sl.short_range >}})</code> summarizes one column. Check that the range covers all the rows and that the answer is believable. (Section 5)
+- In a data sheet, each **row** is one case, such as a person or a place, each **column** is one variable, and a formula such as <code>=AVERAGE({{< var ch01.food.short_range >}})</code> summarizes one column. Check that the range covers all the rows and that the answer is believable. (Section 5)
 
 **One habit to keep**
 
-- Keep the claim no bigger than the data. Numbers from one building, or one college, are about that building or that college. (Sections 3 and 4)
+- Keep the claim no bigger than the data. Numbers from one building, or one city, are about that building or that city. (Sections 3 and 4)
 
 ## 8. Spot the mistake
 
@@ -468,23 +470,23 @@ The rents add up to 1,000 + 1,100 + 1,100 + 1,200 + 1,600 = 6,000. Divide by 5 r
 :::
 
 ::: {.check type="mc" answer="1"}
-In a data sheet such as the Sleep Study file, what is in one row (other than row 1)?
+In a data sheet such as the restaurant inspection file, what is in one row (other than row 1)?
 
-- One student's answers to all the questions
-- All the students' answers to one question
+- Everything recorded about one place
+- One variable recorded for all the places
 - One summary, such as a mean
 - One formula
 
 ::: {.explain}
-Each row is one student and each column is one variable (one question). Row 1 holds the column names. Summaries and formulas go on another sheet.
+Each row is one place and each column is one variable. Row 1 holds the column names. Summaries and formulas go outside the data.
 :::
 :::
 
 ::: {.check type="tf" answer="false"}
-True or false: {{< var src.sleep.n >}} students in one study report how much they sleep. That is enough to make a claim about how UT students in general sleep.
+True or false: {{< var src.food.n >}} places in the Austin area have an inspection score. That is enough to make a claim about how restaurants all over Texas score.
 
 ::: {.explain}
-False. The data come from one study of college students who were not drawn at random, so the claim is about them. They may differ from UT students in schedule, major, year, and much else. The next chapter is about when a smaller group can stand in for a larger one.
+False. The data come from the Austin area, so the claim is about places there. Places elsewhere in Texas are not in the file and may differ, and a large number of rows does not change that. The next chapter is about when a smaller group can stand in for a larger one.
 :::
 :::
 
@@ -500,5 +502,5 @@ Next comes [chapter 2](02-data-and-samples.qmd), on where data come from and who
 - W. E. B. Du Bois and *The Philadelphia Negro*: [Penn Today, University of Pennsylvania](https://penntoday.upenn.edu/news/times-and-life-web-du-bois-penn) and [Wikipedia](https://en.wikipedia.org/wiki/The_Philadelphia_Negro).
 - The made-up court cases: *Mata v. Avianca, Inc.*, [Opinion and Order on Sanctions, June 22, 2023](https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf) (United States District Court, Southern District of New York).
 - Gene names turned into dates: Ziemann, Eren, and El-Osta (2016), "Gene name errors are widespread in the scientific literature," *Genome Biology*, [full text at PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/). The renaming of genes in 2020: [Engadget](https://www.engadget.com/scientists-rename-genes-due-to-excel-151748790.html).
-- The Sleep Study data and the UT Healthyhorns percentages (fall 2023 Sleep brief, page 1) are cited in the "About the data" note in section 4. The National Sleep Foundation's 7 to 9 hour recommendation is as quoted in that brief.
+- The restaurant inspection data are cited in the "About the data" note in section 4.
 - The Excel function [AVERAGE](https://support.microsoft.com/en-us/office/average-function-047bac88-d466-426c-a32b-8f33eb960cf6).

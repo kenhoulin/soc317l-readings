@@ -35,7 +35,7 @@ You already make decisions from charts.
 
 - **You are deciding whether to renew a lease.** A flyer shows this year's rent as a tower next to last year's. If you believe the picture, you start looking for a new place. If you read the numbers, the rent went up about {{< var ch05.flyer.pct >}} percent, and you might stay.
 - **Your phone shows your screen time as a row of bars, one for each day.** You glance at it and think "Saturday was bad." You never read a number. That only works because the bars start at zero, so a bar twice as tall really is twice the time.
-- **You have to show other people what you found.** Sooner or later you have to chart your own findings, as section 4 does with the Sleep Study. A chart with no title, no labels, and the wrong type for its variable makes the reader do your work, and they will not.
+- **You have to show other people what you found.** Sooner or later you have to chart your own findings, as section 4 does with the City of Austin's open data. A chart with no title, no labels, and the wrong type for its variable makes the reader do your work, and they will not.
 
 So this chapter has two halves. The first is **reading**: four things to check before you believe a chart, and four tricks that make a true number give a false impression. The second is **making**: which chart fits which kind of variable, and how to build one in Excel.
 
@@ -71,9 +71,9 @@ The kind of chart is not a matter of taste. It follows from the level of measure
 | What you have | Example | Chart to use |
 |---|---|---|
 | One nominal variable (categories with no order) | Streaming service you use most | **Bar chart**, bars in any order (largest first is easiest to read) |
-| One ordinal variable (categories with an order) | Alcohol use, from abstain to heavy | **Bar chart**, bars kept in the order of the scale |
+| One ordinal variable (categories with an order) | Plans to stay in Austin, from Definitely No to Definitely Yes | **Bar chart**, bars kept in the order of the scale |
 | One numeric variable (interval or ratio), a handful of values | Shows attended by seven friends | **Dot plot** |
-| One numeric variable, many values | Average nightly sleep for 253 students | **Histogram** |
+| One numeric variable, many values | Summer ground temperature of {{< var ch05.temp.n >}} neighborhoods | **Histogram** |
 | Two numeric variables at once | Nights out and weekend spending | **Scatterplot** (next chapter) |
 
 A word about names. Statisticians call it a bar chart whether the bars stand up or lie on their side. Excel calls the standing kind a **column chart** and keeps "bar chart" for the kind with horizontal bars. They are the same chart turned a quarter turn. Horizontal bars are handy when the category names are long.
@@ -83,7 +83,7 @@ A word about names. Statisticians call it a bar chart whether the bars stand up 
 A **bar chart** has one bar for each category, and the length of a bar is the number of cases in that category (or the percent). Figure 2 is a bar chart. Two details matter.
 
 - **The bars do not touch.** The gaps say that the categories are separate things. There is nothing between "Watch party" and "At home."
-- **The order of the bars depends on the level of measurement.** For a nominal variable there is no natural order, so you choose one, and largest first is the easiest to read. For an ordinal variable the categories come with an order, and the chart must keep it: "Abstain," "Light," "Moderate," "Heavy," never sorted by height. The reason is what each choice costs. The order of nominal categories was arbitrary to begin with, so moving the bars loses nothing. The order of ordinal categories is information, and sorting by height throws it away. Figure 2 is nominal, so its bars are sorted, largest first.
+- **The order of the bars depends on the level of measurement.** For a nominal variable there is no natural order, so you choose one, and largest first is the easiest to read. For an ordinal variable the categories come with an order, and the chart must keep it: "Definitely No," "Maybe No," "Unsure," "Maybe Yes," "Definitely Yes," never sorted by height. The reason is what each choice costs. The order of nominal categories was arbitrary to begin with, so moving the bars loses nothing. The order of ordinal categories is information, and sorting by height throws it away. Figure 2 is nominal, so its bars are sorted, largest first.
 
 ### Dot plots and histograms: charts for numbers
 
@@ -101,7 +101,7 @@ Figure 3. A dot plot of seven values. Six dots sit between 0 and 3. One sits alo
 
 Everything the last chapter computed is visible here without computing. The center is around 1 or 2. Most of the spread comes from one friend. And the dot at 20 is the far-out value that pulled the mean up to 4.14 and left the median at 2.
 
-A dot plot works for a handful of values. With {{< var ch05.avgsleep.n >}} students the dots pile up and blur. The fix is to stop drawing every value and count them in groups. Cut the number line into intervals of equal width, called **bins**. Count how many values fall in each bin. Draw a bar over each bin as tall as its count. That chart is a **histogram**.
+A dot plot works for a handful of values. With {{< var ch05.temp.n >}} neighborhoods the dots pile up and blur. The fix is to stop drawing every value and count them in groups. Cut the number line into intervals of equal width, called **bins**. Count how many values fall in each bin. Draw a bar over each bin as tall as its count. That chart is a **histogram**.
 
 Figure 4 shows both charts for the same data: the minutes it takes 20 friends to get from their front door to their first class. The dot plot is on top. Under it is the histogram, with bins 5 minutes wide. Check one bin: count the dots from 10 up to (but not including) 15 in the top panel, then read the height of the bar over 10 to 15 in the bottom panel.
 
@@ -119,7 +119,7 @@ Three things to notice about a histogram.
 - **The height is a count.** The vertical axis is the number of cases in each bin.
 - **You trade detail for shape.** You can no longer see that one friend takes 6 minutes and another takes 7. In return you see the outline of the whole list at a glance.
 
-One more distinction from the chapter on [variables and measurement](03-variables-measurement.qmd) matters here: **discrete** against **continuous**. A discrete variable with only a few different values, such as the number of roommates or the number of home games attended, does not need bins. Every value can have its own place on the axis, so a dot plot works, or one bar for each value. A continuous variable, such as hours of sleep, has no natural places to stack on, and neither does a count with many different values, such as minutes of music a day. Those need bins, so they get a histogram.
+One more distinction from the chapter on [variables and measurement](03-variables-measurement.qmd) matters here: **discrete** against **continuous**. A discrete variable with only a few different values, such as the number of roommates or the number of home games attended, does not need bins. Every value can have its own place on the axis, so a dot plot works, or one bar for each value. A continuous variable, such as a temperature, has no natural places to stack on, and neither does a count with many different values, such as minutes of music a day. Those need bins, so they get a histogram.
 
 How to choose the bins is the method of section 3.
 
@@ -136,7 +136,7 @@ Figure 5. Three shapes. The skew is named for the side with the long tail.
 ::::
 
 - **Symmetric.** The left side is roughly a mirror image of the right side. The mean and the median sit close together, in the middle.
-- **Skewed right.** The peak is on the left, and a long tail of a few large values runs out to the right. Household income, monthly rent, and drinks per week usually look like this: most people are low, and a few are very high.
+- **Skewed right.** The peak is on the left, and a long tail of a few large values runs out to the right. Household income, monthly rent, and the length of a bike ride usually look like this: most values are low, and a few are very high.
 - **Skewed left.** The peak is on the right, and the tail runs out to the left. Scores on an easy quiz often look like this: most students are near the top, and a few are far below.
 
 The name follows the **tail**, not the peak. This is the most common slip in the chapter. A skewed-right histogram has most of its bars on the left.
@@ -174,7 +174,7 @@ The answer is {{< var ch05.tacos.a >}}, {{< var ch05.tacos.a_n >}} orders to {{<
 
 ### A preview: two numeric variables at once
 
-Every chart so far shows one variable. A **scatterplot** shows two numeric variables for the same people. Each person is one dot. How far the dot is to the right is that person's value on the first variable, and its height shows their value on the second.
+Every chart so far shows one variable. A **scatterplot** shows two numeric variables for the same cases, such as people or neighborhoods. Each case is one dot. How far the dot is to the right is that case's value on the first variable, and its height is its value on the second.
 
 Figure 7 is a scatterplot of 12 friends. The horizontal axis is how many nights they go out in a typical week. The vertical axis is how much they spend on a typical weekend. Look at the cloud of dots as a whole: does it rise, fall, or do neither?
 
@@ -268,15 +268,15 @@ A chart has no formula the way a mean does. It has a method, in two parts. The f
 
 Ask these in order. Each answer sends you to the next question or to a chart.
 
-1. **How many variables are you showing?** If two numeric variables for the same people, draw a **scatterplot** and stop. If one, go on.
+1. **How many variables are you showing?** If two numeric variables for the same cases, draw a **scatterplot** and stop. If one, go on.
 2. **Is the variable made of categories or of numbers?** This is the level of measurement. Nominal and ordinal variables are categories. Interval and ratio variables are numbers.
 3. **For categories: do they have an order?** If not (nominal), draw a **bar chart** with the largest bar first. If they do (ordinal), draw a **bar chart** and keep the order of the scale. **For numbers: how many values are there?** With a handful, about 20 or fewer, draw a **dot plot**. With more, draw a **histogram**.
 
 Try it on three variables from the datasets in section 4.
 
 - *Which streaming service do you use the most?* One variable. Categories. No order. A bar chart. (The answers are parts of one whole, so a pie is also allowed.)
-- *How would you describe your drinking: abstain, light, moderate, or heavy?* One variable. Categories with an order. A bar chart with the bars in the order Abstain, Light, Moderate, Heavy.
-- *How many hours a night do you sleep, on average?* One variable. Numbers. Hundreds of values. A histogram.
+- *Do you plan to stay in Austin?* (Definitely No to Definitely Yes.) One variable. Categories with an order. A bar chart with the bars in the order Definitely No, Maybe No, Unsure, Maybe Yes, Definitely Yes.
+- *How hot did the ground get in each neighborhood in summer 2024?* One variable. Numbers. Hundreds of values. A histogram.
 
 ### Building a histogram: the bin width
 
@@ -302,7 +302,7 @@ The formula is followed by three tidying moves that are not in it.
 2. **Start the first bin at a neat number.** Pick a multiple of the width that is at or just below the smallest value. If the smallest value is 6 and the width is 5, start at 5.
 3. **Decide what happens on an edge.** A value of exactly 10 could go in "5 to 10" or in "10 to 15." It must go in exactly one. The rule on this site: **a bin includes its lower edge and stops just short of its upper edge.** So "10 up to 15" holds 10, 11, 12, 13, and 14, and 15 starts the next bin.
 
-Now change one piece at a time. If you ask for more bins, each bin gets narrower. With very narrow bins most bars are 0 or 1 tall and the histogram looks like a broken comb. If you ask for fewer bins, each gets wider. With two or three wide bins, everything is in one lump and the shape is hidden. The width is in the same units as the data: minutes, dollars, hours, drinks.
+Now change one piece at a time. If you ask for more bins, each bin gets narrower. With very narrow bins most bars are 0 or 1 tall and the histogram looks like a broken comb. If you ask for fewer bins, each gets wider. With two or three wide bins, everything is in one lump and the shape is hidden. The width is in the same units as the data: minutes, dollars, or degrees.
 
 **Step 4. Put in the numbers.** First by hand, with the 20 friends of Figure 4. Their minutes to class, in order, are 6, 7, 8, 9, 10, 11, 12, 12, 13, 14, 15, 15, 16, 18, 19, 21, 22, 24, 27 and 29.
 
@@ -324,13 +324,13 @@ Then go down the sorted list and put each value in its bin. The table shows the 
 
 Always add up the counts. They must equal the number of values, here 20. If they do not, a value was dropped or counted twice. The Count column is the bottom panel of Figure 4: bars 4, 6, 5, 3, and 2 tall.
 
-Now real data. The Sleep Study records each student's average hours of sleep a night (`AverageSleep`), and {{< var ch05.avgsleep.n >}} students have a value. Section 4 says more about where the data come from.
+Now real data. The City of Austin's neighborhood data record the highest ground temperature in each neighborhood in summer 2024, measured from satellite images (`SurfaceTempF`, in degrees Fahrenheit). {{< var ch05.temp.n >}} neighborhoods have a value. Section 4 says more about where the data come from.
 
 ::: {.formula-steps}
-1. [largest − smallest]{.term .term-b} = {{< var ch05.avgsleep.max >}} − {{< var ch05.avgsleep.min >}} = {{< var ch05.avgsleep.range >}} hours.
-2. [k]{.term .term-c}: the square root of {{< var ch05.avgsleep.n >}} is {{< var ch05.avgsleep.sqrt_n >}}, which rounds up to {{< var ch05.avgsleep.k >}} bins.
-3. [w]{.term .term-a} = {{< var ch05.avgsleep.range >}} ÷ {{< var ch05.avgsleep.k >}} = {{< var ch05.avgsleep.raw >}} hours. That falls between two neat numbers, 0.25 and 0.5. We take {{< var ch05.avgsleep.width >}} hours, which gives fewer, fuller bins.
-4. The first bin starts at {{< var ch05.avgsleep.start >}}, and the bins run from {{< var ch05.avgsleep.start >}} to {{< var ch05.avgsleep.end >}}. That makes {{< var ch05.avgsleep.nbins >}} bins.
+1. [largest − smallest]{.term .term-b} = {{< var ch05.temp.max >}} − {{< var ch05.temp.min >}} = {{< var ch05.temp.range >}} degrees.
+2. [k]{.term .term-c}: the square root of {{< var ch05.temp.n >}} is {{< var ch05.temp.sqrt_n >}}, which rounds up to {{< var ch05.temp.k >}} bins.
+3. [w]{.term .term-a} = {{< var ch05.temp.range >}} ÷ {{< var ch05.temp.k >}} = {{< var ch05.temp.raw >}} degrees. The nearest neat number is 1, but bins 1 degree wide give a jagged outline with a small extra bump, so we take {{< var ch05.temp.width >}} degrees, which gives fewer, fuller bins.
+4. The first bin starts at {{< var ch05.temp.start >}}, and the bins run from {{< var ch05.temp.start >}} to {{< var ch05.temp.end >}}. That makes {{< var ch05.temp.nbins >}} bins.
 :::
 
 After the rounding, the number of bins can come out several more or several fewer than the k you aimed for. That is fine. The histogram built from these bins is Figure 15 in section 4.
@@ -348,7 +348,7 @@ Statisticians have proposed many rules for choosing. The square-root rule in thi
 {{< var ch05.fig.binwidths >}}
 
 ::: {.ch05-cap}
-Figure 11. The same {{< var ch05.avgsleep.n >}} students, three bin widths.
+Figure 11. The same {{< var ch05.temp.n >}} neighborhoods, three bin widths.
 :::
 ::::
 :::
@@ -357,10 +357,18 @@ Figure 11. The same {{< var ch05.avgsleep.n >}} students, three bin widths.
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.sleep.n >}} college students in the Sleep Study, not a random draw of any known population, so any claim about college students in general is shaky, and they are not a sample of UT. The sources we have do not say which school they attended. **What:** their sleep, grades, mood, and drinking. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}), and section 5 uses it. The streaming-service chart uses the Music & Mental Health survey instead: {{< var src.mxmh.n >}} people who answered an online survey. It is a **self-selected** sample, so it is not UT students and not a sample of anyone in particular, and the respondents are of any age. **Source:** {{< var src.mxmh.cite >}} Blank answers are left out of each calculation, and every number below is computed from the two files.
+The City of Austin publishes each of these datasets on its open data portal. This site keeps a frozen copy of each.
+
+- **Music census.** **Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. It is called a census, but they are volunteers, not a count of everyone and not a random sample. **What:** their plans, housing, and more. **Source:** {{< var src.music.cite >}} [Portal page]({{< var src.music.url >}}). [Download the file](../datasets/music-census.xlsx) or read its [codebook](../datasets.qmd#music-census).
+- **Neighborhoods.** **Who:** {{< var src.hoods.n >}} census tracts that lie wholly or partly in Austin, so one row is a neighborhood, not a person. **What:** income, health, summer ground temperature, and more. **Source:** {{< var src.hoods.cite >}} [Portal page]({{< var src.hoods.url >}}). [Download the file](../datasets/neighborhoods.xlsx) or read its [codebook](../datasets.qmd#neighborhoods).
+- **Bike trips.** **Who:** a random sample of {{< var src.trips.n >}} MetroBike trips taken from September 2025 to May 2026. A row is a trip, not a rider. Trips under 2 minutes or over 120 minutes are left out. **What:** when each trip began and how long it lasted. **Source:** {{< var src.trips.cite >}} [Portal page]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips).
+- **Serious crash victims.** **Who:** {{< var src.crash.n >}} people killed or seriously injured in Austin traffic crashes, {{< var ch05.crash.first >}} to {{< var ch05.crash.last >}}: a complete record of those years, not a random sample. **What:** how each person was traveling and whether they died. **Source:** {{< var src.crash.cite >}} [Portal page]({{< var src.crash.url >}}). [Download the file](../datasets/crash-victims.xlsx) or read its [codebook](../datasets.qmd#crash-victims).
+- **Crashes by year.** **Who:** {{< var src.years.n >}} years, one row each, added up from every crash record. The City may still revise recent years. **What:** crashes, deaths, and serious injuries. **Source:** {{< var src.years.cite >}} [Portal page]({{< var src.years.url >}}). [Download the file](../datasets/crashes-by-year.xlsx) or read its [codebook](../datasets.qmd#crashes-by-year).
+
+The streaming-service chart uses the Music & Mental Health survey instead: {{< var src.mxmh.n >}} people who answered an online survey. It is a **self-selected** sample, so it is not UT students and not a sample of anyone in particular, and the respondents are of any age. **Source:** {{< var src.mxmh.cite >}} Blank answers are left out of each calculation, and every number below is computed from these files.
 :::
 
-Four variables: one nominal, one ordinal, and two ratio. For each one we ask the three questions from section 3, draw the chart, and read it with the four stops.
+Four variables: one nominal, one ordinal, and two numeric. For each one we ask the three questions from section 3, draw the chart, and read it with the four stops.
 
 **The streaming service people use most (`Primary streaming service`).** One variable, categories, no order: a bar chart, largest first. This variable comes from the Music & Mental Health survey. In Figure 12, read the title and the axis first. Then find the longest bar, and compare the bars under it with each other.
 
@@ -386,62 +394,88 @@ Figure 13. The same answers as a pie with {{< var ch05.stream.n_categories >}} s
 
 The largest slice is easy. The rest is guesswork: {{< var ch05.stream.fourth >}} ({{< var ch05.stream.fourth_n >}}) and {{< var ch05.stream.fifth >}} ({{< var ch05.stream.fifth_n >}}) look like the same slice, and the smallest slice is hard to see at all. With {{< var ch05.stream.n_categories >}} categories the bar chart wins.
 
-**Alcohol use (`AlcoholUse`).** One variable, categories, with an order: a bar chart that keeps the order of the scale. This variable comes from the Sleep Study. In Figure 14 the bars run from "Abstain" on the left to "Heavy" on the right. Look at how the bars rise and fall as you move right.
+**Plans to stay in Austin (`StayInAustin`).** One variable, categories, with an order: a bar chart that keeps the order of the scale. This variable comes from the music census. In Figure 14 the bars run from "Definitely No" on the left to "Definitely Yes" on the right. Look at how the bars rise and fall as you move right.
 
 :::: {.ch05-fig}
-{{< var ch05.fig.alcohol >}}
+{{< var ch05.fig.stay >}}
 
 ::: {.ch05-cap}
 Figure 14. A bar chart of an ordinal variable. The bars stay in the order of the scale.
 :::
 ::::
 
-The tallest bar is "{{< var ch05.alcohol.top >}}," with {{< var ch05.alcohol.top_n >}} of {{< var ch05.alcohol.n >}} students. Because the order is kept, you can also add neighbors: {{< var ch05.alcohol.hi2_n >}} students ({{< var ch05.alcohol.hi2_pct >}} percent) answered "Moderate" or "Heavy," and {{< var ch05.alcohol.low_n >}} ({{< var ch05.alcohol.low_pct >}} percent) answered "Abstain." You can even find the median from the chart. Add up the bars from the left until you pass half of the {{< var ch05.alcohol.n >}} students. The bar where that happens is the median answer: {{< var ch05.alcohol.median >}}. Sorted by height, the chart could not do any of this.
+The tallest bar is "{{< var ch05.stay.top >}}," with {{< var ch05.stay.top_n >}} of the {{< var ch05.stay.n >}} people who answered. Because the order is kept, you can also add neighbors: {{< var ch05.stay.yes_n >}} people ({{< var ch05.stay.yes_pct >}} percent) answered "Maybe Yes" or "Definitely Yes," and {{< var ch05.stay.no_n >}} ({{< var ch05.stay.no_pct >}} percent) answered one of the two "No" answers. You can even find the median from the chart. Add up the bars from the left until you pass half of the {{< var ch05.stay.n >}} people. The bar where that happens is the median answer: {{< var ch05.stay.median >}}. Sorted by height, the chart could not do any of this. Whether people who make music plan to stay is a question for anyone who cares about live music in Austin. These volunteers cannot speak for all of them.
 
-**Average nightly sleep (`AverageSleep`).** One variable, numbers, {{< var ch05.avgsleep.n >}} values: a histogram. The bins are the ones worked out in section 3: {{< var ch05.avgsleep.width >}} hours wide, starting at {{< var ch05.avgsleep.start >}}. In Figure 15, find the tallest bar, then follow the bars to either side of it and watch how they fall.
+**Summer ground temperature (`SurfaceTempF`).** One variable, numbers, {{< var ch05.temp.n >}} values: a histogram. The bins are the ones worked out in section 3: {{< var ch05.temp.width >}} degrees wide, starting at {{< var ch05.temp.start >}}. In Figure 15, find the tallest bar, then follow the bars to either side of it and watch how they fall.
 
 :::: {.ch05-fig}
-{{< var ch05.fig.avgsleep >}}
+{{< var ch05.fig.temp >}}
 
 ::: {.ch05-cap}
-Figure 15. A histogram with bins {{< var ch05.avgsleep.width >}} hours wide. The count is printed above each bar.
+Figure 15. A histogram with bins {{< var ch05.temp.width >}} degrees wide. The count is printed above each bar.
 :::
 ::::
 
-The tallest bar is the bin {{< var ch05.avgsleep.top_bin >}} hours, with {{< var ch05.avgsleep.top_n >}} students ({{< var ch05.avgsleep.top_pct >}} percent). Adding the bars from the left, {{< var ch05.avgsleep.under_n >}} students ({{< var ch05.avgsleep.under_pct >}} percent) average under {{< var ch05.avgsleep.under_edge >}} hours. {{< var ch05.avgsleep.shape_sentence >}} The mean is {{< var ch05.avgsleep.mean >}} hours and the median is {{< var ch05.avgsleep.median >}}, so the mean is {{< var ch05.avgsleep.compare >}} the median, as it is for a symmetric shape. Check each of these statements against the bars of Figure 15 before you accept it.
+The tallest bar is the bin {{< var ch05.temp.top_bin >}} degrees, with {{< var ch05.temp.top_n >}} neighborhoods ({{< var ch05.temp.top_pct >}} percent). Adding the bars from the left, {{< var ch05.temp.under_n >}} neighborhoods ({{< var ch05.temp.under_pct >}} percent) stayed under {{< var ch05.temp.under_edge >}} degrees. {{< var ch05.temp.shape_sentence >}} The two sides are not exact mirror images: the left side reaches a little farther. The mean is {{< var ch05.temp.mean >}} degrees and the median is {{< var ch05.temp.median >}}, nearly the same, as they are for a symmetric shape. Check each of these statements against the bars of Figure 15 before you accept it. Heat is a public issue in Austin, and a histogram like this shows how widely neighborhoods differ.
 
-**Drinks in a typical week (`Drinks`).** One variable, numbers, {{< var ch05.drinks.n >}} values: another histogram. The same method gives bins {{< var ch05.drinks.width >}} drinks wide, from {{< var ch05.drinks.start >}} to {{< var ch05.drinks.end >}}. Figure 16 adds two vertical lines that a plain histogram does not have: a dashed line at the median and a solid line at the mean, with a key at the top right. Look at where the two lines sit compared with the tallest bar and with the tail.
+**Length of a bike trip (`Minutes`).** One variable, numbers, {{< var ch05.ride.n >}} values: another histogram. The same method gives bins {{< var ch05.ride.width >}} minutes wide, from {{< var ch05.ride.start >}} to {{< var ch05.ride.end >}}. Figure 16 adds two vertical lines that a plain histogram does not have: a dashed line at the median and a solid line at the mean, with a key at the top right. Look at where the two lines sit compared with the tallest bar and with the tail.
 
 :::: {.ch05-fig}
-{{< var ch05.fig.drinks >}}
+{{< var ch05.fig.ride >}}
 
 ::: {.ch05-cap}
 Figure 16. A histogram with the median (dashed line) and the mean (solid line) marked.
 :::
 ::::
 
-The tallest bar is {{< var ch05.drinks.top_bin >}} drinks, with {{< var ch05.drinks.top_n >}} students ({{< var ch05.drinks.top_pct >}} percent). After the tall bars on the left the bars shrink, and a thin tail runs out to the right, as far as {{< var ch05.drinks.max >}} drinks. The shape is {{< var ch05.drinks.shape >}}. The median is {{< var ch05.drinks.median >}} and the mean is {{< var ch05.drinks.mean >}}, so the mean is {{< var ch05.drinks.compare >}} the median. The gap is small because the tail is thin: only {{< var ch05.drinks.far_n >}} students report {{< var ch05.drinks.far_cut >}} drinks a week or more. Those few are the short bars far to the right. They are far-out values. They pull the mean toward the tail a little, and the median stays with the crowd.
+The tallest bar is {{< var ch05.ride.top_bin >}} minutes, with {{< var ch05.ride.top_n >}} trips ({{< var ch05.ride.top_pct >}} percent). After the tall bars on the left the bars shrink, with a small bump along the way, and a thin tail runs out to the right, as far as {{< var ch05.ride.max >}} minutes. The shape is {{< var ch05.ride.shape >}}. The median is {{< var ch05.ride.median >}} minutes and the mean is {{< var ch05.ride.mean >}}, so the mean is {{< var ch05.ride.compare >}} the median. Only {{< var ch05.ride.far_n >}} trips lasted {{< var ch05.ride.far_cut >}} minutes or more. Those few are far-out values. They, and the rest of the long right side, pull the mean toward the tail, and the median stays with the crowd. Knowing how long a typical ride lasts helps anyone judging what bike share is used for in Austin.
+
+### Two more charts: who dies, and since when
+
+**Percent killed, by how people were traveling.** Among the people killed or seriously injured, what share died? `Mode` is nominal, so the bars are sorted, largest first. Each bar in Figure 17 is a percent of its own group, not a count. Find the longest bar.
+
+:::: {.ch05-fig}
+{{< var ch05.fig.crash >}}
+
+::: {.ch05-cap}
+Figure 17. Percent killed among people killed or seriously injured, by how they were traveling.
+:::
+::::
+
+Of the {{< var ch05.crash.ped_n >}} pedestrians in the file, {{< var ch05.crash.ped_pct >}} percent were killed, compared with {{< var ch05.crash.car_pct >}} percent of the {{< var ch05.crash.car_n >}} people in cars (SUVs and trucks are a separate group). This is not the chance that a walk or a drive ends in death: people with minor injuries or none are not in the file. Small groups, such as the {{< var ch05.crash.scooter_n >}} e-scooter riders, can swing a lot. How badly people on foot are hurt when they are hit is a public question in Austin.
+
+**Deaths by year.** A line chart joins one value per year. In Figure 18, find {{< var ch05.deaths.first >}}, {{< var ch05.deaths.mid >}}, and {{< var ch05.deaths.last >}}.
+
+:::: {.ch05-fig}
+{{< var ch05.fig.deaths >}}
+
+::: {.ch05-cap}
+Figure 18. People killed in Austin traffic crashes each year.
+:::
+::::
+
+Start at {{< var ch05.deaths.mid >}} and you can write "deaths down {{< var ch05.deaths.down >}} percent" ({{< var ch05.deaths.n_mid >}} to {{< var ch05.deaths.n_last >}}). Start at {{< var ch05.deaths.first >}} and you can write "deaths up {{< var ch05.deaths.up >}} percent" ({{< var ch05.deaths.n_first >}} to {{< var ch05.deaths.n_last >}}). Both are true. This is the cherry-picked range of section 2, and the whole line is the defense. Anyone judging whether Austin's streets are getting safer should ask which year a claim starts from.
 
 ::: {.box .remember}
-### Remember: the mean, the median and far-out values
+### Remember: the mean, the median, and far-out values
 
-In the [previous chapter](04-center-spread.qmd) the mean was **sensitive** to far-out values and the median was **resistant**. You saw it with seven friends: when one of them answered 20, the mean jumped to 4.14 and the median stayed at 2. Figure 16 is the same thing for {{< var ch05.drinks.n >}} students. The tail of a skewed histogram is where the far-out values live, and the mean is pulled toward it. So before you report a mean, draw the histogram. If it has a long tail, report the median, give the mean too, and say why they differ.
+In the [previous chapter](04-center-spread.qmd) the mean was **sensitive** to far-out values and the median was **resistant**. You saw it with seven friends: when one of them answered 20, the mean jumped to 4.14 and the median stayed at 2. Figure 16 is the same thing for {{< var ch05.ride.n >}} trips. The tail of a skewed histogram is where the far-out values live, and the mean is pulled toward it. So before you report a mean, draw the histogram. If it has a long tail, report the median, give the mean too, and say why they differ.
 :::
 
 ## 5. How to do it in Excel
 
-These steps use the Sleep Study file, which you can download from [lock5stat.com]({{< var src.sleep.url >}}) and open in Excel. Before you add anything, choose File > Save As and pick **Excel Workbook (.xlsx)**: a .csv file cannot keep charts or extra sheets. There is one row for each student, in rows 2 to {{< var ch05.xl.last_row >}}, and Excel names the sheet **SleepStudy** after the file. Alcohol use is in column {{< var ch05.xl.alc_col >}}, drinks in a typical week are in column {{< var ch05.xl.drinks_col >}}, and average sleep is in column {{< var ch05.xl.sleep_col >}}. In a different file, check your own sheet name and column letters first. The menu names are for Excel on Windows. On a Mac they are nearly the same, and the differences are noted.
+These steps use two files: [music-census.xlsx](../datasets/music-census.xlsx) for the column chart and [bike-trips.xlsx](../datasets/bike-trips.xlsx) for the histogram. Download each and open it in Excel. If Excel shows Protected View, click **Enable Editing**. In the music census file, the sheet is named **MusicCensus**, `StayInAustin` is in column {{< var ch05.xl.stay_col >}}, and the rows run from 2 to {{< var ch05.xl.music_last >}}. In the bike file, the sheet is **Trips**, `Minutes` is in column {{< var ch05.xl.min_col >}}, and the rows run from 2 to {{< var ch05.xl.trips_last >}}. In a different file, check your own sheet name and column letters first. The menu names are for Excel on Windows. On a Mac they are nearly the same, and the differences are noted.
 
 ### A column chart of a categorical variable
 
 Excel cannot chart a column of words directly. It needs a small table of counts first.
 
-1. **Make the count table.** On a new sheet in the same workbook, type `Alcohol use` in cell A1 and `Number of students` in B1. In A2 to A5, type the four answers exactly as they are spelled in the data, in the order of the scale: Abstain, Light, Moderate, Heavy.
-2. **Count each category.** In B2 type <code>{{< var ch05.xl.countif >}}</code> and press Enter. `COUNTIF` counts the cells in a range that match one condition. Here the range is the column of answers and the condition is the category named in A2. Copy the formula down to B5.
-3. **Check the total.** In an empty cell type <code>{{< var ch05.xl.sum >}}</code>. It should give {{< var ch05.alcohol.n >}}, the number of students who answered. If it gives less, a category is misspelled.
-4. **Insert the chart.** Select A1 to B5. On the **Insert** tab choose **Recommended Charts**, pick **Clustered Column**, and select **OK**. On a Mac, choose the column chart from the **Insert** tab.
-5. **Give it a title.** Click the chart title and type one that says what was counted and for whom, such as "Alcohol use of Sleep Study students." Never leave it as "Chart Title."
-6. **Add axis titles.** Click the chart, then click the **Chart Elements** button (the plus sign beside the chart) and select **Axis Titles**. Type "Number of students" for the vertical axis and "Alcohol use" for the horizontal axis. On a Mac, use **Chart Design**, then **Add Chart Element**.
+1. **Make the count table.** In the music census workbook, on a new sheet, type `Plan to stay` in cell A1 and `Number of people` in B1. In A2 to {{< var ch05.xl.last_cat >}}, type the five answers exactly as they are spelled in the data, in the order of the scale: Definitely No, Maybe No, Unsure, Maybe Yes, Definitely Yes.
+2. **Count each category.** In B2 type <code>{{< var ch05.xl.countif >}}</code> and press Enter. `COUNTIF` counts the cells in a range that match one condition. Here the range is the column of answers and the condition is the category named in A2. Copy the formula down to {{< var ch05.xl.last_b >}}.
+3. **Check the total.** In an empty cell type <code>{{< var ch05.xl.sum >}}</code>. It should give {{< var ch05.stay.n >}}, the number of people who answered. If it gives less, a category is misspelled.
+4. **Insert the chart.** Select {{< var ch05.xl.table >}}. On the **Insert** tab choose **Recommended Charts**, pick **Clustered Column**, and select **OK**. On a Mac, choose the column chart from the **Insert** tab.
+5. **Give it a title.** Click the chart title and type one that says what was counted and for whom, such as "Plans to stay in Austin, music census volunteers." Never leave it as "Chart Title."
+6. **Add axis titles.** Click the chart, then click the **Chart Elements** button (the plus sign beside the chart) and select **Axis Titles**. Type "Number of people" for the vertical axis and "Plan to stay" for the horizontal axis. On a Mac, use **Chart Design**, then **Add Chart Element**.
 7. **Check the scale.** Look at the bottom number on the vertical axis. It should be 0. If it is not, select the vertical axis, open **Format Axis**, and under **Axis Options** type 0 in the **Minimum** box.
 
 For a nominal variable, put the largest bar first by sorting the count table from largest to smallest count. For an ordinal variable, type the categories in A2 downward in the order of the scale and do not sort.
@@ -450,12 +484,12 @@ For a nominal variable, put the largest bar first by sorting the count table fro
 
 Excel builds the bins and counts for you.
 
-1. **Select the data.** On the SleepStudy sheet, select the drinks column, cells {{< var ch05.xl.drinks_range >}}.
+1. **Select the data.** In the bike file, on the Trips sheet, select the minutes column, cells {{< var ch05.xl.min_range >}}.
 2. **Insert the chart.** On the **Insert** tab choose **Insert Statistic Chart**, then **Histogram**.
-3. **Set the bin width.** Excel chooses a width on its own, with a formula called Scott's rule. To choose it yourself, right-click the horizontal axis, select **Format Axis**, then **Axis Options**, and type a number in **Bin width**. For drinks, type {{< var ch05.drinks.width >}}, the width from section 4. (For average sleep, select cells {{< var ch05.xl.sleep_range >}} and type {{< var ch05.avgsleep.width >}}.)
-4. **Add a title and axis titles**, as in steps 5 and 6 for the column chart. The vertical axis is "Number of students."
+3. **Set the bin width.** Excel chooses a width on its own, with a formula called Scott's rule. To choose it yourself, right-click the horizontal axis, select **Format Axis**, then **Axis Options**, and type a number in **Bin width**. For trip length, type {{< var ch05.ride.width >}}, the width from section 4.
+4. **Add a title and axis titles**, as in steps 5 and 6 for the column chart. The vertical axis is "Number of trips."
 
-One thing to know when you compare your Excel histogram with Figure 16: **read the labels Excel prints under the bars.** Each label names a bin with two numbers and two brackets. A square bracket means the edge value is in the bin, and a round bracket means it is not. Excel builds its bins by its own rule, so they may not match the hand rule of section 3, where a bin includes its lower edge. That matters more than it sounds. When many students give the same whole number, moving one edge value from one bin to the next can change two bars by a lot. So some bars in your Excel chart may differ from Figure 16. Neither chart is wrong. Say which bins you used, and read the brackets before you read the bars.
+One thing to know when you compare your Excel histogram with Figure 16: **read the labels Excel prints under the bars.** Each label names a bin with two numbers and two brackets. A square bracket means the edge value is in the bin, and a round bracket means it is not. Excel builds its bins by its own rule, so they may not match the hand rule of section 3, where a bin includes its lower edge. If Excel's first bin starts at another number, or a value on an edge lands in the other bin, some bars will differ from Figure 16. Neither chart is wrong. Say which bins you used, and read the brackets before you read the bars.
 
 Both charts can be made in Google Sheets as well: select the cells, choose **Insert**, then **Chart**, and pick the chart type under **Setup** in the chart editor. For a histogram, the bin width is called the bucket size and is under **Customize**, then **Histogram**.
 
@@ -507,7 +541,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 - A **bar chart** is for categories. The bars have gaps. For a nominal variable, put the largest bar first. For an ordinal variable, keep the order of the scale. Excel calls vertical bars a **column chart**. (Sections 2 and 3)
 - A **dot plot** is for a handful of numbers: one dot for each value on a number line. (Section 2)
 - A **histogram** is for many numbers. The number line is cut into equal **bins**, and each bar's height is the count in its bin. The bars touch and their order is fixed. (Sections 2 and 3)
-- A **scatterplot** shows two numeric variables at once, one dot for each person. (Section 2)
+- A **scatterplot** shows two numeric variables at once, one dot for each case. (Section 2)
 - A **pie chart** is only for parts of one whole, and only works with two or three slices of clearly different size. A bar chart can always replace it. (Section 2)
 
 **Building a histogram**
@@ -596,12 +630,12 @@ Every value goes in exactly one bin. The rule on this site is that a bin include
 ::: {.spot}
 **Mistake 6. Alphabetical order**
 
-Students answered a question about their alcohol use. A student builds a column chart, and the spreadsheet puts the bars in the order Abstain, Heavy, Light, Moderate. The student hands it in. **Can you spot the mistake?**
+Music workers answered whether they plan to stay in Austin. A student builds a column chart, and the spreadsheet puts the bars in the order Definitely No, Definitely Yes, Maybe No, Maybe Yes, Unsure. The student hands it in. **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-The spreadsheet sorted the labels alphabetically. This variable is **ordinal**: its answers have an order, and the chart must keep it. The bars should run Abstain, Light, Moderate, Heavy. Only then can a reader see whether the counts rise or fall along the scale. In Excel, type the categories into the count table in the order of the scale. (Sections 2 and 5)
+The spreadsheet sorted the labels alphabetically. This variable is **ordinal**: its answers have an order, and the chart must keep it. The bars should run Definitely No, Maybe No, Unsure, Maybe Yes, Definitely Yes. Only then can a reader see whether the counts rise or fall along the scale. In Excel, type the categories into the count table in the order of the scale. (Sections 2 and 5)
 
 </details>
 :::
@@ -675,7 +709,7 @@ The skew is named for the side with the long tail. The tail runs to the left, so
 True or false: in a distribution that is strongly skewed to the right, the mean is usually above the median.
 
 ::: {.explain}
-True. The mean uses the size of every value, so the few large values in the right tail pull it up. The median only uses the middle position, so it stays with the bulk of the values. Rent and the number of drinks per week are typical examples.
+True. The mean uses the size of every value, so the few large values in the right tail pull it up. The median only uses the middle position, so it stays with the bulk of the values. Rent and the length of a bike ride are typical examples.
 :::
 :::
 

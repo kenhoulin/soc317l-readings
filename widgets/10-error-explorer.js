@@ -98,7 +98,7 @@
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
 
   var ZCRIT = { "0.10": 1.6448536269514722, "0.05": 1.959963984540054, "0.01": 2.5758293035489004, "0.001": 3.2905267314919255 };
-  var MU0 = 8, SIGMA = 1, XMIN = 7, XMAX = 9;
+  var MU0 = 90, SIGMA = 8, XMIN = 82, XMAX = 98;
 
   function init(root) {
     var uid = "ee" + (++count) + "-" + Math.floor(Math.random() * 1e6);
@@ -106,16 +106,16 @@
     function sx(v) { return X0 + (v - XMIN) / (XMAX - XMIN) * (X1 - X0); }
 
     var intro = el("p", { "class": "ee-intro" },
-      "You are testing whether average nightly sleep differs from 8 hours. The population SD is 1 hour.");
+      "You are testing whether the average inspection score of a neighborhood's restaurants differs from 90 points. Suppose the population SD is 8 points.");
     var controls = el("div", { "class": "ee-controls" });
     var alpha = select(controls, uid + "-a", "Significance level (\u03b1)",
       [["0.10", "0.10"], ["0.05", "0.05"], ["0.01", "0.01"], ["0.001", "0.001"]], "0.05");
-    var diff = slider(controls, uid + "-d", "True difference from 8 hours", 0, 45, 5, 15);
+    var diff = slider(controls, uid + "-d", "True difference from 90 points", 0, 6, 0.5, 2);
     var size = slider(controls, uid + "-n", "Sample size (n)", 20, 400, 10, 100);
     var reset = el("button", { type: "button", "class": "btn btn-outline-secondary ee-reset" }, "Reset");
     var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "class": "ee-svg" });
     var t = makeTable("The two kinds of error", [
-      ["se", "Standard error (hours)"], ["cut", "Cutoffs for the sample mean (hours)"],
+      ["se", "Standard error (points)"], ["cut", "Cutoffs for the sample mean (points)"],
       ["one", "Chance of Type I error if the null is true"],
       ["two", "Chance of Type II error if the true difference is as set"],
       ["power", "Chance of catching the difference"]]);
@@ -131,28 +131,29 @@
 
     function update() {
       var a = alpha.input.value, d = +diff.input.value, n = +size.input.value;
-      var se = SIGMA / Math.sqrt(n), mu = MU0 - d / 60;
+      var se = SIGMA / Math.sqrt(n), mu = MU0 - d;
       var lo = MU0 - ZCRIT[a] * se, hi = MU0 + ZCRIT[a] * se;
       var beta = ncdf((hi - mu) / se) - ncdf((lo - mu) / se);
       var aPct = String(+(100 * a).toFixed(1)) + "%";
       var bPct = (100 * beta).toFixed(1) + "%", pPct = (100 * (1 - beta)).toFixed(1) + "%";
       var muText = String(+mu.toFixed(2));
+      var pts = d + (d === 1 ? " point" : " points");
 
-      diff.out.textContent = d + " minutes";
+      diff.out.textContent = pts;
       size.out.textContent = String(n);
-      diff.input.setAttribute("aria-valuetext", d + " minutes");
+      diff.input.setAttribute("aria-valuetext", pts);
 
-      t.cells.se.textContent = se.toFixed(3);
-      t.cells.cut.textContent = lo.toFixed(3) + " and " + hi.toFixed(3);
+      t.cells.se.textContent = se.toFixed(2);
+      t.cells.cut.textContent = lo.toFixed(2) + " and " + hi.toFixed(2);
       t.cells.one.textContent = aPct;
       twoHead.textContent = d === 0 ? "Chance of Type II error" :
-        "Chance of Type II error if the true difference is " + d + " minutes";
+        "Chance of Type II error if the true difference is " + pts;
       t.cells.two.textContent = d === 0 ? "Impossible: the null is true" : bPct;
       t.cells.power.textContent = d === 0 ? "No difference to catch" : pPct;
       desc.textContent = d === 0
         ? "The null is true, so a Type II error is impossible, and you still have a " + aPct + " chance of a Type I error."
-        : "If the null is true you have a " + aPct + " chance of a Type I error; if the true difference is " + d +
-          " minutes, you have a " + bPct + " chance of a Type II error and a " + pPct + " chance of catching it.";
+        : "If the null is true you have a " + aPct + " chance of a Type I error; if the true difference is " + pts +
+          ", you have a " + bPct + " chance of a Type II error and a " + pPct + " chance of catching it.";
 
       clear(svg);
       add(svg, "rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" });
@@ -167,7 +168,7 @@
           return sx(x).toFixed(2) + " " + (base - Math.exp(-z * z / 2) * (base - top)).toFixed(2);
         }
         function path(from, to) {
-          var out = "M" + pt(from), k = Math.max(1, Math.ceil((to - from) / 0.004));
+          var out = "M" + pt(from), k = Math.max(1, Math.ceil((to - from) / 0.032));
           for (var i = 1; i <= k; i++) out += "L" + pt(from + (to - from) * i / k);
           return out;
         }
@@ -180,8 +181,8 @@
         add(svg, "path", { d: path(XMIN, XMAX), fill: "none", stroke: color, "stroke-width": 2.5 });
         line(svg, X0, base, X1, base, "#1f2933", 1.5);
       }
-      label(svg, X0, 18, "If the null is true (true mean 8)", "start", 16, "#1f2933", 700);
-      label(svg, X0, 232, d === 0 ? "If the true difference is 0 (true mean 8)" : "If the true mean is " + muText, "start", 16, "#1f2933", 700);
+      label(svg, X0, 18, "If the null is true (true mean 90)", "start", 16, "#1f2933", 700);
+      label(svg, X0, 232, d === 0 ? "If the true difference is 0 (true mean 90)" : "If the true mean is " + muText, "start", 16, "#1f2933", 700);
       panel(MU0, 200, 68, [[XMIN, lo], [hi, XMAX]], uid + "-h1", "#1f2933");
       panel(mu, 394, 262, d === 0 ? [] : [[lo, hi]], uid + "-h2", "#1f2933");
 
@@ -206,14 +207,14 @@
         node.setAttribute("stroke-width", "6");
         node.setAttribute("paint-order", "stroke");
       });
-      [7, 7.5, 8, 8.5, 9].forEach(function (v) {
+      [82, 86, 90, 94, 98].forEach(function (v) {
         line(svg, sx(v), 394, sx(v), 399, "#1f2933", 1);
-        label(svg, sx(v), 415, String(v), v === 7 ? "start" : v === 9 ? "end" : "middle");
+        label(svg, sx(v), 415, String(v), v === XMIN ? "start" : v === XMAX ? "end" : "middle");
       });
-      label(svg, W / 2, 438, "Sample mean (hours of sleep)", "middle", 15);
+      label(svg, W / 2, 438, "Sample mean (inspection score, points)", "middle", 15);
 
-      svg.setAttribute("aria-label", "Two sampling distributions of the sample mean, from 7 to 9 hours. Cutoffs at " +
-        lo.toFixed(3) + " and " + hi.toFixed(3) + " hours. Top, null true: tails beyond the cutoffs shaded, " + aPct + ". " +
+      svg.setAttribute("aria-label", "Two sampling distributions of the sample mean, from 82 to 98 points. Cutoffs at " +
+        lo.toFixed(2) + " and " + hi.toFixed(2) + " points. Top, null true: tails beyond the cutoffs shaded, " + aPct + ". " +
         (d === 0 ? "Bottom: the null is true, so no Type II error, nothing shaded."
                  : "Bottom, true mean " + muText + ": area between the cutoffs shaded, " + bPct + "."));
     }

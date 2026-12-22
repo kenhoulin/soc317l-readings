@@ -25,9 +25,10 @@ Re-verify a figure before relying on it elsewhere.
 - The n versus n - 1 simulation (population 0, 2, 4; nine samples of two with replacement) is
   arithmetic, not a historical claim. It is computed and asserted in `tools/compute.py`.
 
-## Datasets used (summaries only; see `external-data/README.md`)
+## Datasets used (summaries only in the chapter)
 
-Computed in `tools/chapters/ch04.py`; only summaries are published.
-- Sleep Study: Onyper, S. V., Thacher, P. V., Gilbert, J. W., & Gradess, S. G. (2012). Class start times, sleep, and academic performance in college. *Chronobiology International*, 29(3), 318-335. Data via Lock, Lock, Lock Morgan, Lock & Lock, *Statistics: Unlocking the Power of Data* (https://www.lock5stat.com/datasets3e/SleepStudy.csv). 253 students, 27 variables. Terms: Lock5Data package license GPL-2, no separate terms on the rows; students download it themselves, the site links and never re-hosts. Only the authors' affiliation is confirmed (Department of Psychology, St. Lawrence University); where the students were enrolled and the collection years are not, so the site does not state them. PRIMARY. (Drinks, and the other numbers in sections 4 and 5)
+Computed in `tools/chapters/ch04.py`.
+- Austin Animal Center Outcomes (dog adoptions): Austin Animal Services, City of Austin Open Data Portal (https://data.austintexas.gov/d/gsvs-ypi7), retrieved 2026-12-21. 4,246 rows in `datasets/adopted-dogs.xlsx`; codebook `datasets/codebooks/adopted-dogs.md`. Complete records of a period, not a random sample. PRIMARY. (days in the shelter, coat color)
+- 2022 Austin Music Census: Austin Arts, Culture, Music, and Entertainment, 2022 Music Census Details, City of Austin Open Data Portal (https://data.austintexas.gov/d/an3p-3yqx), retrieved 2026-12-21. `datasets/music-census.xlsx`. Volunteers, not a random sample. PRIMARY. (plans to stay)
 - Music & Mental Health: Rasgaitis, C. (2022). Music & Mental Health Survey Results. Kaggle (https://www.kaggle.com/datasets/catherinerasgaitis/mxmh-survey-results; OpenML dataset 46348 is a copy). 736 respondents, 33 variables. Terms: CC0 Public Domain. Self-selected online sample (Reddit, Discord, posters), not students, any age. PRIMARY. (the BPM example)
 

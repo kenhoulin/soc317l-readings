@@ -1,0 +1,28 @@
+# Adopted dogs: codebook
+
+Files: [`adopted-dogs.xlsx`](../adopted-dogs.xlsx), [`adopted-dogs.csv`](../adopted-dogs.csv). 4,246 rows, 8 columns. Frozen 2026-12-21.
+
+**One row is:** one dog adoption.
+
+**Who or what:** 4,246 dogs adopted from the Austin Animal Center, May 2025 to December 21, 2026: every recorded adoption since the shelter changed computer systems.
+
+| Variable | Level | Meaning |
+|:---|:---|:---|
+| `Name` | Nominal | The animal's name in the shelter's records. Blank if none. (430 blank.) |
+| `Sex` | Nominal | Male or Female. Blank if unknown. (4 blank.) |
+| `Breed` | Nominal | Primary breed, as judged by shelter staff. |
+| `Color` | Nominal | Primary coat color. |
+| `BlackCoat` | Nominal (yes/no) | Yes if Color is exactly Black. Mixed names such as Black Brindle count as No. |
+| `AgeYears` | Ratio | Age in years on arrival, from the recorded birth date, which is often an estimate. Blank if no usable birth date. (16 blank.) |
+| `AdoptedMonth` | Interval (date) | Year and month of the adoption. |
+| `DaysInShelter` | Ratio | Days from arrival to adoption, including time in foster care if the shelter counts it. |
+
+**What we changed:**
+
+- Kept adoptions only (any outcome whose name starts with Adopted). Transfers, returns to owners, and deaths are not in the file.
+- Puppies count as dogs and kittens as cats.
+- One row is one adoption. An animal that was returned and adopted again appears more than once.
+
+**Source:** Austin Animal Services. (n.d.). Austin Animal Center Outcomes [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/gsvs-ypi7>
+
+**Terms:** [City of Austin Open Data terms of use](https://data.austintexas.gov/stories/s/ranj-cccq).

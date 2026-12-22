@@ -5,16 +5,16 @@ Chapters insert values with {{< var sleep.mean >}}. Standard library only.
 
 Sources:
   data/sample.csv   small synthetic file inside the repository (demo chapter).
-  external data     public datasets kept OUTSIDE the repository, in ../external-data/
-                    (or the folder named by SOC317_EXTERNAL_DIR): sleep-study/SleepStudy.csv,
-                    mxmh/mxmh.arff and speed-dating/Speed Dating Data.csv. See that folder's
-                    README for sources and terms. Only summaries (counts, means, medians, SDs,
-                    min, max, percentages) are written to _variables.yml. Never a row.
+  datasets/         frozen Austin open-data files, in this repository (made by prepare_austin.py).
+  external data     two side datasets kept OUTSIDE the repository, in ../external-data/ (or the folder
+                    named by SOC317_EXTERNAL_DIR): mxmh/mxmh.arff and speed-dating/Speed Dating Data.csv.
+                    See that folder's README for terms. Only summaries go to _variables.yml.
 The site uses no class data. If the external folder is missing, for example on GitHub's
 build server, this script prints a notice and exits 0 WITHOUT touching the committed
 _variables.yml. For testing, set SOC317_EXTERNAL_DIR to an empty folder.
 """
 import csv
+import json
 import math
 import os
 import statistics as st
@@ -42,14 +42,6 @@ def fmt(x, d=2):
 
 
 SOURCES = {
-    "sleep": {
-        "cite": ("Onyper, S. V., Thacher, P. V., Gilbert, J. W., & Gradess, S. G. (2012). Class start "
-                 "times, sleep, and academic performance in college. Chronobiology International, "
-                 "29(3), 318-335. Data via Lock, Lock, Lock Morgan, Lock, & Lock, Statistics: "
-                 "Unlocking the Power of Data."),
-        "url": "https://www.lock5stat.com/datasets3e/SleepStudy.csv",
-        "short": "a study published in 2012 of 253 college students by psychologists at St. Lawrence University (Onyper et al.)",
-    },
     "mxmh": {
         "cite": ("Rasgaitis, C. (2022). Music & Mental Health Survey Results. Kaggle. "
                  "Public domain (CC0)."),
@@ -70,6 +62,23 @@ SOURCES = {
         "short": "the UT Healthyhorns Issues Briefs (fall 2023, n = 2,478 UT students)",
     },
 }
+
+
+AUSTIN = {
+    # key: (file in datasets/, department, City title, City id, short name)
+    "food": ("restaurants", "Austin Public Health", "Food Establishment Inspection Scores", "ecmv-9xxi", "the City of Austin's restaurant inspections"),
+    "dogs": ("adopted-dogs", "Austin Animal Services", "Austin Animal Center Outcomes", "gsvs-ypi7", "the Austin Animal Center's adoption records"),
+    "pets": ("pets-sample", "Austin Animal Services", "Austin Animal Center Outcomes", "gsvs-ypi7", "a random sample of the Austin Animal Center's adoptions"),
+    "hoods": ("neighborhoods", "Austin Equity and Inclusion", "Levers of Economic Mobility Index (LEMI), 2026 release data", "q7j6-qjnj", "the City of Austin's neighborhood data"),
+    "music": ("music-census", "Austin Arts, Culture, Music, and Entertainment", "2022 Music Census Details", "an3p-3yqx", "the 2022 Austin Music Census"),
+    "trips": ("bike-trips", "Austin Transportation and Public Works", "Austin MetroBike Trips", "tyfh-5r8s", "a random sample of Austin MetroBike trips"),
+    "days": ("bike-days", "Austin Transportation and Public Works", "Austin MetroBike Trips", "tyfh-5r8s", "Austin MetroBike trips, added up by day"),
+    "crash": ("crash-victims", "Austin Transportation and Public Works, Vision Zero", "Austin Crash Report Data: Crash Victim Demographic Records", "xecs-rpy9", "the City of Austin's records of serious crash victims"),
+    "years": ("crashes-by-year", "Austin Transportation and Public Works, Vision Zero", "Austin Crash Report Data: Crash Level Records", "y2wy-tgr5", "Austin crash records, added up by year"),
+}
+for _k, (_f, _dept, _title, _id, _short) in AUSTIN.items():
+    SOURCES[_k] = {"cite": f"{_dept}. (n.d.). {_title} [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026.",
+                   "url": f"https://data.austintexas.gov/d/{_id}", "short": _short, "file": f"{_f}.xlsx"}
 
 
 def parse_arff(path):
@@ -100,32 +109,44 @@ def parse_arff(path):
     return rows
 
 
+def load_austin():
+    """The frozen Austin files in datasets/ (public, in this repository; see datasets/README.md).
+    data[key] is a list of dicts of strings (blank = ""), data[key + "_columns"] the column order.
+    Row i of data[key] is Excel row i + 2 of the .xlsx file."""
+    out = {}
+    for key, (name, *_rest) in AUSTIN.items():
+        with open(ROOT / "datasets" / f"{name}.csv", newline="", encoding="utf-8") as f:
+            out[key] = list(csv.DictReader(f))
+        out[key + "_columns"] = list(out[key][0].keys())
+    # True size, mean and SD of all the trips that data["trips"] was drawn from.
+    out["trips_pop"] = json.loads((ROOT / "datasets" / "bike-population.json").read_text(encoding="utf-8"))
+    return out
+
+
 def load_external(directory):
-    """Return {"sleep": rows, "mxmh": rows, "dating": rows, "mxmh_columns": [...]}, rows being lists
-    of dicts of strings, or None when the folder is missing. Row-level data stays in memory only."""
+    """The Austin files plus the two side datasets kept outside the repository: "mxmh" and "dating".
+    Returns None when the external folder is missing. Those rows stay in memory only."""
     d = Path(directory)
-    sleep_p = d / "sleep-study" / "SleepStudy.csv"
-    mxmh_p = d / "mxmh" / "mxmh.arff"
-    dating_p = d / "speed-dating" / "Speed Dating Data.csv"
-    if not (sleep_p.is_file() and mxmh_p.is_file()):
+    mxmh_p, dating_p = d / "mxmh" / "mxmh.arff", d / "speed-dating" / "Speed Dating Data.csv"
+    if not mxmh_p.is_file():
         return None
-    with open(sleep_p, newline="", encoding="utf-8") as f:
-        sleep = list(csv.DictReader(f))
-    mxmh = parse_arff(mxmh_p)
-    dating = []
+    data = load_austin()
+    data["mxmh"] = parse_arff(mxmh_p)
+    data["mxmh_columns"] = list(data["mxmh"][0].keys())
+    data["dating"] = []
     if dating_p.is_file():
         # The speed-dating file is Windows-1252, not UTF-8 (byte 0x8e fails as UTF-8).
         with open(dating_p, newline="", encoding="cp1252") as f:
-            dating = list(csv.DictReader(f))
-    return {"sleep": sleep, "mxmh": mxmh, "dating": dating,
-            "sleep_columns": list(sleep[0].keys()), "mxmh_columns": list(mxmh[0].keys())}
+            data["dating"] = list(csv.DictReader(f))
+    return data
 
 
 def source_variables(data):
-    """The per-dataset "About the data" family: src.NAME.cite / .url / .short / .n."""
-    n = {"sleep": len(data["sleep"]), "mxmh": len(data["mxmh"]), "dating": len(data["dating"]),
-         "healthyhorns": 2478}
-    return {k: dict(v, n=commas(n[k])) for k, v in SOURCES.items()}
+    """The per-dataset "About the data" family: src.NAME.cite / .url / .short / .n (and .file, .last for Austin files)."""
+    out = {k: dict(v, n="2,478" if k == "healthyhorns" else commas(len(data[k]))) for k, v in SOURCES.items()}
+    for k in AUSTIN:
+        out[k]["last"] = str(len(data[k]) + 1)
+    return out
 
 
 def commas(x, d=0):
@@ -137,12 +158,12 @@ def plain(x):
     return str(int(x)) if float(x).is_integer() else f"{x:.2f}"
 
 
-def nm1_variables(drinks_vals):
+def nm1_variables(days_vals):
     """Numbers for the "Why n - 1, and not n?" story in chapter 04 (top-level key nm1).
 
     Population: three friends who went to 0, 2 and 4 shows. Every possible sample of two,
-    drawn with replacement (9 samples). Only the drinks SD pair below comes from data (the
-    sleep study), and it is a summary only.
+    drawn with replacement (9 samples). Only the "days" SD pair below comes from data
+    (days in the shelter, adopted dogs).
     """
     pop = [0, 2, 4]
     N = len(pop)
@@ -191,11 +212,11 @@ def nm1_variables(drinks_vals):
     out["ex_pop_sd"] = f"{st.pstdev([3, 5, 7, 9]):.2f}"
     assert out["ex_pop_sd"] == "2.24"
 
-    # Sleep-study drinks per week, both ways (summary numbers only).
-    out["drinks"] = {
-        "sd_s": f"{st.stdev(drinks_vals):.2f}",
-        "sd_p": f"{st.pstdev(drinks_vals):.2f}",
-        "n": str(len(drinks_vals)),
+    # Days in the shelter, both ways.
+    out["days"] = {
+        "sd_s": f"{st.stdev(days_vals):.2f}",
+        "sd_p": f"{st.pstdev(days_vals):.2f}",
+        "n": commas(len(days_vals)),
     }
 
     # Hypothetical bar: nine customers with $50,000 each, one with $1 billion.
@@ -204,6 +225,31 @@ def nm1_variables(drinks_vals):
                   "median": commas(st.median(bar)), "usual": commas(50_000),
                   "rich": commas(1_000_000_000), "mean_before": commas(50_000)}
     return out
+
+
+def check_one(num):
+    """python tools/compute.py --only 07 : run one chapter's module (it redraws its figures), print its numbers, and list
+    shortcodes in the chapter and practice set that have no value. Does not write _variables.yml."""
+    import importlib.util
+    import re
+    data = load_external(EXTERNAL_DIR)
+    path = ROOT / "tools" / "chapters" / f"ch{num}.py"
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    res = {f"ch{num}": mod.variables(data), "src": source_variables(data),
+           "nm1": nm1_variables([float(r["DaysInShelter"]) for r in data["dogs"]])}
+    print(json.dumps(res[f"ch{num}"], indent=1, ensure_ascii=False))
+    bad = []
+    for page in list((ROOT / "chapters").glob(f"{num}-*.qmd")) + list((ROOT / "exercises").glob(f"{num}-*.qmd")):
+        for key in re.findall(r"\{\{< var ([\w.]+) >\}\}", page.read_text(encoding="utf-8")):
+            node = res
+            for part in key.split("."):
+                node = node.get(part) if isinstance(node, dict) else None
+            if not isinstance(node, str):
+                bad.append(f"{page.name}: {key}")
+    print("UNRESOLVED:", sorted(set(bad)) or "none")
+    return 1 if bad else 0
 
 
 def chapter_variables(data):
@@ -225,6 +271,9 @@ def chapter_variables(data):
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")  # Windows consoles default to cp1252, which has no minus sign
+    if len(sys.argv) == 3 and sys.argv[1] == "--only":
+        return check_one(sys.argv[2])
     data = load_external(EXTERNAL_DIR)
     if data is None:
         print(f"compute.py: NOTICE: external data not found in {EXTERNAL_DIR}. "
@@ -286,10 +335,12 @@ def main():
                 lines.append(f"{pad}{k}:")
                 emit(v, indent + 1)
             else:
+                if '"' in str(v):
+                    raise ValueError(f'{k}: write &quot; instead of a straight quote, or the YAML breaks: {v}')
                 lines.append(f'{pad}{k}: "{v}"')
 
     out["src"] = source_variables(data)
-    out["nm1"] = nm1_variables([float(r["Drinks"]) for r in data["sleep"] if r["Drinks"].strip()])
+    out["nm1"] = nm1_variables([float(r["DaysInShelter"]) for r in data["dogs"]])
     out.update(chapter_variables(data))
     emit(out)
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")

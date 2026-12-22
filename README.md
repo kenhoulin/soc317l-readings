@@ -89,7 +89,7 @@ Every chapter has one image right after the `.story` box in section 1.
 
 1. Copy `chapters/_template.qmd` to `chapters/NN-short-name.qmd`. The number matches the lecture order.
 2. Keep the ten sections in the template order.
-3. Add the file to the sidebar in `_quarto.yml`. Give it numbered text that matches the page title (`text: "7. Hypotheses"`), and number its practice set the same way. Stubs already exist for every topic: replace the stub's content instead of creating a new file, and remove its `.stub-note` block.
+3. Add the file to the sidebar in `_quarto.yml`. Give it numbered text that matches the page title (`text: "7. Hypotheses"`), and number its practice set with an "a" (`text: "7a. Hypotheses: practice set"`), in the sidebar and in the "Practice sets" menu. Stubs already exist for every topic: replace the stub's content instead of creating a new file, and remove its `.stub-note` block.
 4. Copy `exercises/_template.qmd` for the practice set and link it in section 10.
 5. Add the opening image (see Opening image).
 6. Run `quarto render` and `python tools/check_site.py`.

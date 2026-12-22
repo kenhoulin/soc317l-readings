@@ -26,29 +26,29 @@ website:
         href: chapters/01-why-statistics.qmd
       - text: "Practice sets"
         menu:
-          - text: "1. Why statistics"
+          - text: "1a. Why statistics"
             href: exercises/01-why-statistics.qmd
-          - text: "2. Data and samples"
+          - text: "2a. Data and samples"
             href: exercises/02-data-and-samples.qmd
-          - text: "3. Variables and measurement"
+          - text: "3a. Variables and measurement"
             href: exercises/03-variables-measurement.qmd
-          - text: "4. Center and spread"
+          - text: "4a. Center and spread"
             href: exercises/04-center-spread.qmd
-          - text: "5. Charts"
+          - text: "5a. Charts"
             href: exercises/05-charts.qmd
-          - text: "6. Correlation"
+          - text: "6a. Correlation"
             href: exercises/06-correlation-describing.qmd
-          - text: "7. Hypotheses"
+          - text: "7a. Hypotheses"
             href: exercises/07-hypothesis.qmd
-          - text: "8. The normal distribution"
+          - text: "8a. The normal distribution"
             href: exercises/08-normal-distribution.qmd
-          - text: "9. The standard error"
+          - text: "9a. The standard error"
             href: exercises/09-clt-standard-error.qmd
-          - text: "10. Significance"
+          - text: "10a. Significance"
             href: exercises/10-statistical-significance.qmd
-          - text: "11. The Z test"
+          - text: "11a. The Z test"
             href: exercises/11-z-test.qmd
-          - text: "12. Confidence intervals"
+          - text: "12a. Confidence intervals"
             href: exercises/12-confidence-intervals.qmd
   sidebar:
     style: docked
@@ -59,53 +59,53 @@ website:
         contents:
           - text: "1. Why statistics when AI exists"
             href: chapters/01-why-statistics.qmd
-          - text: "1. Why statistics when AI exists: practice set"
+          - text: "1a. Why statistics when AI exists: practice set"
             href: exercises/01-why-statistics.qmd
           - text: "2. Data, unit of analysis, population and sample"
             href: chapters/02-data-and-samples.qmd
-          - text: "2. Data, unit of analysis, population and sample: practice set"
+          - text: "2a. Data, unit of analysis, population and sample: practice set"
             href: exercises/02-data-and-samples.qmd
           - text: "3. Variables and measurement"
             href: chapters/03-variables-measurement.qmd
-          - text: "3. Variables and measurement: practice set"
+          - text: "3a. Variables and measurement: practice set"
             href: exercises/03-variables-measurement.qmd
           - text: "4. Center and spread"
             href: chapters/04-center-spread.qmd
-          - text: "4. Center and spread: practice set"
+          - text: "4a. Center and spread: practice set"
             href: exercises/04-center-spread.qmd
           - text: "5. Reading and making charts"
             href: chapters/05-charts.qmd
-          - text: "5. Reading and making charts: practice set"
+          - text: "5a. Reading and making charts: practice set"
             href: exercises/05-charts.qmd
           - text: "6. Correlation: describing a relationship"
             href: chapters/06-correlation-describing.qmd
-          - text: "6. Correlation: practice set"
+          - text: "6a. Correlation: practice set"
             href: exercises/06-correlation-describing.qmd
       - section: "Unit 2: Foundations of inference"
         contents:
           - text: "7. Hypotheses"
             href: chapters/07-hypothesis.qmd
-          - text: "7. Hypotheses: practice set"
+          - text: "7a. Hypotheses: practice set"
             href: exercises/07-hypothesis.qmd
           - text: "8. The normal distribution"
             href: chapters/08-normal-distribution.qmd
-          - text: "8. The normal distribution: practice set"
+          - text: "8a. The normal distribution: practice set"
             href: exercises/08-normal-distribution.qmd
           - text: "9. The Central Limit Theorem and standard error"
             href: chapters/09-clt-standard-error.qmd
-          - text: "9. The Central Limit Theorem and the standard error: practice set"
+          - text: "9a. The Central Limit Theorem and the standard error: practice set"
             href: exercises/09-clt-standard-error.qmd
           - text: "10. Statistical significance"
             href: chapters/10-statistical-significance.qmd
-          - text: "10. Statistical significance: practice set"
+          - text: "10a. Statistical significance: practice set"
             href: exercises/10-statistical-significance.qmd
           - text: "11. The one-sample Z test"
             href: chapters/11-z-test.qmd
-          - text: "11. The one-sample Z test: practice set"
+          - text: "11a. The one-sample Z test: practice set"
             href: exercises/11-z-test.qmd
           - text: "12. Confidence intervals and margin of error"
             href: chapters/12-confidence-intervals.qmd
-          - text: "12. Confidence intervals: practice set"
+          - text: "12a. Confidence intervals: practice set"
             href: exercises/12-confidence-intervals.qmd
       - section: "Unit 3: Comparing and explaining"
         contents:

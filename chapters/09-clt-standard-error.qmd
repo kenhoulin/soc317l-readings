@@ -13,7 +13,7 @@ There is a silence. Same campus, same hour, same question, five different answer
 You can predict it. The number that does it is called the standard error, and everything in the rest of this course leans on it.
 :::
 
-![Speedway, the brick walkway through campus.](../images/photos/09-speedway.jpg){fig-alt="A wide brick walkway on the UT campus, empty, with large oak trees arching over it from both sides."}
+![One clipboard. This one holds an interview score sheet.](../images/photos/09-clipboard.jpg){fig-alt="A close view of a hand holding a pen over a printed form on a clipboard, outdoors in sunlight."}
 
 ## 2. The idea
 
@@ -431,5 +431,5 @@ Continue with the [practice set for this chapter](../exercises/09-clt-standard-e
 
 ### Sources
 
-- Opening photo: [Speedway Mall](https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_August_2019_20_%28Speedway_Mall%29.jpg), by Michael Barera, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.
+- Opening photo: [interview score sheet](https://commons.wikimedia.org/wiki/File:2014_USAREUR_Best_Warrior_Competition_140917-A-BS310-391.jpg), by Markus Rauchenberger, U.S. Army, public domain, via Wikimedia Commons.
 - The Trial of the Pyx, the small-schools story and its numbers: Howard Wainer, ["The Most Dangerous Equation"](https://sites.stat.washington.edu/people/peter/498.Sp16/Equation.pdf), *American Scientist*, May–June 2007. For the trial's early dates, see also [Wikipedia, Trial of the Pyx](https://en.wikipedia.org/wiki/Trial_of_the_Pyx).

@@ -11,7 +11,7 @@ It is Saturday morning, four hours before kickoff, and the tailgate outside the 
 That evening her headline reads: "{{< var ch02.tailgate.pct >}} percent of UT students care a lot about Longhorn football." Her arithmetic is right. Is her headline? Something went wrong between the tailgate and the headline, and it was not the math. This chapter gives you the words for what went wrong: data, unit of analysis, population, sample, statistic, and parameter.
 :::
 
-![Darrell K Royal–Texas Memorial Stadium, where the tailgate is.](../images/photos/02-stadium.jpg){fig-alt="The outside of the football stadium on a clear day: a round brick tower, a curved orange wall with a white Longhorn logo, and a parking lot with an orange team-shop tent."}
+![Texas fans on game day, with the UT Tower behind them.](../images/photos/02-game-day.jpg){fig-alt="A street packed with football fans, many in burnt orange, seen from above. Behind them are a small Ferris wheel, food stands, autumn trees, and the UT Tower covered in scaffolding." width="53%"}
 
 ## 2. The idea
 
@@ -572,7 +572,7 @@ Continue with the [practice set for this chapter](../exercises/02-data-and-sampl
 
 ### Sources
 
-- Opening photo: [Darrell K Royal–Texas Memorial Stadium](https://commons.wikimedia.org/wiki/File:Darrell_K_Royal%E2%80%93Texas_Memorial_Stadium_-_Texas_Longhorns_(54983869867).jpg), by Ajay Suresh, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.
+- Opening photo: [game-day crowd](https://www.flickr.com/photos/56544547@N00/55718018724/), by Andy Thrasher, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via Flickr; cropped.
 - The 1936 *Literary Digest* poll: [Wikipedia, The Literary Digest](https://en.wikipedia.org/wiki/The_Literary_Digest) and [1936 United States presidential election](https://en.wikipedia.org/wiki/1936_United_States_presidential_election); Peverill Squire, "Why the 1936 Literary Digest Poll Failed," *Public Opinion Quarterly* 52 (1988), [abstract](https://academic.oup.com/poq/article-abstract/52/1/125/1835226).
 - UT Austin enrollment (undergraduate and total): [UT Austin, Facts and Figures](https://www.utexas.edu/about/facts-and-figures).
 - The UT Healthyhorns percentages (29.7 and 41.2 percent, mental health services in the last year) are from the fall 2023 Mental Health brief, cited in section 4. The Austin Music Census and MetroBike trip data are cited there too.

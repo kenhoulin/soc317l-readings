@@ -1,0 +1,156 @@
+---
+title: "Hypotheses: practice set"
+description: "Twelve practice questions on writing null and research hypotheses, choosing a direction, and wording a conclusion."
+---
+
+## Before you start
+
+This practice set belongs to the [Hypotheses chapter](../chapters/07-hypothesis.qmd). It is for practice only and is not graded. All you need is something to write with.
+
+Remember from the [chapter on data and samples](../chapters/02-data-and-samples.qmd): a **parameter** describes the population, and a **statistic** describes the sample. Hypotheses are always about parameters. And remember from the [chapter on variables](../chapters/03-variables-measurement.qmd): the **independent variable** is the one that may explain, and the **dependent variable** is the one that may respond.
+
+Questions 1 to 6 follow one study. A student works in the Dean of Students office and wonders whether first-generation college students and other students at UT differ in how many hours a week they work for pay.
+
+## Questions
+
+::: {.check type="mc" answer="2"}
+**1.** Which statement is the null hypothesis?
+
+- Do first-generation students work more hours than other students?
+- Among UT students, average weekly work hours are the same for first-generation students and other students.
+- Among UT students, average weekly work hours are different for first-generation students and other students.
+- First-generation students in the sample work the same number of hours as other students in the sample.
+
+::: {.explain}
+The null says that there is no difference *in the population*. The first option is a question, the third is the research hypothesis, and the last is about the sample, where you can look up the answer without any hypothesis.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**2.** What is the dependent variable?
+
+- First-generation status
+- UT students
+- The Dean of Students office
+- Weekly hours of paid work
+
+::: {.explain}
+Hours of work is the outcome that may respond. First-generation status is the independent variable, which forms the two groups. UT students are the population.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**3.** The student has no strong reason to expect one direction. Which research hypothesis fits?
+
+- H₁: μ₁ ≠ μ₂
+- H₁: μ₁ > μ₂
+- H₁: μ₁ = μ₂
+- H₁: x̄₁ ≠ x̄₂
+
+::: {.explain}
+With no strong reason, use a non-directional hypothesis: the means are different, either way. The third option is a null, and the last is about sample means.
+:::
+:::
+
+::: {.check type="num" answer="0" tolerance="0.001"}
+**4.** If the null hypothesis is true, what is μ₁ − μ₂, the difference between the two population means?
+
+::: {.explain}
+No difference means exactly 0. This is why the null is the starting point: it names one exact number to compare the data with. "Different" could be any number.
+:::
+:::
+
+::: {.check type="num" answer="3" tolerance="0.01"}
+**5.** In a random sample, first-generation students average 14 hours a week and other students average 11. What is x̄₁ − x̄₂, in hours?
+
+::: {.explain}
+14 − 11 = 3 hours. That is a statistic, a fact about the sample. The null is about μ₁ − μ₂, which nobody has seen.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**6.** What can the student conclude from the 3-hour difference alone?
+
+- The null hypothesis is false.
+- The research hypothesis is proved.
+- Nothing yet about the population, because two samples nearly always differ a little by chance.
+- First-generation status causes longer work hours.
+
+::: {.explain}
+The question is whether 3 hours is more than the luck of the draw would produce. That takes a standard error and a p-value, which are coming in the next few chapters.
+:::
+:::
+
+Questions 7 to 12 use other studies.
+
+::: {.check type="mc" answer="2"}
+**7.** "Texans who live within half a mile of a bus stop own fewer cars, on average, than Texans who do not." What kind of hypothesis is this?
+
+- Non-directional research hypothesis
+- Directional research hypothesis
+- Null hypothesis
+- Not a hypothesis, because it cannot be tested
+
+::: {.explain}
+"Fewer" picks a side, so it is directional. "A different number of cars" would be non-directional.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**8.** Which of these can be tested as a hypothesis?
+
+- Rent in Austin is unfair.
+- Should the city build more affordable housing?
+- Among Austin renters, the average share of income spent on rent is higher for households with children than for households without.
+- Everyone deserves a home.
+
+::: {.explain}
+It names a population, a dependent variable, two groups, and a claim that data could contradict. The others are opinions or questions. They may matter more, but no sample can settle them.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**9.** True or false: a researcher sees in the data that women scored higher than men, and then writes the directional hypothesis "women score higher than men." This is good practice, because the hypothesis matches the data.
+
+::: {.explain}
+False. A hypothesis that is written after a look at the data cannot be surprised by them. It is the target painted around the arrow. The direction must come from a reason you had in advance.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**10.** H₀: "Among Texas adults, there is no relationship between years of education and hours of volunteering." Which is the matching non-directional research hypothesis?
+
+- Among Texas adults, more education causes more volunteering.
+- Among Texas adults, those with more education volunteer more.
+- Among U.S. adults, there is a relationship between years of education and hours of volunteering.
+- Among Texas adults, there is a relationship between years of education and hours of volunteering.
+
+::: {.explain}
+The two hypotheses must share the same population and the same variables, and differ only in the claim. The third option changes the population, the second picks a direction, and the first claims a cause.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**11.** A test finds no convincing evidence against the null hypothesis. Which conclusion is worded correctly?
+
+- We fail to reject the null hypothesis.
+- We accept the null hypothesis.
+- The null hypothesis is true.
+- The research hypothesis is false.
+
+::: {.explain}
+Weak evidence of a difference is not evidence of no difference. A jury that says "not guilty" has not said "innocent."
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+**12.** True or false: "The average time to get a table at a certain South Congress restaurant is 45 minutes" can be a null hypothesis.
+
+::: {.explain}
+True. A null can compare a population mean with one stated number. It says exactly what to expect, so data can disagree with it. You will test this kind of claim in the [chapter on the Z test](../chapters/11-z-test.qmd).
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on the normal distribution](../chapters/08-normal-distribution.qmd). It gives you the curve that tells an ordinary result from a strange one.

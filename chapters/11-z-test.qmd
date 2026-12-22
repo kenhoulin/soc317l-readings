@@ -1,10 +1,457 @@
 ---
 title: "The one-sample Z test"
-description: "Carry out and interpret a one-sample Z test."
+description: "Carry out a one-sample Z test against a benchmark, choose one tail or two, and report the result in words."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Carry out and interpret a one-sample Z test.
+## 1. Six in the morning at the Gregory Gym desk
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+You work the front desk at Gregory Gym, and you have the 6 a.m. shift. The only other people awake are you, the rowing machine crowd, and a retired professor who swims every day and has opinions. This morning's opinion is about your yawning. "I don't know what you're all complaining about," he says, scanning his card. "College students sleep eight hours a night. Always have."
+
+You have been up since 5:15. You would like to disagree with evidence. You happen to know about a study of 253 college students who kept a sleep diary, and their weeknight average was a bit under 8 hours. A bit. You also know by now what a bit under might mean: nothing at all, because sample averages wobble.
+
+So here is the job. One claim about a population, one sample, one question: is the sample far enough from the claim that luck is a poor excuse? This is your first complete statistical test. You already own every piece of it.
 :::
+
+![Gregory Gym, on the UT campus.](../images/photos/11-gregory-gym.jpg){fig-alt="The front of Gregory Gym in daylight: a brick building with tall arched doorways and wide steps, and a person walking toward it."}
+
+## 2. The idea
+
+### Claims that come with a number
+
+A **one-sample Z test** checks a claim about the average of **one** population against a number that means something, called a **benchmark**.
+
+Benchmarks are everywhere once you look.
+
+- **A rule or a law.** Do hourly workers in a warehouse average more than 40 hours a week, the point at which U.S. law starts to require overtime pay for most of them?
+- **A line that decides who gets help.** Is the average income of families at a food pantry above or below the federal poverty line?
+- **A promise.** The transit agency says its buses run every 15 minutes. Do they?
+- **A piece of folk wisdom.** "College students sleep eight hours."
+
+The benchmark comes from *outside* the sample. That is what makes it a test. If you collect data, find an average of 7.9, and then test whether the average is 7.9, you will be delighted with the result and will have learned nothing.
+
+This is also the simplest member of a large family. The tests in the rest of the course, for two groups, three groups, correlations, and regression, all do the same thing: take the distance between what you saw and what the null expects, and divide it by a standard error. Learn it well once and you will recognize it every time.
+
+### Four chapters, one machine
+
+Look at how the pieces from this unit fit together.
+
+1. **Hypotheses** ([chapter 7](07-hypothesis.qmd)). The null names the benchmark: the population mean is 8 hours.
+2. **The standard error** ([chapter 9](09-clt-standard-error.qmd)). If the null is true, sample means pile up around 8 in a normal curve, and the standard error says how wide that curve is.
+3. **The z-score** ([chapter 8](08-normal-distribution.qmd)). It says how far out in that curve our sample mean landed.
+4. **The p-value** ([chapter 10](10-statistical-significance.qmd)). It says how often chance alone would land that far out, and we compare it with α.
+
+In the last chapter we built the null world by shuffling. This time we do not need to. The Central Limit Theorem tells us what it looks like: a normal curve, centered on the benchmark, with a width of one standard error.
+
+The figure shows that curve for the professor's claim. Its center is 8 hours, because we are assuming he is right. The upper numbers are hours of sleep, and the lower ones count standard errors from 8. The orange marker is the average of the real students. Ask yourself whether it is somewhere ordinary or somewhere strange.
+
+![If the average really were 8 hours, sample means would follow this curve.](../images/11-ruler.svg){fig-alt="A bell curve centered at 8 hours, the null hypothesis. The axis is labeled in hours and, below, in standard errors from minus 3 to 3. A marker shows the sample mean of {{< var ch11.week.mean >}} hours, {{< var ch11.week.absz >}} standard errors to the left of the center."}
+
+It is toward the edge but not off the map. "Toward the edge" is not a decision. We need the exact distance and the exact area, and the formula gives them.
+
+### Two explanations, again
+
+The students averaged {{< var ch11.week.mean >}}, not 8. As always, there are two explanations.
+
+- **Chance.** The true average is 8, and this sample happened to come out {{< var ch11.week.gapmin >}} minutes low.
+- **The claim is wrong.** The true average is not 8.
+
+The test does not prove either one. It tells you how hard you would have to strain to believe the first.
+
+::: {.box .remember}
+### Remember: a z-score, with one thing changed
+
+In the [chapter on the normal distribution](08-normal-distribution.qmd), a z-score told you how unusual one *value* was: a 40-minute bus trip, compared with other trips. There you divided by the standard deviation, because trips vary by the standard deviation. Now the question is how unusual one *sample mean* is, compared with other sample means. Sample means vary by the **standard error**, so that is what you divide by. Same idea, right ruler.
+:::
+
+::: {.box .history}
+### History: 82 years of baby boys
+
+In 1710 John Arbuthnot, a Scottish doctor who also wrote satire, published a short paper in the journal of the Royal Society. He had copied out the records of christenings in London for 82 years, from 1629 to 1710, and noticed something. In every single year, more boys had been christened than girls. Not in most years. In all 82.
+
+Arbuthnot asked the question you have been asking all unit. Suppose that boys and girls are equally likely. Then in any year, the chance that boys come out ahead is about one half, like a coin. For that to happen 82 years in a row, you multiply one half by itself 82 times. The answer has 24 zeros after the decimal point before anything else shows up. Chance, he concluded, could not have done it.
+
+His paper is often called the first test of statistical significance. The logic was sound. His next step was not. Having ruled out chance, he announced what the cause must be: Divine Providence, making sure that there would be enough husbands, since men lead more dangerous lives.
+
+A test can tell you that chance is a bad explanation. It never tells you which explanation is the good one.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** Take the sample mean, subtract the value the null hypothesis claims, and divide by the standard error.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{z} = \frac{\term{b}{\bar{x}} - \term{c}{\mu_0}}{\term{d}{SE}}$$
+
+$$\term{d}{SE} = \frac{\term{e}{s}}{\sqrt{n}}$$
+
+- [z]{.term .term-a} is the **test statistic**: how many standard errors the sample mean is from the claim. This is the number we want.
+- [x̄]{.term .term-b} is the **sample mean**, what you observed.
+- [μ₀]{.term .term-c} ("mew-naught") is the **benchmark**, the population mean *according to the null hypothesis*. The little 0 marks it as the null's number.
+- [SE]{.term .term-d} is the **standard error**, how far sample means typically stray from the true mean by chance alone.
+- [s]{.term .term-e} is the **sample standard deviation**. It stands in for the population's σ, which we almost never know. The **n** beside it is the sample size.
+:::
+
+**Step 3. How the pieces work together.** The top is what you found, and the bottom is what chance usually does. The whole formula is a comparison: **the gap you saw, measured against the gaps luck produces.**
+
+1. **SE first.** Work out s ÷ √n. This is your ruler, and it is set before you look at the gap.
+2. **x̄ − μ₀: the gap.** Positive if the sample is above the benchmark, negative if it is below.
+3. **Divide.** The answer says how many ruler lengths the gap is.
+
+Here is a clean example. Suppose the gym's website says the average visit is 60 minutes. You pull a random sample of 100 visits from the card scanner and get a mean of 64 minutes with a standard deviation of 20. The standard error is 20 ÷ √100 = 2 minutes. The gap is 64 − 60 = 4 minutes. So z = 4 ÷ 2 = 2. Your sample mean is 2 standard errors above the claim.
+
+Now change one piece at a time. These three changes are worth more than memorizing the formula.
+
+- **A bigger gap makes z bigger.** A mean of 66 gives z = 6 ÷ 2 = 3.
+- **More people make z bigger.** With the same 4-minute gap and 400 visits, the standard error is 20 ÷ 20 = 1, and z = 4. The same gap is harder to blame on chance when the sample is large. With only 25 visits, the standard error is 4, and z = 1.
+- **More variety makes z smaller.** If visits had a standard deviation of 40, the standard error would be 4, and z = 1. When individuals are all over the place, averages wobble more, and a gap of 4 means less.
+
+Minutes divided by minutes cancel, so z has no units.
+
+### From z to p: one tail or two?
+
+A z-score becomes a p-value through the normal curve. How much of the curve you count depends on the research hypothesis, which you wrote before you saw the data.
+
+- **Non-directional** ("the average is *different from* 60"): a sample mean far above *or* far below would count against the null. Count both tails. This is a **two-tailed test**.
+- **Directional** ("the average is *more than* 60"): only the end you predicted counts. This is a **one-tailed test**.
+
+The curve is symmetric, so the two tails are equal. That gives the rule you will use every time: **find the area in the tail beyond your z, and for a two-tailed test, double it.**
+
+For the gym, the area above z = 2 is 0.0228. The research hypothesis was non-directional, so p = 2 × 0.0228 = 0.0456. That is below 0.05, so we reject the claim that visits average 60 minutes. It is not below 0.01.
+
+**Step 4. Put in the numbers.** Now the professor's claim, with the weeknight sleep of the {{< var ch11.week.n >}} students in the Sleep Study:
+
+::: {.formula-steps}
+1. [SE]{.term .term-d} = [s]{.term .term-e} ÷ √n = {{< var ch11.week.s >}} ÷ {{< var ch11.week.root >}} = {{< var ch11.week.se3 >}} hours, about {{< var ch11.week.se_min >}} minutes.
+2. [x̄]{.term .term-b} − [μ₀]{.term .term-c} = {{< var ch11.week.mean >}} − 8 = {{< var ch11.week.gap >}} hours.
+3. [z]{.term .term-a} = {{< var ch11.week.gap >}} ÷ {{< var ch11.week.se3 >}} = {{< var ch11.week.z >}}. (Excel keeps all the decimals. With the rounded numbers printed here you get −1.78.)
+4. The area below z = {{< var ch11.week.z >}} is {{< var ch11.week.tail >}}.
+5. The research hypothesis is non-directional, so p = 2 × {{< var ch11.week.tail >}} = {{< var ch11.week.p >}}.
+:::
+
+**Step 5. What it tells you.** If the true average were 8 hours, about {{< var ch11.week.ppct >}} percent of samples this size would land at least this far from it, on one side or the other. That is above 5 percent. At α = 0.05, we fail to reject the null hypothesis.
+
+<details>
+<summary>Another way to do the same check: one tail against half of α</summary>
+
+Some courses, tables, and slides leave the tail area alone and cut the significance level in half. For a two-tailed test at α = 0.05, they compare *one* tail with 0.025. For the professor's claim, the tail is {{< var ch11.week.tail >}}, which is larger than 0.025, so we fail to reject. Doubling one side of a comparison is the same as halving the other, so the two methods always agree.
+
+Do one or the other, and never both. If a p-value is *already* two-tailed, as it is in most Excel output later in this course, compare it with α itself.
+
+</details>
+
+<details>
+<summary>A shortcut for two-tailed tests: 1.96 and 2.58</summary>
+
+You can make the decision straight from z. In a two-tailed test, p falls below 0.05 when z is beyond 1.96 in either direction, and below 0.01 when it is beyond 2.58. These are called **critical values**. For the professor, {{< var ch11.week.absz >}} is less than 1.96, so we fail to reject. It is a handy check on your p-value: z and p must tell the same story.
+
+</details>
+
+::: {.box .why}
+### Why does it matter so much whether I use one tail or two?
+
+Look at the professor's numbers again. One tail is {{< var ch11.week.tail >}}. Both tails are {{< var ch11.week.p >}}. One is below 0.05 and the other is above it. **The same data are significant with one tail and not with two.** Section 4 has a picture of this.
+
+That is a temptation. Somebody who gets p = {{< var ch11.week.p >}} and wishes it were smaller can decide, afterward, that the hypothesis was "less than 8" all along. But the 5 percent was a promise about how often you would raise a false alarm. If you would have been just as excited by a result on the high side, then you were really watching both tails, and your false alarm rate is double what you claim.
+
+So the choice has to come first, and it has to come from a reason. When in doubt, use two tails. This site always uses two unless it says otherwise.
+:::
+
+::: {.box .watchout}
+### Watch out: when a Z test is the wrong tool
+
+The Z test needs a large sample. There are two reasons. The Central Limit Theorem promises a normal curve only when n is large. And we use s where the formula wants σ, which is a safe swap only when s comes from plenty of people.
+
+With fewer than about 30, use the **t test**, which was invented for exactly this problem by the brewer you met in the [chapter on center and spread](04-center-spread.qmd). It comes in the [chapter on the t test](13-t-test.qmd), and it works almost the same way.
+
+The test also needs a sample that can reasonably be treated as random. No formula repairs a sample of people who were all standing in the same line.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** average hours of sleep on weeknights (`WeekdaySleep`) and on weekends (`WeekendSleep`), from a sleep diary kept for two weeks. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+:::
+
+A test always follows the same six steps. Here they are for the professor's claim, from start to finish, as you would write them in a report.
+
+1. **Research question.** Do college students average 8 hours of sleep on weeknights?
+2. **Hypotheses.** H₀: the average weeknight sleep of college students is 8 hours (μ = 8). H₁: it is not 8 hours (μ ≠ 8).
+3. **Significance level.** α = 0.05, two-tailed.
+4. **Data.** n = {{< var ch11.week.n >}}, x̄ = {{< var ch11.week.mean >}}, s = {{< var ch11.week.s >}}.
+5. **Test.** SE = {{< var ch11.week.se3 >}}, z = {{< var ch11.week.z >}}, p = {{< var ch11.week.p >}}.
+6. **Decision and plain-English conclusion.** p is not less than 0.05, so we fail to reject the null hypothesis. "Students in the study averaged {{< var ch11.week.mean >}} hours on weeknights, about {{< var ch11.week.gapmin >}} minutes under 8. A difference that size is within what chance could produce, so the data are not strong enough to rule out an average of 8 hours (z = {{< var ch11.week.z >}}, p = {{< var ch11.week.p >}})."
+
+The professor survives. He has not been proved right. We only failed to show that he is wrong.
+
+Now the picture that goes with the box on tails. Both panels show the same z of {{< var ch11.week.z >}}. On the left, only the area below it is shaded. On the right, both ends are. Compare each p with 0.05.
+
+![One result, two p-values.](../images/11-tails.svg){fig-alt="Two standard normal curves for the same z of {{< var ch11.week.z >}}. Left, one-tailed, less than 8: only the left tail is shaded, {{< var ch11.week.tailpct >}} percent, p equals {{< var ch11.week.tail >}}. Right, two-tailed, different from 8: both tails are shaded, {{< var ch11.week.tailpct >}} percent each, p equals {{< var ch11.week.p >}}."}
+
+We wrote a non-directional hypothesis, so the right-hand panel is ours.
+
+### What about weekends?
+
+Same students, same benchmark, different nights. Before you read the table, make a guess: will weekend sleep be significantly different from 8? The first row is the test we just did.
+
+| Claim: the average is 8 hours | Mean | s | SE | z | p (two-tailed) | At α = 0.05 | At α = 0.01 |
+|---|---|---|---|---|---|---|---|
+| Weeknights | {{< var ch11.week.mean >}} | {{< var ch11.week.s >}} | {{< var ch11.week.se3 >}} | {{< var ch11.week.z >}} | {{< var ch11.week.p >}} | Fail to reject | Fail to reject |
+| Weekends | {{< var ch11.wkend.mean >}} | {{< var ch11.wkend.s >}} | {{< var ch11.wkend.se3 >}} | {{< var ch11.wkend.z >}} | {{< var ch11.wkend.p >}} | **Reject** | Fail to reject |
+| All nights together | {{< var ch11.avg.mean >}} | {{< var ch11.avg.s >}} | {{< var ch11.avg.se3 >}} | {{< var ch11.avg.z >}} | {{< var ch11.avg.p >}} | Fail to reject | Fail to reject |
+
+On weekends the students averaged {{< var ch11.wkend.mean >}} hours, {{< var ch11.wkend.gapmin >}} minutes *over* 8, and at the 0.05 level that is more than chance would explain. At the 0.01 level it is not enough. Average all the nights, and the shortfall on weeknights and the extra on weekends nearly cancel: z = {{< var ch11.avg.z >}}, about as unremarkable as a result can be.
+
+Three things to notice.
+
+- **The benchmark matters.** Test the same weeknight data against the 7 hours that sleep researchers recommend as a minimum, and z is {{< var ch11.seven.z >}}, with p less than 0.001. A test does not tell you whether students sleep "enough." It tells you how they compare with the number *you* chose, and you have to defend that choice.
+- **Look at the minutes, not only the p-value.** We are talking about {{< var ch11.week.gapmin >}} minutes on weeknights and {{< var ch11.wkend.gapmin >}} on weekends. One is "significant" and one is not, and neither would change your life. The [chapter on effect size](14-effect-size.qmd) is about this.
+- **Averages hide people.** An average near 8 hours is made up of students who get 5 and students who get 10. "Students average about 8" is no comfort if you are one of the fives.
+
+::: {.box .funfact}
+### Fun fact: 98.6 is not normal
+
+Ask anybody for normal body temperature, and you will hear 98.6 degrees Fahrenheit. The number is a benchmark from the 1800s, credited to the German physician Carl Wunderlich.
+
+In 1992 Philip Mackowiak and his colleagues put it to the test. They took 700 temperature readings from 148 healthy adults, aged 18 to 40. If 98.6 were right, the readings should have centered on it. They did not. The average was 98.2.
+
+Four tenths of a degree sounds like nothing. But with so many readings the standard error is tiny, so a gap that size is far more than chance would produce. The authors wrote that 98.6 "should be abandoned as a concept relevant to clinical thermometry."
+
+It is this chapter in one story: a benchmark that everybody repeats, a sample, a small gap, and a small standard error. It has a second moral, too. You still hear 98.6 everywhere. A famous number is hard to retire.
+:::
+
+## 5. How to do it in Excel
+
+You can build the whole test from functions you know. In `SleepStudy.csv` (from [lock5stat.com]({{< var src.sleep.url >}})), `WeekdaySleep` is in column {{< var ch11.col >}}. Open an empty area to the right of the data. In these steps, the results go in column AD, with labels in column AC. Any empty columns will do.
+
+| Cell | Label | Type this | You get |
+|---|---|---|---|
+| AD1 | Benchmark | `8` | 8 |
+| AD2 | Mean | <code>{{< var ch11.x.mean >}}</code> | {{< var ch11.week.mean >}} |
+| AD3 | SD | <code>{{< var ch11.x.sd >}}</code> | {{< var ch11.week.s >}} |
+| AD4 | n | <code>{{< var ch11.x.n >}}</code> | {{< var ch11.week.n >}} |
+| AD5 | SE | `=AD3/SQRT(AD4)` | {{< var ch11.week.se3 >}} |
+| AD6 | z | `=(AD2-AD1)/AD5` | {{< var ch11.week.z >}} |
+| AD7 | p, two-tailed | `=2*(1-NORM.S.DIST(ABS(AD6),TRUE))` | {{< var ch11.week.p >}} |
+
+Two details in the last two lines. The parentheses in the z formula make Excel subtract before it divides. And `ABS` drops the minus sign, so that the formula works for a z on either side: it finds the area beyond z in the right-hand tail and doubles it.
+
+To test weekend sleep, change column {{< var ch11.col >}} to column {{< var ch11.cole >}} in AD2, AD3, and AD4. Everything below updates.
+
+### The Z.TEST function, and its trap
+
+Excel has a shortcut: <code>{{< var ch11.x.ztest >}}</code>, the data and then the benchmark. Type it, and you get {{< var ch11.upper >}}. That is not the p-value.
+
+`Z.TEST` always returns the area to the **right** of z. When the sample mean is below the benchmark, as it is here, that is the big side. For a two-tailed test, Microsoft's own help page gives this:
+
+<code>{{< var ch11.x.two >}}</code>
+
+`MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.week.p >}}, the same as your table. For a one-tailed test, use the side your hypothesis predicted.
+
+All of this works in Google Sheets too. Build the table the first few times, even though the shortcut is faster. The table shows you the mean, the standard error, and z, and a p-value of {{< var ch11.upper >}} with no z next to it is an easy mistake to miss.
+
+## 6. Try it yourself: interactive
+
+Change the sample and see what it takes to reject the claim that students average 8 hours.
+
+**What this shows.** The curve is the standard normal curve, with z along the bottom. The marker is your sample, and the shaded area is the p-value. The table gives the standard error, z, p, and the decision.
+
+**What to try.**
+
+1. The starting sample averages 7.85 hours. What is the decision? Change the significance level to 0.01. Now?
+2. Go back to 0.05. Raise only the sample standard deviation, from 1.2 to 1.6. The mean has not moved. Why does the decision change?
+3. Go back to 1.2 and set the sample mean to 7.90. Find a sample size at which that 6-minute gap becomes significant.
+4. With the starting values, switch to "greater than (one-tailed)." What happens to p, and why?
+
+<link rel="stylesheet" href="../widgets/11-z-explorer.css">
+<div class="z-explorer"></div>
+<script src="../widgets/11-z-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, and the arrow keys change a slider or a menu.*
+
+**What you should have noticed.** The starting sample is significant at 0.05 (p = 0.048) and not at 0.01. More variety among students made the standard error larger, and z shrank from −1.98 to −1.48. A 6-minute gap is not significant with 250 students and is with 1,000, even though it is the same 6 minutes. And if you predicted "greater" and the sample came out lower, p is close to 1: you bet on the wrong side, and a one-tailed test cannot save you.
+
+## 7. Key ideas in review
+
+**Why it matters**
+
+- Many claims come with a number: a law, a poverty line, a promise, folk wisdom. The one-sample Z test asks whether a sample is far enough from that number to rule out chance. (Section 2)
+
+**The formula**
+
+- **z = (x̄ − μ₀) ÷ SE**, with SE = s ÷ √n. It is the gap you saw, measured against the gaps chance produces. (Section 3)
+- z gets farther from 0 when the gap is bigger, the sample is bigger, or people vary less. (Section 3)
+
+**From z to a decision**
+
+- **Two-tailed** for a non-directional hypothesis: double the tail area. **One-tailed** for a directional one: use only the side you predicted. Choose before you see the data. (Section 3)
+- p < α: reject the null. Otherwise, fail to reject. In a two-tailed test, that is z beyond 1.96 for 0.05 and beyond 2.58 for 0.01. (Section 3)
+- Report the mean, z, p, the decision, and what it means in plain English. (Section 4)
+
+**Careful**
+
+- `Z.TEST` returns the area on the right, not the two-tailed p-value. (Section 5)
+- The benchmark comes from outside the sample, and you must be able to defend it. (Sections 2 and 4)
+- You need a large sample that can be treated as random. With fewer than about 30, use a t test. (Section 3)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. The wrong ruler**
+
+A sample of 64 baristas averages \$17 an hour with a standard deviation of \$4. The benchmark is \$16. A student writes: "z = (17 − 16) ÷ 4 = 0.25. Not significant." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The student divided by the standard deviation. The question is about a sample *mean*, so the ruler is the standard error: 4 ÷ √64 = 0.5. Then z = 1 ÷ 0.5 = 2, and the two-tailed p is 0.046, significant at 0.05. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Half a p-value**
+
+H₁: "The average number of hours students study per week is different from 15." The result is z = 1.80, and the area above it is 0.036. A student writes: "p = 0.036, so we reject the null at the 0.05 level." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+"Different from" is non-directional, so both tails count. p = 2 × 0.036 = 0.072, which is not below 0.05. We fail to reject. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Nearly certain that nothing happened**
+
+A sample mean is below the benchmark. A student types `=Z.TEST(B2:B201,40)`, gets 0.994, and writes: "p = 0.994. Our result fits the null almost perfectly." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+`Z.TEST` returns the area to the right of z. The sample mean is below 40, so the tail is on the left: 1 − 0.994 = 0.006. The two-tailed p is 2 × 0.006 = 0.012, which is significant at 0.05. It is close to the opposite of what the student wrote. Checking z would have shown about −2.5. (Section 5)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. The null in the wrong place**
+
+A student wants to test whether Austin renters spend more than 30 percent of their income on rent, on average. The sample of 200 averages 33. The student writes: "H₀: μ = 33." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The null uses the benchmark, not the sample mean. H₀: μ = 30. The 33 is x̄, the evidence. If you test the sample mean against itself, z is always 0. (Sections 2 and 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. The professor was right**
+
+For weeknight sleep, p = {{< var ch11.week.p >}}. A student writes: "This proves that college students sleep exactly 8 hours a night." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Failing to reject is not proof. The same data would also fail to reject an average of 7.9, and they cannot both be exactly right. The honest sentence: "The data are not strong enough to rule out an average of 8 hours." The [next chapter](12-confidence-intervals.qmd) shows all the values the data cannot rule out. (Section 4)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="num" answer="2.5" tolerance="0.01"}
+A sample of 100 commuters averages 35 minutes, with a standard deviation of 12. The benchmark is 32 minutes. What is z?
+
+::: {.explain}
+SE = 12 ÷ √100 = 1.2. The gap is 35 − 32 = 3. z = 3 ÷ 1.2 = 2.5.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+In a two-tailed test, z = 2.5, and the area above it is 0.006. What is the decision?
+
+- Reject at 0.05, but fail to reject at 0.01
+- Reject at both 0.05 and 0.01
+- Fail to reject at both
+- Fail to reject at 0.05, but reject at 0.01
+
+::: {.explain}
+p = 2 × 0.006 = 0.012. That is below 0.05 and not below 0.01. The fourth option can never happen: anything below 0.01 is also below 0.05.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+Which change would make z closer to 0, if everything else stays the same?
+
+- A larger sample
+- A larger gap between the sample mean and the benchmark
+- A larger standard deviation
+- A smaller standard error
+
+::: {.explain}
+A larger standard deviation makes the standard error larger, and dividing by a larger number brings z closer to 0. The other three all push it farther away.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+A city hopes that a new program *reduced* average emergency response time below 8 minutes, and it wrote that hypothesis before collecting data. The sample averages 7.6 minutes, z = −1.75, and the area below z is 0.040. What is the p-value?
+
+- 0.080, because p-values are always doubled
+- 0.960
+- 0.020
+- 0.040, because the hypothesis was directional and the result is on the predicted side
+
+::: {.explain}
+A directional hypothesis written in advance uses one tail, the predicted one. Here that is the lower tail, 0.040. With a non-directional hypothesis it would be 0.080.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: if two studies find the same sample mean and the same standard deviation, they will have the same p-value.
+
+::: {.explain}
+False. The sample size matters. The larger study has a smaller standard error, a z farther from 0, and a smaller p-value.
+:::
+:::
+
+::: {.check type="num" answer="0.8" tolerance="0.005"}
+A sample of 225 has a standard deviation of 12. What is the standard error?
+
+::: {.explain}
+√225 = 15, and 12 ÷ 15 = 0.8.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+Weekend sleep in the Sleep Study averages {{< var ch11.wkend.mean >}} hours, with p = {{< var ch11.wkend.p >}} against a benchmark of 8. Which sentence is the best report?
+
+- Students sleep a lot more than 8 hours on weekends.
+- On weekends the students averaged {{< var ch11.wkend.gapmin >}} minutes more than 8 hours, a difference that is statistically significant at the 0.05 level.
+- There is a {{< var ch11.wkend.ppct >}} percent chance that the average is 8.
+- Weekends cause students to sleep more.
+
+::: {.explain}
+It gives the size, the direction, and the decision, and claims nothing more. "A lot" is not supported by {{< var ch11.wkend.gapmin >}} minutes, the third sentence misreads p, and the fourth claims a cause.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/11-z-test.qmd).
+
+### Sources
+
+- Opening photo: [Gregory Gym](https://commons.wikimedia.org/wiki/File:Gregory_Gym_-_UT_Austin_%2854984752541%29.jpg), by Ajay Suresh, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via Wikimedia Commons.
+- Arbuthnot's paper: [*Philosophical Transactions* 27 (1710)](https://www.york.ac.uk/depts/maths/histstat/arbuthnot.htm), text at the University of York. "First significance test" and his life: [Wikipedia, John Arbuthnot](https://en.wikipedia.org/wiki/John_Arbuthnot).
+- Body temperature: Mackowiak, Wasserman, and Levine (1992), *JAMA* 268, 1578–1580, [abstract](https://europepmc.org/article/MED/1302471). The number of readings: [Shoemaker (1996), *Journal of Statistics Education*](https://jse.amstat.org/v4n2/datasets.shoemaker.html).
+- Overtime after 40 hours: [U.S. Department of Labor](https://www.dol.gov/agencies/whd/flsa). Seven or more hours of sleep for adults: [AASM and Sleep Research Society, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/).
+- Excel: [Z.TEST](https://support.microsoft.com/en-us/office/z-test-function-d633d5a3-2031-4614-a016-92180ad82bee) and [NORM.S.DIST](https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88). Google Sheets: [Z.TEST](https://support.google.com/docs/answer/3094067?hl=en).

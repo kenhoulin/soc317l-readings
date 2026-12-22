@@ -133,7 +133,7 @@ Both ideas show up in a question like "How many drinks do you have in a typical 
 ::: {.box .remember}
 ### Remember: units, populations, and samples
 
-In the [previous chapter](02-data-and-samples.qmd) you learned to name the **unit of analysis** (who or what each row of the data describes), the **population** (everyone you want to know about), and the **sample** (the units you have data on). A variable is a characteristic of those units. In the Sleep Study the unit is one student, the sample is the {{< var ch03.survey.n_students >}} students in the file, and each of its {{< var ch03.survey.n_cols >}} columns is one variable. The sample is a convenience sample, so it stands in for college students in general and does not describe everyone at UT.
+In the [previous chapter](02-data-and-samples.qmd) you learned to name the **unit of analysis** (who or what each row of the data describes), the **population** (everyone you want to know about), and the **sample** (the units you have data on). A variable is a characteristic of those units. In the Sleep Study the unit is one student, the sample is the {{< var ch03.survey.n_students >}} students in the file, and each of its {{< var ch03.survey.n_cols >}} columns is one variable. The students were not drawn at random, so they cannot be assumed to represent college students in general, or students at UT.
 :::
 
 ::: {.box .watchout}
@@ -263,7 +263,7 @@ Average the codes of all {{< var ch03.stream.n >}} people who answered and the f
 | Moderate | {{< var ch03.alcohol.c3 >}} | {{< var ch03.alcohol.cum3 >}} |
 | Heavy | {{< var ch03.alcohol.c4 >}} | {{< var ch03.alcohol.cum4 >}} |
 
-With {{< var ch03.alcohol.n >}} students in line, the middle is at {{< var ch03.alcohol.mid_pos >}}. Read down the running total until it reaches the middle. The median answer is **{{< var ch03.alcohol.median >}}**. The mode is **{{< var ch03.alcohol.mode >}}** ({{< var ch03.alcohol.mode_n >}} students). The two do not have to agree, and here they tell you different things: the most common answer, and the answer of the student in the middle.
+With {{< var ch03.alcohol.n >}} students in line, the middle is at {{< var ch03.alcohol.mid_pos >}}. Read down the running total until it reaches the middle. The median answer is **{{< var ch03.alcohol.median >}}**. The mode is **{{< var ch03.alcohol.mode >}}** ({{< var ch03.alcohol.mode_n >}} students). Here the two agree. They do not have to: the mode is the most common answer, and the median is the answer of the student in the middle.
 
 **A 0 to 10 rating: `Anxiety`.** In the Music & Mental Health survey, {{< var ch03.anx.n >}} people rated their own anxiety from 0 to 10. The median rating is **{{< var ch03.anx.median >}}** and the mode is **{{< var ch03.anx.mode >}}** ({{< var ch03.anx.mode_n >}} people). Excel will also give you a mean, {{< var ch03.anx.mean >}}. Before you report that number, remember what it assumes: that moving from 1 to 2 is the same amount of anxiety as moving from 8 to 9, and that one person's 7 matches another person's 7. If you report it, say that you treated the scale as a number.
 

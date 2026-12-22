@@ -185,7 +185,7 @@ Now the same path on real students, with a question that matters to anyone who h
 
 **The [question]{.term .term-a}.** Do the students in this study get the 7 to 9 hours a night that the National Sleep Foundation recommends for adults? This is a question about a group, and a number can answer it.
 
-**The [data]{.term .term-b}.** The file has a variable called `AverageSleep`: each student's average hours of sleep per night, worked out from the bed and wake times they gave. {{< var ch01.sl.n >}} students have a value. {{< var ch01.sl.blank_sentence >}} Nobody's name is attached to a row.
+**The [data]{.term .term-b}.** The file has a variable called `AverageSleep`: each student's average hours of sleep per night over a whole week, five weeknights and two weekend nights. {{< var ch01.sl.n >}} students have a value. {{< var ch01.sl.blank_sentence >}} Nobody's name is attached to a row.
 
 **The [summary]{.term .term-c}.** Nobody can read {{< var ch01.sl.n >}} separate numbers and see a pattern, so we sort the students into three groups (under 7 hours, 7 to 9 hours, and over 9 hours) and turn each count into a percent of the {{< var ch01.sl.n >}} students. The table that follows has one row for each group. The middle column is the count and the last column is the percent. Look for where the students pile up.
 
@@ -221,7 +221,7 @@ Excel could produce every number in this section in under a second. It could not
 
 ## 5. How to do it in Excel
 
-The Sleep Study file is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. When you open the downloaded file in Excel, the sheet takes the name of the file, **SleepStudy**.
+The Sleep Study file is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. When you open the downloaded file in Excel, the sheet takes the name of the file, **SleepStudy**. Choose File > Save As and pick **Excel Workbook (.xlsx)** before you add your own work: a .csv file cannot keep charts or extra sheets.
 
 - **Each row is one student.** Row 1 is different: it holds the names of the columns. So the first student is in row 2, and a file of {{< var ch01.sl.n_rows >}} students ends in row {{< var ch01.sl.last_row >}}.
 - **Each column is one variable,** which means one thing recorded about every student. The file has {{< var ch01.sl.n_cols >}} columns. Column A is `Gender`, column B is `ClassYear`, column C is `LarkOwl`, and column {{< var ch01.sl.col >}} is `AverageSleep`.

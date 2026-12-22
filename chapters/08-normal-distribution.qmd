@@ -1,10 +1,453 @@
 ---
 title: "The normal distribution"
-description: "Use the normal distribution and Excel functions to find the share of cases above or below a value."
+description: "Use the normal distribution, z-scores, and Excel to find the share of cases above or below a value."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Use the normal distribution and Excel functions to find the share of cases above or below a value.
+## 1. The 8:20 bus and the 9:00 quiz
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+You live up North Lamar, and you take the 801 to campus. Your 9:00 class opens with a quiz, and nobody gets in after it starts. Door to door, the trip averages 35 minutes. Some mornings every light is green and you are there in 28. Some mornings it rains, and you watch 8:58 turn into 9:01 through a fogged window.
+
+If you leave at 8:20, you have 40 minutes. That is 5 more than the average trip, so you should be fine. But how fine? Late once a semester, or once a week? "Average 35 minutes" does not say. To answer, you need to know how the trip times are spread around that average, and for a great many things in the world the spread follows one famous shape.
 :::
+
+![A fogged bus window on a wet morning.](../images/photos/08-bus-window.jpg){fig-alt="A person seen in silhouette through the fogged, rain-streaked window of a bus."}
+
+## 2. The idea
+
+### One curve, many questions
+
+Some questions are not about the average at all. They are about how often something lands *past a line*.
+
+- **You have a deadline.** What are the chances the bus takes longer than 40 minutes?
+- **You got a 78.** What share of the class did better?
+- **A school district sets a cutoff.** If students who score in the top 10 percent on a placement test get into the advanced program, what score is that? And who ends up on each side of the line?
+- **A clinic flags patients.** How unusual does a reading have to be before a doctor should look twice?
+
+If you had every value, you could count. Usually you have only a mean and a standard deviation. The normal distribution is the bridge: when a variable follows it, those two numbers are enough to work out the share of cases above, below, or between any values you like.
+
+It is also the engine of the rest of this course. In the [next chapter](09-clt-standard-error.qmd) you will see that sample means follow this curve, even when the data themselves do not. Every test after that asks the question you just asked about the bus: how far out is this value, and how often does that happen by chance?
+
+### The shape
+
+Suppose you timed the trip every morning for years and drew a histogram with very thin bars. The tops of the bars would settle into a smooth curve, high in the middle and low at both ends. That curve is the **normal distribution**, also called the bell curve. The height of the curve shows where values are common. The **area** under it shows what share of the values fall in a range, just as the bars of a histogram do. The whole area is 100 percent.
+
+A normal distribution always has these three properties.
+
+- **It is symmetric.** The left side is a mirror image of the right. Half of the values are below the middle and half are above.
+- **The mean, the median, and the mode are the same value.** All three sit under the peak. This follows from the symmetry and the single peak.
+- **Its tails never quite reach zero.** The curve gets closer and closer to the bottom but does not touch it. (The word for this is **asymptotic**.) In plain words: the more extreme a value is, the rarer it is, but nothing is impossible. Plenty of people can eat 5 tacos in one sitting. Far fewer can eat 10. Somebody, somewhere, can eat 25, and you would remember meeting them.
+
+### Two numbers draw the whole curve
+
+A normal curve is completely settled by its mean and its standard deviation. The mean says where the center is. The standard deviation says how wide it spreads. The figure shows three normal curves for bus trips. Compare the solid curve with each of the others: one has a different mean, and the other has a different standard deviation.
+
+![Three normal curves.](../images/08-family.svg){fig-alt="Three bell curves over minutes from 10 to 70. A solid curve centered at 35 with standard deviation 5. A dashed curve of the same shape centered at 50 with standard deviation 5. A dotted curve centered at 35 with standard deviation 10, half as tall and twice as wide."}
+
+Changing the mean slides the curve along without changing its shape. Changing the standard deviation stretches or squeezes it. The wide curve is also lower, because the area has to stay at 100 percent: spread the same amount of clay over twice the length, and it is half as thick.
+
+Underneath, though, all three are the same curve. Measured in standard deviations from its own mean, each one looks identical. That one fact is what makes the next two ideas work.
+
+### The 68-95-99.7 rule
+
+In any normal distribution, whatever it measures:
+
+- about **68 percent** of values are within **1 standard deviation** of the mean,
+- about **95 percent** are within **2**, and
+- about **99.7 percent** are within **3**.
+
+The figure shows the rule for the bus, with a mean of 35 minutes and a standard deviation of 5. The three brackets under the curve mark 1, 2, and 3 standard deviations on each side. Find 40 minutes, the time you have if you leave at 8:20.
+
+![The 68-95-99.7 rule, for a trip that averages 35 minutes with a standard deviation of 5.](../images/08-rule.svg){fig-alt="A bell curve centered at 35 minutes, shaded darkest from 30 to 40, lighter from 25 to 45, and lightest from 20 to 50. Brackets underneath say: about 68 percent within 1 standard deviation, 30 to 40; about 95 percent within 2, 25 to 45; about 99.7 percent within 3, 20 to 50."}
+
+You can already answer the question. Forty minutes is 1 standard deviation above the mean. About 68 percent of trips are between 30 and 40 minutes, so 32 percent are outside that range. The curve is symmetric, so half of those, 16 percent, are *longer* than 40. Leave at 8:20 and you miss the quiz about 16 mornings in 100. For a class that meets twice a week, that is about once every three weeks.
+
+Leave at 8:15 and you have 45 minutes, which is 2 standard deviations. About 5 percent of trips are outside 25 to 45, and half of that is 2.5 percent. Five more minutes in the morning takes you from once every three weeks to less than once a semester.
+
+### The z-score: distance measured in standard deviations
+
+You just did something important. You did not ask how many *minutes* 40 is above the mean. You asked how many *standard deviations*. That number has a name. The **z-score** (or **standard score**) of a value is its distance from the mean, counted in standard deviations.
+
+- A z-score of 1 means one standard deviation above the mean.
+- A z-score of −2 means two standard deviations below it.
+- A z-score of 0 means exactly at the mean.
+
+Z-scores let you compare things that are measured on different scales. Suppose you got an 82 in biology, where the class averaged 76 with a standard deviation of 8, and a 78 in economics, where the class averaged 66 with a standard deviation of 10. Which was the better performance? The 82 is the higher number. But it is 6 points above its class, less than 1 standard deviation (6 ÷ 8 = 0.75). The 78 is 12 points above its class, which is 1.2 standard deviations. Compared with the people who took the same exam, you did better in economics.
+
+Sociologists use the same move to compare generations. Suppose that among people your grandparents' age, schooling averaged 10 years with a standard deviation of 3, and that among people your age it averages 14 with a standard deviation of 2.5. A college degree is 16 years in both cases. For your grandparents' generation, that is a z-score of 6 ÷ 3 = 2, better schooled than about 98 percent of their peers. For yours, it is 2 ÷ 2.5 = 0.8, ahead of about 79 percent. The same diploma buys a different place in line. That is part of what people mean by **credential inflation**.
+
+::: {.box .remember}
+### Remember: the standard deviation and the shape
+
+From the [chapter on center and spread](04-center-spread.qmd): the **standard deviation** describes how far values tend to fall from the mean, and a distribution can be symmetric, skewed, or two-peaked. This chapter adds one special symmetric shape. But be careful: a symmetric histogram is not automatically normal, and many variables in social life, such as income, are skewed. Look at the picture first.
+:::
+
+::: {.box .watchout}
+### Watch out: "normal" is a name, not a compliment
+
+In everyday English, "normal" means usual or healthy. Here it is only the name of a curve. A variable that does not follow it is not broken or abnormal. Household income is usually skewed right, and there is nothing wrong with the households or the measurement. And a person two standard deviations from the mean has nothing wrong with them. If a variable is normal, about five people in every hundred are at least that far out.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** Take the value, subtract the mean, and divide by the standard deviation.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{z} = \frac{\term{b}{x} - \term{c}{\mu}}{\term{d}{\sigma}}$$
+
+- [z]{.term .term-a} is the **z-score**: how many standard deviations the value is from the mean. This is the number we want.
+- [x]{.term .term-b} is the **value** you are asking about, such as 40 minutes.
+- [μ]{.term .term-c} is the **mean** of the distribution. It is what you compare the value with.
+- [σ]{.term .term-d} is the **standard deviation**. It is the measuring stick. The larger it is, the less impressive any given distance becomes.
+:::
+
+**Step 3. How the pieces work together.** There are two moves, and each answers a question.
+
+1. **x − μ: how far from the mean?** The answer is in the original units, here minutes. It is positive for a value above the mean and negative for one below. By itself, it does not tell you whether the distance is large. Five minutes over is a lot for an elevator and nothing for a flight.
+2. **÷ σ: is that far, for this variable?** Dividing by the standard deviation compares the distance with a typical distance. Minutes divided by minutes cancel, so z has no units. That is why a z-score for a bus can be compared with a z-score for an exam.
+
+Watch what happens when one piece changes. If the trip had a standard deviation of 10 and not 5, a 40-minute trip would have a z-score of 0.5 and not 1. Nothing about the 40 minutes changed. It became less unusual because the bus became less predictable.
+
+The formula also runs backwards. If you know z and want the value, multiply and add: x = μ + z × σ. A trip with a z-score of 2 takes 35 + 2 × 5 = 45 minutes.
+
+**Step 4. Put in the numbers.** The trip of 40 minutes, with a mean of 35 and a standard deviation of 5:
+
+::: {.formula-steps}
+1. [x]{.term .term-b} − [μ]{.term .term-c} = 40 − 35 = 5 minutes above the mean.
+2. [σ]{.term .term-d} = 5 minutes.
+3. [z]{.term .term-a} = 5 ÷ 5 = 1.
+:::
+
+And one below the mean, a trip of 28 minutes: 28 − 35 = −7, and −7 ÷ 5 = −1.4. The minus sign is not an error. It says the trip was faster than average.
+
+**Step 5. What it tells you.** A z-score turns "how far" into "how unusual." Between −1 and 1 is ordinary: about two-thirds of values are there. Beyond 2 in either direction is uncommon, about 1 in 20. Beyond 3 is rare, about 3 in 1,000. In the chapters ahead you will use exactly this scale to decide whether a sample result is surprising.
+
+### From a z-score to a share of cases
+
+The 68-95-99.7 rule handles z-scores of 1, 2, and 3. For anything else you need the exact area under the curve. People once looked it up in a printed table. You will use Excel (section 5). Either way, the thinking is the same, and the thinking is the part Excel cannot do for you.
+
+**Draw it first.** Sketch a bell, mark the mean, mark your value, and shade the part you want. The next figure is that sketch for the bus: the shaded area is the share of trips longer than 40 minutes. The lower row of numbers gives the z-score of each time.
+
+![The share of trips longer than 40 minutes.](../images/08-late.svg){fig-alt="A bell curve centered at 35 minutes with the area to the right of 40 minutes shaded and labeled: longer than 40 minutes, about 16 percent of mornings. Under the axis, the times 20, 25, 30, 35, 40, 45 and 50 are paired with z-scores minus 3, minus 2, minus 1, 0, 1, 2 and 3."}
+
+There are only three kinds of question, and each has its own move. Excel, like most tables, always gives you the area to the **left** of a value, which is the share **below** it.
+
+| You want the share | What to do | For the bus |
+|---|---|---|
+| **Below** a value | Use the left-hand area as it is | Under 40 minutes: 84.13% |
+| **Above** a value | 100% minus the left-hand area | Over 40 minutes: 100 − 84.13 = 15.87% |
+| **Between** two values | Left-hand area of the higher one minus that of the lower one | 30 to 45 minutes: 97.72 − 15.87 = 81.86% |
+
+(The last line comes from unrounded areas, which is why it is not exactly 81.85.)
+
+The rule of thumb said 16 percent for "over 40 minutes," and the exact answer is 15.87. That is typical. The rule is good enough for a quick check, and you should use it as one: if Excel tells you 84 percent of trips are longer than 40 minutes, you know at once that you have the wrong side.
+
+### The other direction: from a share to a value
+
+Sometimes you know the share and want the cutoff. "I am willing to be late 5 percent of the time. How long should I allow?" You need the number of minutes with 95 percent of trips below it. That z-score is 1.645, so the time is 35 + 1.645 × 5, or 43.2 minutes. Leave at 8:16.
+
+A placement test works the same way. "Top 10 percent" means 90 percent below, and that z-score is 1.28. A school that says "top 10 percent" is really setting a line at 1.28 standard deviations above its mean, wherever that happens to be.
+
+<details>
+<summary>Want to see the equation of the curve itself?</summary>
+
+The height of the normal curve at a value x is
+
+$$f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$$
+
+You will not need it, but it is worth one look. Two letters in it belong to your data: μ and σ. The others, π (about 3.14) and e (about 2.72), are fixed numbers. So the mean and the standard deviation really are all it takes. And in the exponent sits (x − μ) ÷ σ, the z-score. Apart from the 1/σ in front, which makes a wide curve lower, the shape depends only on how many standard deviations you are from the mean. That is why every normal distribution follows the same 68-95-99.7 rule.
+
+</details>
+
+::: {.box .why}
+### Why 95 percent? I keep seeing 1.96
+
+The 68-95-99.7 rule rounds. Two standard deviations on each side really hold 95.4 percent of a normal distribution. To hold exactly 95.0 percent you go out 1.96. The two are close enough that this site uses "about 2" when we are thinking and 1.96 when we are computing. You will meet 1.96 again in the [chapter on confidence intervals](12-confidence-intervals.qmd).
+:::
+
+::: {.box .history}
+### History: The draft dodgers in the bell curve
+
+By the 1840s a Belgian astronomer named Adolphe Quetelet had been pointing astronomers' mathematics at people for years. He took the chest measurements of 5,738 Scottish soldiers, grouped them by inch, and compared them with the bell curve. They matched closely. To Quetelet this was a revelation. The curve had described errors in measuring a star. Now it seemed to describe human beings, as if nature were aiming at one ideal person, the "average man," and missing by a little each time.
+
+Then he turned to the heights of 100,000 men called up for the French army. Here the curve did *not* fit. Men below 1.57 meters, about 5 feet 2 inches, were excused from service. Compared with the curve, there were too many men just under that line and too few just over it. Quetelet drew his conclusion: more than 2,000 of them had been let off by fraud. Accounts differ on the exact figure, but the picture is easy to imagine. A lot of young Frenchmen were bending their knees.
+
+Both halves of the story matter. A curve that fits can hide a bad idea: people are not failed copies of an average. And a curve that does not fit can be the most interesting thing in the data.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** `AverageSleep`, hours of sleep on an average night, and `ClassesMissed`, the number of classes a student missed in a semester. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+:::
+
+The bus was tidy because we said it was normal. Real variables have to earn it. Here are two from the same students. One earns it, and one fails so badly that it is funny.
+
+The figure has a histogram for each, with a normal curve drawn on top. Each curve uses the mean and the standard deviation of its own data. Look at whether the bars fill the curve.
+
+![Two real variables, each with the normal curve for its own mean and standard deviation.](../images/08-real.svg){fig-alt="Two histograms, each with a normal curve on top. Left: average nightly sleep, from about 5 to 11 hours; the bars follow the curve closely. Right: classes missed, a tall bar at zero with a long tail to 20; the curve is centered near 2, is far too low at zero, and extends well below zero, where no student can be. A note says the curve expects students below zero."}
+
+### A good fit: hours of sleep
+
+Average sleep has a mean of {{< var ch08.sleep.mean >}} hours and a standard deviation of {{< var ch08.sleep.sd >}}. The median is {{< var ch08.sleep.median >}}, nearly the same as the mean, which is a good sign. Now check the 68-95-99.7 rule against the actual students.
+
+| Range | Hours | The rule says | The students |
+|---|---|---|---|
+| Within 1 standard deviation | {{< var ch08.sleep.lo1 >}} to {{< var ch08.sleep.hi1 >}} | about 68% | {{< var ch08.sleep.w1 >}}% |
+| Within 2 | {{< var ch08.sleep.lo2 >}} to {{< var ch08.sleep.hi2 >}} | about 95% | {{< var ch08.sleep.w2 >}}% |
+| Within 3 | {{< var ch08.sleep.lo3 >}} to {{< var ch08.sleep.hi3 >}} | about 99.7% | {{< var ch08.sleep.w3 >}}% |
+
+Close all the way down. So let us use the curve. Sleep researchers' guidance for adults is 7 or more hours a night. What share of these students falls short?
+
+- **The z-score.** (7 − {{< var ch08.sleep.mean >}}) ÷ {{< var ch08.sleep.sd >}} is about {{< var ch08.sleep.z7 >}}, before rounding. Seven hours is one standard deviation below the mean.
+- **The sketch.** We want the area to the left of −1, a tail. By the rule of thumb it should be about 16 percent.
+- **The exact area.** {{< var ch08.sleep.model7 >}} percent.
+
+Now count. In the file, {{< var ch08.sleep.count7 >}} of the {{< var ch08.sleep.n >}} students average less than 7 hours. That is {{< var ch08.sleep.real7 >}} percent. The curve knew only two numbers, the mean and the standard deviation, and it came within two percentage points.
+
+Try the other end. Above 9 hours, the curve predicts {{< var ch08.sleep.model9 >}} percent and the students give {{< var ch08.sleep.real9 >}} percent.
+
+If we had the whole file, why bother with the curve? Because often you do not. Articles and reports usually print a mean and a standard deviation and nothing else. If the variable is close to normal, those two numbers let you rebuild the whole picture.
+
+### A bad fit: classes missed
+
+Classes missed has a mean of {{< var ch08.missed.mean >}} and a standard deviation of {{< var ch08.missed.sd >}}. Put those into the same machinery and ask what share of students missed fewer than 0 classes. The curve answers without blinking: {{< var ch08.missed.neg >}} percent. By that logic, one student in four went to classes that were never held.
+
+Excel gives no warning. The arithmetic is right. What is wrong is the choice of tool. This variable is skewed right: {{< var ch08.missed.zero >}} percent of the students missed no classes at all, the median is {{< var ch08.missed.median >}}, and a few students missed a great many, up to {{< var ch08.missed.max >}}. The clue was in the two numbers all along. When a variable cannot go below zero and its standard deviation is larger than its mean, it cannot be normal, because there is no room on the left for the bell.
+
+So before you use the curve, do two checks. **Look at the histogram.** And **ask whether the answer makes sense.**
+
+## 5. How to do it in Excel
+
+Four functions do everything in this chapter. In the two whose names contain `DIST`, `TRUE` tells Excel you want the area to the left of the value (the share below it), not the height of the curve. In this chapter it is always `TRUE`. The other two do not take it.
+
+| You want | Type this | You get |
+|---|---|---|
+| A z-score | `=STANDARDIZE(40,35,5)` | 1 |
+| The share below a value | `=NORM.DIST(40,35,5,TRUE)` | 0.8413 |
+| The share below a z-score | `=NORM.S.DIST(1,TRUE)` | 0.8413 |
+| The value with a given share below it | `=NORM.INV(0.95,35,5)` | 43.22 |
+
+The order inside the first two is value, mean, standard deviation. The **S** in `NORM.S.DIST` stands for *standard*: it works on a z-score, so it needs no mean and no standard deviation. Both routes give the same answer. The results are proportions, so 0.8413 is 84.13 percent.
+
+For the other two kinds of question, do the subtraction yourself:
+
+| You want | Type this | You get |
+|---|---|---|
+| The share **above** 40 minutes | `=1-NORM.DIST(40,35,5,TRUE)` | 0.1587 |
+| The share **between** 30 and 45 | `=NORM.DIST(45,35,5,TRUE)-NORM.DIST(30,35,5,TRUE)` | 0.8186 |
+
+**On the Sleep Study.** In `SleepStudy.csv`, `AverageSleep` is in column {{< var ch08.col >}}.
+
+1. Find the mean and the standard deviation: <code>{{< var ch08.x.mean >}}</code> and <code>{{< var ch08.x.sd >}}</code>.
+2. Find the share the normal curve expects below 7 hours: <code>{{< var ch08.x.below >}}</code>. With these rounded inputs Excel returns {{< var ch08.typed_below >}} percent. If you point at the two cells from step 1 instead of typing rounded numbers, you get {{< var ch08.sleep.model7 >}}, the value in section 4.
+3. Count the real share: <code>{{< var ch08.x.count >}}</code>. It returns {{< var ch08.sleep.real7 >}} percent.
+
+These functions also exist in Google Sheets. If `NORM.S.DIST` with two inputs gives an error there, leave out the `TRUE`.
+
+**Common slips.** Forgetting `1-` when you want the share above. Swapping the mean and the value. Typing `FALSE`, which gives the height of the curve and is not a share of anything. The sketch catches the first two: if you shaded a small tail and Excel says 0.84, something is wrong.
+
+## 6. Try it yourself: interactive
+
+Move the bus around: change how long the trip takes on average, how predictable it is, and how much time you allow.
+
+**What this shows.** The curve is the distribution of trip times, and the shaded part is the share of trips you asked about. The table underneath gives the z-score, the shaded share, and the Excel formula that produces it.
+
+**What to try.**
+
+1. Switch to "Above a value" with a mean of 35, a standard deviation of 5, and a value of 40. Do you get the 15.9 percent from the story?
+2. Raise only the standard deviation, from 5 to 10. What happens to your chance of being late, and to the height of the curve?
+3. Put the standard deviation back to 5. How many minutes do you have to allow to be late less than 1 percent of the time?
+4. In "Between two values," shade from one standard deviation below the mean to one above. Then change the mean, and move both values so that they are again one standard deviation on each side of it. Does the share change?
+
+<link rel="stylesheet" href="../widgets/08-normal-explorer.css">
+<div class="normal-explorer"></div>
+<script src="../widgets/08-normal-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, and the arrow keys move a slider one step.*
+
+**What you should have noticed.** Doubling the standard deviation roughly doubled your chance of being late, from 15.9 to 30.9 percent, although the average trip did not change. An unreliable bus costs you even when its average is the same. Forty-seven minutes gets you under 1 percent. And the share within one standard deviation is 68.3 percent wherever you put the mean, because it depends only on z.
+
+## 7. Key ideas in review
+
+**Why it matters**
+
+- With a mean and a standard deviation, the normal curve gives the share of cases above, below, or between any values. Every test in this unit uses it to ask how unusual a result is. (Section 2)
+
+**The curve**
+
+- The **normal distribution** is symmetric, its mean, median, and mode are equal, and its tails approach zero without reaching it. (Section 2)
+- It is settled by two numbers. The **mean** places it, and the **standard deviation** stretches it. (Section 2)
+- **68-95-99.7:** about 68 percent of values are within 1 standard deviation of the mean, 95 percent within 2, and 99.7 percent within 3. (Section 2)
+
+**The z-score**
+
+- **z = (x − μ) ÷ σ**, the distance from the mean counted in standard deviations. Negative means below the mean. It has no units. (Section 3)
+- Z-scores compare values from different scales, such as two exams or two generations. (Section 2)
+
+**Finding a share**
+
+- Sketch and shade first. Excel gives the area to the **left**. For above, subtract from 1. For between, subtract the smaller area from the larger. (Sections 3 and 5)
+- `NORM.DIST` goes from a value to a share, and `NORM.INV` goes from a share to a value. (Section 5)
+- Not everything is normal. Look at the histogram, and ask whether the answer makes sense. (Section 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. The wrong side**
+
+Commutes from Pflugerville average 50 minutes with a standard deviation of 10 and are normally distributed. A student wants the share of commutes longer than 60 minutes, types `=NORM.DIST(60,50,10,TRUE)`, and reports 84 percent. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Excel gives the area to the left, the share *shorter* than 60 minutes. The share longer is 1 − 0.84 = 0.16, about 16 percent. A sketch would have caught it: 60 is above the mean, so the area beyond it has to be less than half. (Sections 3 and 5)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Higher score, better performance**
+
+Ana scored 88 on an exam with a mean of 85 and a standard deviation of 6. Ben scored 80 on a different exam with a mean of 70 and a standard deviation of 5. A student writes: "Ana did better compared with her class, because 88 is higher than 80." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Raw scores from different exams cannot be compared directly. Ana's z-score is (88 − 85) ÷ 6 = 0.5. Ben's is (80 − 70) ÷ 5 = 2. Compared with his class, Ben did far better. (Sections 2 and 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. A minus sign that looked wrong**
+
+Trips average 35 minutes with a standard deviation of 5. For a 25-minute trip, a student computes 35 − 25 = 10 and 10 ÷ 5 = 2 and writes: "z = 2." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The subtraction is backwards. It is the value minus the mean: 25 − 35 = −10, so z = −2. The sign matters. A z-score of 2 would describe a 45-minute trip. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. The curve for everything**
+
+A report gives the mean household income in a neighborhood as \$110,000 with a standard deviation of \$130,000. A student uses the normal curve to find the share of households that earn less than \$30,000. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Household income is not normally distributed. It is skewed right, with a few very high earners. The clue is that the standard deviation is larger than the mean: a normal curve with these numbers would put about 20 percent of households below zero dollars. The student needs the actual data, or a published percentile. (Section 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. Both tails or one?**
+
+"About 95 percent of trips are within 2 standard deviations of the mean, so 5 percent take more than 2 standard deviations longer than average." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The 5 percent outside is shared by both tails. Half of it is unusually fast trips. Only about 2.5 percent are more than 2 standard deviations *longer* than average. Which tail or tails you want will be a central question in the next chapters. (Section 2)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="num" answer="1.5" tolerance="0.01"}
+Study sessions at PCL average 60 minutes with a standard deviation of 20. What is the z-score of a 90-minute session?
+
+::: {.explain}
+(90 − 60) ÷ 20 = 30 ÷ 20 = 1.5. The session is one and a half standard deviations longer than average.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+A variable is normally distributed with a mean of 100 and a standard deviation of 10. About what share of values are above 120?
+
+- About 5 percent
+- About 2.5 percent
+- About 16 percent
+- About 95 percent
+
+::: {.explain}
+120 is 2 standard deviations above the mean. About 95 percent of values are within 2, so 5 percent are outside, and half of those, about 2.5 percent, are above. (The exact figure is 2.28 percent.)
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+Which of these is NOT a property of the normal distribution?
+
+- It is symmetric.
+- Its mean, median, and mode are equal.
+- Its tails get closer and closer to zero.
+- It is skewed right.
+
+::: {.explain}
+A skewed distribution is lopsided, and the normal distribution is symmetric. The other three are properties it does have.
+:::
+:::
+
+::: {.check type="num" answer="53" tolerance="0.01"}
+Trip times have a mean of 41 minutes and a standard deviation of 6. How long is a trip with a z-score of 2?
+
+::: {.explain}
+Run the formula backwards: x = mean + z × standard deviation = 41 + 2 × 6 = 53 minutes.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+Which formula gives the share of values above 70 when the mean is 64 and the standard deviation is 3?
+
+- =1-NORM.DIST(70,64,3,TRUE)
+- =NORM.DIST(70,64,3,TRUE)
+- =NORM.INV(0.7,64,3)
+- =STANDARDIZE(70,64,3)
+
+::: {.explain}
+NORM.DIST gives the share below 70. Subtract it from 1 for the share above. NORM.INV goes from a share to a value, and STANDARDIZE gives the z-score, which here is 2.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: if two normal distributions have different standard deviations, a different share of values falls within one standard deviation of the mean in each.
+
+::: {.explain}
+False. The share is about 68 percent in every normal distribution. A larger standard deviation makes the range wider in minutes or points, but it holds the same share of the values.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+A survey reports that students spend a mean of \$40 a month on streaming and games, with a standard deviation of \$60. What should you conclude before using the normal curve?
+
+- About 68 percent of students spend between −\$20 and \$100.
+- The standard deviation must have been computed wrong.
+- The variable is probably skewed right, so the normal curve is the wrong tool.
+- Nothing. The normal curve works for any mean and standard deviation.
+
+::: {.explain}
+Spending cannot be negative, and the standard deviation is larger than the mean, so there is no room for a bell on the left. Most students spend little and a few spend a lot. The numbers can be perfectly correct and still not describe a normal distribution.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/08-normal-distribution.qmd).
+
+### Sources
+
+- Opening photo: [Rain, public transport](https://commons.wikimedia.org/wiki/File:Rain,_public_transport,_Miziara_2016.jpg), by Pedro Gabriel Miziara, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via Wikimedia Commons.
+- Quetelet and the 5,738 Scottish soldiers: [Francis Galton, *Hereditary Genius* (1869)](https://www.galton.org/books/hereditary-genius/text/v1/galton-1869-genius60.html). The French conscripts: [A. Quintela, *Estadística Básica Edulcorada*](https://bookdown.org/aquintela/EBE/el-papel-de-quetelet-en-la-relevancia-de-la-distribucion-normal.html) (in Spanish) and [Utah State University](https://www.usu.edu/math/schneit/StatsHistory/EarlyDataAnalysts/Quetelet), which differ on details. The "average man": [University of Minnesota Morris](https://mnstats.morris.umn.edu/introstat/history/w98/Quetelet.html).
+- Seven or more hours of sleep for adults: [American Academy of Sleep Medicine and Sleep Research Society, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/), and the [CDC](https://www.cdc.gov/sleep/about/index.html).
+- Excel: [NORM.DIST](https://support.microsoft.com/en-us/office/norm-dist-function-edb1cc14-a21c-4e53-839d-8082074c9f8d), [NORM.S.DIST](https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88), [NORM.INV](https://support.microsoft.com/en-us/office/norm-inv-function-54b30935-fee7-493c-bedb-2278a9db7e13), and [STANDARDIZE](https://support.microsoft.com/en-us/office/standardize-function-81d66554-2d54-40ec-ba83-6437108ee775). Google Sheets: [function list](https://support.google.com/docs/table/25273?hl=en).

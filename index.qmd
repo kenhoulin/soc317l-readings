@@ -6,6 +6,8 @@ toc: false
 
 These are the readings for **SOC 317L, Introduction to Social Statistics**. Each chapter takes about 15 to 20 minutes to read, works through an example with public data about college students, and ends with questions that check your understanding right away. (History and Fun fact boxes are optional enrichment.)
 
+<div id="progress-continue"></div>
+
 You do not need to be good at math to use them. The course asks you to choose a method, read the output, spot what is wrong, and explain it in words. Excel does the arithmetic.
 
 ## How the course is organized
@@ -26,4 +28,6 @@ Unless a source is named, the data on this site are made up for teaching.
 
 ## Privacy
 
-This site is public. It stores nothing about you and sends no answers anywhere. Your answers to the check-yourself questions stay in your browser and are forgotten when you close the page.
+This site is public and sends nothing anywhere. To save your place, it keeps your answers to the check-yourself questions, the chapters you mark as read, and the last page you opened, in this browser on this device only. Nobody else can see them, including your instructor. They do not carry over to another device or browser, and private browsing or clearing your browser data erases them.
+
+<div id="progress-reset"></div>

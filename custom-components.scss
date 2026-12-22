@@ -34,6 +34,7 @@ main.content table:not(.ox-table):not(.ss-table) > :not(caption) > * > * { box-s
 main.content table caption { color: var(--c-muted); }
 @media screen and (max-width: 46rem) {
   main.content table:not(.ox-table):not(.ss-table) { display: block; max-width: 100%; overflow-x: auto; }
+  main.content :is(p, li) > code { white-space: pre-wrap; overflow-wrap: anywhere; } /* long Excel formulas wrap on phones */
 }
 
 /* ---- Navigation ---- */
@@ -137,3 +138,10 @@ math .term { font-weight: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* ---- Saved progress (site-progress.html) ---- */
+.progress-mark { margin-left: .4rem; font-size: .8rem; font-weight: 700; color: var(--c-accent); white-space: nowrap; }
+.progress-mark-read, .progress-clear-page { display: block; margin: 2rem 0 1rem; }
+.progress-mark-read[aria-pressed="true"] { font-weight: 700; }
+#progress-continue { margin: 0 0 1rem; font-weight: 600; }
+#progress-continue:empty, #progress-reset:empty { display: none; }

@@ -1,0 +1,146 @@
+---
+title: "Statistical significance: practice set"
+description: "Twelve practice questions on p-values, significance levels, and the two kinds of error."
+---
+
+## Before you start
+
+This practice set belongs to the [chapter on statistical significance](../chapters/10-statistical-significance.qmd). It is for practice only and is not graded. A calculator is enough until question 12, which needs a spreadsheet.
+
+Remember from the [chapter on hypotheses](../chapters/07-hypothesis.qmd): the null hypothesis says that there is no difference, and we reject it or fail to reject it. Remember also that a non-directional hypothesis counts surprises on both sides, so its p-value uses both tails.
+
+Questions 1 to 6 follow one study. Suppose researchers send out pairs of job applications that are the same in every way except the name at the top. They want to know whether employers call back at different rates depending on whether a name is more common among Black or White Americans. The null hypothesis is that the callback rates are the same.
+
+## Questions
+
+::: {.check type="mc" answer="4"}
+**1.** The test gives p = 0.02. What does that mean?
+
+- There is a 2 percent chance that the callback rates are the same.
+- There is a 98 percent chance that employers discriminate.
+- The callback rates differ by 2 percentage points.
+- If the callback rates were really the same, a difference at least this large would turn up about 2 percent of the time.
+
+::: {.explain}
+A p-value starts from "if the null is true" and says how often chance would do this. It is not the chance that the null is true, and it is not the size of the difference.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**2.** The significance level was set at 0.05 in advance. With p = 0.02, what is the decision?
+
+- Accept the null hypothesis
+- Reject the null hypothesis
+- Fail to reject the null hypothesis
+- Raise the significance level
+
+::: {.explain}
+0.02 is less than 0.05, so reject. A difference this large would be too rare if the rates were the same.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**3.** Suppose the researchers had set the level at 0.01. With the same p = 0.02, what is the decision?
+
+- Reject the null hypothesis
+- Change the level to 0.05
+- Fail to reject the null hypothesis
+- The null hypothesis is proved
+
+::: {.explain}
+0.02 is not less than 0.01. The data are the same and the bar is higher. That is why the bar must be set before anyone sees p, and not moved afterward.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**4.** What would a Type I error be in this study?
+
+- Concluding that callback rates differ when they are really the same
+- Concluding that there is no clear evidence of a difference when the rates really differ
+- Sending an application to the wrong employer
+- Finding a difference that is too small to matter
+
+::: {.explain}
+A Type I error is a false alarm: rejecting a null that is true.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**5.** What would a Type II error be in this study, and who could be harmed by it?
+
+- Finding discrimination that is not there, which could harm employers
+- Missing discrimination that is there, which could harm job applicants
+- Choosing a non-directional hypothesis, which could harm the researchers
+- Using too large a sample, which could harm nobody
+
+::: {.explain}
+A Type II error is a miss: failing to reject a null that is false. Real discrimination would go unreported. Both errors have victims, which is why the choice of α is not only a technical matter.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+**6.** True or false: sending many more pairs of applications would make a Type II error less likely, if α stays at 0.05.
+
+::: {.explain}
+True. More data shrink the standard error, so a real difference is easier to see. The chance of a false alarm, if the null is true, stays at 5 percent.
+:::
+:::
+
+Questions 7 to 12 are about other settings.
+
+::: {.check type="num" answer="0.03" tolerance="0.001"}
+**7.** A hypothesis is non-directional. The area in one tail beyond the result is 0.015. What is the two-tailed p-value?
+
+::: {.explain}
+Double it: 2 × 0.015 = 0.03. A surprise of the same size on the other side would have counted too.
+:::
+:::
+
+::: {.check type="num" answer="2" tolerance="0.01"}
+**8.** A team tests 40 foods for a link with exam scores, each at the 0.05 level. Suppose that none of the foods has any effect. About how many "significant" results should the team expect?
+
+::: {.explain}
+0.05 × 40 = 2. If the headline is "Pickles raise exam scores," ask about the other 39 foods.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**9.** True or false: a study of 20 students finds p = 0.30, so the study has shown that there is no difference in the population.
+
+::: {.explain}
+False. The study failed to find clear evidence. With only 20 students, it could easily have missed a real difference.
+:::
+:::
+
+::: {.check type="num" answer="0.031" tolerance="0.002"}
+**10.** A friend claims to be able to tell, with eyes closed, which of two breakfast tacos came from the better truck. The friend is right 6 times out of 6. If the friend is only guessing, there are 64 equally likely results, and 1 of them is six right and 1 is six wrong. What is the two-tailed p-value?
+
+::: {.explain}
+2 ÷ 64 = 0.031. That is below 0.05 and not below 0.01. Being wrong all six times would be just as surprising, and it would suggest a friend with a real but unfortunate talent.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**11.** A computer shuffles the group labels 1,000 times. In 12 of the shuffles, the difference is at least as large as the real one, in either direction. What is the p-value, and what is the decision?
+
+- p = 0.12, fail to reject at 0.05
+- p = 12, reject at 0.05
+- p = 0.012, reject at both 0.05 and 0.01
+- p = 0.012, reject at 0.05 but not at 0.01
+
+::: {.explain}
+12 ÷ 1,000 = 0.012. The shuffles counted both directions already, so do not double it. It is below 0.05 and above 0.01.
+:::
+:::
+
+::: {.check type="num" answer="0.057" tolerance="0.001"}
+**12.** Use a spreadsheet for this one. A coin lands heads 60 times in 100 flips. The chance of 60 or more heads with a fair coin is `=1-BINOM.DIST(59,100,0.5,TRUE)`. What is the two-tailed p-value?
+
+::: {.explain}
+One tail is 0.0284, so the two-tailed p-value is `=2*(1-BINOM.DIST(59,100,0.5,TRUE))`, or 0.057. At the 0.05 level you fail to reject: 60 heads is suspicious, but not quite enough. With one tail it would have looked significant, which is why you decide on tails before you flip.
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on the Z test](../chapters/11-z-test.qmd). There you find the p-value yourself, starting from a sample mean and a benchmark.

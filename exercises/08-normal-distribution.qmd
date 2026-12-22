@@ -1,0 +1,131 @@
+---
+title: "The normal distribution: practice set"
+description: "Twelve practice questions on z-scores, the 68-95-99.7 rule, and finding shares of a normal curve in Excel."
+---
+
+## Before you start
+
+This practice set belongs to the [chapter on the normal distribution](../chapters/08-normal-distribution.qmd). It is for practice only and is not graded. You will need a spreadsheet for questions 6 to 8 and 12.
+
+Remember from the [chapter on center and spread](../chapters/04-center-spread.qmd): the standard deviation is the typical distance from the mean. A z-score counts how many of those distances a value is from the mean. Before every question about a share, sketch the curve and shade the part you want.
+
+Questions 1 to 8 take place behind the counter of a campus coffee shop, where you have a part-time job. The time it takes to fill an order is normally distributed, with a mean of 4 minutes and a standard deviation of 0.8 minutes.
+
+## Questions
+
+::: {.check type="num" answer="1.5" tolerance="0.01"}
+**1.** An order takes 5.2 minutes. What is its z-score?
+
+::: {.explain}
+z = (5.2 − 4) ÷ 0.8 = 1.2 ÷ 0.8 = 1.5. It took one and a half standard deviations longer than average.
+:::
+:::
+
+::: {.check type="num" answer="-2" tolerance="0.01"}
+**2.** An order takes 2.4 minutes. What is its z-score?
+
+::: {.explain}
+z = (2.4 − 4) ÷ 0.8 = −1.6 ÷ 0.8 = −2. The minus sign says that it was faster than average.
+:::
+:::
+
+::: {.check type="num" answer="68" tolerance="0.5"}
+**3.** By the 68-95-99.7 rule, about what percent of orders take between 3.2 and 4.8 minutes?
+
+::: {.explain}
+3.2 and 4.8 are one standard deviation below and above the mean, so about 68 percent.
+:::
+:::
+
+::: {.check type="num" answer="2.5" tolerance="0.25"}
+**4.** By the same rule, about what percent of orders take longer than 5.6 minutes?
+
+::: {.explain}
+5.6 is 2 standard deviations above the mean. About 95 percent of orders are within 2, which leaves 5 percent outside, split evenly between the very fast and the very slow. So 2.5 percent. (Excel gives 2.3, because the rule is rounded.)
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**5.** Which formula gives the share of orders that take **less** than 3 minutes?
+
+- `=NORM.DIST(3,4,0.8,TRUE)`
+- `=1-NORM.DIST(3,4,0.8,TRUE)`
+- `=NORM.INV(3,4,0.8)`
+- `=NORM.DIST(4,3,0.8,TRUE)`
+
+::: {.explain}
+`NORM.DIST` with `TRUE` gives the area to the left, which is what "less than" asks for. The order is value, mean, standard deviation. The result is about 0.106.
+:::
+:::
+
+::: {.check type="num" answer="10.6" tolerance="0.2"}
+**6.** What percent of orders take **more** than 5 minutes? Give your answer as a percent, such as 12.3.
+
+::: {.explain}
+"More than" is the area on the right: `=1-NORM.DIST(5,4,0.8,TRUE)` returns 0.106, or 10.6 percent. It equals the share under 3 minutes, because 3 and 5 are equally far from the mean and the curve is symmetric.
+:::
+:::
+
+::: {.check type="num" answer="78.9" tolerance="0.3"}
+**7.** What percent of orders take between 3 and 5 minutes?
+
+::: {.explain}
+Subtract the smaller area from the larger: `=NORM.DIST(5,4,0.8,TRUE)-NORM.DIST(3,4,0.8,TRUE)` returns 0.789, or 78.9 percent. As a check, 78.9 plus the two tails of 10.6 is about 100.
+:::
+:::
+
+::: {.check type="num" answer="5.03" tolerance="0.02"}
+**8.** The manager wants a sign that says "90 percent of orders are ready within ___ minutes." What number goes in the blank?
+
+::: {.explain}
+Now you have the share and want the value, so use `NORM.INV`: `=NORM.INV(0.9,4,0.8)` returns 5.03. The manager will write 5 and hope for the best.
+:::
+:::
+
+Questions 9 to 12 leave the coffee shop.
+
+::: {.check type="mc" answer="2"}
+**9.** You scored 84 on a sociology exam (class mean 76, standard deviation 8) and 78 on a statistics exam (class mean 66, standard deviation 6). On which exam did you do better compared with your classmates?
+
+- Sociology, because 84 is higher than 78
+- Statistics, because your z-score is 2 there and 1 in sociology
+- Both the same, because you beat the mean both times
+- It cannot be decided, because the exams are different
+
+::: {.explain}
+Sociology: (84 − 76) ÷ 8 = 1. Statistics: (78 − 66) ÷ 6 = 2. Z-scores put both exams on one scale, which is what they are for.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+**10.** True or false: in a normal distribution, a value with z = −2 is more unusual than a value with z = 1.5.
+
+::: {.explain}
+True. How unusual a value is depends on its distance from the mean in either direction, and 2 is farther than 1.5. The sign only tells you the side.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**11.** Suppose that household incomes in a county have a mean of \$95,000 and a standard deviation of \$90,000. A classmate uses the normal curve to find the share of households below \$20,000. What is wrong?
+
+- Nothing. Any variable with a mean and a standard deviation is normal.
+- The z-score is negative, so the share must be negative.
+- Incomes are strongly skewed right. A normal curve with these numbers would put a noticeable share of households below \$0.
+- You can use the curve only for values above the mean.
+
+::: {.explain}
+Zero is only about one standard deviation below the mean, so the curve would give about 15 percent of households a negative income. When the picture makes no sense, the curve is the wrong tool.
+:::
+:::
+
+::: {.check type="num" answer="13.4" tolerance="0.3"}
+**12.** In any normal distribution, what percent of values are **more than 1.5 standard deviations from the mean**, in either direction? Use a spreadsheet.
+
+::: {.explain}
+One tail is `=1-NORM.S.DIST(1.5,TRUE)`, about 0.0668. There are two tails, so double it: 0.134, or 13.4 percent. Keep this move in your pocket. You will use it for every two-tailed test.
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on the Central Limit Theorem and the standard error](../chapters/09-clt-standard-error.qmd). There the curve stops describing single orders and starts describing averages.

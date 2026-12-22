@@ -7,7 +7,7 @@
   #quarto-header, #quarto-sidebar, #quarto-sidebar-glass, #quarto-margin-sidebar, .sidebar,
   .nav-footer, .page-navigation, .quarto-search, #quarto-search, .pdf-download,
   .quarto-title-meta-contents .doc-actions, .toc-actions, .quarto-alternate-formats, .anchorjs-link,
-  .sidebar-toggle-btn, .reading-progress, #quarto-back-to-top, .cy-button, .cy-feedback, .cy-explain, .cy-noscript, noscript { display: none !important; }
+  .sidebar-toggle-btn, .reading-progress, .progress-mark-read, .progress-mark, .progress-clear-page, #progress-continue, #progress-reset, #quarto-back-to-top, .cy-button, .cy-feedback, .cy-explain, .cy-noscript, noscript { display: none !important; }
 
   /* One readable column */
   html { font-size: 11pt; }

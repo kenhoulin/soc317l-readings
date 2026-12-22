@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Bar chart of the 1,024 equally likely results of ten coin flips, with 0, 1, 9 and 10 heads highlighted</title>
+<rect width="720" height="320" fill="#ffffff"/>
+<rect x="66.6" y="244.3" width="44.0" height="0.7" fill="#b45309" fill-opacity="0.85" stroke="none"/>
+<text x="88.6" y="237.3" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">1</text>
+<rect x="123.9" y="237.5" width="44.0" height="7.5" fill="#b45309" fill-opacity="0.85" stroke="none"/>
+<text x="145.9" y="230.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">10</text>
+<rect x="181.2" y="211.5" width="44.0" height="33.5" fill="#1f6f8b" fill-opacity="0.85" stroke="none"/>
+<text x="203.2" y="204.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">45</text>
+<rect x="238.5" y="155.5" width="44.0" height="89.5" fill="#1f6f8b" fill-opacity="0.85" stroke="none"/>
+<text x="260.5" y="148.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">120</text>
+<rect x="295.7" y="88.5" width="44.0" height="156.5" fill="#1f6f8b" fill-opacity="0.85" stroke="none"/>
+<text x="317.7" y="81.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">210</text>
+<rect x="353.0" y="57.1" width="44.0" height="187.9" fill="#1f6f8b" fill-opacity="0.85" stroke="none"/>
+<text x="375.0" y="50.1" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">252</text>
+<rect x="410.3" y="88.5" width="44.0" height="156.5" fill="#1f6f8b" fill-opacity="0.85" stroke="none"/>
+<text x="432.3" y="81.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">210</text>
+<rect x="467.5" y="155.5" width="44.0" height="89.5" fill="#1f6f8b" fill-opacity="0.85" stroke="none"/>
+<text x="489.5" y="148.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">120</text>
+<rect x="524.8" y="211.5" width="44.0" height="33.5" fill="#1f6f8b" fill-opacity="0.85" stroke="none"/>
+<text x="546.8" y="204.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">45</text>
+<rect x="582.1" y="237.5" width="44.0" height="7.5" fill="#b45309" fill-opacity="0.85" stroke="none"/>
+<text x="604.1" y="230.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">10</text>
+<rect x="639.4" y="244.3" width="44.0" height="0.7" fill="#b45309" fill-opacity="0.85" stroke="none"/>
+<text x="661.4" y="237.3" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933">1</text>
+<line x1="60.0" y1="245.0" x2="690.0" y2="245.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="88.6" y1="245.0" x2="88.6" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="88.6" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<line x1="145.9" y1="245.0" x2="145.9" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="145.9" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">1</text>
+<line x1="203.2" y1="245.0" x2="203.2" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="203.2" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">2</text>
+<line x1="260.5" y1="245.0" x2="260.5" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="260.5" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">3</text>
+<line x1="317.7" y1="245.0" x2="317.7" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="317.7" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">4</text>
+<line x1="375.0" y1="245.0" x2="375.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="375.0" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">5</text>
+<line x1="432.3" y1="245.0" x2="432.3" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="432.3" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">6</text>
+<line x1="489.5" y1="245.0" x2="489.5" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="489.5" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">7</text>
+<line x1="546.8" y1="245.0" x2="546.8" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="546.8" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">8</text>
+<line x1="604.1" y1="245.0" x2="604.1" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="604.1" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">9</text>
+<line x1="661.4" y1="245.0" x2="661.4" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="661.4" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">10</text>
+<text x="375.0" y="284.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">Number of heads in 10 flips of a fair coin</text>
+<text x="117.3" y="150.0" font-size="14" text-anchor="middle" font-weight="700" fill="#b45309">as far out</text>
+<text x="117.3" y="168.0" font-size="14" text-anchor="middle" font-weight="700" fill="#b45309">the other way</text>
+<text x="632.7" y="150.0" font-size="14" text-anchor="middle" font-weight="700" fill="#b45309">9 or more</text>
+<text x="632.7" y="168.0" font-size="14" text-anchor="middle" font-weight="700" fill="#b45309">heads</text>
+</svg>

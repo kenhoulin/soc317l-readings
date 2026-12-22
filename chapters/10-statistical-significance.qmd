@@ -1,10 +1,464 @@
 ---
 title: "Statistical significance"
-description: "Interpret a p-value and a significance level without overstating what they mean."
+description: "Interpret a p-value and a significance level without overstating what they mean, and tell a Type I error from a Type II error."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Interpret a p-value and a significance level without overstating what they mean.
+## 1. Nine heads and a sink full of dishes
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+Your housing co-op in North Campus settles the dishes with a coin. Every night after dinner, Marcus flips it. Heads, you wash. Tails, he does. It is his coin. After ten nights, it has come up heads nine times, and your hands smell permanently of lemon soap.
+
+"Bad luck," says Marcus.
+
+Is it? A fair coin *can* come up heads nine times in ten. It can also come up heads because somebody bought it at a magic shop on the Drag. You cannot see inside the coin. All you have is ten flips. So you ask the question that a statistician would: **if this coin were fair, how often would I see something this lopsided?** If the answer is "all the time," apologize to Marcus. If it is "almost never," you have some thinking to do.
 :::
+
+![Ten nights of this.](../images/photos/10-dishes.jpg){fig-alt="A kitchen sink full of dirty dishes: a greasy pan on top of mugs, bowls, and a glass jar."}
+
+## 2. The idea
+
+### The question behind every "significant" result
+
+You will read the word *significant* for the rest of your life, in headlines, in doctors' offices, and in arguments about policy. It always answers one question: could this be nothing but luck?
+
+- **A company tests two versions of a page** and the new one gets more sign-ups. Is it better, or did it happen to be shown to more eager people?
+- **A city closes a street to cars** and shop sales rise 3 percent. Is it the street, or the usual ups and downs?
+- **Researchers send out matched résumés** that differ only in the name at the top, and one group gets more callbacks. Is that discrimination, or chance? A great deal rides on being able to answer.
+
+In all three, something *did* happen in the data. The issue is whether it is bigger than what chance produces on its own. Take that apart and you have the whole logic of testing.
+
+### The logic, in four moves
+
+1. **Start with the null hypothesis.** Assume that nothing is going on: the coin is fair. (The research hypothesis is that it is not fair. That is non-directional, since a trick coin could favor either side.)
+2. **Work out what chance would produce.** If the coin is fair, what do ten flips usually look like?
+3. **See where your result falls.** Is nine heads in the ordinary middle, or far out in a tail?
+4. **Decide.** If the result would be rare under the null, reject the null. If it would not, fail to reject.
+
+It is a strange way to argue, but you already use it. A friend says he is at the library. You hear a band behind him on the phone. You reason: *if he were at the library, I would almost never hear a drum solo.* So you stop believing in the library.
+
+### What chance would produce
+
+Ten flips of a coin can come out in 1,024 different ways, from ten tails to ten heads, and with a fair coin each way is equally likely. The figure counts how many of the 1,024 give each number of heads. Look at how the bars are spread, and then find nine.
+
+![The 1,024 ways ten fair flips can come out.](../images/10-coin.svg){fig-alt="Bar chart of the number of ways to get 0 to 10 heads in ten flips: 1, 10, 45, 120, 210, 252, 210, 120, 45, 10, and 1. The bars for 0, 1, 9, and 10 heads are highlighted. The right pair is labeled 9 or more heads, and the left pair is labeled as far out the other way."}
+
+Five heads is the most common result, with 252 ways. Nine heads can happen in 10 ways, and ten heads in 1. So a fair coin gives nine *or more* heads in 11 of 1,024 cases, about 1 percent.
+
+Why "or more"? Because if nine heads makes you suspicious, ten would make you even more so. We count everything at least as extreme as what we saw. And because the research hypothesis is non-directional, we count the other end too: nine or more *tails* would have been just as strange. That is another 11 ways. In all, 22 of 1,024.
+
+The far ends of a picture like this one are its **tails**. Counting both ends, as we just did, gives a **two-tailed** p-value, and it goes with a non-directional hypothesis. If you had said *in advance* that the coin favors heads, a directional hypothesis, you would count only that end: 11 of 1,024, a **one-tailed** p-value.
+
+### The p-value
+
+That fraction has a name. The **p-value** is the chance of getting a result **at least as far from the null as yours, if the null hypothesis is true**. For Marcus's coin:
+
+p = 22 ÷ 1,024 = 0.021, about 2 percent.
+
+Read it as a measure of surprise. A large p-value says: "If nothing were going on, results like this would be common. Nothing to see here." A small one says: "If nothing were going on, I would hardly ever see this."
+
+So: a small p-value is evidence **against the null hypothesis**. The smaller it is, the stronger the evidence.
+
+### The significance level: where you draw the line
+
+How small is small enough? You have to pick a line, and you have to pick it **before** you see the data. That line is the **significance level**, written with the Greek letter **α** (alpha). In this course, and in most research you will read, it is 0.05. The other common choice is 0.01.
+
+- If p is **less than α**, the result is **statistically significant**. We **reject the null hypothesis**.
+- If p is **not less than α**, the result is **not statistically significant**. We **fail to reject the null hypothesis**.
+
+At α = 0.05, the coin's p-value of 0.021 is below the line. We reject the null: ten flips like these would be too rare for a fair coin. At α = 0.01, the same 0.021 is above the line, and we fail to reject.
+
+It bothers people that the same data can be "significant" at one level and not at another. It should not. The evidence is the same in both cases. What changed is how much evidence you asked for. A smaller α is a **more conservative** level: it demands a rarer result before you give up on the null. Which one to use depends on custom and on what a mistake would cost. It is a judgment, not a law of mathematics.
+
+### Two ways to be wrong
+
+Whatever you decide, you might be wrong. There are exactly two ways.
+
+- A **Type I error** is rejecting a null hypothesis that is **true**. The coin was fair, you got a freak run, and you accused Marcus of cheating. It is a **false alarm**.
+- A **Type II error** is failing to reject a null hypothesis that is **false**. The coin is rigged, but the evidence was not strong enough, and you go on washing dishes. It is a **miss**.
+
+The table puts your decision against the truth. In real life you know which row you are in and never which column.
+
+| | The null is true (fair coin) | The null is false (rigged coin) |
+|---|---|---|
+| **You reject the null** | **Type I error:** a false alarm | Correct |
+| **You fail to reject the null** | Correct | **Type II error:** a miss |
+
+A way to keep them straight: you can only make a Type I error if you **reject**, and a Type II error only if you **fail to reject**. Look at the decision first, and only one kind of mistake is still possible.
+
+### The trade-off
+
+The significance level is a dial between the two mistakes. If the null is true, α is the chance that you reject it anyway. With α = 0.05, you accept a false alarm in 5 percent of the tests where nothing is going on. Turn α down to 0.01 and false alarms become rarer. But now you need stronger evidence to reject, so you will miss more real differences. With the same data, you cannot push both errors down at once.
+
+Which mistake is worse? It depends on who gets hurt. Suppose a drug company tests whether a new drug causes heart attacks.
+
+- **Null:** patients who take the drug are as likely to have a heart attack as patients who take a placebo.
+- **Type I error:** the company concludes that the drug causes heart attacks when it does not. A good drug is delayed. That is costly.
+- **Type II error:** the company finds no clear evidence of a risk when there is one. The drug is sold, and people die.
+
+Here the miss is far worse, so you would not want a very strict α standing between you and a warning. Now switch to a criminal trial, which works like a test. The null hypothesis is "not guilty." A Type I error convicts an innocent person. Courts treat that as the worse mistake, so they demand very strong evidence, "beyond a reasonable doubt." And notice the verdict when the evidence falls short. It is "not guilty," never "innocent." That is exactly what *fail to reject* means: the case was not strong enough. It was not a proof of innocence.
+
+There is one way to improve both at once: **more data**. A larger sample has a smaller standard error, so real differences stand out more clearly and chance ones stay small.
+
+::: {.box .remember}
+### Remember: the null and the direction
+
+From the [chapter on hypotheses](07-hypothesis.qmd): the **null** says there is no difference in the population, and a **non-directional** research hypothesis says there is one, either way. A **directional** one says which way. You choose before you see the data, and that choice decides whether you count one tail or two. From the [chapter on the normal distribution](08-normal-distribution.qmd): values far out in the tails are rare but never impossible. That is why there is always some chance of being wrong.
+:::
+
+::: {.box .watchout}
+### Watch out: what a p-value is not
+
+The p-value may be the most misread number in science. In 2016, the American Statistical Association took the unusual step of publishing a statement about it. Here are the three misreadings you will meet most.
+
+- **"p = 0.021 means there is a 2.1 percent chance that the coin is fair."** No. The p-value was computed by *assuming* the coin is fair. It is the chance of the data if the null is true, not the chance of the null given the data. Those are as different as "the chance that a professional basketball player is tall" and "the chance that a tall person is a professional basketball player."
+- **"p = 0.30, so there is no difference."** No. It means that the data are compatible with no difference. They may be compatible with a real difference too.
+- **"p = 0.0001, so the effect is huge."** No. With a big enough sample, a trivial difference gets a tiny p-value. Statistically significant does not mean large, and it does not mean important. How to measure *size* comes in the [chapter on effect size](14-effect-size.qmd).
+:::
+
+::: {.box .history}
+### History: Why 0.05?
+
+No theorem says 5 percent. The number owes most of its fame to a sentence in a handbook. In 1925 Ronald Fisher, the statistician of the lady and the tea, published *Statistical Methods for Research Workers*. It was a practical book for people running experiments on crops and animals, and it had to give them a rule they could use.
+
+Fisher pointed out that, on the normal curve, 1 value in 20 falls more than 1.96 standard deviations from the mean, "or nearly 2." Then came the famous line: "It is convenient to take this point as a limit in judging whether a deviation is to be considered significant or not."
+
+*Convenient.* That is the whole justification. Two standard deviations is easy to remember, and 1 in 20 seemed about right for deciding which results were worth a second look. A century later, that convenient round number helps to decide which studies get published and which drugs move forward.
+
+So treat 0.05 as a custom, like driving on the right. It is useful because everybody has agreed on it. It does not mean that something magical happens between p = 0.049 and p = 0.051.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** The p-value is the share of all the results chance could produce, if the null were true, that are at least as extreme as the one you got.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{p} = \frac{\term{b}{\text{results at least as extreme as yours}}}{\term{c}{\text{all results, if the null is true}}}$$
+
+- [p]{.term .term-a} is the **p-value**. It is a proportion, so it is always between 0 and 1. This is the number we want.
+- [Results at least as extreme as yours]{.term .term-b} are the ones as far from the null as your result, or farther. For a non-directional hypothesis, count both ends. The farther out your result, the fewer there are, and the smaller p becomes.
+- [All results, if the null is true]{.term .term-c} is everything that chance could have produced in a world where nothing is going on. Counting works here because each result is equally likely, as with a fair coin. The whole calculation happens inside that world.
+:::
+
+**Step 3. How the pieces work together.** This is an ordinary proportion, like the ones in the [chapter on data and samples](02-data-and-samples.qmd): a count on top and a total on the bottom. What is unusual is what gets counted. Not people. *Results that did not happen but could have.*
+
+1. **Build the null world.** Pretend that the null hypothesis is true, and list what could happen, or have a computer produce thousands of examples. That is the bottom.
+2. **Mark your result in it.** Find where the real data would sit in that list.
+3. **Count from there outward.** Include your own result and everything more extreme, on both sides if the research hypothesis is non-directional. That is the top.
+4. **Divide.**
+
+Change one piece and watch. With **eight** heads and not nine, more results are at least as extreme: 45 + 10 + 1 = 56 ways on each side, 112 in all. Then p = 112 ÷ 1,024 = 0.109. Not significant at 0.05. One fewer head, and the case against Marcus falls apart. With **ten** heads, only 2 of the 1,024 results are as extreme, and p = 0.002.
+
+**Step 4. Put in the numbers.** Nine heads in ten flips:
+
+::: {.formula-steps}
+1. [Results at least as extreme]{.term .term-b}: 10 + 1 = 11 with nine or ten heads, plus 11 with nine or ten tails = 22.
+2. [All results]{.term .term-c}: 2 × 2 × 2 × ... ten times = 1,024.
+3. [p]{.term .term-a} = 22 ÷ 1,024 = 0.021.
+4. Compare with α = 0.05: 0.021 is smaller. Reject the null hypothesis that the coin is fair.
+:::
+
+**Step 5. What it tells you.** A small p-value says that your data and the null hypothesis do not get along. It does not say *why*. The coin may be weighted, or Marcus may have a trick thumb, or you may have hit the 2 percent. If the coin is fair, ten flips come out this lopsided only about once in fifty tries.
+
+### Where do we get the p-value for real data?
+
+Coin flips can be counted by hand. Averages cannot. There are two ways to build the null world for real data, and both give you a picture like the one for the coin.
+
+- **Shuffle.** Have a computer mix the data so that nothing *can* be going on, thousands of times, and see what chance produces. The next section does this.
+- **Use the normal curve.** The Central Limit Theorem says what the null world looks like for a sample mean, so no simulation is needed. The [next chapter](11-z-test.qmd) does this.
+
+::: {.box .why}
+### Why do we count "or more extreme"? Why not just the chance of exactly nine?
+
+Because any *exact* result is unlikely when there are many possible ones. Flip a fair coin 1,000 times. The chance of exactly 500 heads, the most ordinary result there is, is only about 2.5 percent. If we judged by the chance of the exact result, we would call 500 out of 1,000 suspicious, which is absurd.
+
+What makes a result surprising is not that it is rare in itself, but that it is *out where few results are*. "Nine or more" measures how far out in the tail you are. With 500 heads in 1,000, the share of results at least as extreme is 100 percent, and the p-value is 1. That is the right answer: nothing could be less suspicious.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** whether a student had any class before 9 a.m. (`EarlyClass`), hours of sleep on an average night (`AverageSleep`), whether the student pulled an all-nighter that semester (`AllNighter`), and GPA. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+:::
+
+In the [chapter on hypotheses](07-hypothesis.qmd) we left your housemate's claim hanging. She said that people with early classes do not sleep. In the Sleep Study, the {{< var ch10.early.n1 >}} students with an early class averaged {{< var ch10.early.m1 >}} hours and the {{< var ch10.early.n0 >}} without one averaged {{< var ch10.early.m0 >}}, a gap of about {{< var ch10.early.min >}} minutes. Is that more than luck?
+
+**The hypotheses.** H₀: average nightly sleep is the same for college students with and without an early class. H₁: it is different. **The significance level.** 0.05, chosen before we look.
+
+**Build the null world.** Suppose the null is true, and an early class has nothing to do with sleep. Then the label "early class" is just a sticker on each student. We could peel off all {{< var ch10.early.n1 >}} "early" stickers, mix them up with the others, and hand them out again at random. The two new groups would still have different averages, but *only* because of chance. So have a computer do that {{< var ch10.reps >}} times and write down the gap each time.
+
+The figure shows those {{< var ch10.reps >}} gaps, in minutes. This is what luck alone looks like with these students. The dashed line on the left is the real gap, and the one on the right is the same distance on the other side. Look at how many shuffles reached either line.
+
+![Gaps produced by chance alone, from shuffling the labels.](../images/10-shuffle.svg){fig-alt="Histogram of {{< var ch10.reps >}} shuffled gaps in average sleep, in minutes. It is a bell centered at zero, mostly between minus 15 and plus 15. Dashed lines mark the real gap, minus {{< var ch10.early.min >}} minutes, and the same distance on the other side. Only thin slices of the bell lie beyond the lines: {{< var ch10.early.hits >}} of {{< var ch10.reps >}} shuffles."}
+
+**Find the p-value.** Only {{< var ch10.early.hits >}} of the {{< var ch10.reps >}} shuffles gave a gap at least that large, in either direction. So
+
+**p = {{< var ch10.early.hits >}} ÷ {{< var ch10.reps >}} = {{< var ch10.early.p >}}.**
+
+**Decide.** {{< var ch10.early.p >}} is less than 0.05. The gap is statistically significant, and we reject the null hypothesis.
+
+**Say it in words.** "Students with an early class slept about {{< var ch10.early.min >}} minutes less per night, on average, than students without one. A gap this large would come up in only about {{< var ch10.early.pct >}} percent of samples if there were no difference in the population (p = {{< var ch10.early.p >}}), so we reject the null hypothesis at the 0.05 level."
+
+Your housemate has a point. Now read the fine print.
+
+- **At α = 0.01, we would fail to reject**, because {{< var ch10.early.p >}} is not below 0.01. If you had promised yourself the stricter level, you would have to keep the promise.
+- **We might be wrong.** We rejected, so if we made a mistake, it is a Type I error: there is no difference, and this sample was one of the unlucky ones.
+- **It is {{< var ch10.early.min >}} minutes.** Significant tells you that chance is a poor explanation. Whether {{< var ch10.early.min >}} minutes a night is worth rearranging your degree for is your call.
+- **It is not cause.** Nobody was assigned to an 8 a.m. at random. And the students were not a random sample of all college students, so be careful how far you carry the result.
+
+### A result that is not significant
+
+The second question from that chapter: do students who pulled an all-nighter have different GPAs? In the sample, the {{< var ch10.night.n1 >}} who did averaged {{< var ch10.night.m1 >}} and the {{< var ch10.night.n0 >}} who did not averaged {{< var ch10.night.m0 >}}.
+
+Shuffle those labels {{< var ch10.reps >}} times, and {{< var ch10.night.hits >}} of the shuffles give a gap at least that large. So p = {{< var ch10.night.p >}}. If nothing were going on, more than a third of samples would look like this. We **fail to reject the null hypothesis**.
+
+What may you say? "We did not find clear evidence that average GPA differs between students who pulled an all-nighter and students who did not (p = {{< var ch10.night.p >}})." What may you not say? "All-nighters do not affect grades." Only {{< var ch10.night.n1 >}} students in the file pulled one, and a group that small gives a shaky average. If we are wrong this time, it is a Type II error: there is a real difference, and this study could not see it. Absence of evidence is not evidence of absence. It is certainly not a study tip.
+
+::: {.box .funfact}
+### Fun fact: the dead salmon that could read emotions
+
+In a study presented in 2009, the neuroscientist Craig Bennett and his colleagues put a salmon in a brain scanner. They showed it photographs of people in social situations and asked it to say what emotion each person was feeling. The salmon was about 18 inches long and weighed 3.8 pounds. It was also dead.
+
+The scanner divides a brain into thousands of tiny cubes and tests each one for activity. The team ran those tests the way some studies did at the time, with a significance level of 0.001 for each cube, much stricter than the usual 0.05. Sixteen of the 8,064 cubes came out "significant." By that standard, part of the dead fish was thinking about human feelings.
+
+Of course it was not. If you run 8,064 tests on nothing, you should expect some false alarms, because each test has its own small chance of a Type I error. When the team used methods that correct for running many tests, the activity vanished. In 2012 the study won an Ig Nobel Prize, given for research that makes people laugh and then think.
+
+The lesson fits on a sticky note. One test at the 0.05 level has a 5 percent chance of a false alarm when nothing is going on. Twenty separate tests have a 64 percent chance of at least one. When somebody shows you one significant result, ask how many tests they ran.
+:::
+
+## 5. How to do it in Excel
+
+Excel can shuffle, but there are quicker ways to get a p-value for averages, and you will learn them in the next chapters. What you can do now is check the coin and practice reading a p-value.
+
+`BINOM.DIST` counts coin flips for you. It takes the number of heads, the number of flips, the chance of heads, and `TRUE` for "this many or fewer."
+
+| You want | Type this | You get |
+|---|---|---|
+| The chance of 8 or fewer heads in 10 | `=BINOM.DIST(8,10,0.5,TRUE)` | 0.989 |
+| The chance of 9 or more | `=1-BINOM.DIST(8,10,0.5,TRUE)` | 0.011 |
+| The two-tailed p-value for 9 heads | `=2*(1-BINOM.DIST(8,10,0.5,TRUE))` | 0.021 |
+
+It gives the same 0.021 as counting by hand. The function works in Google Sheets.
+
+**Let Excel state the decision.** Put your p-value in cell B1 and your significance level in B2, and type `=IF(B1<B2,"Reject the null","Fail to reject the null")`. Now change B2 from 0.05 to 0.01 and watch the answer change while the p-value stays put.
+
+**Reading p-values in output.** Excel often shows very small numbers like `3.2E-05`. That is scientific notation: move the decimal point 5 places to the left, which gives 0.000032. It is *not* 3.2. A p-value can never be larger than 1, so if you think you have found one that is, look for the E. In a report, write "p < 0.001."
+
+**If you use an AI assistant.** Asked to interpret p = 0.03, a chatbot may well tell you there is "a 3 percent chance that the results are due to chance" or "a 97 percent chance that the hypothesis is true." Both are wrong, and both are all over the internet, which is where it learned them. This is a good place to do your second job, *check*.
+
+## 6. Try it yourself: interactive
+
+Turn the significance dial and watch one kind of error shrink while the other grows.
+
+**What this shows.** The null hypothesis is that students average 8 hours of sleep. The top panel shows the sample means you would get if that is true, and the bottom panel shows the ones you would get if the true mean is lower. The vertical lines are the cutoffs: a sample mean outside them leads you to reject. The shading marks Type I errors on top and Type II errors underneath.
+
+**What to try.**
+
+1. Leave the difference at 15 minutes and n at 100. Change the significance level from 0.05 to 0.01, and then to 0.001. What happens to the chance of a Type II error?
+2. Go back to 0.05 and raise the sample size to 400. Which error shrinks? Which stays exactly where it was?
+3. Set the true difference to 5 minutes. How often would a study of 100 students catch it?
+4. Set the true difference to 0. Which kind of error is still possible?
+
+<link rel="stylesheet" href="../widgets/10-error-explorer.css">
+<div class="error-explorer"></div>
+<script src="../widgets/10-error-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, and the arrow keys change a slider or a menu.*
+
+**What you should have noticed.** A stricter α moves the cutoffs outward: fewer false alarms, many more misses. At 0.05, about 30 percent of studies like this miss a real 15-minute difference. At 0.001, about 79 percent do. A larger sample cuts the misses without touching the false alarms, because you set α yourself. And when there is truly no difference, there is nothing to miss, so only a Type I error is possible.
+
+## 7. Key ideas in review
+
+**Why it matters**
+
+- "Significant" answers one question: is this more than chance would produce? It is behind headlines, medical trials, and discrimination cases, and it is often misread. (Section 2)
+
+**The logic**
+
+- Assume the null is true, see what chance would produce, find where your result falls, and decide. (Section 2)
+- The **p-value** is the chance of a result at least as extreme as yours **if the null is true**. Small p, strong evidence against the null. (Sections 2 and 3)
+- Count both tails for a non-directional hypothesis, and one for a directional hypothesis. (Section 2)
+
+**The decision**
+
+- The **significance level α** is chosen in advance, usually 0.05 or 0.01. If p < α, **reject** the null. Otherwise, **fail to reject** it. Never "accept." (Section 2)
+- **Type I error:** rejecting a true null, a false alarm. If the null is true, its chance is α. **Type II error:** failing to reject a false null, a miss. (Section 2)
+- A smaller α means fewer false alarms and more misses. More data helps with both. (Sections 2 and 6)
+
+**What not to say**
+
+- A p-value is not the chance that the null is true, and significant does not mean large, important, or causal. (Sections 2 and 4)
+- Run enough tests and something will come out "significant." Ask how many were run. (Section 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. The chance that the null is true**
+
+A test of whether average commutes differ between two bus lines gives p = 0.04. A student writes: "There is only a 4 percent chance that the null hypothesis is true." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The p-value assumes the null is true and asks how often chance would give a result this extreme. It cannot also be the chance that the assumption is right. The correct sentence: "If average commutes were the same on both lines, a difference at least this large would turn up in about 4 percent of samples." (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. The null is proved**
+
+p = 0.40, with α = 0.05. "We accept the null hypothesis. Tutoring makes no difference." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+We never accept the null. With p = 0.40, we *fail to reject* it: "We did not find clear evidence that tutoring makes a difference." The study may have been too small to detect one. Not guilty is not the same as innocent. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. The wrong error**
+
+A study finds p = 0.20 and fails to reject the null. A student writes: "We may have made a Type I error." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+A Type I error is rejecting a true null, and nothing was rejected here. If this decision is wrong, it is a Type II error: there is a real difference that the study missed. Look at the decision first, and only one error remains possible. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. Moving the line**
+
+A team plans to use α = 0.01. The p-value comes out at 0.03. The team writes: "We used a significance level of 0.05, and the result is significant." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The level must be chosen before the data are seen. Moving it afterward so that the result passes turns the test into a formality. With α = 0.01, the honest report is: "p = 0.03, not significant at the 0.01 level we chose in advance." Readers can see the p-value and judge for themselves. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. Significant, so it matters**
+
+A streaming app tests a new button on 2 million users. Average listening rises by 4 seconds a day, p < 0.001. The headline: "New button dramatically increases listening." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+A tiny p-value says the 4 seconds are not chance. It does not say that 4 seconds is a lot. With 2 million people, the standard error is so small that almost any difference is significant. "Dramatically" needs a measure of size, not a p-value. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 6. One out of twenty**
+
+A researcher compares left-handed and right-handed students on 20 different outcomes. One comparison, hours of TV, has p = 0.04. She reports: "Left-handed students watch significantly more TV." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+With 20 tests at the 0.05 level, you expect about one false alarm even when nothing is going on. That is the dead salmon again. She should report that 20 outcomes were tested and that only one was significant, and check it in new data before believing it. (Section 4)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="mc" answer="3"}
+What does p = 0.03 mean?
+
+- There is a 3 percent chance that the null hypothesis is true.
+- There is a 97 percent chance that the research hypothesis is true.
+- If the null hypothesis is true, a result at least this extreme happens about 3 percent of the time.
+- The difference is 3 percent.
+
+::: {.explain}
+The p-value is always computed inside the world where the null is true. It says how rare your result would be there. It says nothing directly about how likely either hypothesis is, or how large the difference is.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+The significance level is 0.05, and a test gives p = 0.07. What is the correct decision?
+
+- Reject the null hypothesis
+- Fail to reject the null hypothesis
+- Accept the null hypothesis
+- Raise the significance level to 0.10
+
+::: {.explain}
+0.07 is not less than 0.05, so the result is not significant. We fail to reject the null. We do not accept it, and we do not move the line after seeing the result.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+A city tests whether a program reduces evictions. The program really does work, but the study finds p = 0.15 and concludes there is no clear evidence. What happened?
+
+- A Type II error
+- A Type I error
+- No error
+- Both errors
+
+::: {.explain}
+The null, "no effect," is false, and the study failed to reject it. That is a Type II error, a miss. A larger study would have had a better chance of catching the effect.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: moving the significance level from 0.05 to 0.01 makes a Type I error less likely and a Type II error more likely.
+
+::: {.explain}
+True. A stricter line means fewer false alarms when the null is true. It also means that a real difference needs stronger evidence to be noticed, so more of them are missed.
+:::
+:::
+
+::: {.check type="num" answer="0.002" tolerance="0.0003"}
+A coin comes up heads in all 10 of 10 flips. Of 1,024 equally likely results, 1 is ten heads and 1 is ten tails. What is the two-tailed p-value?
+
+::: {.explain}
+Two results are this extreme, one at each end: 2 ÷ 1,024 = 0.00195, about 0.002.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+In a test of whether a smoke detector's alarm means fire (null: there is no fire), what is a Type I error?
+
+- There is a fire, and the alarm stays silent.
+- There is a fire, and the alarm goes off.
+- There is no fire, and the alarm stays silent.
+- There is no fire, and the alarm goes off because somebody burned the toast.
+
+::: {.explain}
+A Type I error rejects a null that is true: no fire, but an alarm. The first option is a Type II error, the dangerous one here. That is why smoke detectors are built to err on the side of toast.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: a p-value of 0.0001 shows a larger difference than a p-value of 0.04.
+
+::: {.explain}
+False. The p-value mixes the size of the difference with the size of the sample. A tiny difference in a huge sample can have a very small p-value. It shows stronger evidence against the null, not a larger difference.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/10-statistical-significance.qmd).
+
+### Sources
+
+- Opening photo: [Sink full of dirty dishes](https://commons.wikimedia.org/wiki/File:Sink_full_of_dirty_dishes.jpg), by Historyofspiders, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via Wikimedia Commons.
+- Fisher on 0.05: *Statistical Methods for Research Workers* (1925), [chapter 3](https://psychclassics.yorku.ca/Fisher/Methods/chap3.htm).
+- The American Statistical Association's [statement on p-values](https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf) (2016).
+- The salmon: Bennett, Baird, Miller, and Wolford, the [2009 poster](http://prefrontal.org/files/posters/Bennett-Salmon-2009.pdf) (16 of 8,064) and the [paper](https://w.mriquestions.com/uploads/3/4/5/7/34572113/bennett_salmon_journal_serendipity.pdf) in the *Journal of Serendipitous and Unexpected Results*. The Ig Nobel Prize: [University of Texas at Austin blog](https://sites.utexas.edu/curtispe/2012/09/21/2012-ig-nobel-prizes-awarded/).

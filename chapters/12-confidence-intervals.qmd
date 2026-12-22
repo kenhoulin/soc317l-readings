@@ -1,10 +1,453 @@
 ---
 title: "Confidence intervals and margin of error"
-description: "Build and interpret a confidence interval for a mean."
+description: "Build and interpret a confidence interval for a mean, and read a margin of error in a poll."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Build and interpret a confidence interval for a mean.
+## 1. Fifty-two percent, plus or minus
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+You are in a long line for coffee on South Congress, and the radio behind the counter has news. A new poll on the city's rail ballot measure: 52 percent in favor, 48 percent against, "with a margin of error of plus or minus three points."
+
+The person in front of you, who has a yard sign's worth of opinions, turns around. "See? It's winning."
+
+Is it? The pollsters did not say it is winning. They said 52, *plus or minus three*. That could be 55. It could be 49, and 49 loses. Those last four words are the most honest part of any poll. They are also the part that everybody talks over. By the end of this chapter you will know where the three comes from, what it promises, and what it quietly leaves out.
 :::
+
+![A coffee window on South Congress.](../images/photos/12-coffee-line.jpg){fig-alt="Three customers and two small dogs wait at the order window of a green coffee stand, with the drinks menu painted on the wall."}
+
+## 2. The idea
+
+### One number is a guess. A range is an answer.
+
+Every average you have computed in this course was a single number standing in for a truth you cannot see. Statisticians call that a **point estimate**. It is your best guess, and it is almost certainly not exactly right.
+
+You already know how to answer that kind of question better in daily life.
+
+- **"When will you be here?"** "Around 7:10" is a point. "Between 7:00 and 7:20" is a range, and your friend can plan around it.
+- **"What will the apartment cost?"** A landlord who says "utilities average \$90" has told you less than one who says "between \$60 and \$120."
+- **"How big is the gap?"** A study says that women in some occupation earn \$4,000 less a year than men. If the plausible range is \$3,500 to \$4,500, that is a solid finding. If it is −\$2,000 to \$10,000, the study has barely narrowed anything down.
+
+A **confidence interval** is that kind of answer: a range of plausible values for a population mean, built from one sample. Its two ends are called the **confidence limits**. It gives your best guess *and* how well you know it, in one line.
+
+It also fixes something about the tests in the [last chapter](11-z-test.qmd). A test takes one value, such as 8 hours, and says yes or no. The professor's 8 hours survived, but so would 7.9. An interval gives you the whole list of survivors at once.
+
+### Turning the standard error around
+
+Here is the trick, and you have already done the hard part.
+
+In the [chapter on the Central Limit Theorem](09-clt-standard-error.qmd), you learned that about 95 percent of sample means land within about 2 standard errors of the true mean. Now read that sentence from the other end. If the sample mean is within 2 standard errors of the truth, then **the truth is within 2 standard errors of the sample mean**. Distance works both ways. If you are within a mile of the Tower, the Tower is within a mile of you.
+
+So stand at your sample mean, reach out 2 standard errors in each direction, and for about 95 percent of samples, your arms will wrap around the truth.
+
+The distance you reach is the **margin of error**. The full span, from one hand to the other, is the confidence interval.
+
+### What "95 percent confident" means
+
+This is the most misunderstood part, so let us look at it. Once more we will borrow a population we know completely. Treat the {{< var src.sleep.n >}} students in the Sleep Study as everybody there is. Their true mean on weeknights is {{< var ch12.cover.mu >}} hours. Now draw 20 random samples of 50 students, and build a 95 percent confidence interval from each one.
+
+In the figure, each horizontal line is one sample's interval, with a dot at the sample's mean. The dashed vertical line is the truth. Count how many intervals touch it.
+
+![Twenty samples, twenty intervals, one truth.](../images/12-coverage.svg){fig-alt="Twenty horizontal lines, each a 95 percent confidence interval for mean weeknight sleep from a random sample of 50 students. A dashed vertical line marks the true mean, {{< var ch12.cover.mu >}} hours. {{< var ch12.cover.hit >}} of the lines cross it. One, drawn thicker and labeled missed, lies entirely to the left of it."}
+
+In this run, {{< var ch12.cover.hit >}} of the 20 caught the truth and {{< var ch12.cover.miss >}} missed. Another run might have no misses, or three. When we did it 10,000 times, {{< var ch12.cover.pct >}} percent of the intervals caught it, very close to what was promised.
+
+Look at what moves and what stands still. The truth never moves. The *intervals* move, because each sample is different. So "95 percent" describes the **method**: a net that catches the truth in 95 of every 100 throws. **Confidence level** is the name for that success rate.
+
+In real life, you throw the net once. Your one interval has either caught the truth or missed it, and it does not come with a label that says which. What you can say is that you used a method that works 95 percent of the time. That is what **"we are 95 percent confident"** means.
+
+### Confidence costs width
+
+You are free to choose another confidence level. But there is a price. To be more confident, you need a wider net. "The average is between 0 and 24 hours" is something you can say with 100 percent confidence, and it is useless. A 90 percent interval is narrower and misses more often. A 99 percent interval is wider and hardly ever misses.
+
+| Confidence level | How far to reach | Misses the truth |
+|---|---|---|
+| 90% | 1.645 standard errors | About 1 time in 10 |
+| **95%** (the usual choice) | **1.96 standard errors** | About 1 time in 20 |
+| 99% | 2.576 standard errors | About 1 time in 100 |
+
+There is only one way to get a narrower interval *without* giving up confidence, and you know it already: a larger sample.
+
+::: {.box .remember}
+### Remember: where 1.96 comes from
+
+From the [chapter on the normal distribution](08-normal-distribution.qmd): 95 percent of a normal distribution lies within 1.96 standard deviations of its mean. And from the [chapter on the Central Limit Theorem](09-clt-standard-error.qmd): sample means follow a normal curve whose standard deviation is the **standard error**. Put those together, and 95 percent of sample means lie within 1.96 standard errors of the truth. The whole chapter rests on that one sentence.
+:::
+
+::: {.box .history}
+### History: "A confidence trick"
+
+On June 19, 1934, a Polish mathematician named Jerzy Neyman stood in front of the Royal Statistical Society in London and presented a long paper on how to take samples of people. Along the way, he introduced a new term: the confidence interval.
+
+The room was not convinced. After such a talk, members rose to comment, and it was the custom to begin with thanks. Arthur Bowley, a professor who had been a pioneer of social surveys, had this to say about the new idea: "I am not at all sure that the 'confidence' is not a 'confidence trick.'"
+
+It was a good joke, and it was a fair question. Bowley wanted to know how likely it was that the truth lay inside *this* interval, the one in front of him. Neyman's answer was that his method could not say. It could only promise how often it would be right over many samples. To Bowley, that sounded like a dodge.
+
+Neyman published the full theory in 1937, and in time his idea won. It is behind every "plus or minus" you hear on the news. But Bowley's puzzled look is still on the face of nearly everyone who meets the idea for the first time. If it bothers you, you are in distinguished company.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** Start at the sample mean. Go down and up by a certain number of standard errors. How many depends on how confident you want to be.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\text{CI} = \term{a}{\bar{x}} \pm \term{b}{z^*} \times \term{c}{\frac{s}{\sqrt{n}}}$$
+
+- [x̄]{.term .term-a} is the **sample mean**, your best single guess. The interval is always centered on it.
+- [z\*]{.term .term-b} ("z-star") is the **multiplier** for the confidence level: 1.645 for 90 percent, 1.96 for 95 percent, and 2.576 for 99 percent. More confidence, bigger multiplier, wider interval.
+- [s ÷ √n]{.term .term-c} is the **standard error**. More variety makes the interval wider, and a larger sample makes it narrower.
+- The sign ± means "do it twice": once with minus for the lower limit, and once with plus for the upper limit.
+:::
+
+The part after the ± is the **margin of error**: [z\*]{.term .term-b} × [SE]{.term .term-c}. It is half the width of the interval.
+
+**Step 3. How the pieces work together.** The interval answers two questions with two separate parts. *Where?* The sample mean says where the interval sits. *How wide?* The margin of error says how much to trust it. The mean plays no part in the width, and the width plays no part in the location.
+
+Suppose a tenants' group takes a random sample of 100 renters in Riverside. They pay an average of \$1,150 a month, with a standard deviation of \$300.
+
+1. **The standard error.** 300 ÷ √100 = \$30.
+2. **The margin of error.** 1.96 × 30 = \$58.80.
+3. **The limits.** 1,150 − 58.80 = \$1,091.20, and 1,150 + 58.80 = \$1,208.80.
+
+"We are 95 percent confident that the average rent for all Riverside renters is between about \$1,091 and \$1,209."
+
+Now change one piece at a time.
+
+- **More confidence.** At 99 percent, the margin is 2.576 × 30 = \$77.28. Wider.
+- **Less confidence.** At 90 percent, it is 1.645 × 30 = \$49.35. Narrower.
+- **Four times the sample.** With 400 renters, the standard error is \$15, and the 95 percent margin is \$29.40. Half as wide, for four times the work.
+
+Everything is in the units of the data, here dollars.
+
+**Step 4. Put in the numbers.** The weeknight sleep of the {{< var ch12.week.n >}} students, now treated as a sample again:
+
+::: {.formula-steps}
+1. [x̄]{.term .term-a} = {{< var ch12.week.mean >}} hours.
+2. [SE]{.term .term-c} = {{< var ch12.week.s >}} ÷ √{{< var ch12.week.n >}} = {{< var ch12.week.se >}} hours.
+3. Margin of error = [1.96]{.term .term-b} × {{< var ch12.week.se >}} = {{< var ch12.week.moe >}} hours, about {{< var ch12.week.moe_min >}} minutes.
+4. Lower limit: {{< var ch12.week.mean >}} − {{< var ch12.week.moe >}} = {{< var ch12.week.lo >}}. Upper limit: {{< var ch12.week.mean >}} + {{< var ch12.week.moe >}} = {{< var ch12.week.hi >}}. (Excel works with unrounded numbers, so its last digit can differ by 1 from a sum of rounded ones.)
+:::
+
+**Step 5. What it tells you.** We are 95 percent confident that students like these average between {{< var ch12.week.lo >}} and {{< var ch12.week.hi >}} hours on weeknights. Values inside the interval are plausible. Values well outside it are not. And the width, about {{< var ch12.week.moe_min >}} minutes each way, tells you that the average has been pinned down rather well.
+
+### The same recipe for a percent
+
+The poll in the coffee line reports a percent, not a mean. The recipe does not change: estimate, plus or minus the multiplier times the standard error. Only the standard error has a different formula, because the spread of yes-or-no answers depends only on the percent itself.
+
+::: {.formula}
+$$\text{CI} = \term{a}{\hat{p}} \pm \term{b}{1.96} \times \term{c}{\sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}}$$
+
+- [p̂]{.term .term-a} ("p-hat") is the **sample proportion**, from the [chapter on data and samples](02-data-and-samples.qmd). For the poll, it is 0.52.
+- [1.96]{.term .term-b} is the multiplier for 95 percent confidence.
+- [√(p̂(1 − p̂) ÷ n)]{.term .term-c} is the **standard error of a proportion**. It is largest when opinion is split evenly and shrinks as nearly everybody agrees.
+:::
+
+Suppose the pollsters interviewed 1,065 likely voters. The standard error is √(0.52 × 0.48 ÷ 1,065) = 0.0153. The margin of error is 1.96 × 0.0153 = 0.03, or 3 percentage points. There is the three from the radio.
+
+So the interval runs from 49 to 55 percent. It includes 50. The poll *cannot rule out* that the measure is tied, or slightly behind. "It's winning" says more than the data do. "It's close, and it may be slightly ahead" is about right.
+
+For a quick estimate, use **1 ÷ √n**. For 1,065 people, that is 1 ÷ 32.6 = 0.031, about 3 points. For 400 people it is 5 points, and for 100 it is 10. You can now check any poll on your phone while you wait for your coffee.
+
+::: {.box .why}
+### Why can't I say there is a 95 percent chance that the truth is in my interval?
+
+It is tempting, and nearly everyone says it. Here is the difference.
+
+You flip a coin and cover it with your hand. *Before* the flip, the chance of heads was 50 percent. Now it has landed. It is heads or it is tails. You do not know which, but the coin does. Nothing about it is 50-50 anymore except your knowledge.
+
+An interval is like that. Before you draw the sample, there is a 95 percent chance that the interval you are about to build will catch the truth. Afterward, the numbers are fixed. The true mean is not jumping around, so it is either between {{< var ch12.week.lo >}} and {{< var ch12.week.hi >}} or it is not. The 95 percent belongs to the procedure. So say "we are 95 percent **confident**," and mean "we used a method that catches the truth 95 percent of the time."
+:::
+
+::: {.box .watchout}
+### Watch out: it is a range for the average, not for people
+
+The interval for weeknight sleep is {{< var ch12.week.lo >}} to {{< var ch12.week.hi >}} hours. It does **not** say that 95 percent of students sleep between {{< var ch12.week.lo >}} and {{< var ch12.week.hi >}} hours. That would be a strangely synchronized campus. The standard deviation is more than an hour, so individual students are spread all over, from {{< var ch12.range.min >}} hours to {{< var ch12.range.max >}}.
+
+The confidence interval is about where the *mean* is. A quick test: would the range get narrower if you asked more people? A confidence interval would. The range that holds most *students* would not.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** average hours of sleep on weeknights (`WeekdaySleep`) and on weekends (`WeekendSleep`), from a sleep diary kept for two weeks. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}). The household income figures below come from the U.S. Census Bureau.
+:::
+
+### Three confidence levels, one sample
+
+The table gives the interval for weeknight sleep at three levels of confidence. The mean and the standard error are the same in every row. Watch the last column, and look for the row where 8 hours is no longer inside.
+
+| Confidence | Multiplier | Margin of error | Interval | Width | Is 8 inside? |
+|---|---|---|---|---|---|
+| 90% | 1.645 | {{< var ch12.week90.moe >}} | {{< var ch12.week90.lo >}} to {{< var ch12.week90.hi >}} | {{< var ch12.week90.width >}} | No |
+| 95% | 1.96 | {{< var ch12.week.moe >}} | {{< var ch12.week.lo >}} to {{< var ch12.week.hi >}} | {{< var ch12.week.width >}} | Yes |
+| 99% | 2.576 | {{< var ch12.week99.moe >}} | {{< var ch12.week99.lo >}} to {{< var ch12.week99.hi >}} | {{< var ch12.week99.width >}} | Yes |
+
+### An interval is a test in disguise
+
+In the last chapter, a two-tailed test of "the average is 8 hours" gave p = {{< var ch11.week.p >}} for weeknights, not significant at 0.05, and p = {{< var ch11.wkend.p >}} for weekends, significant. Now look at the same two results as intervals. The dashed line is at 8 hours. Which interval crosses it?
+
+![95 percent confidence intervals for sleep, with the 8-hour benchmark.](../images/12-two.svg){fig-alt="Two horizontal 95 percent confidence intervals. Weeknights: {{< var ch12.week.lo >}} to {{< var ch12.week.hi >}} hours, which includes 8. Weekend nights: {{< var ch12.wkend.lo >}} to {{< var ch12.wkend.hi >}} hours, which lies entirely above 8. A dashed vertical line marks 8 hours."}
+
+The weeknight interval includes 8, and the test failed to reject 8. The weekend interval, {{< var ch12.wkend.lo >}} to {{< var ch12.wkend.hi >}}, does not include 8, and the test rejected it. That is no accident.
+
+> A 95 percent confidence interval contains exactly the values that a two-tailed test at the 0.05 level would **fail to reject**.
+
+The pairs always match up: 95 percent with 0.05, 99 percent with 0.01, and 90 percent with 0.10. So you can run a test by looking: is the benchmark inside the interval or outside it?
+
+The interval tells you more than the test does, because it also shows the size. "Significant, p = {{< var ch11.wkend.p >}}" could describe {{< var ch11.wkend.gapmin >}} minutes or 3 hours. "Between {{< var ch12.wkend.lo >}} and {{< var ch12.wkend.hi >}} hours" makes it plain that weekend sleep is above 8 hours by somewhere between a few minutes and less than half an hour. If you may report only one thing, report the interval.
+
+**Say it in words.** "We are 95 percent confident that college students like these average between {{< var ch12.wkend.lo >}} and {{< var ch12.wkend.hi >}} hours of sleep on weekend nights." It names the confidence, the population, the variable, the range, and the units.
+
+### A margin of error you can look up: income in Austin
+
+The U.S. Census Bureau does not interview everyone in Austin each year. It takes a sample, the American Community Survey, and it is refreshingly open about that: every figure is published with its margin of error. For 2024, it put the median household income in the city of Austin at \${{< var ch12.acs.est >}}, plus or minus \${{< var ch12.acs.moe90 >}}. (That is one year's figure, and newer ones may be out by the time you read this.)
+
+Before you use it, read the small print. The Census Bureau uses **90 percent** confidence, not 95. So the interval is \${{< var ch12.acs.lo90 >}} to \${{< var ch12.acs.hi90 >}} at 90 percent. To turn it into a 95 percent interval, work back to the standard error and out again.
+
+::: {.formula-steps}
+1. [SE]{.term .term-c} = {{< var ch12.acs.moe90 >}} ÷ [1.645]{.term .term-b} = \${{< var ch12.acs.se >}}.
+2. 95 percent margin of error = [1.96]{.term .term-b} × {{< var ch12.acs.se >}} = \${{< var ch12.acs.moe95 >}}.
+3. Interval: \${{< var ch12.acs.lo95 >}} to \${{< var ch12.acs.hi95 >}}.
+:::
+
+Why should you care? Because income figures like this one feed decisions about housing programs, school funding, and which neighborhoods count as poor. For a whole city the margin is about 3 percent of the estimate. For a single neighborhood, where far fewer households were interviewed, it can be a large slice of the number itself. When a news story says that a neighborhood's income "jumped" from one year to the next, look for the margin of error first. The jump may be smaller than the plus or minus.
+
+### What the margin of error leaves out
+
+The margin of error covers **one** kind of error: the luck of the draw. It assumes that the sample was random and that people told the truth. It says nothing about
+
+- people who were never reached or did not answer,
+- a question worded so that one answer sounds better,
+- people who say what they think they ought to say, or
+- voters who change their minds after the poll.
+
+In the [chapter on data and samples](02-data-and-samples.qmd) you met a poll in 1936 with more than two million ballots. By the formula, its margin of error would have been less than a tenth of a percentage point. It picked the wrong president. A small margin of error on a bad sample is a very precise wrong answer.
+
+The same caution applies to the students here. They were not drawn at random, so treat these intervals as the *least* uncertainty you should admit to.
+
+## 5. How to do it in Excel
+
+`CONFIDENCE.NORM` gives the margin of error, not the interval. It takes three things: 1 minus the confidence level (so **0.05 for 95 percent**), the standard deviation, and the sample size. In `SleepStudy.csv` (from [lock5stat.com]({{< var src.sleep.url >}})), `WeekdaySleep` is in column {{< var ch12.col >}}. The results go in column AD, or in any empty column.
+
+| Cell | Label | Type this | You get |
+|---|---|---|---|
+| AD1 | Mean | <code>{{< var ch12.x.mean >}}</code> | {{< var ch12.week.mean >}} |
+| AD2 | Margin of error | <code>{{< var ch12.x.moe >}}</code> | {{< var ch12.week.moe >}} |
+| AD3 | Lower limit | `=AD1-AD2` | {{< var ch12.week.lo >}} |
+| AD4 | Upper limit | `=AD1+AD2` | {{< var ch12.week.hi >}} |
+
+- **By hand.** <code>{{< var ch12.x.hand >}}</code> gives the same margin of error. It is the formula from section 3.
+- **Other levels.** Change 0.05 to 0.10 for 90 percent or 0.01 for 99 percent.
+- **A common slip.** Typing 0.95 in place of 0.05. Excel will not complain. It returns a tiny margin, because it thinks you want *5* percent confidence. If your interval is suspiciously narrow, check this first.
+- **Any multiplier.** `=NORM.S.INV(0.975)` returns 1.96. It is 0.975 and not 0.95 because the 5 percent outside is split between two tails, with 2.5 percent in each.
+- **A percent.** For the poll, `=1.96*SQRT(0.52*(1-0.52)/1065)` returns 0.030.
+
+All of these work in Google Sheets.
+
+There is also a function called `CONFIDENCE.T`, for small samples. It belongs with the [t test](13-t-test.qmd).
+
+## 6. Try it yourself: interactive
+
+Throw the net yourself, a hundred times, and count how often it catches the truth.
+
+**What this shows.** Each horizontal line is the confidence interval from one new random sample of students. The vertical line is the true mean, 8 hours, which only the computer knows. Intervals that miss it are dashed. The table counts the hits.
+
+**What to try.**
+
+1. Draw 1 sample at a time, about ten times. Before each one, guess whether it will catch the truth. Can you ever tell?
+2. Draw 100 samples a few times. How close does the percent that catch the truth come to 95?
+3. Without drawing again, change the confidence level to 90 percent, and then to 99. What happens to the lines, and to the misses?
+4. Go back to 95 percent. Set n to 25 and then to 400, drawing 100 samples each time. Which changes more, the width of the intervals or the percent that catch the truth?
+
+<link rel="stylesheet" href="../widgets/12-ci-catcher.css">
+<div class="ci-catcher"></div>
+<script src="../widgets/12-ci-catcher.js" defer></script>
+
+*Keyboard: Tab moves between the controls, the arrow keys change a menu, and Enter or Space presses a button.*
+
+**What you should have noticed.** Over many samples, the percent settles near the level you chose. For a single interval, you cannot tell a hit from a miss without the vertical line, and in real life there is no vertical line. At 99 percent, the same samples give wider lines and fewer misses. And the sample size changes the *width* dramatically, from about an hour with 25 students to about a quarter of an hour with 400, while the share of hits stays about the same.
+
+## 7. Key ideas in review
+
+**Why it matters**
+
+- A single estimate hides how uncertain it is. A confidence interval shows the estimate and the uncertainty together, in polls, in income figures, and in research. (Section 2)
+
+**Building it**
+
+- **Confidence interval = estimate ± margin of error.** For a mean, the margin is z\* × s ÷ √n. (Section 3)
+- The multiplier **z\*** is 1.645 for 90 percent, 1.96 for 95 percent, and 2.576 for 99 percent. (Section 2)
+- **Wider:** more confidence, or more variety. **Narrower:** a larger sample, or less confidence. Four times the sample halves the margin. (Section 3)
+- For a percent, use the same recipe with a different standard error. A quick estimate of the margin is 1 ÷ √n. (Section 3)
+
+**Reading it**
+
+- **"95 percent confident"** means that the method catches the truth in 95 percent of samples. The truth stands still, and the intervals move. (Sections 2 and 3)
+- It is a range for the **mean**, not for individual people. (Section 3)
+- It contains the values that a two-tailed test at the matching level would fail to reject. If the benchmark is outside, reject it. (Section 4)
+
+**Careful**
+
+- The margin of error covers only the luck of the draw, not a biased sample or a bad question. (Section 4)
+- `CONFIDENCE.NORM` wants 0.05 for 95 percent, and it returns the margin, not the interval. (Section 5)
+- Check the confidence level before you compare. The Census Bureau uses 90 percent. (Section 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. Ninety-five percent of students**
+
+A 95 percent confidence interval for average weekly work hours is 11 to 14. A student writes: "95 percent of students work between 11 and 14 hours a week." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The interval is about the *average*, not about individual students. Many work 0 hours, and some work 30. The right sentence: "We are 95 percent confident that the average number of weekly work hours for all students is between 11 and 14." (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. More confident, more precise**
+
+"I used 99 percent confidence and not 95 percent, so my interval is more precise." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+More confidence makes the interval *wider*, which is less precise. You are more likely to catch the truth because you are using a bigger net. To be more precise at the same confidence, you need a larger sample. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. The leader in the polls**
+
+A poll has Candidate A at 51 percent, with a margin of error of plus or minus 4 points at 95 percent confidence. A headline reads: "A will win a majority." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The interval is 47 to 55 percent. It includes values below 50, so the poll cannot rule out that A has less than a majority. And even a perfect interval describes opinion on the day of the poll, not the result on election day. (Sections 3 and 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. A very narrow interval**
+
+A student wants a 95 percent interval, types `=CONFIDENCE.NORM(0.95,300,100)`, gets 1.88, and reports the average rent as "\$1,150 plus or minus \$1.88." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The first input is 1 minus the confidence level, so it should be 0.05. With 0.95, Excel computed a 5 percent interval. `=CONFIDENCE.NORM(0.05,300,100)` gives 58.80. The clue is that knowing a city's average rent to within two dollars, from 100 people whose rents differ by hundreds, is too good to be true. (Section 5)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. Plus or minus nothing else**
+
+An influencer polls her followers. 40,000 people answer, and 81 percent say they buy clothes from sponsored posts. She writes: "81 percent of young adults buy clothes from sponsored posts, with a margin of error under half a point." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The arithmetic is right, and the claim is not. The formula assumes a random sample of young adults. These are her followers, and only those who chose to answer. The margin of error does not cover that problem, and a bigger sample does not fix it. (Section 4)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="num" answer="3.92" tolerance="0.02"}
+A random sample of 100 students has a mean of 30 hours of screen time a week and a standard deviation of 20. What is the 95 percent margin of error, in hours?
+
+::: {.explain}
+SE = 20 ÷ √100 = 2. The margin of error is 1.96 × 2 = 3.92 hours, so the interval is about 26.1 to 33.9.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+A 95 percent confidence interval for the average commute in a county is 24 to 28 minutes. What is the sample mean?
+
+- 24 minutes
+- 28 minutes
+- 26 minutes
+- It cannot be known
+
+::: {.explain}
+The interval is centered on the sample mean, so it is halfway between the limits: 26 minutes. The margin of error is 2 minutes.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+What does "95 percent confident" mean?
+
+- 95 percent of the people are inside the interval.
+- If we repeated the whole process many times, about 95 percent of the intervals would contain the true mean.
+- The sample mean has a 95 percent chance of being right.
+- The estimate is 95 percent accurate.
+
+::: {.explain}
+The 95 percent is the success rate of the method over many samples. Any one interval has either caught the true mean or missed it.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+The 95 percent confidence interval for average weekly study hours is 12.4 to 14.6. A two-tailed test of the claim "the average is 15 hours," at the 0.05 level, would...
+
+- reject the null hypothesis, because 15 is outside the interval.
+- fail to reject the null hypothesis, because 15 is outside the interval.
+- fail to reject the null hypothesis, because 15 is close to 14.6.
+- be impossible without more information.
+
+::: {.explain}
+A 95 percent interval contains the values that a two-tailed test at 0.05 would not reject. 15 is not among them, so the test would reject it.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: to cut a margin of error in half, you need twice as many people.
+
+::: {.explain}
+False. You need four times as many, because the sample size is under a square root.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+Which of these does the margin of error take into account?
+
+- People who hung up on the pollster
+- A question with loaded wording
+- Respondents who did not tell the truth
+- The luck of which people happened to be drawn at random
+
+::: {.explain}
+Only random sampling variability. The other three can push a poll off target by much more than its margin of error, and no formula in this chapter will warn you.
+:::
+:::
+
+::: {.check type="num" answer="0.05" tolerance="0.002"}
+Use the quick estimate 1 ÷ √n. About what is the margin of error for a poll of 400 people, as a proportion?
+
+::: {.explain}
+√400 = 20, and 1 ÷ 20 = 0.05, or 5 percentage points.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/12-confidence-intervals.qmd).
+
+### Sources
+
+- Opening photo: [Jo's Coffee & Tacos](https://commons.wikimedia.org/wiki/File:Jo%27s_Coffee_%26_Tacos,_Austin.jpg), by Tom Purves, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons; cropped.
+- Neyman's 1934 paper and the term "confidence interval": [Hedlin (2024)](https://arxiv.org/pdf/2402.10000). Bowley's remark: quoted in [this open-access article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4742505/). The 1937 paper: [MacTutor, Jerzy Neyman](https://mathshistory.st-andrews.ac.uk/Biographies/Neyman.html).
+- Median household income, city of Austin, 2024: U.S. Census Bureau, American Community Survey 1-year estimates, table B19013, read through [Census Reporter](https://censusreporter.org/data/table/?table=B19013&geo_ids=16000US4805000). The 90 percent confidence level: [ACS accuracy document](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2021.pdf).
+- Excel: [CONFIDENCE.NORM](https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4) and [NORM.S.INV](https://support.microsoft.com/en-us/office/norm-s-inv-function-d6d556b4-ab7f-49cd-b526-5a20918452b1).

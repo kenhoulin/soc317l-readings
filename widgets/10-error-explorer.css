@@ -1,0 +1,24 @@
+/* Error explorer: Type I and Type II errors. Vanilla JS, no dependencies, no network, nothing stored. Colors come from the site's custom properties, with light fallbacks. */
+.error-explorer { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.error-explorer [hidden] { display: none !important; }
+.error-explorer .ee-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
+.error-explorer .ee-field { min-width: 0; max-width: 100%; }
+.error-explorer .ee-field label { display: block; font-weight: 600; }
+.error-explorer .ee-field input[type=range] { width: 15rem; max-width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
+.error-explorer select { max-width: 100%; padding: .25rem; background: var(--c-bg, #ffffff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.error-explorer .ee-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.error-explorer .ee-reset { margin-bottom: .75rem; }
+.error-explorer .ee-svg { display: block; width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.error-explorer .ee-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
+.error-explorer .ee-table th { text-align: left; font-weight: 400; padding-right: 1rem; }
+.error-explorer .ee-table td { font-weight: 700; overflow-wrap: anywhere; }
+.error-explorer .ee-table code { white-space: normal; }
+.error-explorer .ee-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
+.error-explorer .ee-desc { margin: .75rem 0 0; }
+.error-explorer .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
+.error-explorer .btn-outline-secondary:hover { background: var(--c-text, #1f2933); color: var(--c-bg, #ffffff); }
+.error-explorer select:focus-visible, .error-explorer input:focus-visible, .error-explorer button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+@media (max-width: 480px) { .error-explorer { padding: .75rem .5rem; } }
+
+/* PDF: tools/print-prepare.js puts a note with the page address before the widget. */
+@media print { .error-explorer { display: none !important; } }

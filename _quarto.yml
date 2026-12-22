@@ -6,6 +6,9 @@ project:
     - index.qmd
     - chapters/*.qmd
     - exercises/*.qmd
+    # author examples: kept in the repository, not published
+    - "!chapters/00-template-demo.qmd"
+    - "!exercises/00-demo-practice.qmd"
   resources:
     - widgets/*.js
     - widgets/*.css
@@ -35,12 +38,18 @@ website:
             href: exercises/05-charts.qmd
           - text: "6. Correlation"
             href: exercises/06-correlation-describing.qmd
-      - text: "For authors"
-        menu:
-          - text: "Template demo chapter"
-            href: chapters/00-template-demo.qmd
-          - text: "Demo practice set"
-            href: exercises/00-demo-practice.qmd
+          - text: "7. Hypotheses"
+            href: exercises/07-hypothesis.qmd
+          - text: "8. The normal distribution"
+            href: exercises/08-normal-distribution.qmd
+          - text: "9. The standard error"
+            href: exercises/09-clt-standard-error.qmd
+          - text: "10. Significance"
+            href: exercises/10-statistical-significance.qmd
+          - text: "11. The Z test"
+            href: exercises/11-z-test.qmd
+          - text: "12. Confidence intervals"
+            href: exercises/12-confidence-intervals.qmd
   sidebar:
     style: docked
     search: false
@@ -63,11 +72,17 @@ website:
       - section: "Unit 2: Foundations of inference"
         contents:
           - chapters/07-hypothesis.qmd
+          - exercises/07-hypothesis.qmd
           - chapters/08-normal-distribution.qmd
+          - exercises/08-normal-distribution.qmd
           - chapters/09-clt-standard-error.qmd
+          - exercises/09-clt-standard-error.qmd
           - chapters/10-statistical-significance.qmd
+          - exercises/10-statistical-significance.qmd
           - chapters/11-z-test.qmd
+          - exercises/11-z-test.qmd
           - chapters/12-confidence-intervals.qmd
+          - exercises/12-confidence-intervals.qmd
       - section: "Unit 3: Comparing and explaining"
         contents:
           - chapters/13-t-test.qmd
@@ -77,11 +92,7 @@ website:
           - chapters/17-regression-1.qmd
           - chapters/18-regression-2.qmd
           - chapters/19-chi-square.qmd
-      - section: "For authors"
-        contents:
-          - chapters/00-template-demo.qmd
-          - exercises/00-demo-practice.qmd
-  page-footer: "SOC 317L Introduction to Social Statistics. Course reading site. Public; contains no student data."
+  page-footer: "SOC 317L Introduction to Social Statistics. Course reading site. Public; contains no data from this class."
 
 lang: en
 
@@ -92,7 +103,9 @@ format:
       light: [custom.scss, custom-components.scss]
     respect-user-color-scheme: false
     include-in-header: site-ui-head.html
-    include-after-body: site-ui-body.html
+    include-after-body:
+      - site-ui-body.html
+      - site-progress.html
     toc: true
     toc-title: "On this page"
     code-copy: false

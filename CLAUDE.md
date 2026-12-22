@@ -35,6 +35,7 @@ This file captures the **editorial, pacing, and style standards** established af
   - PCL, Speedway, Jester, Gregory Gym, the 642/801 CapMetro bus, Guadalupe/the Drag, Barton Springs, South Congress, Riverside/North Campus commutes, student jobs, campus organizations, course registration.
 - **Vary Section 2 openings.** Do not start consecutive chapters with the same *"Why spend a chapter on X? Because..."* template.
 - **Check adjacent chapters for duplicate scenarios.** Avoid using the same scenario in one chapter's "Spot the mistake" and the next chapter's opening story.
+- **Every chapter opens with a scene-setting image**, right after the story. Match it to the story and vary the kind: a screenshot, an object, an indoor shot, or a place, not always an outdoor photo. A chapter is not finished without one. Rules: `README.md`, Opening image.
 - **Blend campus life with real sociology.** The site uses no class data. The running thread is the Sleep Study of 253 college students (`external-data/sleep-study`), with the Music & Mental Health survey, speed dating and the UT Healthyhorns figures as side examples (see `README.md`, Data and privacy). Weave **1–2 genuine sociological examples** into each chapter (e.g., Austin housing affordability/gentrification, neighborhood income and transit access, first-generation work hours, Texas graduation rates, wage gaps, health disparities, voter turnout). Remember `README.md`'s rule: never invent real-world statistics—either pull from a sourced file in `data/` or clearly frame it as a scenario (*"Suppose a survey of..."*).
 
 ---
@@ -58,9 +59,10 @@ This file captures the **editorial, pacing, and style standards** established af
 Before committing a new chapter and practice set:
 
 1. Opening scene uses a fresh UT/Austin setting (not duplicating the previous chapter).
-2. No repeated boilerplate openers (*"In a moment you will see..."*, *"Why spend a chapter on..."*).
-3. Heavy proofs or alternate lecture formulas are collapsed in `<details>`.
-4. At least 1–2 examples connect to broader sociological questions beyond campus lifestyle.
-5. US punctuation, US spelling (`labeled`, `uncheck`), Oxford commas, and *"this site"* (not *"this book"*) are consistent. No "made up" or "invented" disclaimers on data.
-6. Practice set has `## Before you start` and a forward link in `## Next`.
-7. Run `quarto render` and `python tools/check_site.py` and confirm `check_site: OK`.
+2. The story is followed by a scene-setting image that fits it, differs in kind from the chapters on either side, and is credited.
+3. No repeated boilerplate openers (*"In a moment you will see..."*, *"Why spend a chapter on..."*).
+4. Heavy proofs or alternate lecture formulas are collapsed in `<details>`.
+5. At least 1–2 examples connect to broader sociological questions beyond campus lifestyle.
+6. US punctuation, US spelling (`labeled`, `uncheck`), Oxford commas, and *"this site"* (not *"this book"*) are consistent. No "made up" or "invented" disclaimers on data.
+7. Practice set has `## Before you start` and a forward link in `## Next`.
+8. Run `quarto render` and `python tools/check_site.py` and confirm `check_site: OK`.

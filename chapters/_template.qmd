@@ -21,6 +21,11 @@ student cares about, then let the statistical question come out of it. See "Star
 students care about" in the README. Keep the same setting for the rest of the chapter.
 :::
 
+<!-- Opening image: required. Fit the story and vary the kind: a screenshot, an object, an indoor
+     shot or a place, not always an outdoor photo. Rules and credits: README, "Opening image". -->
+
+![CAPTION.](../images/photos/NN-name.jpg){fig-alt="DESCRIBE THE IMAGE."}
+
 ## 2. The idea
 
 <!-- Open section 2 with the motivation: why would a student want to know this? Give two or

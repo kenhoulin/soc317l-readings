@@ -76,15 +76,25 @@ this campus.
 - Public teams, places and artists are fine to name. Do not write about private individuals,
   and do not attribute made-up facts to real people.
 
+## Opening image
+
+Every chapter has one image right after the `.story` box in section 1.
+
+- **Fit the scene, and vary the kind.** Show what the story is about: a screen (a registration page, a spreadsheet, a group chat), an object (a coin, a sink of dishes), an indoor shot, a place. It should not always be an outdoor photo. Check the chapters on either side.
+- **Photos** are openly licensed (CC BY, CC BY-SA, CC0 or public domain), saved in `images/photos/NN-name.jpg` (under about 350 KB), credited in the chapter's Sources and in `images/photos/CREDITS.md`.
+- **Screenshots** show no names, EIDs, emails or other personal details. If the real screen needs a login, draw a mock-up and say "illustration" in the caption.
+- **Caption and alt text:** the caption says what it is, without claiming a photo shows the exact scene if it does not.
+
 ## Add a chapter
 
 1. Copy `chapters/_template.qmd` to `chapters/NN-short-name.qmd`. The number matches the lecture order.
 2. Keep the ten sections in the template order.
 3. Add the file to the sidebar in `_quarto.yml`. Stubs already exist for every topic: replace the stub's content instead of creating a new file, and remove its `.stub-note` block.
 4. Copy `exercises/_template.qmd` for the practice set and link it in section 10.
-5. Run `quarto render` and `python tools/check_site.py`.
+5. Add the opening image (see Opening image).
+6. Run `quarto render` and `python tools/check_site.py`.
 
-See `chapters/00-template-demo.qmd` for a complete example.
+See `chapters/00-template-demo.qmd` for a complete example. It stays in the repository but is not published.
 
 ## Numbers come from code
 
@@ -164,6 +174,12 @@ Music & Mental Health: CC0). Speed dating and Healthyhorns are summaries only.
 - To test the build-server case, point the script at an empty folder with the environment variable
   `SOC317_EXTERNAL_DIR` (for example `SOC317_EXTERNAL_DIR=/some/empty/folder quarto render`).
 - `check_site.py` fails if any data file appears in `_site/`.
+
+### Saved progress
+
+- Stored in the browser's `localStorage` under the key `soc317-progress`: check-yourself answers, chapters marked read, per-practice-set scores, and the last page and scroll position. Browser-only; nothing is sent anywhere, no cookies.
+- Code: `site-progress.html` (helper `window.SOC317Progress`, mark-as-read, sidebar marks, continue link, reset) and `filters/check-yourself.js` (answers). If storage is blocked, the buttons are not shown.
+- Each answer is keyed `<chapters|exercises>/<name>|<hash of the question text>` (leading number removed, whitespace collapsed; repeats get `|2`, `|3`). Editing a question's text drops its saved answer; renumbering does not.
 
 ## Formulas: colored and explained piece by piece
 

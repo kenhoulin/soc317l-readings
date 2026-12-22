@@ -1,0 +1,141 @@
+---
+title: "The one-sample Z test: practice set"
+description: "Twelve practice questions on testing a sample mean against a benchmark, from the hypotheses to the plain-English conclusion."
+---
+
+## Before you start
+
+This practice set belongs to the [chapter on the Z test](../chapters/11-z-test.qmd). It is for practice only and is not graded. Have a calculator ready, and a spreadsheet for question 12.
+
+Remember from the [chapter on the Central Limit Theorem](../chapters/09-clt-standard-error.qmd): the standard error is s ÷ √n. It is the ruler for sample *means*. And remember from the [chapter on statistical significance](../chapters/10-statistical-significance.qmd): p less than α, reject; otherwise, fail to reject.
+
+Questions 1 to 7 follow one test. Suppose a transit agency says that riders on a certain route wait 15 minutes on average. A riders' group times a random sample of 144 waits. The mean is 16.5 minutes, and the standard deviation is 9 minutes. The group wants to know whether the true average is different from 15.
+
+## Questions
+
+::: {.check type="mc" answer="3"}
+**1.** Which pair of hypotheses is right?
+
+- H₀: μ = 16.5 and H₁: μ ≠ 16.5
+- H₀: x̄ = 15 and H₁: x̄ ≠ 15
+- H₀: μ = 15 and H₁: μ ≠ 15
+- H₀: μ ≠ 15 and H₁: μ = 15
+
+::: {.explain}
+The null takes its number from the claim, not from the sample, and it is about the population mean μ. The last option has the two switched around.
+:::
+:::
+
+::: {.check type="num" answer="0.75" tolerance="0.005"}
+**2.** What is the standard error, in minutes?
+
+::: {.explain}
+SE = 9 ÷ √144 = 9 ÷ 12 = 0.75 minutes.
+:::
+:::
+
+::: {.check type="num" answer="2" tolerance="0.01"}
+**3.** What is z?
+
+::: {.explain}
+z = (16.5 − 15) ÷ 0.75 = 1.5 ÷ 0.75 = 2. The sample mean is 2 standard errors above the agency's claim.
+:::
+:::
+
+::: {.check type="num" answer="0.0456" tolerance="0.001"}
+**4.** The area above z = 2 is 0.0228. What is the p-value for this test?
+
+::: {.explain}
+The research hypothesis says "different from," so count both tails: 2 × 0.0228 = 0.0456. (With unrounded numbers, Excel gives 0.0455.)
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**5.** What is the decision?
+
+- Reject the null at 0.05, but not at 0.01
+- Reject the null at both 0.05 and 0.01
+- Fail to reject the null at both
+- Accept the null at 0.05
+
+::: {.explain}
+0.046 is less than 0.05 and more than 0.01. In words: riders waited 1.5 minutes longer than claimed, on average, and that is more than chance would easily explain at the 0.05 level.
+:::
+:::
+
+::: {.check type="num" answer="1" tolerance="0.01"}
+**6.** Suppose the group had timed only 36 waits and got the same mean and standard deviation. What would z be?
+
+::: {.explain}
+SE = 9 ÷ √36 = 1.5, and z = 1.5 ÷ 1.5 = 1. The same 1.5-minute gap would no longer be significant. A quarter of the sample doubles the standard error and cuts z in half.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**7.** Suppose the group had predicted, before timing any bus, that waits are *longer* than 15 minutes. With the original 144 waits, what would p be?
+
+- 0.0456, because p-values are always doubled
+- 0.9772
+- 0.0114
+- 0.0228, because only the predicted side counts
+
+::: {.explain}
+A directional hypothesis written in advance uses one tail. "In advance" is the important part. If the group chose the direction after seeing 16.5, it would have to count both tails.
+:::
+:::
+
+Questions 8 to 12 use other benchmarks.
+
+::: {.check type="num" answer="3" tolerance="0.01"}
+**8.** Suppose a random sample of 400 warehouse workers averages 41.2 hours a week, with a standard deviation of 8. The benchmark is 40 hours. What is z?
+
+::: {.explain}
+SE = 8 ÷ √400 = 0.4. The gap is 1.2 hours. z = 1.2 ÷ 0.4 = 3, which is beyond 2.58, so a two-tailed test rejects the null at both 0.05 and 0.01.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**9.** True or false: a z of 3 in question 8 shows that the workers' extra hours are a large and important difference.
+
+::: {.explain}
+False. It shows that the difference is hard to explain by chance. The size is 1.2 hours a week. Whether that matters is a separate question, and it may matter a good deal to someone who is not paid for it.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**10.** A student has a random sample of 12 food trucks and wants to test whether the average taco costs \$4. Why is the Z test a poor choice?
+
+- Prices are not numeric.
+- The sample is too small. Use a t test.
+- The benchmark comes from outside the sample.
+- A Z test cannot use dollars.
+
+::: {.explain}
+With fewer than about 30 cases, s is a shaky stand-in for σ, and the normal curve cannot be taken for granted. The [t test](../chapters/13-t-test.qmd) is built for this.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**11.** A sample mean is below the benchmark, and `=Z.TEST(B2:B201,40)` returns 0.97. The hypothesis is non-directional. What is the p-value?
+
+- 0.97
+- 0.03
+- 0.06
+- 1.94
+
+::: {.explain}
+`Z.TEST` gives the area on the right. The tail is on the left: 1 − 0.97 = 0.03. Double it for two tails: 0.06. A p-value can never be above 1, so the last option should set off an alarm.
+:::
+:::
+
+::: {.check type="num" answer="0.016" tolerance="0.001"}
+**12.** Use a spreadsheet for this one. A two-tailed test gives z = −2.4. What is p?
+
+::: {.explain}
+`=2*(1-NORM.S.DIST(ABS(-2.4),TRUE))` returns 0.016. It is significant at 0.05 and not at 0.01. `ABS` lets the same formula work for a z on either side.
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on confidence intervals](../chapters/12-confidence-intervals.qmd). It replaces the question "is it 15?" with a better one: "what could it be?"

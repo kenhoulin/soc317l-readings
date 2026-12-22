@@ -79,7 +79,7 @@ function Div(el)
 
   quarto.doc.add_html_dependency({
     name = "check-yourself",
-    version = "1.0.0",
+    version = "1.1.0",  -- bump when check-yourself.js/.css change: the folder name busts browser caches
     scripts = { { path = "check-yourself.js", attribs = { defer = "defer" } } },
     stylesheets = { "check-yourself.css" },
   })

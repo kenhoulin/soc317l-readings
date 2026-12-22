@@ -1,10 +1,441 @@
 ---
 title: "Hypotheses"
-description: "Write a null and an alternative hypothesis for a research question."
+description: "Turn a research question into a null hypothesis and a research hypothesis, and choose between a directional and a non-directional one."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Write a null and an alternative hypothesis for a research question.
+## 1. The only open section is at 8 a.m.
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+It is registration day, and you are at a kitchen table off East Riverside with four browser tabs open. The class you need has one section left with open seats. It meets at 8 a.m. Your housemate, who commutes in from the same apartment, does not look up from her cereal. "Don't do it. People with early classes don't sleep."
+
+Is that true? She sounds sure, but she is describing herself. You could ask around, and you would get six stories. What you want to know is bigger than six stories: among college students in general, do the ones with an early class sleep less? Before anybody can answer that with data, somebody has to say exactly what would count as "true" and what would count as "nothing going on." Those two sentences are called hypotheses, and writing them is the first step of every test in the rest of this course.
 :::
+
+![What the search shows on registration day (illustration).](../images/07-registration.svg){fig-alt="Illustration of a class search page with four sections. Three, at 11 a.m., 1 p.m., and 3:30 p.m., have no seats left. One, Monday and Wednesday at 8 a.m., is highlighted as open with 3 seats and an Add button."}
+
+## 2. The idea
+
+### From a hunch to a sentence you can test
+
+You carry hunches around all day. Most of them are too loose to check.
+
+- **"Early classes ruin your sleep."** Ruin it how? Fewer hours, worse quality, more naps? Compared with whom?
+- **"Everybody in this town is getting priced out."** Everybody? Out of what, and since when? A housing researcher would have to turn that into something like "renters in neighborhoods near a rail stop pay more, on average, than renters elsewhere in Austin."
+- **"This new study app works."** Works compared with what? If grades went up for people who use it, were they going up anyway?
+
+Each hunch hides a real question. The work of this chapter is to pull it out and write it so that data could prove you wrong. That last part matters most. A claim that no possible data could embarrass is not a strong claim. It is an untestable one.
+
+There is a practical payoff too. In the chapters ahead, Excel will run the tests. It will not tell you what you were testing, and it cannot know whether you cared about one direction or both. If the hypotheses are fuzzy, the output is a precise answer to a question nobody asked.
+
+### What a hypothesis is
+
+A **hypothesis** is an educated, testable statement about a **population**. Each of those words does a job.
+
+- **Educated:** you have a reason to expect it, from earlier research, theory, or careful observation.
+- **Testable:** there are data that could count against it.
+- **Statement:** it is a sentence that is either true or false. "Do early classes cut into sleep?" is a research question. "Students with early classes sleep less on average" is a hypothesis.
+- **About a population:** it describes everyone you want to talk about, not only the people you measured.
+
+The last one trips people up. If you want to know what is true in your sample, you do not need a hypothesis. You can just look. Hypotheses exist because the population is out of sight.
+
+Writing a hypothesis settles three things before you touch the data: what the research question is, which variables you need, and which test you will use.
+
+### The null hypothesis: nothing going on
+
+The **null hypothesis** says there is no difference, or no relationship, in the population. For the registration question:
+
+> Among college students, average nightly sleep is the **same** for those with an early class and those without one.
+
+Think of the null as the starting point. It is what we assume until the data give us a good reason to stop assuming it. It also gives us something to measure against. "Early classes matter" does not predict any particular number. "There is no difference" predicts one exactly: a difference of zero. That makes it possible to ask how far from zero our data landed, and whether that is far enough to notice.
+
+A null hypothesis can also name a specific value. "The average college student sleeps 8 hours on a weeknight" is a null hypothesis: the difference between the true average and 8 is zero. You will test that one in the [chapter on the Z test](11-z-test.qmd).
+
+### The research hypothesis: something going on
+
+The **research hypothesis** says there is a difference, or a relationship, in the population. Many textbooks call it the **alternative hypothesis**. It is the same thing. It comes in two kinds.
+
+A **non-directional** research hypothesis says there is a difference and does not say which way:
+
+> Among college students, average nightly sleep is **different** for those with an early class and those without one.
+
+A **directional** research hypothesis says which way:
+
+> Among college students, those with an early class sleep **less** on average than those without one.
+
+The figure puts the three hypotheses on the same line. The line shows every possible value of the true difference in average sleep between the two groups in the population, with zero in the middle. In each row, look at how much of the line the hypothesis claims.
+
+![Three claims about one unknown number.](../images/07-directions.svg){fig-alt="Three rows on a shared line running from early-class students sleep less, on the left, through zero in the middle, to early-class students sleep more, on the right. The null hypothesis is a single filled dot at zero. The non-directional research hypothesis covers everything on both sides of zero, with an open circle at zero. The directional research hypothesis covers only the left side."}
+
+The null claims a single point. The non-directional hypothesis claims everything except that point. The directional one claims a single side. So a directional hypothesis says more, and it can be wrong in one more way: if students with early classes turned out to sleep *more*, your housemate's hypothesis would be wrong even though there was a difference.
+
+### Which kind should you write?
+
+Use a **non-directional** hypothesis unless you have a good reason, stated in advance, to look in only one direction. "I have a feeling" is not a good reason. A solid theory or a run of earlier studies is. So is a question that only has one side: a city that wants to know whether a free-fare program *raised* ridership may have no plans that depend on whether it fell.
+
+One rule has no exceptions. **Write the hypotheses before you look at the data.** If you see that early-class students slept less in your sample and *then* write "early-class students sleep less," you have drawn the target around the arrow. The data suggested the claim, so the same data cannot also be an honest test of it.
+
+### Why do we test the null and not our own idea?
+
+It feels backwards. Your housemate believes the directional hypothesis, so why not go and prove it?
+
+Because evidence works better at ruling things out. Suppose you believe that every swan is white. A thousand white swans do not prove it, since the next one might be black. One black swan settles the matter. The null hypothesis is built to be knocked down in the same way: it says something exact, so data can clearly disagree with it. If the data are very hard to square with "no difference," we **reject the null hypothesis**, and that is support for the research hypothesis. If they are not, we **fail to reject the null hypothesis**.
+
+Notice what is missing from that list. We never "accept" or "prove" the null. Data that fit "no difference" may also fit "a small difference that this sample was too small to show." How to decide between rejecting and failing to reject is the subject of the next four chapters.
+
+::: {.box .remember}
+### Remember: populations, samples, and the two kinds of variables
+
+From the [chapter on data and samples](02-data-and-samples.qmd): a **parameter** describes a population and is usually unknown, and a **statistic** describes a sample. Hypotheses are always about parameters. From the [chapter on variables](03-variables-measurement.qmd): the **independent** variable is the one you think does the explaining, and the **dependent** variable is the one being explained. In "students with an early class sleep less," having an early class is independent and hours of sleep is dependent. Every hypothesis about a relationship names both.
+:::
+
+::: {.box .history}
+### History: The lady who could taste the milk
+
+In the early 1920s, at the Rothamsted agricultural research station in England, a scientist named Muriel Bristol was handed a cup of tea and turned it down. The milk had gone in after the tea, she explained, and she liked it poured in first. (Accounts differ on which order she preferred.) Ronald Fisher, a statistician who worked there, said it could not possibly make a difference. William Roach, a chemist who later married Bristol, is said to have replied, "Let's test her."
+
+Fisher turned the episode into the opening example of his 1935 book *The Design of Experiments*, where he calls her only "a lady." Eight cups, four of each kind, are served in random order. Her job is to pick out the four with milk first. The null hypothesis is that she cannot tell, so she is guessing. There are 70 ways to choose four cups out of eight, and only one is completely right. A guesser would get a perfect score 1 time in 70.
+
+Look at what Fisher tested. It was not "she can taste it." It was "she cannot," because that claim says exactly what to expect. The null hypothesis, he wrote, "is never proved or established, but is possibly disproved."
+
+The book does not say how she did. According to people who were there, she got every cup right.
+:::
+
+## 3. The method, piece by piece
+
+Hypotheses are sentences, but they can also be written in symbols, and you will see the symbols in lecture and in Excel output. They say the same thing in less space.
+
+**Step 1. In words.** The null hypothesis says that the average of one population minus the average of the other is zero.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{H_0}: \quad \term{b}{\mu_1} - \term{c}{\mu_2} = \term{d}{0}$$
+
+- [H₀]{.term .term-a} ("H-naught") is the label for the **null hypothesis**. The 0 is a reminder that it claims zero difference.
+- [μ₁]{.term .term-b} ("mew-one") is the **mean of the first population**. Here it is the average nightly sleep of *all* college students with an early class.
+- [μ₂]{.term .term-c} is the **mean of the second population**: all college students without one.
+- [0]{.term .term-d} is **no difference**. If the two means are equal, subtracting one from the other leaves nothing.
+:::
+
+**Step 3. How the pieces work together.** The Greek letter μ is doing quiet but important work. In the [chapter on center and spread](04-center-spread.qmd) you met the habit: Greek letters stand for the true values of a population, and ordinary letters such as x̄ stand for what you compute from a sample. So a hypothesis is written with μ, never with x̄. You will know both sample means once you open the file. You will never know μ₁ and μ₂, and that is why you need a hypothesis about them.
+
+The subtraction turns two unknown numbers into one. Suppose all early-class students average 7.5 hours and all others average 7.5. Then the difference is 0 and the null is true, no matter what the 7.5 is. Suppose instead they average 7.5 and 8. The difference is −0.5, half an hour, and the null is false. The null does not say how much anybody sleeps. It says only that the two averages match.
+
+The research hypothesis is labeled **H₁** (some books write H~a~). It is the same line with a different sign in the middle:
+
+| Hypothesis | In symbols | In words |
+|---|---|---|
+| Null | H₀: μ₁ − μ₂ = 0 | The averages are the same |
+| Non-directional research | H₁: μ₁ − μ₂ ≠ 0 | The averages are different |
+| Directional research | H₁: μ₁ − μ₂ < 0 | The first average is lower |
+| Directional research, the other way | H₁: μ₁ − μ₂ > 0 | The first average is higher |
+
+You pick **one** research hypothesis to go with the null, not all three.
+
+**Step 4. Build one, a piece at a time.** Any research question about two groups turns into hypotheses with the same four choices. Here they are for the registration question.
+
+::: {.formula-steps}
+1. **The population.** College students.
+2. **The dependent variable.** Hours of sleep on an average night. What you compare is its average.
+3. **The two groups** (the independent variable). [Early class]{.term .term-b} and [no early class]{.term .term-c}.
+4. **The claim.** [No difference]{.term .term-d} for the null. For the research hypothesis, "different," "less," or "more."
+:::
+
+Put them in one sentence: *Among [population], average [dependent variable] is the same for [group 1] and [group 2].* That is a complete null hypothesis. Swap "the same for" for "different for" and you have the non-directional research hypothesis.
+
+Try it on a question sociologists really argue about: do first-generation college students work more paid hours than other students? The population could be undergraduates at Texas public universities. The dependent variable is paid work hours per week. The groups are first-generation students and everyone else.
+
+- **Null:** Among undergraduates at Texas public universities, average paid work hours per week are the same for first-generation students and other students.
+- **Non-directional:** ...are different for first-generation students and other students.
+- **Directional:** ...are higher for first-generation students than for other students.
+
+**Step 5. What it tells you.** The null and a non-directional research hypothesis split the possibilities between them: the difference is zero, or it is not. That is why evidence against the null counts as evidence for the research hypothesis. The two must be about the same population, the same variable, and the same groups. If your null is about sleep and your research hypothesis is about grades, rejecting the null tells you nothing about grades.
+
+### When the question is not about two averages
+
+The same pattern covers every test in this course. Only the thing that is "zero" changes.
+
+| Question | Null hypothesis | You will test it in |
+|---|---|---|
+| Is one average equal to a benchmark? | The population mean is 8 hours (the gap from 8 is zero) | [Z test](11-z-test.qmd) |
+| Do two groups differ? | The two population means are equal | [t test](13-t-test.qmd) |
+| Do three or more groups differ? | All the population means are equal | [ANOVA](15-anova.qmd) |
+| Do two numbers move together? | The correlation in the population is 0 | [Correlation test](16-correlation-inference.qmd) |
+| Are two categories related? | The two variables are unrelated in the population | [Chi-square](19-chi-square.qmd) |
+
+::: {.box .why}
+### Why "fail to reject"? Can't we just say the null is true?
+
+The phrase is clumsy on purpose. Picture a missing set of keys. You search the kitchen for ten seconds and do not find them. Can you say "the keys are not in the kitchen"? No. You can say "I looked, and I have not found them." How much that is worth depends on how hard you looked.
+
+A study is a search. A small or noisy study is a ten-second search. When it finds no clear difference, there may be none, or there may be one it was too weak to spot. "We fail to reject the null" is the honest report: we looked, and the data are not strong enough to rule out no difference. In plain English, you can say "we did not find clear evidence of a difference." You cannot say "we showed there is no difference."
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT, so what they say about college students in general is limited. **What:** whether each student had any class before 9 a.m. (`EarlyClass`, 1 for yes and 0 for no) and hours of sleep on an average night (`AverageSleep`), from a sleep diary that the students kept for two weeks. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+:::
+
+Your housemate's claim can be checked against real students. The Sleep Study recorded who had an early class and how much each student slept.
+
+**First, the hypotheses.** We write them before looking at any averages. Your housemate would write the directional version. We have no strong theory that rules out the other direction. Maybe students with early classes go to bed so much earlier that they come out ahead. So we use the non-directional one.
+
+- **H₀:** Among college students, average nightly sleep is the same for those with and without an early class.
+- **H₁:** Among college students, average nightly sleep is different for those with and without an early class.
+
+**Then, the sample.** The table gives each group's size, mean, and standard deviation.
+
+| Group | Students | Mean hours of sleep | Standard deviation |
+|---|---|---|---|
+| At least one early class | {{< var ch07.early.n >}} | {{< var ch07.early.mean >}} | {{< var ch07.early.sd >}} |
+| No early class | {{< var ch07.none.n >}} | {{< var ch07.none.mean >}} | {{< var ch07.none.sd >}} |
+
+The next figure draws both groups, one above the other on the same scale. The bars show the percent of each group at each amount of sleep, and the black line marks the group's mean. Compare the two lines first. Then look at how much the two sets of bars overlap.
+
+![Average nightly sleep in the two groups, Sleep Study.](../images/07-early-class.svg){fig-alt="Two histograms of hours of sleep, from 4.5 to 11 hours, one above the other. Top: {{< var ch07.none.n >}} students with no early class, mean {{< var ch07.none.mean >}} hours. Bottom: {{< var ch07.early.n >}} students with at least one early class, mean {{< var ch07.early.mean >}} hours. The bottom group is shifted slightly left, and the two overlap almost completely."}
+
+In this sample, students with an early class slept {{< var ch07.diff_abs >}} hours less on average, about {{< var ch07.diff_min >}} minutes a night. And the groups overlap a great deal: {{< var ch07.early_above >}} percent of the students with an early class slept more than the *average* student without one.
+
+**So is your housemate right?** Not yet. Here is the trap this whole unit is about. The two sample means are different. Two sample means are nearly always different. Split any group of students in two by flipping a coin, and one half will average a few more minutes of sleep than the other, for no reason at all. So there are two explanations for those {{< var ch07.diff_min >}} minutes:
+
+1. **The null is true.** There is no difference among college students, and this sample happened to come out {{< var ch07.diff_min >}} minutes apart by chance.
+2. **The null is false.** There is a real difference in the population, and the sample is showing it.
+
+The averages alone cannot tell these apart. To choose, we need to know how big a gap chance usually produces, and that takes the next three chapters. We will come back to these {{< var ch07.diff_min >}} minutes and settle it in the [chapter on statistical significance](10-statistical-significance.qmd).
+
+**One more thing no test will settle.** Even if the gap is real, it does not prove that early classes *cause* shorter sleep. Nobody assigned these students to early classes at random. Students who choose an 8 a.m. may be different to begin with: more of them might have afternoon jobs, or majors that schedule labs in the morning. That is the third-variable story from the [chapter on correlation](06-correlation-describing.qmd), and it applies to group differences too.
+
+### Two more, written the same way
+
+**A question about grades.** The file also records whether a student pulled an all-nighter. Do students who did have different grades? *Null:* Among college students, average GPA is the same for those who pulled an all-nighter and those who did not. *Non-directional:* ...is different. In the sample, the {{< var ch07.night.n1 >}} students who did average {{< var ch07.night.m1 >}}, and the {{< var ch07.night.n0 >}} who did not average {{< var ch07.night.m0 >}}. That is a gap of {{< var ch07.night.gap >}} points. Real or chance? The same chapter 10 will tell us.
+
+**A question about a city.** Suppose the city wants to know whether its pilot program of free bus fares for teenagers raised ridership. *Null:* Average weekly bus trips per Austin teenager are the same with and without free fares. *Directional:* ...are higher with free fares. A directional hypothesis is defensible here, because there is a clear reason in advance to expect that a lower price does not reduce ridership.
+
+## 5. How to do it in Excel
+
+Excel cannot write a hypothesis for you. What it can do is give you the sample numbers that go with one. The function you need is `AVERAGEIF`, which averages one column for only the rows where another column has a certain value.
+
+Download `SleepStudy.csv` from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. In that file, `EarlyClass` is in column {{< var ch07.col.early >}} and `AverageSleep` is in column {{< var ch07.col.sleep >}}. Row 1 holds the names, and the students are in rows 2 to 254. Type each formula in an empty cell to the right of the data.
+
+| You want | Type this |
+|---|---|
+| Mean sleep, early class | <code>{{< var ch07.x.avg1 >}}</code> |
+| Mean sleep, no early class | <code>{{< var ch07.x.avg0 >}}</code> |
+| How many students have an early class | <code>{{< var ch07.x.n1 >}}</code> |
+| How many do not | <code>{{< var ch07.x.n0 >}}</code> |
+
+`AVERAGEIF` has three parts: the column to check, the value to look for, and the column to average. The first two formulas return {{< var ch07.early.mean >}} and {{< var ch07.none.mean >}}, the means in section 4. All four work in Google Sheets.
+
+**A habit worth starting now.** At the top of any sheet where you plan to run a test, type the null and the research hypothesis in full sentences, before the first formula. It takes one minute. It keeps you honest about which came first, and in a team report it tells your teammates what the numbers underneath are for.
+
+**If you use an AI assistant.** Ask one for "hypotheses about sleep and early classes" and you will get tidy sentences in seconds. Then do your three jobs. *Choose:* is it the question you have? *Check:* is each sentence about a population, are both about the same variable and groups, and is there a "no difference" in the null? *Explain:* can you say why it is directional or not? Tools often hand you a directional hypothesis because it sounds more interesting.
+
+## 6. Try it yourself: interactive
+
+Sort ten statements into the null hypothesis, the two kinds of research hypothesis, and statements that are not testable hypotheses at all.
+
+**What this shows.** Each statement comes from campus or city life. You choose one of four labels, and the reason appears right away. Three of the ten are not hypotheses, and each fails for a different reason.
+
+**What to try.**
+
+1. Before you choose, find the population in the sentence. If you cannot find one, what does that tell you?
+2. Look for the comparing word: "same" and "no different," or "differs," or "more" and "less."
+3. For each statement you call "not testable," say how you would repair it.
+4. One null hypothesis names a number and no groups. Can you spot why it is still a null?
+
+<link rel="stylesheet" href="../widgets/07-hypothesis-sorter.css">
+<div class="hyp-sorter"></div>
+<script src="../widgets/07-hypothesis-sorter.js" defer></script>
+
+*Keyboard: Tab moves between the buttons, and Enter or Space presses one.*
+
+**What you should have noticed.** One word usually gives it away: "same" for a null, "differs" for a non-directional hypothesis, "more" or "less" for a directional one. The three that failed were a statement about a sample, an opinion about what people *should* do, and a question. All three can be turned into hypotheses with one or two changes. And a null can name a benchmark, because "the average is 8" is another way to say "the gap from 8 is zero."
+
+## 7. Key ideas in review
+
+Here is the chapter in one screen. If a line does not ring a bell, go back to the section named at its end.
+
+**Why it matters**
+
+- Every test in the rest of the course starts from a pair of hypotheses. Excel can run the test, but only you can say what is being tested. (Section 2)
+
+**The two hypotheses**
+
+- A **hypothesis** is an educated, testable statement about a population. It is not a question, an opinion, or a description of the sample. (Section 2)
+- The **null hypothesis (H₀)** says there is no difference or no relationship in the population. It is the starting point, and it says exactly what to expect. (Sections 2 and 3)
+- The **research hypothesis (H₁)**, also called the alternative, says there is one. (Section 2)
+- **Non-directional** means different, either way. **Directional** means more, or less. Use non-directional unless you have a good reason in advance. (Section 2)
+
+**Writing them**
+
+- Name the population, the dependent variable, the groups, and the claim. Both hypotheses share the first three. (Section 3)
+- Write them with μ, never x̄: hypotheses are about populations. (Section 3)
+- Write them **before** you look at the data. (Section 2)
+
+**What you may conclude**
+
+- You either **reject** or **fail to reject** the null. You never accept or prove it. (Sections 2 and 3)
+- Two sample means nearly always differ. Whether the difference is more than chance is a separate question. (Section 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. A null about the sample**
+
+A student surveys 60 members of a campus organization about commuting and writes: "H₀: In our sample, the average commute is the same for students who live in Riverside and students who live in North Campus." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The hypothesis is about the sample. Nobody needs a hypothesis for that, because the student can compute both sample averages and look. A hypothesis is about the population: "Among all members of the organization (or all UT students), the average commute is the same for students who live in Riverside and in North Campus." (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Two different questions**
+
+"H₀: Average rent is the same in neighborhoods with and without a rail stop. H₁: People in neighborhoods with a rail stop have shorter commutes." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The null is about rent, and the research hypothesis is about commuting. Rejecting the first would say nothing about the second. Both must use the same population, variable, and groups. For this null, the research hypothesis is "Average rent is different in neighborhoods with and without a rail stop." (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. The target around the arrow**
+
+A student opens a data file, sees that transfer students in the sample study 2 hours a week more than other students, and writes: "H₁: Transfer students study more than other students. I used a directional hypothesis because the data point that way." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The direction came from the data that will be used for the test. A directional hypothesis needs a reason that existed before the data were opened. Without one, the right choice is non-directional: "Average study hours are different for transfer students and other students." (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. The research hypothesis with no difference**
+
+"Research question: Does turnout differ between renters and homeowners? H₁: There is no difference in turnout between renters and homeowners in Texas. H₀: There is a difference." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The labels are swapped. The null is always the "no difference" statement, whatever the researcher hopes to find. H₀: turnout is the same for Texas renters and homeowners. H₁: turnout is different. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. Case closed**
+
+A team tests whether average GPA differs between students with and without a job and does not find clear evidence. The team writes: "We proved that having a job makes no difference to GPA." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Failing to find a difference is not proof that there is none. The study may have been too small to show it. The honest sentence is: "We fail to reject the null hypothesis. We did not find clear evidence that average GPA differs between students with and without a job." (Sections 2 and 3)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="mc" answer="3"}
+Which of these is a null hypothesis?
+
+- Austin renters pay more than renters in San Antonio, on average.
+- Is average rent the same in Austin and San Antonio?
+- Average rent is the same in Austin and San Antonio.
+- Average rent is different in Austin and San Antonio.
+
+::: {.explain}
+The null says there is no difference in the population. The first option is a directional research hypothesis, the second is a question, and the fourth is a non-directional research hypothesis.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+"Among U.S. adults, average weekly hours of unpaid housework are higher for women than for men." What kind of statement is this?
+
+- A directional research hypothesis
+- A non-directional research hypothesis
+- A null hypothesis
+- A research question
+
+::: {.explain}
+It is a statement about a population, it claims a difference, and it says which way: higher for women. That makes it directional.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+You want to know whether students who live on campus and students who commute differ in how many campus events they attend. You have no strong reason to expect one direction. Which pair is right?
+
+- H₀: commuters attend fewer events. H₁: commuters attend more events.
+- H₀: average events are different. H₁: average events are the same.
+- H₀: average events are the same in our sample. H₁: they are different in our sample.
+- H₀: average events are the same for the two populations. H₁: they are different.
+
+::: {.explain}
+The null says "the same," the research hypothesis says "different" with no direction, and both are about populations. The third option fails only because it is about the sample.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: H₀: x̄₁ − x̄₂ = 0 is a correct way to write a null hypothesis.
+
+::: {.explain}
+False. x̄ is a sample mean, which you can compute. Hypotheses are about population means, so the right symbols are μ₁ and μ₂: H₀: μ₁ − μ₂ = 0.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+In "students who work more than 20 hours a week have lower average GPAs than students who do not," what is the dependent variable?
+
+- Working more than 20 hours a week
+- GPA
+- Students
+- The number 20
+
+::: {.explain}
+The dependent variable is the one being explained, here GPA. Working more than 20 hours is the independent variable, and it defines the two groups.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+In the Sleep Study, students with an early class slept about {{< var ch07.diff_min >}} minutes less on average than students without one. What can you conclude from that fact alone?
+
+- Early classes cause students to lose {{< var ch07.diff_min >}} minutes of sleep.
+- The null hypothesis is false.
+- The two sample means differ. Whether the population means differ still has to be tested.
+- The null hypothesis is true, because {{< var ch07.diff_min >}} minutes is small.
+
+::: {.explain}
+Two sample means nearly always differ a little by chance. The size of the gap has to be compared with the gaps that chance usually produces, and that comes in the next chapters. Cause is a further question again.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: "The average number of children per Texas family is 2" can serve as a null hypothesis.
+
+::: {.explain}
+True. A null can name a specific value. It says the gap between the true average and 2 is zero. The matching non-directional research hypothesis is that the average is not 2.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/07-hypothesis.qmd).
+
+### Sources
+
+- The tea experiment, the 1 in 70, and the quotation: R. A. Fisher, "Mathematics of a Lady Tasting Tea," a [1956 reprint](https://web.ma.utexas.edu/users/mcudina/m358k-lady-tasting-tea-original.pdf) of the chapter from *The Design of Experiments* (1935).
+- Muriel Bristol, William Roach, and the reported result: [Wikipedia, Muriel Bristol](https://en.wikipedia.org/wiki/Muriel_Bristol) and [Lady tasting tea](https://en.wikipedia.org/wiki/Lady_tasting_tea); the date and setting: [Science History Institute](https://www.sciencehistory.org/stories/magazine/ronald-fisher-a-bad-cup-of-tea-and-the-birth-of-modern-statistics/).

@@ -1,10 +1,429 @@
 ---
 title: "The Central Limit Theorem and standard error"
-description: "Explain why sample means vary and compute a standard error."
+description: "Explain why sample means vary, compute a standard error, and say what a larger sample buys."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Explain why sample means vary and compute a standard error.
+## 1. Five clipboards on Speedway
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+It is noon on Speedway, and five members of your student organization have spread out along the bricks with clipboards. Each one stops 25 students and asks the same question: "How many hours did you sleep last night?" At one o'clock you meet under a tree and read out your averages. 6.9. 7.4. 7.1. 6.6. 7.3.
+
+There is a silence. Same campus, same hour, same question, five different answers. "Somebody messed up," says the treasurer. Nobody messed up. This is what samples do. The useful question is a different one: how far apart *should* five honest answers be? If you could predict that, then you could take just one clipboard, one sample, and say how far its average is likely to be from the truth.
+
+You can predict it. The number that does it is called the standard error, and everything in the rest of this course leans on it.
 :::
+
+![Speedway, the brick walkway through campus.](../images/photos/09-speedway.jpg){fig-alt="A wide brick walkway on the UT campus, empty, with large oak trees arching over it from both sides."}
+
+## 2. The idea
+
+### You only ever get one clipboard
+
+In real research there is one sample. One poll, one survey, one study. It gives one average, and you will never see the other averages it could have been. That is an uncomfortable position.
+
+- **A poll says 7.1 hours.** Would another poll the next day have said 6.6? If polls bounce around that much, the 7.1 should not make headlines.
+- **Two neighborhoods report average rents \$60 apart.** Is that a difference between the neighborhoods, or the kind of gap two samples from the *same* neighborhood would show?
+- **A news story says average commutes got two minutes longer.** Longer, or did the survey reach slightly different people this year?
+
+Each one asks the same thing: how much does a sample average move around, just by the luck of who got picked? The name for that movement is **sampling variability**. It is not a mistake. It would be there even if every clipboard were held by a perfect interviewer.
+
+### Three distributions, and why people mix them up
+
+To see sampling variability, we need something we almost never have, which is a population we know completely. So let us borrow one. For the next few pages, treat the {{< var ch09.N >}} students in the Sleep Study as an entire population, and look at how many alcoholic drinks they have per week. We can compute the true mean, because everybody is there: {{< var ch09.mu >}} drinks. Then we can play the clipboard game with a computer, as many times as we like, and see how the samples do. (The computer may pick the same student more than once, so that a small population behaves like a very large one.)
+
+There are three different distributions in this game, and nearly every confusion in this chapter comes from mixing them up. The figure shows all three on the same scale. As you go down, ask what **one unit** is in each: what is being counted by the bars?
+
+![Three distributions, all in drinks per week.](../images/09-three.svg){fig-alt="Three histograms on the same axis from 0 to 24 drinks per week. Top, the population of {{< var ch09.N >}} students: skewed right with a tall bar at zero, mean {{< var ch09.mu >}}, standard deviation {{< var ch09.sigma >}}. Middle, one random sample of 25 students: ragged, mean {{< var ch09.one.mean >}}, standard deviation {{< var ch09.one.sd >}}. Bottom, the means of {{< var ch09.reps >}} samples of 25: a narrow, symmetric bell centered at {{< var ch09.n25.mean >}} with standard deviation {{< var ch09.n25.se >}}."}
+
+1. **The population distribution.** One unit is one student. It is lumpy and skewed right: many students at zero and a long tail. In real life you do not get to see it.
+2. **The sample distribution.** One unit is still one student, but only the 25 who were picked. It looks like a rough sketch of the population. Its mean is {{< var ch09.one.mean >}}, which misses the truth by {{< var ch09.one.gap >}} drinks. In real life, this is all you have.
+3. **The sampling distribution of the mean.** One unit is now a whole *sample*. Each of {{< var ch09.reps >}} samples was boiled down to its average, and the bars count those averages. In real life you never see this one either, because you take only one sample. But it is the one that tells you how far to trust it.
+
+The names are unfortunate. The **sample** distribution is made of people. The **sampling** distribution is made of averages.
+
+Here are the first five averages from another run of the game, five clipboards of 25 students each: {{< var ch09.five.m1 >}}, {{< var ch09.five.m2 >}}, {{< var ch09.five.m3 >}}, {{< var ch09.five.m4 >}}, and {{< var ch09.five.m5 >}}. The truth is {{< var ch09.mu >}}. None of them hit it exactly. Most came close.
+
+### The Central Limit Theorem
+
+Look at the bottom panel again and compare it with the top one. Three things happened, and together they are the **Central Limit Theorem**.
+
+**The center is right.** The averages pile up around the true mean. Some samples are too high and some are too low, and over many samples the misses balance out: the mean of all {{< var ch09.reps >}} averages is {{< var ch09.n25.mean >}}, against a true mean of {{< var ch09.mu >}}.
+
+**The spread is much smaller.** Individual students range from 0 to {{< var ch09.max >}} drinks. Averages of 25 students mostly fall between 4 and 7. An average is harder to push around than a person is. To get a sample average of 15, you would have to pick a whole sample of heavy drinkers, and that hardly ever happens. In an ordinary sample, the students at 0 and the student at 15 pull against each other.
+
+**The shape is a bell.** This is the surprise. The population is nothing like a bell, and we did nothing to straighten it out. Yet the averages follow the normal distribution from the [previous chapter](08-normal-distribution.qmd). If the samples are large, that happens **whatever the shape of the population**: skewed, flat, two-humped, anything.
+
+That is why the normal curve matters so much in this course. It is not because people are normally distributed. Often they are not. It is because *averages of samples* are.
+
+How large is "large"? A common rule of thumb is 30 or more. If the population is close to a bell already, far fewer will do. If it is extremely skewed, 30 is not enough. The next figure shows the drinks population again at three sample sizes. Watch the shape and the width.
+
+![Sample means at three sample sizes.](../images/09-sizes.svg){fig-alt="Three histograms of 10,000 sample means each, on the same axis from 0 to 14 drinks. With samples of 4, the histogram is wide, with a longer tail on the right, and a standard error of {{< var ch09.n4.se >}}. With samples of 25, it is a narrower bell, standard error {{< var ch09.n25.se >}}. With samples of 100, a narrow bell, standard error {{< var ch09.n100.se >}}. All three are centered near {{< var ch09.mu >}}."}
+
+With 4 students per sample, the averages still lean a little to the right, a leftover of the skew in the population. By 25, the lean is hard to see. By 100, it is gone, and the averages are packed tightly around the truth.
+
+### The standard error
+
+The spread of the sampling distribution is so useful that it gets its own name. The **standard error of the mean**, or just **standard error**, is the standard deviation of the sampling distribution. In plain words, it says **how far a sample average typically lands from the true average**.
+
+For samples of 25 students, it is {{< var ch09.n25.se >}} drinks. Because the averages follow a normal curve, the 68-95-99.7 rule applies to them: about 95 percent of samples of 25 will have an average within 2 standard errors of the truth, which here is about {{< var ch09.two_se >}} drinks (before rounding). When we counted, {{< var ch09.within2se >}} percent of the {{< var ch09.reps >}} samples did.
+
+Stop on that for a moment. We could say how accurate a sample average is likely to be, and the only trouble is that we needed {{< var ch09.reps >}} samples to find out. The next section removes the trouble. There is a formula, and it works from one.
+
+::: {.box .remember}
+### Remember: parameter and statistic, σ and s
+
+From the [chapter on data and samples](02-data-and-samples.qmd): the population mean μ is a **parameter**, fixed and usually unknown, and the sample mean x̄ is a **statistic**. This chapter adds the missing piece: μ stays still, and x̄ moves from sample to sample. From the [chapter on center and spread](04-center-spread.qmd): σ is the standard deviation of a whole population, and s is the one you compute from a sample.
+:::
+
+::: {.box .watchout}
+### Watch out: the Central Limit Theorem does not make your data normal
+
+It is easy to read this section as "with a big sample, the data become normal." They do not. Collect 10,000 students' weekly drinks and the histogram is just as skewed as it was with 25, only smoother. What becomes normal is the distribution of the *averages* you would get from many samples. So the theorem does not let you use the normal curve to find the share of *students* above 10 drinks. It lets you use it to say how unusual a sample *average* is.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** The standard error is the standard deviation divided by the square root of the sample size.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{SE} = \frac{\term{b}{\sigma}}{\sqrt{\term{c}{n}}}$$
+
+- [SE]{.term .term-a} is the **standard error of the mean**: how far a sample average typically lands from the true average. This is the number we want.
+- [σ]{.term .term-b} is the **standard deviation** of the population: how much individuals differ from each other. More variety among people makes averages less steady. When σ is unknown, which is nearly always, we use the sample's own standard deviation, [s]{.term .term-b}, in its place.
+- [n]{.term .term-c} is the **sample size**. It is on the bottom, so a larger sample gives a smaller standard error, and it is under a square root, so the gain slows down.
+:::
+
+**Step 3. How the pieces work together.** Two forces decide how far a sample average can stray.
+
+1. **How different are the people? (σ)** If everyone slept exactly 7 hours, every sample would average 7, and the standard error would be 0. The more people differ, the more it matters whom you happened to pick.
+2. **How many did you ask? (n)** With one person, your "average" is that person, and it strays as far as people do: the formula gives σ ÷ √1 = σ. With more people, high and low values cancel, and the average settles down.
+
+Now the square root, which is the part worth remembering. Take σ = 4.
+
+| Sample size (n) | √n | Standard error, 4 ÷ √n |
+|---|---|---|
+| 4 | 2 | 2 |
+| 16 | 4 | 1 |
+| 64 | 8 | 0.5 |
+| 256 | 16 | 0.25 |
+
+Each row has **four times** the people of the row before it and **half** the standard error. To cut the uncertainty in half, you must quadruple the sample. The first hundred people you interview teach you a great deal. The next hundred teach you less.
+
+The figure draws the same thing for the drinks data. The curve is the standard error at every sample size, and three sizes are marked. See how steeply it falls on the left and how flat it is on the right.
+
+![The standard error at every sample size, drinks per week.](../images/09-root-n.svg){fig-alt="A curve of the standard error against sample size from 0 to 400. It falls steeply at first and then flattens. Three points are marked: n equals 25, standard error {{< var ch09.n25.formula >}}; n equals 100, {{< var ch09.n100.formula >}}; n equals 400, {{< var ch09.n400.formula >}}."}
+
+That flat stretch explains something about the world: why national polls so often stop at around a thousand people. Going from 1,000 to 4,000 would cost four times as much and cut the standard error only in half.
+
+The standard error is in the same units as the data: drinks, hours, dollars.
+
+**Step 4. Put in the numbers.** First, does the formula agree with the computer game? For samples of 25 from the drinks population:
+
+::: {.formula-steps}
+1. [σ]{.term .term-b} = {{< var ch09.sigma >}} drinks, the standard deviation of all {{< var ch09.N >}} students.
+2. √[n]{.term .term-c} = √25 = {{< var ch09.n25.root >}}.
+3. [SE]{.term .term-a} = {{< var ch09.sigma >}} ÷ {{< var ch09.n25.root >}} = {{< var ch09.n25.formula >}} drinks.
+:::
+
+The game, with {{< var ch09.reps >}} real samples, gave {{< var ch09.n25.se >}}. One line of arithmetic did the work of {{< var ch09.reps >}} clipboards.
+
+Now the realistic version, where you do not know σ. Suppose you had drawn only the one sample in the middle panel of the first figure. Its standard deviation is {{< var ch09.one.sd >}}, so your standard error is {{< var ch09.one.sd >}} ÷ 5 = {{< var ch09.one.se >}}. You never saw the population, and your estimate is still in the neighborhood of the true {{< var ch09.n25.formula >}}. With only 25 people, s itself is a bit off. Larger samples pin it down better.
+
+**Step 5. What it tells you.** A small standard error means that another sample would probably have given nearly the same average. A large one means that your average owes a lot to luck. It does **not** tell you whether the sample was chosen well. If all five clipboards had stood outside a coffee shop, the averages could agree beautifully with each other and all be wrong. The formula covers the luck of the draw and nothing else.
+
+<details>
+<summary>Want to see it work with only 3 friends? (All 9 samples)</summary>
+
+This is the tiny population from the chapter on center and spread: three friends who went to 0, 2, and 4 shows. The true mean is 2, and the population standard deviation is 1.63. Take every possible sample of two, picking with replacement, and write down each average.
+
+| First pick | Second pick: 0 | Second pick: 2 | Second pick: 4 |
+|---|---|---|---|
+| **0** | 0 | 1 | 2 |
+| **2** | 1 | 2 | 3 |
+| **4** | 2 | 3 | 4 |
+
+- **The center.** The nine averages add to 18, and 18 ÷ 9 = 2. That is the true mean.
+- **The spread.** The standard deviation of the nine averages is 1.15. The formula says 1.63 ÷ √2 = 1.15.
+- **The shape.** The averages 0, 1, 2, 3, and 4 appear 1, 2, 3, 2, and 1 times. The population was flat, with one friend at each value. The averages already have a peak in the middle, with samples of only two, because there are three ways to average 2 and only one way to average 4.
+
+</details>
+
+::: {.box .why}
+### Why does the middle win? Where does the bell come from?
+
+Think of rolling dice. One die is flat: 1 through 6, all equally likely. Roll two and average them. There is only one way to average 1 (a 1 and a 1), but there are six ways to average 3.5 (1 and 6, 2 and 5, 3 and 4, and their reverses). Middle averages can be made in many ways. Extreme averages need every die to agree.
+
+Samples of people work the same way. To get a very high sample average, almost everyone you pick has to be high. To get an ordinary one, any mix will do, and there are enormously many mixes. The larger the sample, the more the mixes outnumber the extremes, and the count of ways turns into a bell. It does not matter much what shape you started from.
+:::
+
+::: {.box .history}
+### History: The coin inspectors who forgot the square root
+
+For centuries, the English mint had to prove that its gold and silver coins were not too light. The check was called the Trial of the Pyx. A sample of coins was set aside in a wooden box, the pyx. At the trial, the coins were weighed together, and the total was allowed to be off by a certain margin.
+
+How large a margin? The statistician Howard Wainer tells this story in an essay called "The Most Dangerous Equation." The authorities had set how much a *single* coin could be off. For a hundred coins, they allowed a hundred times as much. It sounds fair. It is wrong. In a pile of coins, some are heavy and some are light, and the errors partly cancel. The total should be off by about ten times what one coin is, the square root of a hundred, and not by a hundred times.
+
+So the allowance was far too generous. Wainer points out that somebody who understood this could have collected the heavier coins, recast them at the proper weight, and kept the extra gold. He does not claim to know that anybody did. The equation that would have closed the gap, σ divided by the square root of n, came out of the work of Abraham de Moivre in the 1700s, nearly 600 years after the first trial, by Wainer's count.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** the students in {{< var src.sleep.short >}}. They are not a random draw from any known population, and they are not a sample of UT. **What:** `Drinks`, alcoholic drinks per week, played the part of a population in sections 2 and 3. This section goes back to treating the students as a sample and uses `WeekdaySleep`, average hours of sleep on weeknights. **Source:** {{< var src.sleep.cite >}} The file is free to download from [lock5stat.com]({{< var src.sleep.url >}}).
+:::
+
+Back to real life, with one sample and no answer key. The {{< var ch09.week.n >}} students averaged {{< var ch09.week.mean >}} hours of sleep on weeknights, with a standard deviation of {{< var ch09.week.s >}} hours. How far is that average likely to be from the average for all students like these?
+
+::: {.formula-steps}
+1. [s]{.term .term-b} = {{< var ch09.week.s >}} hours. We use s because nobody knows σ.
+2. √[n]{.term .term-c} = √{{< var ch09.week.n >}} = {{< var ch09.week.root >}}.
+3. [SE]{.term .term-a} = {{< var ch09.week.s >}} ÷ {{< var ch09.week.root >}} = {{< var ch09.week.se >}} hours, or about {{< var ch09.week.se_min >}} minutes.
+:::
+
+**Read the two spreads side by side.** The standard deviation is {{< var ch09.week.s >}} hours. The standard error is {{< var ch09.week.se >}}. They answer different questions.
+
+| | Standard deviation (s) | Standard error (SE) |
+|---|---|---|
+| **Describes** | How much *students* differ from each other | How much *sample averages* would differ from each other |
+| **Here** | {{< var ch09.week.s >}} hours, more than an hour | {{< var ch09.week.se >}} hours, about {{< var ch09.week.se_min >}} minutes |
+| **With a much larger sample** | Stays about the same. People do not become more alike because you asked more of them | Shrinks |
+| **Use it to say** | "Students vary a lot in how much they sleep" | "We know the average quite precisely" |
+
+Both sentences in the last row are true at once. We are unsure about any one student and quite sure about the average.
+
+**Say it in words.** "Students in the study averaged {{< var ch09.week.mean >}} hours of sleep on weeknights (s = {{< var ch09.week.s >}}, n = {{< var ch09.week.n >}}, standard error = {{< var ch09.week.se >}} hours). If the sample can be treated as random, an average like this typically lands within about {{< var ch09.week.se_min >}} minutes of the population average."
+
+**Say what it does not cover.** The *if* in that sentence is doing real work. The standard error assumes that students got into the sample by chance. These students were not drawn at random from all college students, so the true gap could be larger than any formula shows. The standard error is the *smallest* uncertainty you should admit to, not all of it.
+
+### The same idea, for places
+
+The same formula applies whenever a place is summarized by an average, and it explains a pattern that has fooled a lot of smart people: **small groups produce the most extreme averages.**
+
+Suppose a state ranks its school districts by average test score, and suppose, for the sake of argument, that every district is equally good. Big districts average thousands of students, so their standard errors are tiny and they all land near the middle. Small districts average a few dozen, so their averages bounce. Which districts will be at the top of the list? Small ones. Which will be at the bottom? Also small ones. Nothing about being small made them good or bad. It only made their averages less steady. The same goes for crime rates in small towns and for five-star ratings of a taco truck with three reviews.
+
+::: {.box .funfact}
+### Fun fact: the billion-dollar case for small schools
+
+Around 2000, many education reformers noticed that small schools were overrepresented among the highest-scoring schools in the country. The conclusion seemed obvious: make schools smaller. Foundations poured in money. Howard Wainer, the statistician who tells the story of the Pyx, reports that the Gates Foundation alone had given about \$1.7 billion to education projects by 2001, with small schools among its causes. Large high schools were broken up into little ones.
+
+Wainer and a colleague then checked the scores of 1,662 Pennsylvania schools. In fifth-grade reading, the smallest 3 percent of schools held 12 percent of the places in the top 50. So far, so good. Then they looked at the *other* end. The same smallest 3 percent held 18 percent of the places in the *bottom* 50. Small schools were overrepresented at both ends, as the square root of n says they should be. In eleventh grade, bigger schools did better on average.
+
+The Gates Foundation moved away from the strategy in 2005. A look at the bottom of the list, as well as the top, would have been cheaper.
+:::
+
+## 5. How to do it in Excel
+
+Excel has no function called "standard error." You build it from three you already know. In `SleepStudy.csv` (download it from [lock5stat.com]({{< var src.sleep.url >}})), `WeekdaySleep` is in column {{< var ch09.colw >}}.
+
+| You want | Type this | You get |
+|---|---|---|
+| The mean | <code>{{< var ch09.x.mean >}}</code> | {{< var ch09.week.mean >}} |
+| The standard deviation | <code>{{< var ch09.x.sd >}}</code> | {{< var ch09.week.s >}} |
+| The sample size | <code>{{< var ch09.x.n >}}</code> | {{< var ch09.week.n >}} |
+| The standard error | <code>{{< var ch09.x.se >}}</code> | {{< var ch09.week.se >}} |
+
+`SQRT` takes a square root. The last formula is the standard error exactly as section 3 writes it: the standard deviation, a slash, and the square root of n. All of it works in Google Sheets.
+
+- Use `COUNT`, not the number of rows. Blank cells do not count toward n.
+- Watch the parentheses. `=STDEV.S(...)/SQRT(COUNT(...))` divides by the square root. `=SQRT(STDEV.S(...)/COUNT(...))` is a different number and is wrong.
+- If your standard error is larger than your standard deviation, stop. That can never happen.
+
+**Play the clipboard game yourself.** In an empty cell, type <code>=AVERAGE(INDEX({{< var ch09.col >}}:{{< var ch09.col >}},RANDBETWEEN(2,254)),INDEX({{< var ch09.col >}}:{{< var ch09.col >}},RANDBETWEEN(2,254)),INDEX({{< var ch09.col >}}:{{< var ch09.col >}},RANDBETWEEN(2,254)),INDEX({{< var ch09.col >}}:{{< var ch09.col >}},RANDBETWEEN(2,254)))</code>. It picks four students at random from column {{< var ch09.col >}}, which is `Drinks`, and averages them. Copy it down 200 rows, select those cells, and insert a histogram. Every time you press F9, you get 200 new samples and a new bell.
+
+## 6. Try it yourself: interactive
+
+Draw hundreds of samples in a few seconds and watch the bell appear, whatever the population looks like.
+
+**What this shows.** The top chart is a population, whose shape you choose. The bottom chart collects the averages of the samples you draw. The table compares the standard error seen in the simulation with the one from the formula.
+
+**What to try.**
+
+1. Choose "Two humps," leave n at 10, and draw 1 sample a few times. Do the averages land near the humps?
+2. Now draw 100 samples, several times. What shape does the bottom chart take?
+3. Choose "Right-skewed" and set n to 2. Is the bottom chart a bell? Raise n to 50 and try again.
+4. Note the standard error from the formula at n = 25. What n would cut it in half? Check your prediction.
+
+<link rel="stylesheet" href="../widgets/sampling-sim.css">
+<div class="sampling-sim"></div>
+<script src="../widgets/sampling-sim.js" defer></script>
+
+*Keyboard: Tab moves between the controls, the arrow keys change the shape and the sample size, and Enter or Space presses a button.*
+
+**What you should have noticed.** With two humps, the averages collect in the gap *between* them, where almost nobody in the population is. With a skewed population and samples of 2, the averages are still skewed, and by 50 they form a bell. Halving the standard error took four times the sample, from 25 to 100. And after a few hundred samples, the simulation and the formula agree closely.
+
+## 7. Key ideas in review
+
+**Why it matters**
+
+- You get only one sample. The standard error tells you how much its average owes to the luck of who was picked, and every test and interval in this course is built from it. (Section 2)
+
+**Three distributions**
+
+- **Population:** every individual, usually unseen. **Sample:** the individuals you measured. **Sampling distribution:** the averages of all the samples you could have drawn. (Section 2)
+
+**The Central Limit Theorem**
+
+- If samples are large, the sampling distribution of the mean is **normal**, whatever the shape of the population, and it is centered on the true mean. Thirty is a common rule of thumb for "large," and very skewed data need more. (Section 2)
+- It is about averages. It does not make the data themselves normal. (Section 2)
+
+**The standard error**
+
+- **SE = σ ÷ √n**, with s in place of σ when σ is unknown. It is the standard deviation of the sampling distribution: how far a sample average typically lands from the truth. (Section 3)
+- To cut it in half, take **four times** the sample. (Section 3)
+- The standard deviation describes people. The standard error describes averages, and it shrinks as n grows. (Section 4)
+- Small groups produce the most extreme averages, at both ends. (Section 4)
+- It covers the luck of the draw and not a badly chosen sample. (Sections 3 and 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. A bigger sample, a smaller standard deviation**
+
+"Our survey of 50 students had a standard deviation of 6 work hours. If we survey 5,000, the standard deviation will drop to almost nothing." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The student is thinking of the standard error. The standard deviation describes how much students differ from each other, and asking more students does not make them more alike. It will stay around 6. The standard *error* drops, from 6 ÷ √50 = 0.85 to 6 ÷ √5,000 = 0.08. (Section 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. The missing square root**
+
+A sample of 100 renters has a standard deviation of \$250. A student writes: "SE = 250 ÷ 100 = \$2.50." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Divide by the square root of n, not by n. √100 = 10, so the standard error is 250 ÷ 10 = \$25. Forgetting the square root makes you look ten times more precise than you are. It is the coin inspectors' mistake turned upside down. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Everything is normal now**
+
+"We asked 400 people how many concerts they went to last year. Since 400 is a large sample, the Central Limit Theorem says the answers are normally distributed." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The theorem is about sample averages, not about the answers. The 400 answers will be skewed right, with most people at a few concerts and a handful at dozens. What is close to normal is the distribution of the averages you would get from many samples of 400. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. Twice the people, twice the precision**
+
+"Our standard error is 2 hours with 50 people. The boss wants it down to 1 hour, so we need 100 people." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Precision grows with the square root of n. Doubling the sample divides the standard error by √2, about 1.41, which gives 1.41 hours. To cut it in half you need four times the people, 200. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. The safest town in Texas**
+
+A website ranks 900 towns by burglaries per 1,000 residents. The ten best towns are all tiny. The site concludes: "Small-town life keeps burglars away." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Small places have large standard errors, so they fill *both* ends of any ranking. In a town of 300, one burglary more or less moves the rate a lot, and in some years there are none. Before believing the conclusion, look at the ten worst towns. If they are tiny too, the ranking is mostly showing chance. (Section 4)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="num" answer="3" tolerance="0.01"}
+A random sample of 36 students has a standard deviation of 18 minutes for the walk to class. What is the standard error of the mean, in minutes?
+
+::: {.explain}
+SE = s ÷ √n = 18 ÷ √36 = 18 ÷ 6 = 3 minutes.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+Which distribution is made up of averages, not people?
+
+- The population distribution
+- The sample distribution
+- The sampling distribution of the mean
+- All three
+
+::: {.explain}
+In the sampling distribution, each unit is the mean of one whole sample. In the other two, each unit is one person.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+Hours of paid work per week among all students are strongly skewed right. You imagine drawing thousands of random samples of 100 students and plotting their means. What shape would the plot have?
+
+- Skewed right, like the population
+- Close to a normal curve
+- Flat
+- There is no way to know
+
+::: {.explain}
+That is the Central Limit Theorem. With large samples, the means follow a normal curve whatever the shape of the population.
+:::
+:::
+
+::: {.check type="num" answer="100" tolerance="0.5"}
+With a sample of 25, the standard error is 4. How large a sample would bring it down to 2, if the standard deviation stays the same?
+
+::: {.explain}
+Half the standard error needs four times the sample: 4 × 25 = 100. Check: the standard deviation is 4 × √25 = 20, and 20 ÷ √100 = 2.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: a small standard error proves that the sample represents the population well.
+
+::: {.explain}
+False. The standard error covers only the luck of a random draw. A large sample of people who all walked out of the same gym can have a tiny standard error and still be a poor guide to everyone else.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+The mean of a sample is 50, its standard deviation is 12, and its standard error is 1.5. Which sentence uses the standard error correctly?
+
+- Sample means like this one typically land about 1.5 from the population mean.
+- People in the sample typically differ from the mean by about 1.5.
+- 1.5 percent of the answers are errors.
+- The population mean is exactly 1.5 away from 50.
+
+::: {.explain}
+The standard error describes how sample means vary around the population mean. The second sentence describes the standard deviation, which is 12. "Error" here means sampling variability, not mistakes.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: if everybody in a population had exactly the same value, the standard error would be 0.
+
+::: {.explain}
+True. The population standard deviation would be 0, and 0 divided by anything is 0. Every sample would give the same average, so there would be no sampling variability.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/09-clt-standard-error.qmd).
+
+### Sources
+
+- Opening photo: [Speedway Mall](https://commons.wikimedia.org/wiki/File:University_of_Texas_at_Austin_August_2019_20_%28Speedway_Mall%29.jpg), by Michael Barera, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons.
+- The Trial of the Pyx, the small-schools story and its numbers: Howard Wainer, ["The Most Dangerous Equation"](https://sites.stat.washington.edu/people/peter/498.Sp16/Equation.pdf), *American Scientist*, May–June 2007. For the trial's early dates, see also [Wikipedia, Trial of the Pyx](https://en.wikipedia.org/wiki/Trial_of_the_Pyx).

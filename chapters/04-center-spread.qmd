@@ -337,7 +337,7 @@ The lesson for this chapter: an average describes a group. It can describe nobod
 
 ## 5. How to do it in Excel
 
-Download `SleepStudy.csv` yourself from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. This site does not host the file. The first row holds the variable names, and the {{< var src.sleep.n >}} students are in rows 2 to {{< var ch04.drinks.last_row >}}, so `Drinks` is in column {{< var ch04.drinks.col >}}. Type each formula into an empty cell to the right of the data and press Enter. If you use a different file, check its column letters first.
+Download `SleepStudy.csv` yourself from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. This site does not host the file. Before you add anything, choose File > Save As and pick **Excel Workbook (.xlsx)**: a .csv file cannot keep charts or extra sheets. The first row holds the variable names, and the {{< var src.sleep.n >}} students are in rows 2 to {{< var ch04.drinks.last_row >}}, so `Drinks` is in column {{< var ch04.drinks.col >}}. Type each formula into an empty cell to the right of the data and press Enter. If you use a different file, check its column letters first.
 
 | You want | Type this |
 |---|---|

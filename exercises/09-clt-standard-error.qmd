@@ -1,0 +1,141 @@
+---
+title: "The Central Limit Theorem and the standard error: practice set"
+description: "Twelve practice questions on sampling distributions, the standard error, and what a larger sample does and does not fix."
+---
+
+## Before you start
+
+This practice set belongs to the [chapter on the Central Limit Theorem](../chapters/09-clt-standard-error.qmd). It is for practice only and is not graded. A calculator is enough until question 12, which needs a spreadsheet.
+
+Remember from the [chapter on the normal distribution](../chapters/08-normal-distribution.qmd): about 95 percent of a normal distribution is within 2 standard deviations of its mean. The standard error is the standard deviation of a pile of sample *averages*, so the same rule applies to them.
+
+Questions 1 to 7 use one population. Suppose that, among all students at a large university, weekly hours of paid work have a mean of 12 and a standard deviation of 10. Many students work 0 hours and a few work 40, so the distribution is skewed right.
+
+## Questions
+
+::: {.check type="num" answer="2" tolerance="0.01"}
+**1.** You draw a random sample of 25 students. What is the standard error of the mean, in hours?
+
+::: {.explain}
+SE = 10 ÷ √25 = 10 ÷ 5 = 2 hours.
+:::
+:::
+
+::: {.check type="num" answer="1" tolerance="0.01"}
+**2.** What is the standard error with a random sample of 100 students?
+
+::: {.explain}
+SE = 10 ÷ √100 = 1 hour. Four times as many students, half the standard error.
+:::
+:::
+
+::: {.check type="num" answer="400" tolerance="1"}
+**3.** How many students would you need to bring the standard error down to 0.5 hours?
+
+::: {.explain}
+Half of 1 is 0.5, and halving takes four times the sample: 4 × 100 = 400. Check: 10 ÷ √400 = 10 ÷ 20 = 0.5.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**4.** You imagine drawing thousands of random samples of 100 students and plotting all the sample means. What would the plot look like?
+
+- Skewed right, like the population
+- Flat
+- Close to normal, centered on 12
+- Close to normal, centered on 0
+
+::: {.explain}
+This is the Central Limit Theorem. With large samples, averages pile up in a normal curve around the true mean, whatever the shape of the population.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**5.** About 95 percent of those sample means would fall between which two values?
+
+- 2 and 22 hours
+- 10 and 14 hours
+- 11 and 13 hours
+- 0 and 40 hours
+
+::: {.explain}
+Two standard errors are 2 × 1 = 2 hours, so 12 − 2 to 12 + 2. The third option goes out only one standard error, which covers about 68 percent.
+:::
+:::
+
+::: {.check type="num" answer="2.5" tolerance="0.01"}
+**6.** One sample of 100 students has a mean of 14.5 hours. How many standard errors is that from the true mean of 12?
+
+::: {.explain}
+(14.5 − 12) ÷ 1 = 2.5. That would be an unusual sample, since about 95 percent land within 2. You have just done most of a Z test, which is two chapters away.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**7.** True or false: if you increase the sample from 100 students to 400, the standard deviation of work hours in the sample should drop to about half.
+
+::: {.explain}
+False. Students differ from each other by about 10 hours no matter how many of them you ask. The standard *error* drops to half. The standard deviation describes people, and the standard error describes averages.
+:::
+:::
+
+Questions 8 to 12 are about other settings.
+
+::: {.check type="mc" answer="4"}
+**8.** Which of these is a sampling distribution?
+
+- The ages of everyone who lives in Travis County
+- The ages of 200 people drawn at random from Travis County
+- The average age of 200 people drawn at random from Travis County
+- The average ages of all the different samples of 200 people that could be drawn from Travis County
+
+::: {.explain}
+In order: the population, one sample, one statistic, and the sampling distribution. Only the last is a whole collection of averages.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**9.** Suppose a report ranks every county in a state by its rate of a rare disease. The ten *highest* rates are nearly all in counties with few people. So are the ten *lowest*. What is the most likely reason?
+
+- Rates from small groups bounce around more by chance.
+- Small counties are both healthier and sicker.
+- The report must contain errors.
+- People in small counties do not see doctors.
+
+::: {.explain}
+In a small county, one or two cases more or fewer change the rate a lot. Small groups have large standard errors, so they fill both ends of any ranking. Before you explain an extreme, look at its n.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**10.** A landlords' association posts a survey on its own website, and 5,000 people answer. The standard error is tiny. What does that tell you about the average for all Austin residents?
+
+- It is very accurate, because 5,000 is a large sample.
+- It is accurate if the answers are normally distributed.
+- Not much, because the people who answered are not a random sample of residents.
+- It is accurate to within 2 standard errors.
+
+::: {.explain}
+The standard error measures the luck of a *random* draw. It knows nothing about who visits a landlords' website. A large biased sample gives a precise answer to the wrong question.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**11.** True or false: the Central Limit Theorem works only when the population itself is normally distributed.
+
+::: {.explain}
+False. The surprise of the theorem is that the population can have almost any shape. If it is very skewed, you need a larger sample before the averages look normal.
+:::
+:::
+
+::: {.check type="num" answer="3.91" tolerance="0.05"}
+**12.** Use a spreadsheet for this one. Nine riders report their commute in minutes: 20, 25, 30, 30, 35, 40, 45, 50, 55. What is the standard error of the mean?
+
+::: {.explain}
+With the values in A1:A9, `=STDEV.S(A1:A9)/SQRT(COUNT(A1:A9))` returns 3.91. The standard deviation is about 11.7 minutes, and √9 = 3. With only nine riders, treat it as arithmetic practice: small samples get their own test in the [chapter on the t test](../chapters/13-t-test.qmd).
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on statistical significance](../chapters/10-statistical-significance.qmd). It asks how far from the null is far enough.

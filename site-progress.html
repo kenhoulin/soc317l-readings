@@ -1,0 +1,260 @@
+<script>
+/* Saved progress. Uses window.localStorage only (key "soc317-progress"); no network access, no cookies.
+   Defines window.SOC317Progress (used by filters/check-yourself.js), the "Mark as read" button, sidebar marks,
+   "continue where you left off", and the reset buttons. If storage is blocked, nothing here is shown. Print/PDF hides it (print.css). */
+(function () {
+  "use strict";
+  var KEY = "soc317-progress";
+  var DEMO = "chapters/00-template-demo";
+
+  function pageKey(pathname) {
+    var m = /(?:^|\/)(chapters|exercises)\/([^\/]+?)(?:\.html)?\/?$/.exec(String(pathname || ""));
+    return m ? m[1] + "/" + m[2] : "home";
+  }
+
+  function hash(text) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < text.length; i++) {
+      h ^= text.charCodeAt(i);
+      h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0;
+    }
+    return h.toString(36);
+  }
+
+  function normalize(text) {
+    return String(text || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "").replace(/^\d+\s*[.)]\s*/, "");
+  }
+
+  // keys: array of question texts (in page order) -> array of qkeys; repeats get |2, |3.
+  function qKeys(page, texts) {
+    var seen = {};
+    var out = [];
+    for (var i = 0; i < texts.length; i++) {
+      var base = page + "|" + hash(normalize(texts[i]));
+      seen[base] = (seen[base] || 0) + 1;
+      out.push(seen[base] > 1 ? base + "|" + seen[base] : base);
+    }
+    return out;
+  }
+
+  var available = false;
+  try {
+    var probe = "soc317-probe";
+    window.localStorage.setItem(probe, "1");
+    window.localStorage.removeItem(probe);
+    available = true;
+  } catch (e) { available = false; }
+
+  function isObj(x) { return x && typeof x === "object" && !Array.isArray(x); }
+
+  function load() {
+    var s = null;
+    try { s = JSON.parse(window.localStorage.getItem(KEY)); } catch (e) { s = null; }
+    if (!isObj(s)) s = {};
+    s.v = 1;
+    if (!isObj(s.answers)) s.answers = {};
+    if (!isObj(s.read)) s.read = {};
+    if (!isObj(s.pages)) s.pages = {};
+    if (!isObj(s.last)) s.last = null;
+    return s;
+  }
+
+  function save(s) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; }
+  }
+
+  var P = {
+    available: available,
+    key: KEY,
+    pageKey: pageKey,
+    hash: hash,
+    normalize: normalize,
+    qKeys: qKeys,
+    load: load,
+    save: save,
+    page: function () { return pageKey(window.location.pathname); }
+  };
+  window.SOC317Progress = P;
+  if (!available || typeof document === "undefined") return;
+
+  var here = P.page();
+
+  /* ---- Sidebar marks ---- */
+  function renderMarks() {
+    var links = document.querySelectorAll("#quarto-sidebar a.sidebar-link[href]");
+    var s = load();
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var old = a.querySelector(".progress-mark");
+      if (old) old.parentNode.removeChild(old);
+      var key;
+      try { key = pageKey(new URL(a.getAttribute("href"), window.location.href).pathname); } catch (e) { continue; }
+      var mark = null;
+      var info = s.pages[key];
+      if (key.indexOf("chapters/") === 0 && s.read[key]) {
+        mark = '<span aria-hidden="true">\u2713</span><span class="visually-hidden"> (read)</span>';
+      } else if (key.indexOf("exercises/") === 0 && isObj(info) && Number(info.total) > 0) {
+        var tot = Math.floor(Number(info.total)), cor = Math.min(tot, Math.floor(Number(info.correct)) || 0);
+        mark = (cor === tot)
+          ? '<span aria-hidden="true">\u2713</span><span class="visually-hidden"> (all correct)</span>'
+          : '<span>' + cor + "/" + tot + '</span><span class="visually-hidden"> correct</span>';
+      }
+      if (mark) {
+        var span = document.createElement("span");
+        span.className = "progress-mark";
+        span.innerHTML = mark;
+        a.appendChild(span);
+      }
+    }
+  }
+  P.render = renderMarks;
+
+  P.setAnswer = function (qkey, patch) {
+    var s = load();
+    var a = isObj(s.answers[qkey]) ? s.answers[qkey] : { val: "", checked: false, ok: false };
+    for (var k in patch) { if (patch.hasOwnProperty(k)) a[k] = patch[k]; }
+    s.answers[qkey] = a;
+    // Count only the questions on the page now (P.currentKeys, set by check-yourself.js), so answers
+    // saved under an old key (question edited or removed) never count.
+    var keys = P.currentKeys || [];
+    var total = document.querySelectorAll(".check-yourself").length;
+    var correct = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var e = s.answers[keys[i]];
+      if (isObj(e) && e.checked === true && e.ok === true) correct++;
+    }
+    s.pages[here] = { total: total, correct: correct };
+    save(s);
+    renderMarks();
+  };
+  P.getAnswer = function (qkey) {
+    var a = load().answers[qkey];
+    return isObj(a) ? a : null;
+  };
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function init() {
+    var content = document.getElementById("quarto-document-content");
+    var isChapter = here.indexOf("chapters/") === 0;
+    var isExercise = here.indexOf("exercises/") === 0;
+    var params = window.location.search || "";
+    var resume = /[?&]resume=1(&|$)/.test(params);
+
+    renderMarks();
+
+    /* Mark as read (chapters only, not the template demo) */
+    if (content && isChapter && here !== DEMO) {
+      var btn = el("button", "btn btn-outline-primary progress-mark-read");
+      btn.type = "button";
+      var paint = function () {
+        var read = !!load().read[here];
+        btn.setAttribute("aria-pressed", read ? "true" : "false");
+        btn.textContent = read ? "\u2713 Read (click to undo)" : "Mark this chapter as read";
+      };
+      btn.addEventListener("click", function () {
+        var s = load();
+        if (s.read[here]) { delete s.read[here]; } else { s.read[here] = true; }
+        save(s);
+        paint();
+        renderMarks();
+      });
+      paint();
+      content.appendChild(btn);
+    }
+
+    /* Clear answers (practice sets only) */
+    if (content && isExercise) {
+      var clr = el("button", "btn btn-outline-secondary progress-clear-page", "Clear my answers on this page");
+      clr.type = "button";
+      clr.addEventListener("click", function () {
+        if (!window.confirm("Clear your saved answers on this page?")) return;
+        var s = load();
+        var prefix = here + "|";
+        for (var q in s.answers) {
+          if (s.answers.hasOwnProperty(q) && q.indexOf(prefix) === 0) delete s.answers[q];
+        }
+        delete s.pages[here];
+        save(s);
+        window.location.reload();
+      });
+      content.appendChild(clr);
+    }
+
+    /* Last place: chapters and practice sets */
+    if (isChapter || isExercise) {
+      var h1 = document.querySelector("h1.title");
+      var title = h1 ? h1.textContent.replace(/\s+/g, " ").replace(/^ | $/g, "") : here;
+      var frac = function () {
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+        return h > 0 ? Math.min(1, Math.max(0, y / h)) : 0;
+      };
+      var saveLast = function () {
+        var s = load();
+        s.last = { page: here, title: title, frac: Math.round(frac() * 1000) / 1000 };
+        save(s);
+      };
+      var timer = null;
+      window.addEventListener("scroll", function () {
+        if (timer) return;
+        timer = window.setTimeout(function () { timer = null; saveLast(); }, 1000);
+      }, { passive: true });
+      window.addEventListener("pagehide", saveLast);
+
+      if (resume) {
+        var go = function () {
+          var s = load();
+          if (s.last && s.last.page === here && typeof s.last.frac === "number") {
+            var h = document.documentElement.scrollHeight - window.innerHeight;
+            if (h > 0) window.scrollTo(0, s.last.frac * h);
+          }
+          try {
+            var q = window.location.search.replace(/([?&])resume=1(&|$)/, function (m, a, b) { return b ? a : ""; }).replace(/[?&]$/, "");
+            window.history.replaceState(null, "", window.location.pathname + q + window.location.hash);
+          } catch (e) { /* ignore */ }
+        };
+        if (document.readyState === "complete") { go(); } else { window.addEventListener("load", go); }
+      } else {
+        var s0 = load();
+        if (!s0.last || s0.last.page !== here) { saveLast(); }
+        else { s0.last.title = title; save(s0); }
+      }
+    }
+
+    /* Home page: continue link and reset button */
+    var cont = document.getElementById("progress-continue");
+    if (cont) {
+      var l = load().last;
+      if (l && typeof l.page === "string" && /^(chapters|exercises)\/[^\/]+$/.test(l.page)) {
+        var a = el("a", "", l.title || l.page);
+        a.href = new URL(l.page + ".html?resume=1", window.location.href).href;
+        cont.appendChild(document.createTextNode("Continue where you left off: "));
+        cont.appendChild(a);
+      }
+    }
+    var rst = document.getElementById("progress-reset");
+    if (rst) {
+      var rb = el("button", "btn btn-outline-secondary progress-reset-all", "Clear all my saved progress");
+      rb.type = "button";
+      rb.addEventListener("click", function () {
+        if (!window.confirm("Clear all your saved progress on this site?")) return;
+        try { window.localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+        window.location.reload();
+      });
+      rst.appendChild(rb);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>

@@ -1,0 +1,25 @@
+/* One-sample Z test explorer. Vanilla JS, no dependencies, no network, nothing stored. Colors come from the site's custom properties, with light fallbacks. */
+.z-explorer { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.z-explorer [hidden] { display: none !important; }
+.z-explorer .ze-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
+.z-explorer .ze-field { min-width: 0; max-width: 100%; }
+.z-explorer .ze-field label { display: block; font-weight: 600; }
+.z-explorer .ze-field input[type=range] { width: 15rem; max-width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
+.z-explorer select { max-width: 100%; padding: .25rem; background: var(--c-bg, #ffffff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.z-explorer .ze-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.z-explorer .ze-reset { margin-bottom: .75rem; }
+.z-explorer .ze-svg { display: block; width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.z-explorer .ze-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
+.z-explorer .ze-table th { text-align: left; font-weight: 400; padding-right: 1rem; }
+.z-explorer .ze-table td { font-weight: 700; overflow-wrap: anywhere; }
+.z-explorer .ze-table code { white-space: normal; }
+.z-explorer .ze-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
+.z-explorer .ze-desc { margin: .75rem 0 0; }
+.z-explorer .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
+.z-explorer .btn-outline-secondary:hover { background: var(--c-text, #1f2933); color: var(--c-bg, #ffffff); }
+.z-explorer select:focus-visible, .z-explorer input:focus-visible, .z-explorer button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+@media (max-width: 480px) { .z-explorer { padding: .75rem .5rem; } }
+.z-explorer .ze-note { border-left: 6px solid var(--c-info, #0b4f8a); background: var(--c-bg, #ffffff); padding: .5rem .75rem; margin: .5rem 0 0; }
+
+/* PDF: tools/print-prepare.js puts a note with the page address before the widget. */
+@media print { .z-explorer { display: none !important; } }

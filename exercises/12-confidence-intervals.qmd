@@ -1,0 +1,141 @@
+---
+title: "Confidence intervals: practice set"
+description: "Twelve practice questions on building a confidence interval, reading a margin of error, and connecting intervals to tests."
+---
+
+## Before you start
+
+This practice set belongs to the [chapter on confidence intervals](../chapters/12-confidence-intervals.qmd). It is for practice only and is not graded. A calculator is enough until question 12, which needs a spreadsheet.
+
+Remember from the [chapter on the Central Limit Theorem](../chapters/09-clt-standard-error.qmd): the standard error is s ÷ √n. Remember the multipliers too: 1.645 for 90 percent confidence, 1.96 for 95 percent, and 2.576 for 99 percent.
+
+Questions 1 to 7 use one survey. Suppose a campus food pantry asks a random sample of 225 students how much they spend on groceries in a month. The mean is \$260, and the standard deviation is \$90.
+
+## Questions
+
+::: {.check type="num" answer="6" tolerance="0.01"}
+**1.** What is the standard error, in dollars?
+
+::: {.explain}
+SE = 90 ÷ √225 = 90 ÷ 15 = \$6.
+:::
+:::
+
+::: {.check type="num" answer="11.76" tolerance="0.1"}
+**2.** What is the margin of error for a 95 percent confidence interval, in dollars?
+
+::: {.explain}
+1.96 × 6 = \$11.76.
+:::
+:::
+
+::: {.check type="num" answer="248.24" tolerance="0.2"}
+**3.** What is the lower limit of the 95 percent confidence interval, in dollars?
+
+::: {.explain}
+260 − 11.76 = \$248.24. The upper limit is 260 + 11.76 = \$271.76.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**4.** Which sentence reads the interval correctly?
+
+- 95 percent of students spend between \$248 and \$272 a month.
+- We are 95 percent confident that the average for all students is between \$248 and \$272 a month.
+- There is a 95 percent chance that the sample mean is between \$248 and \$272.
+- 95 percent of the students in the sample spend \$260.
+
+::: {.explain}
+The interval is about the population *mean*. With a standard deviation of \$90, individual students are spread far more widely. And there is no doubt about the sample mean: it is \$260.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**5.** The pantry decides on a 99 percent interval. What happens to it?
+
+- It gets narrower, because it is more accurate.
+- It stays the same, because the data are the same.
+- It moves up.
+- It gets wider: the margin of error becomes about \$15.46.
+
+::: {.explain}
+2.576 × 6 = \$15.46. To miss less often, you need a bigger net. The center stays at \$260.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**6.** A city report claims that students spend \$275 a month on average. What would a two-tailed test at the 0.05 level say?
+
+- Reject \$275, because it is outside the 95 percent interval.
+- Fail to reject \$275, because it is close to the interval.
+- Fail to reject \$275, because the interval is about the sample.
+- Reject \$275, because it is higher than \$260.
+
+::: {.explain}
+The 95 percent interval, \$248.24 to \$271.76, holds the values that a two-tailed test at 0.05 would not reject. \$275 is not one of them. Being different from the sample mean is not enough: \$265 is different too, and it survives.
+:::
+:::
+
+::: {.check type="num" answer="900" tolerance="2"}
+**7.** How many students would the pantry need to cut the margin of error in half?
+
+::: {.explain}
+Four times as many: 4 × 225 = 900. Check: 90 ÷ √900 = 3, and 1.96 × 3 = \$5.88, half of \$11.76.
+:::
+:::
+
+Questions 8 to 12 are about polls and published figures.
+
+::: {.check type="num" answer="0.048" tolerance="0.001"}
+**8.** In a random sample of 400 registered voters in a county, 60 percent support a new library. What is the 95 percent margin of error, as a proportion?
+
+::: {.explain}
+The standard error is √(0.60 × 0.40 ÷ 400) = 0.0245. Times 1.96, that is 0.048, or 4.8 percentage points. The quick estimate, 1 ÷ √400, gives 0.05.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**9.** Can the poll in question 8 rule out that support is really at 50 percent?
+
+- No, because every poll has a margin of error.
+- No, because 60 is close to 50.
+- Yes. The interval is about 55 to 65 percent, and 50 is outside it.
+- Yes, because 400 people is more than 30.
+
+::: {.explain}
+0.60 ± 0.048 runs from 55.2 to 64.8 percent. If the sample was random, support looks like a majority on the day of the poll. It says nothing about who will turn up to vote.
+:::
+:::
+
+::: {.check type="num" answer="10" tolerance="0.1"}
+**10.** Suppose 200 research teams each draw their own random sample and build a 95 percent confidence interval. About how many of the intervals should miss the true mean?
+
+::: {.explain}
+Five percent of 200 is 10. None of the ten teams will know.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**11.** A Census Bureau table gives a neighborhood's median income as \$52,000, plus or minus \$9,000, at the 90 percent level. Last year's figure was \$47,000, with a similar margin. A headline says "Neighborhood income jumps \$5,000." What is the best response?
+
+- The jump is real, because both numbers come from the Census Bureau.
+- The change is smaller than the margin of error of either figure, so it could easily be sampling chance.
+- The figures are wrong, because the margins are so large.
+- Incomes must have fallen.
+
+::: {.explain}
+Each figure could be off by several thousand dollars, so a change of \$5,000 is not good evidence of a real one. The large margin is not an error. It is an honest description of a small sample.
+:::
+:::
+
+::: {.check type="num" answer="11.76" tolerance="0.02"}
+**12.** Use a spreadsheet for this one. Type the `CONFIDENCE.NORM` formula for the grocery survey: 95 percent confidence, a standard deviation of 90, and 225 students. What does it return?
+
+::: {.explain}
+`=CONFIDENCE.NORM(0.05,90,225)` returns 11.76, the margin of error from question 2. If you got 0.38, you typed 0.95 as the first input. Excel wants 1 minus the confidence level.
+:::
+:::
+
+## Next
+
+This is the end of Unit 2. You can now take one sample and test a claim, or give a range, about the whole population. When you finish, go on to the [next chapter, on the t test](../chapters/13-t-test.qmd), which handles small samples and compares two groups.

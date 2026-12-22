@@ -319,7 +319,7 @@ Notice also what the dots are. They are countries, not people. Even a strong cor
 
 ## 5. How to do it in Excel
 
-Download `SleepStudy.csv` yourself from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. This site does not host the file. Excel computes r with one function, `CORREL`. It takes two ranges, one for each variable, and the order of the two does not matter.
+Download `SleepStudy.csv` yourself from [lock5stat.com]({{< var src.sleep.url >}}) and open it in Excel. This site does not host the file. Before you add anything, choose File > Save As and pick **Excel Workbook (.xlsx)**: a .csv file cannot keep charts or extra sheets. Excel computes r with one function, `CORREL`. It takes two ranges, one for each variable, and the order of the two does not matter.
 
 In the file, `WeekdayBed` is in column {{< var ch06.col_x >}} and `AverageSleep` is in column {{< var ch06.col_y >}}, with the names in row 1 and the {{< var src.sleep.n >}} students in rows 2 to {{< var ch06.last_row >}}. If you use a different file, check the column letters first. Type the formula into an empty cell to the right of the data and press Enter.
 

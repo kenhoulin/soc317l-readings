@@ -20,7 +20,7 @@
   }
 
   // 1. Widgets
-  var widgets = document.querySelectorAll(".outlier-explorer, .sampling-sim");
+  var widgets = document.querySelectorAll(".outlier-explorer, .sampling-sim, .hyp-sorter, .normal-explorer, .error-explorer, .z-explorer, .ci-catcher");
   Array.prototype.forEach.call(widgets, function (w) {
     var note = el("div", "print-widget-note",
       "<strong>This section has an interactive chart.</strong> Open it on the course reading site: " +

@@ -36,12 +36,13 @@ All pages were accessed on 2026-12-17. Re-verify a figure before relying on it e
 - The five friends (0, 1, 2, 3, 4 nights; 30, 40, 80, 60, 140 dollars), the coffee list, the lists in Spot the mistake,
   Check yourself and the practice set: every typed number is checked by `assert` in `tools/chapters/ch06.py`.
 - Practice question 12 uses the seven pairs from the legacy deck's last slide (deck 6, slide 34) with a made-up story.
-- The figures `images/06-*.svg` are drawn by `tools/chapters/ch06.py` from made-up numbers with a fixed random seed.
-  Original work for this course; no outside image is used. No row of real data is plotted anywhere.
+- The figures `images/06-*.svg` are drawn by `tools/chapters/ch06.py`. Original work for this course; no outside image is used.
+  `06-direction.svg`, `06-main-scatter.svg` and `06-pairs.svg` plot individual Sleep Study students (no names or other identifiers);
+  the others use made-up numbers or summaries.
 
 ## Dataset numbers
 
-- Everything under `ch06.main` and the other `ch06.*` groups in `_variables.yml` is a summary (count, mean, standard deviation, sum of products, correlation, group means) computed by `tools/chapters/ch06.py`. No single answer is published.
+- Everything under `ch06.main` and the other `ch06.*` groups in `_variables.yml` is a summary (count, mean, standard deviation, sum of products, correlation, group means) computed by `tools/chapters/ch06.py`. No single answer is listed; the three figures named above plot individual points.
 
 ## Datasets used (summaries only; see `external-data/README.md`)
 

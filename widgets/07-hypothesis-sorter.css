@@ -1,0 +1,26 @@
+/* Hypothesis sorter. Colors come from the site's custom properties, with light fallbacks. */
+.hyp-sorter { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.hyp-sorter [hidden] { display: none !important; }
+.hyp-sorter .hs-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; }
+.hyp-sorter .hs-head p { margin: 0 0 .5rem; }
+.hyp-sorter .hs-counter { font-weight: 700; }
+.hyp-sorter .hs-card { background: var(--c-bg, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 6px; padding: .75rem 1rem; margin-bottom: 1rem; }
+.hyp-sorter .hs-q { font-size: 1.15rem; font-weight: 700; margin: 0; }
+.hyp-sorter .hs-ask { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.hyp-sorter .hs-ask legend { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; float: none; width: auto; }
+.hyp-sorter .hs-btn { background: var(--c-btn-bg, #8a3d00); color: var(--c-btn-fg, #ffffff); border: 2px solid var(--c-btn-bg, #8a3d00); font-weight: 700; margin: 0 .6rem .5rem 0; padding: .4rem 1rem; max-width: 100%; white-space: normal; text-align: left; }
+.hyp-sorter .hs-btn:hover { background: var(--c-btn-bg-hover, #6b2f00); border-color: var(--c-btn-bg-hover, #6b2f00); color: var(--c-btn-fg, #ffffff); }
+.hyp-sorter .hs-btn-plain { background: transparent; color: var(--c-text, #1f2933); border: 2px solid var(--c-text, #1f2933); font-weight: 600; padding: .4rem 1rem; margin: 0 0 .5rem; }
+.hyp-sorter .hs-right { font-weight: 700; color: var(--cy-ok-fg, #0b5a27); }
+.hyp-sorter .hs-wrong { font-weight: 700; color: var(--cy-bad-fg, #8a1c1c); }
+.hyp-sorter .hs-result { border-left: 6px solid var(--c-info, #0b4f8a); background: var(--c-bg, #ffffff); padding: .6rem 1rem; margin-bottom: 1rem; border-radius: 0 6px 6px 0; }
+.hyp-sorter .hs-result p { margin: 0 0 .35rem; }
+.hyp-sorter .hs-result p:last-child { margin-bottom: 0; }
+.hyp-sorter .hs-end { font-weight: 700; }
+.hyp-sorter .hs-nav { display: flex; flex-wrap: wrap; gap: .25rem 0; }
+.hyp-sorter .hs-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hyp-sorter button:focus-visible, .hyp-sorter .hs-card:focus { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+@media (max-width: 480px) { .hyp-sorter { padding: .75rem; } .hyp-sorter .hs-ask .hs-btn { display: block; width: 100%; margin-right: 0; } }
+
+/* PDF: tools/print-prepare.js puts a note with the page address before the widget. */
+@media print { .hyp-sorter { display: none !important; } }

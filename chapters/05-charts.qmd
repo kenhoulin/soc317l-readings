@@ -298,7 +298,7 @@ The only real choice is k, the number of bins. There is no single correct answer
 
 The formula is followed by three tidying moves that are not in it.
 
-1. **Round the width to a neat number.** Nobody wants bins 4.6 minutes wide. Round to the nearest number that is easy to count in, such as 1, 2, 5, 10, 20, 25, 50, or 100 (or 0.5 and 0.25 when the data are in small units such as hours).
+1. **Round the width to a neat number.** Nobody wants bins 4.6 minutes wide. Round to a nearby number that is easy to count in, such as 1, 2, 5, 10, 20, 25, 50, or 100 (or 0.5 and 0.25 when the data are in small units such as hours).
 2. **Start the first bin at a neat number.** Pick a multiple of the width that is at or just below the smallest value. If the smallest value is 6 and the width is 5, start at 5.
 3. **Decide what happens on an edge.** A value of exactly 10 could go in "5 to 10" or in "10 to 15." It must go in exactly one. The rule on this site: **a bin includes its lower edge and stops just short of its upper edge.** So "10 up to 15" holds 10, 11, 12, 13, and 14, and 15 starts the next bin.
 
@@ -329,11 +329,11 @@ Now real data. The Sleep Study records each student's average hours of sleep a n
 ::: {.formula-steps}
 1. [largest − smallest]{.term .term-b} = {{< var ch05.avgsleep.max >}} − {{< var ch05.avgsleep.min >}} = {{< var ch05.avgsleep.range >}} hours.
 2. [k]{.term .term-c}: the square root of {{< var ch05.avgsleep.n >}} is {{< var ch05.avgsleep.sqrt_n >}}, which rounds up to {{< var ch05.avgsleep.k >}} bins.
-3. [w]{.term .term-a} = {{< var ch05.avgsleep.range >}} ÷ {{< var ch05.avgsleep.k >}} = {{< var ch05.avgsleep.raw >}} hours. The nearest neat number is {{< var ch05.avgsleep.width >}} hours.
+3. [w]{.term .term-a} = {{< var ch05.avgsleep.range >}} ÷ {{< var ch05.avgsleep.k >}} = {{< var ch05.avgsleep.raw >}} hours. That falls between two neat numbers, 0.25 and 0.5. We take {{< var ch05.avgsleep.width >}} hours, which gives fewer, fuller bins.
 4. The first bin starts at {{< var ch05.avgsleep.start >}}, and the bins run from {{< var ch05.avgsleep.start >}} to {{< var ch05.avgsleep.end >}}. That makes {{< var ch05.avgsleep.nbins >}} bins.
 :::
 
-After the rounding, the number of bins can come out one more or one less than the k you aimed for. That is fine. The histogram built from these bins is Figure 15 in section 4.
+After the rounding, the number of bins can come out several more or several fewer than the k you aimed for. That is fine. The histogram built from these bins is Figure 15 in section 4.
 
 **Step 5. What it tells you.** The bin width is a choice, and the formula only gives you a sensible place to start. Wide data need wide bins, and more data can support more bins. If the first histogram looks like a comb, widen the bins. If it looks like two or three blocks, narrow them. The shape you report should be one that survives a small change in the width.
 
@@ -430,7 +430,7 @@ In the [previous chapter](04-center-spread.qmd) the mean was **sensitive** to fa
 
 ## 5. How to do it in Excel
 
-These steps use the Sleep Study file, which you can download from [lock5stat.com]({{< var src.sleep.url >}}) and open in Excel. There is one row for each student, in rows 2 to {{< var ch05.xl.last_row >}}, and Excel names the sheet **SleepStudy** after the file. Alcohol use is in column {{< var ch05.xl.alc_col >}}, drinks in a typical week are in column {{< var ch05.xl.drinks_col >}}, and average sleep is in column {{< var ch05.xl.sleep_col >}}. In a different file, check your own sheet name and column letters first. The menu names are for Excel on Windows. On a Mac they are nearly the same, and the differences are noted.
+These steps use the Sleep Study file, which you can download from [lock5stat.com]({{< var src.sleep.url >}}) and open in Excel. Before you add anything, choose File > Save As and pick **Excel Workbook (.xlsx)**: a .csv file cannot keep charts or extra sheets. There is one row for each student, in rows 2 to {{< var ch05.xl.last_row >}}, and Excel names the sheet **SleepStudy** after the file. Alcohol use is in column {{< var ch05.xl.alc_col >}}, drinks in a typical week are in column {{< var ch05.xl.drinks_col >}}, and average sleep is in column {{< var ch05.xl.sleep_col >}}. In a different file, check your own sheet name and column letters first. The menu names are for Excel on Windows. On a Mac they are nearly the same, and the differences are noted.
 
 ### A column chart of a categorical variable
 

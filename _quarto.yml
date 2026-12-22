@@ -57,41 +57,72 @@ website:
       - index.qmd
       - section: "Unit 1: Describing data"
         contents:
-          - chapters/01-why-statistics.qmd
-          - exercises/01-why-statistics.qmd
-          - chapters/02-data-and-samples.qmd
-          - exercises/02-data-and-samples.qmd
-          - chapters/03-variables-measurement.qmd
-          - exercises/03-variables-measurement.qmd
-          - chapters/04-center-spread.qmd
-          - exercises/04-center-spread.qmd
-          - chapters/05-charts.qmd
-          - exercises/05-charts.qmd
-          - chapters/06-correlation-describing.qmd
-          - exercises/06-correlation-describing.qmd
+          - text: "1. Why statistics when AI exists"
+            href: chapters/01-why-statistics.qmd
+          - text: "1. Why statistics when AI exists: practice set"
+            href: exercises/01-why-statistics.qmd
+          - text: "2. Data, unit of analysis, population and sample"
+            href: chapters/02-data-and-samples.qmd
+          - text: "2. Data, unit of analysis, population and sample: practice set"
+            href: exercises/02-data-and-samples.qmd
+          - text: "3. Variables and measurement"
+            href: chapters/03-variables-measurement.qmd
+          - text: "3. Variables and measurement: practice set"
+            href: exercises/03-variables-measurement.qmd
+          - text: "4. Center and spread"
+            href: chapters/04-center-spread.qmd
+          - text: "4. Center and spread: practice set"
+            href: exercises/04-center-spread.qmd
+          - text: "5. Reading and making charts"
+            href: chapters/05-charts.qmd
+          - text: "5. Reading and making charts: practice set"
+            href: exercises/05-charts.qmd
+          - text: "6. Correlation: describing a relationship"
+            href: chapters/06-correlation-describing.qmd
+          - text: "6. Correlation: practice set"
+            href: exercises/06-correlation-describing.qmd
       - section: "Unit 2: Foundations of inference"
         contents:
-          - chapters/07-hypothesis.qmd
-          - exercises/07-hypothesis.qmd
-          - chapters/08-normal-distribution.qmd
-          - exercises/08-normal-distribution.qmd
-          - chapters/09-clt-standard-error.qmd
-          - exercises/09-clt-standard-error.qmd
-          - chapters/10-statistical-significance.qmd
-          - exercises/10-statistical-significance.qmd
-          - chapters/11-z-test.qmd
-          - exercises/11-z-test.qmd
-          - chapters/12-confidence-intervals.qmd
-          - exercises/12-confidence-intervals.qmd
+          - text: "7. Hypotheses"
+            href: chapters/07-hypothesis.qmd
+          - text: "7. Hypotheses: practice set"
+            href: exercises/07-hypothesis.qmd
+          - text: "8. The normal distribution"
+            href: chapters/08-normal-distribution.qmd
+          - text: "8. The normal distribution: practice set"
+            href: exercises/08-normal-distribution.qmd
+          - text: "9. The Central Limit Theorem and standard error"
+            href: chapters/09-clt-standard-error.qmd
+          - text: "9. The Central Limit Theorem and the standard error: practice set"
+            href: exercises/09-clt-standard-error.qmd
+          - text: "10. Statistical significance"
+            href: chapters/10-statistical-significance.qmd
+          - text: "10. Statistical significance: practice set"
+            href: exercises/10-statistical-significance.qmd
+          - text: "11. The one-sample Z test"
+            href: chapters/11-z-test.qmd
+          - text: "11. The one-sample Z test: practice set"
+            href: exercises/11-z-test.qmd
+          - text: "12. Confidence intervals and margin of error"
+            href: chapters/12-confidence-intervals.qmd
+          - text: "12. Confidence intervals: practice set"
+            href: exercises/12-confidence-intervals.qmd
       - section: "Unit 3: Comparing and explaining"
         contents:
-          - chapters/13-t-test.qmd
-          - chapters/14-effect-size.qmd
-          - chapters/15-anova.qmd
-          - chapters/16-correlation-inference.qmd
-          - chapters/17-regression-1.qmd
-          - chapters/18-regression-2.qmd
-          - chapters/19-chi-square.qmd
+          - text: "13. The two-sample t test"
+            href: chapters/13-t-test.qmd
+          - text: "14. Effect size and practical significance"
+            href: chapters/14-effect-size.qmd
+          - text: "15. ANOVA"
+            href: chapters/15-anova.qmd
+          - text: "16. Correlation: testing a relationship"
+            href: chapters/16-correlation-inference.qmd
+          - text: "17. Regression I"
+            href: chapters/17-regression-1.qmd
+          - text: "18. Regression II"
+            href: chapters/18-regression-2.qmd
+          - text: "19. Chi-square tests"
+            href: chapters/19-chi-square.qmd
   page-footer: "SOC 317L Introduction to Social Statistics. Course reading site. Public; contains no data from this class."
 
 lang: en
@@ -106,6 +137,8 @@ format:
     include-after-body:
       - site-ui-body.html
       - site-progress.html
+    grid:
+      sidebar-width: 420px
     toc: true
     toc-title: "On this page"
     code-copy: false

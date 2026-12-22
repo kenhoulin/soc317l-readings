@@ -3,12 +3,12 @@ title: "The one-sample Z test"
 description: "Carry out a one-sample Z test against a benchmark, choose one tail or two, and report the result in words."
 ---
 
-## 1. Six in the morning at the Gregory Gym desk
+## 1. Morning on the Gregory Gym steps
 
 ::: {.story}
-You work the front desk at Gregory Gym, and you have the 6 a.m. shift. The only other people awake are you, the rowing machine crowd, and a retired professor who swims every day and has opinions. This morning's opinion is about the restaurant scores open on your laptop. "I don't know why you all check the inspection score before you order," he says, scanning his card. "Restaurants in this town average a 90. East side, South Congress, wherever. Always have."
+It is a bright morning on the wide steps outside Gregory Gym, and students with backpacks are streaming past on their way to class. You are sitting in the sun with your laptop open to Austin's restaurant inspection scores when a retired professor who swims here every morning pauses on his way out. He glances at your screen and offers an opinion. "I don't know why you all check the inspection score before you order," he says. "Restaurants in this town average a 90. East side, South Congress, wherever. Always have."
 
-You have been up since 5:15. You would like to disagree with evidence. The City's file is right in front of you, and the average for East Austin is a bit under 90. A bit. You also know by now what a bit under might mean: nothing at all, because sample averages wobble.
+You would like to answer him with evidence. The City's file is right in front of you, and the average for East Austin is a bit under 90. A bit. You also know by now what a bit under might mean: nothing at all, because sample averages wobble.
 
 So here is the job. One claim about a population, one sample, one question: is the sample far enough from the claim that luck is a poor excuse? This is your first complete statistical test. You already own every piece of it.
 :::
@@ -36,10 +36,10 @@ This is also the simplest member of a large family. The tests in the rest of the
 
 Look at how the pieces from this unit fit together.
 
-1. **Hypotheses** ([chapter 7](07-hypothesis.qmd)). The null names the benchmark: the population mean is 90 points.
-2. **The standard error** ([chapter 9](09-clt-standard-error.qmd)). If the null is true, sample means pile up around 90 in a normal curve, and the standard error says how wide that curve is.
-3. **The z-score** ([chapter 8](08-normal-distribution.qmd)). It says how far out in that curve our sample mean landed.
-4. **The p-value** ([chapter 10](10-statistical-significance.qmd)). It says how often chance alone would land that far out, and we compare it with α.
+1. **Hypotheses** ([Chapter 7](07-hypothesis.qmd)). The null names the benchmark: the population mean is 90 points.
+2. **The standard error** ([Chapter 9](09-clt-standard-error.qmd)). If the null is true, sample means pile up around 90 in a normal curve, and the standard error says how wide that curve is.
+3. **The z-score** ([Chapter 8](08-normal-distribution.qmd)). It says how far out in that curve our sample mean landed.
+4. **The p-value** ([Chapter 10](10-statistical-significance.qmd)). It says how often chance alone would land that far out, and we compare it with α.
 
 In the last chapter we built the null world by shuffling. This time we do not need to. The Central Limit Theorem tells us what it looks like: a normal curve, centered on the benchmark, with a width of one standard error.
 
@@ -91,7 +91,7 @@ $$\term{d}{SE} = \frac{\term{e}{s}}{\sqrt{n}}$$
 - [x̄]{.term .term-b} is the **sample mean**, what you observed.
 - [μ₀]{.term .term-c} ("mew-naught") is the **benchmark**, the population mean *according to the null hypothesis*. The little 0 marks it as the null's number.
 - [SE]{.term .term-d} is the **standard error**, how far sample means typically stray from the true mean by chance alone.
-- [s]{.term .term-e} is the **sample standard deviation**. It stands in for the population's σ, which we almost never know. The **n** beside it is the sample size.
+- [s]{.term .term-e} is the **sample standard deviation**. It stands in for the population's σ, which we almost never know. The **n** below it is the sample size.
 :::
 
 **Step 3. How the pieces work together.** The top is what you found, and the bottom is what chance usually does. The whole formula is a comparison: **the gap you saw, measured against the gaps luck produces.**
@@ -108,7 +108,7 @@ Now change one piece at a time. These three changes are worth more than memorizi
 - **More people make z bigger.** With the same 4-minute gap and 400 visits, the standard error is 20 ÷ 20 = 1, and z = 4. The same gap is harder to blame on chance when the sample is large. With only 25 visits, the standard error is 4, and z = 1.
 - **More variety makes z smaller.** If visits had a standard deviation of 40, the standard error would be 4, and z = 1. When individuals are all over the place, averages wobble more, and a gap of 4 means less.
 
-Minutes divided by minutes cancel, so z has no units.
+The minutes cancel out, so z has no units.
 
 ### From z to p: one tail or two?
 
@@ -119,7 +119,7 @@ A z-score becomes a p-value through the normal curve. How much of the curve you 
 
 The curve is symmetric, so the two tails are equal. That gives the rule you will use every time: **find the area in the tail beyond your z, and for a two-tailed test, double it.**
 
-For the gym, the area above z = 2 is 0.0228. The research hypothesis was non-directional, so p = 2 × 0.0228 = 0.0456. That is below 0.05, so we reject the claim that visits average 60 minutes. It is not below 0.01.
+For the gym, the area above z = 2 is 0.0228. With a non-directional research hypothesis ("the average is different from 60"), p = 2 × 0.0228 = 0.0456. That is below 0.05, so we reject the claim that visits average 60 minutes. It is not below 0.01.
 
 **Step 4. Put in the numbers.** Now the professor's claim, with the scores of the {{< var ch11.east.n >}} places in ZIP code 78702:
 
@@ -164,7 +164,7 @@ So the choice has to come first, and it has to come from a reason. When in doubt
 
 The Z test needs a large sample. There are two reasons. The Central Limit Theorem promises a normal curve only when n is large. And we use s where the formula wants σ, which is a safe swap only when s comes from plenty of people.
 
-With fewer than about 30, use the **t test**, which was invented for exactly this problem by the brewer you met in the [chapter on center and spread](04-center-spread.qmd). It comes in the [chapter on the t test](13-t-test.qmd), and it works almost the same way.
+With a sample smaller than about 30, use the **t test**, which was invented for exactly this problem by the brewer you met in the [chapter on center and spread](04-center-spread.qmd). It comes in the [chapter on the t test](13-t-test.qmd), and it works almost the same way.
 
 The test also needs a sample that can reasonably be treated as random. No formula repairs a sample of people who were all standing in the same line.
 :::
@@ -173,7 +173,7 @@ The test also needs a sample that can reasonably be treated as random. No formul
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. This chapter uses the {{< var ch11.east.n >}} in ZIP code 78702 (East Austin), the {{< var ch11.south.n >}} in 78704 (South Austin, around South Congress and Zilker), and the {{< var ch11.west.n >}} in 78705 (West Campus and north of campus). **What:** the inspection score out of 100 (`Score`) at each place's latest routine inspection, December 2023 to November 2026. These are all the places in the file, not a random draw. In chapter 9 the latest scores were themselves the whole population. Here the question is about the longer run behind them: another day could have scored differently, and kitchens open and close. So we treat each ZIP code's scores as a sample from that longer run. **Source:** {{< var src.food.cite >}} [City data page]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
+**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. This chapter uses the {{< var ch11.east.n >}} in ZIP code 78702 (East Austin), the {{< var ch11.south.n >}} in 78704 (South Austin, around South Congress and Zilker), and the {{< var ch11.west.n >}} in 78705 (West Campus and north of campus). **What:** the inspection score out of 100 (`Score`) at each place's latest routine inspection, December 2023 to November 2026. These are all the places in the file, not a random draw. In Chapter 9, the latest scores were themselves the whole population. Here the question is about the longer run behind them: another day could have scored differently, and kitchens open and close. So we treat each ZIP code's scores as a sample from that longer run. **Source:** {{< var src.food.cite >}} [City data page]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
 :::
 
 A test always follows the same six steps. Here they are for the professor's claim, from start to finish, as you would write them in a report.
@@ -220,7 +220,7 @@ Ask anybody for normal body temperature, and you will hear 98.6 degrees Fahrenhe
 
 In 1992 Philip Mackowiak and his colleagues put it to the test. They took 700 temperature readings from 148 healthy adults, aged 18 to 40. If 98.6 were right, the readings should have centered on it. They did not. The average was 98.2.
 
-Four tenths of a degree sounds like nothing. But with so many readings the standard error is tiny, so a gap that size is far more than chance would produce. The authors wrote that 98.6 "should be abandoned as a concept relevant to clinical thermometry."
+Four-tenths of a degree sounds like nothing. But with so many readings, the standard error is tiny, so a gap that size is far more than chance would produce. The authors wrote that 98.6 "should be abandoned as a concept relevant to clinical thermometry."
 
 It is this chapter in one story: a benchmark that everybody repeats, a sample, a small gap, and a small standard error. It has a second moral, too. You still hear 98.6 everywhere. A famous number is hard to retire.
 :::
@@ -253,7 +253,7 @@ Excel has a shortcut: <code>{{< var ch11.x.ztest >}}</code>, the data and then t
 
 `MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.east.p >}}, the same as your table. For a one-tailed test, use the side your hypothesis predicted.
 
-All of this works in Google Sheets too. Build the table the first few times, even though the shortcut is faster. The table shows you the mean, the standard error, and z, and a p-value of {{< var ch11.upper >}} with no z next to it is an easy mistake to miss.
+All of this works in Google Sheets too. Build the table the first few times, even though the shortcut is faster. The table shows you the mean, the standard error, and z. A p-value of {{< var ch11.upper >}} with no z next to it is an easy mistake to miss.
 
 ## 6. Try it yourself: interactive
 
@@ -280,7 +280,7 @@ Change the sample and see what it takes to reject the claim that restaurants ave
 
 **Why it matters**
 
-- Many claims come with a number: a law, a poverty line, a promise, folk wisdom. The one-sample Z test asks whether a sample is far enough from that number to rule out chance. (Section 2)
+- Many claims come with a number: a law, a poverty line, a promise, or folk wisdom. The one-sample Z test asks whether a sample is far enough from that number to rule out chance. (Section 2)
 
 **The formula**
 
@@ -297,7 +297,7 @@ Change the sample and see what it takes to reject the claim that restaurants ave
 
 - `Z.TEST` returns the area on the right, not the two-tailed p-value. (Section 5)
 - The benchmark comes from outside the sample, and you must be able to defend it. (Sections 2 and 4)
-- You need a large sample that can be treated as random. With fewer than about 30, use a t test. (Section 3)
+- You need a large sample that can be treated as random. With a sample smaller than about 30, use a t test. (Section 3)
 
 ## 8. Spot the mistake
 

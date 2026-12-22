@@ -3,12 +3,12 @@ title: "Correlation: describing a relationship"
 description: "Read a scatterplot, compute and interpret the correlation coefficient r, and say what it does not show."
 ---
 
-## 1. Monday morning at Jester, when the Venmo requests arrive
+## 1. Monday morning outside Jester, when the Venmo requests arrive
 
 ::: {.story}
-It is Monday morning at a table in Jester, and the Venmo requests from the weekend are still landing one after another. Five friends start comparing the damage. One stayed in all of last week and spent \$30 over the weekend, mostly on tacos. One went out four nights and is looking at \$140. The other three are somewhere in between.
+It is Monday morning at an outdoor table outside Jester. Three of you are sitting with coffee, phones, and an open laptop while the Venmo requests from the weekend land one after another, and two more friends chime in over the group chat. Five friends start comparing the damage. One stayed in all of last week and spent \$30 over the weekend, mostly on tacos. One went out four nights and is looking at \$140. The other three are somewhere in between.
 
-Somebody says the obvious thing: "The more you go out, the more you spend." Everybody nods. But is it true for this group? How closely does spending follow nights out? And could one number say how closely? That number exists. It is called the correlation, and this chapter builds it from the five friends at that table.
+Somebody says the obvious thing: "The more you go out, the more you spend." Everybody nods. But is it true for this group? How closely does spending follow nights out? And could one number say how closely? That number exists. It is called the correlation, and this chapter builds it from those five friends.
 :::
 
 ![Friends around a table.](../images/photos/06-friends-table.jpg){fig-alt="Three friends sit at a small outdoor table with coffee, a phone, and a laptop. One smiles at the screen while the other two look on."}
@@ -21,7 +21,7 @@ So far in this course, every question has been about one variable at a time: how
 
 - **You are deciding how much to study.** Does more study time go with better exam scores? You would expect so. But how reliably? If the link is tight, an extra five hours is a safe investment. If it is loose, plenty of people study a lot and still do badly, and something else matters too.
 - **You are apartment hunting.** You suspect that places farther from campus are cheaper. If that pattern is real and tight, you can plan on it: ten more minutes on the bus buys a predictable discount. If it is loose, the bargain you are counting on may not be there, and you have to check each listing.
-- **Your feed says "students who eat breakfast have higher GPAs."** Should you start eating breakfast? Maybe, but not because of that sentence. Two things can move together without one causing the other, and telling those cases apart is one of the most useful habits this course can give you.
+- **Your feed says, "Students who eat breakfast have higher GPAs."** Should you start eating breakfast? Maybe, but not because of that sentence. Two things can move together without one causing the other, and telling those cases apart is one of the most useful habits this course can give you.
 
 All three are the same question: **when one variable is higher, does the other tend to be higher, lower, or neither, and how dependable is that?** A relationship between two variables is called a **correlation**. Two variables are correlated if they change together.
 
@@ -31,7 +31,7 @@ This chapter only describes the relationship in the data you have. Two later cha
 
 Before any number, draw the picture. A **scatterplot** shows two numeric variables for the same people, places, or things. Each one is a dot. For people, the dot's position left to right is the person's value on the first variable (x), and its height is the value on the second (y). You met the scatterplot in the [chapter on charts](05-charts.qmd).
 
-The first figure is the scatterplot of the five friends from the Jester table. Nights out last week runs along the bottom, and dollars spent over the weekend runs up the side. Each dot is one friend, labeled with what that friend spent. Look for the overall drift of the dots as you move from left to right, and for the one friend who breaks the pattern.
+The first figure is the scatterplot of the five friends from the Jester table. "Nights out last week" runs along the bottom, and "dollars spent over the weekend" runs up the side. Each dot is one friend, labeled with what that friend spent. Look for the overall drift of the dots as you move from left to right, and for the one friend who breaks the pattern.
 
 ![The five friends.](../images/06-friends-scatter.svg){fig-alt="Scatterplot with nights out last week on the horizontal axis, from 0 to 4, and dollars spent over the weekend on the vertical axis, from 0 to 160. Five dots: 0 nights and 30 dollars, 1 night and 40 dollars, 2 nights and 80 dollars, 3 nights and 60 dollars, 4 nights and 140 dollars. The dots rise from lower left to upper right, except that the friend with 3 nights spent less than the friend with 2."}
 
@@ -108,17 +108,17 @@ When you see a correlation between A and B, there are four possible stories.
 A correlation is where a causal question starts, never where it ends. To show cause, researchers need more than a pattern: usually an experiment, or a careful argument that rules out stories 2, 3, and 4.
 
 ::: {.box .remember}
-### Remember: the scatterplot, the mean and the standard deviation
+### Remember: the scatterplot, the mean, and the standard deviation
 
 Three earlier ideas carry this chapter. From the [chapter on charts](05-charts.qmd): a scatterplot shows two numeric variables, one dot per case. From the [chapter on center and spread](04-center-spread.qmd): the **mean** is the balance point of a list, and the **standard deviation** says how far values tend to fall from the mean. The correlation coefficient is built from distances from the mean, the same distances you squared to get a standard deviation.
 :::
 
 ::: {.box .history}
-### History: Arms, legs and the word "co-relation"
+### History: Arms, legs, and the word "co-relation"
 
 In 1884 Francis Galton, a half-cousin of Charles Darwin, opened an "anthropometric laboratory" at the International Health Exhibition in London. Visitors paid a fee to be measured: height, weight, eyesight, grip. More than nine thousand came.
 
-In December 1888 he sent the Royal Society a paper called "Co-relations and their Measurement, chiefly from Anthropometric Data." It used measurements of about 350 adult men from his laboratory, among them stature, head length, middle finger and forearm (the "cubit"). He defined his word like this: two body parts are co-related "when the variation of the one is accompanied on the average by more or less variation of the other, and in the same direction." A person with a very long arm, he wrote, "would usually have a very long leg."
+In December 1888 he sent the Royal Society a paper called "Co-relations and their Measurement, chiefly from Anthropometric Data." It used measurements of about 350 adult men from his laboratory, among them stature, head length, middle finger, and forearm (the "cubit"). He defined his word like this: two body parts are co-related "when the variation of the one is accompanied on the average by more or less variation of the other, and in the same direction." A person with a very long arm, he wrote, "would usually have a very long leg."
 
 His problem was units: a finger and a whole body cannot be compared in inches. So he restated every measurement in units of its own spread, which he called "a universal unit applicable to the most varied measurements," and got one number, r, that "measures the closeness of correlation." For stature and forearm it was about 0.8.
 
@@ -194,7 +194,7 @@ Now real data, one line at a time. The numbers come from the City of Austin's ne
 
 ### r has no units
 
-The mean of the friends' spending is 70 dollars. The standard deviation is 43.59 dollars. The correlation is 0.87, and that is all: not dollars, not nights, not a percent. Move 5 cancelled the units.
+The mean of the friends' spending is 70 dollars. The standard deviation is 43.59 dollars. The correlation is 0.87, and that is all: not dollars, not nights, not a percent. Move 5 canceled the units.
 
 That has three useful consequences, and each is easy to check on the five friends.
 
@@ -226,7 +226,7 @@ This version is quicker on a calculator because there are no distances to work o
 ::: {.box .remember}
 ### Remember: distances from the mean
 
-In the [chapter on center and spread](04-center-spread.qmd) you found each value's distance from the mean, squared it, added the squares, divided by n − 1 and took the square root. That was the standard deviation. The correlation starts from the same distances. The only new move is that each distance on x is multiplied by the same person's distance on y, where before a distance was multiplied by itself. Both standard deviations then appear on the bottom of the formula, so everything you learned there is used here.
+In the [chapter on center and spread](04-center-spread.qmd) you found each value's distance from the mean, squared it, added the squares, divided by n − 1, and took the square root. That was the standard deviation. The correlation starts from the same distances. The only new move is that each distance on x is multiplied by the same person's distance on y, where before a distance was multiplied by itself. Both standard deviations then appear on the bottom of the formula, so everything you learned there is used here.
 :::
 
 ::: {.box .why}
@@ -234,7 +234,7 @@ In the [chapter on center and spread](04-center-spread.qmd) you found each value
 
 Measure each person's distance from the mean in standard deviations. The friend with 4 nights out is 2 nights above the mean, and 2 ÷ 1.58 is 1.27 standard deviations. The same friend's \$140 is \$70 above the mean, and 70 ÷ 43.59 is 1.61 standard deviations. Dividing by s~x~ and s~y~ in the formula does this for everyone. So r is nearly the average of "standard deviations from the mean on x" times "standard deviations from the mean on y."
 
-Now suppose the dots fall exactly on a rising line, as with x = 1, 2, 3 and y = 2, 4, 6. Then each person is the same number of standard deviations from the mean on both variables: −1, 0 and 1 here. Each product is a number times itself: 1, 0 and 1. They add to 2, and 2 ÷ (n − 1) = 2 ÷ 2 = 1. That is as well matched as two variables can be. Any scatter means some people are further out on one variable than on the other, the products shrink, and r falls below 1. On a falling line every product is negative or zero, and the answer is −1.
+Now suppose the dots fall exactly on a rising line, as with x = 1, 2, 3 and y = 2, 4, 6. Then each person is the same number of standard deviations from the mean on both variables: −1, 0, and 1 here. Each product is a number times itself: 1, 0, and 1. They add to 2, and 2 ÷ (n − 1) = 2 ÷ 2 = 1. That is as well matched as two variables can be. Any scatter means some people are farther out on one variable than on the other, the products shrink, and r falls below 1. On a falling line every product is negative or zero, and the answer is −1.
 
 So if you ever compute r = 1.3 or r = −2, there is an arithmetic mistake somewhere.
 :::
@@ -253,10 +253,10 @@ It also does not say how much y changes when x goes up by one. An r of 0.60 betw
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.hoods.n >}} census tracts that lie wholly or partly in Austin. One row is a neighborhood of roughly 4,000 people, not a person. **What:** income, poverty, insurance, education, age, sex, and population, with the highest ground temperature in summer 2024 measured from satellite images. The Census Bureau figures are survey estimates, so each has a margin of error. An income of 250,001 means more than \$250,000. **Source:** {{< var src.hoods.cite >}} [Portal page]({{< var src.hoods.url >}}). [Download the file](../datasets/neighborhoods.xlsx) or read its [codebook](../datasets.qmd#neighborhoods). Two side examples below come from other public files. The Music & Mental Health survey ({{< var src.mxmh.n >}} people) was filled in online by volunteers of any age, so it is self-selected and is not a sample of students. The speed-dating file ({{< var src.dating.n >}} date rows) comes from an experiment at Columbia University in 2002 to 2004. Blank answers are left out of each calculation, and every number below is computed from those files.
+**Who:** {{< var src.hoods.n >}} census tracts that lie wholly or partly in Austin. One row is a neighborhood of roughly 4,000 people, not a person. **What:** income, poverty, insurance, education, age, sex, and population, with the highest ground temperature in summer 2024 measured from satellite images. The Census Bureau figures are survey estimates, so each has a margin of error. An income of 250,001 means more than \$250,000. **Source:** {{< var src.hoods.cite >}} [Portal page]({{< var src.hoods.url >}}). [Download the file](../datasets/neighborhoods.xlsx) or read its [codebook](../datasets.qmd#neighborhoods). Two side examples below come from other public files. The Music & Mental Health survey ({{< var src.mxmh.n >}} people) was filled out online by volunteers of all ages, so it is self-selected and is not a sample of UT students. The speed-dating file ({{< var src.dating.n >}} date rows) comes from an experiment at Columbia University in 2002 to 2004. Blank answers are left out of each calculation, and every number below is computed from those files.
 :::
 
-The Jester table was about money and nights out. Money also differs from one part of a city to another, and so does summer heat. Are Austin neighborhoods with higher incomes cooler or hotter? {{< var ch06.main.n >}} tracts have both values. The other {{< var ch06.main.n_blank >}} have a blank income.
+The Jester table was about money and nights out. Money also differs from one part of a city to another, and so does summer heat. Are Austin neighborhoods with higher incomes cooler or hotter? Of those, {{< var ch06.main.n >}} tracts have both values. The other {{< var ch06.main.n_blank >}} have a blank income.
 
 **Plot first.** The scatterplot below has one dot per census tract: median household income across the bottom, summer surface temperature up the side. The two dashed lines mark the mean income and the mean temperature, the same two means that the quadrant figure in section 3 drew for the five friends. Look for which quarters hold most of the dots.
 
@@ -292,9 +292,9 @@ The next figure draws three of these pairs, one dot for each tract or person: in
 
 ![Three more real pairs.](../images/06-pairs.svg){fig-alt="Three scatterplots. Left: median household income and percent uninsured for {{< var ch06.income_unins.n >}} census tracts, dots falling from upper left to lower right, r equals {{< var ch06.income_unins.r >}}. Middle: percent aged 18 to 24 and percent below poverty for {{< var ch06.young_poverty.n >}} tracts, most dots bunched at the left and a few far out at the upper right and two high on the left, r equals {{< var ch06.young_poverty.r >}}. Right: hours of music per day and anxiety from 0 to 10 for {{< var ch06.hours_anx.n >}} volunteer survey respondents of any age, no pattern, r equals {{< var ch06.hours_anx.r >}}."}
 
-The middle plot deserves a second look. In {{< var ch06.young.n >}} tracts, more than {{< var ch06.young.cut >}} percent of residents are aged 18 to 24, and more than half are below the poverty line. These are likely student neighborhoods, and students living off campus are counted. Among the other {{< var ch06.young.n_rest >}} tracts, r is only {{< var ch06.young.r_rest >}}. A handful of far-out points supplies much of the {{< var ch06.young_poverty.r >}}, as the superfan did in section 2. The first plot bends, so a straight line does not tell its whole story either. Each r describes straight-line patterns only, so each one deserves a scatterplot before you believe it. A value near 0 could be a shapeless cloud, or it could be a curve.
+The middle plot deserves a second look. In {{< var ch06.young.n >}} tracts, more than {{< var ch06.young.cut >}} percent of residents are aged 18 to 24, and more than half are below the poverty line. These are likely student neighborhoods, because students living off campus are counted in Census poverty figures. Among the other {{< var ch06.young.n_rest >}} tracts, r is only {{< var ch06.young.r_rest >}}. A handful of far-out points supplies much of the {{< var ch06.young_poverty.r >}}, as the superfan did in section 2. The first plot bends, so a straight line does not tell its whole story either. Each r describes straight-line patterns only, so each one deserves a scatterplot before you believe it. A value near 0 could be a shapeless cloud, or it could be a curve.
 
-**A livelier pair: do looks predict liking?** In the Columbia speed-dating experiment, people met a string of partners for a few minutes each. After every date, each person rated the partner from 1 to 10 on several things, including attractiveness (`attr`) and "how much did you like this person overall?" (`like`). Across {{< var ch06.dating.n >}} date rows where both ratings were filled in, r = {{< var ch06.dating.r >}}, which is {{< var ch06.dating.reading >}}. The table groups the dates by the attractiveness rating and shows the mean liking in each group, again so that no individual rating is printed.
+**A livelier pair: do looks predict liking?** In the Columbia speed-dating experiment, people met a string of partners for a few minutes each. After every date, each person rated the partner from 1 to 10 on several things, including attractiveness (`attr`) and "how much did you like this person overall?" (`like`). Across {{< var ch06.dating.n >}} date rows where both ratings were filled out, r = {{< var ch06.dating.r >}}, which is {{< var ch06.dating.reading >}}. The table groups the dates by the attractiveness rating and shows the mean liking in each group, again so that no individual rating is printed.
 
 | Attractiveness rating of the partner | Dates | Mean liking |
 |---|---|---|
@@ -345,7 +345,7 @@ A few things to know:
 3. Excel puts the left-hand column on the horizontal axis as x and the right-hand column on the vertical axis as y.
 4. Add axis titles: on the **Chart Design** tab, select **Add Chart Element**, then **Axis Titles**. A scatterplot without axis titles cannot be read by anyone but you.
 
-Then look. Do the dots drift up, down or neither? Do they follow a line or a curve? Is any dot far from the rest? Only after that, report r.
+Then look. Do the dots drift up, down, or neither? Do they follow a line or a curve? Is any dot far from the rest? Only after that, report r.
 
 ## 6. Try it yourself: interactive
 
@@ -397,7 +397,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 - The **correlation coefficient r** is always between −1 and 1. The sign is the direction, and the distance from 0 is the strength. (Section 2)
 - Rule of thumb, ignoring the sign: below 0.40 weak or none, 0.40 to 0.60 moderate, above 0.60 strong. The words are not sharp lines. (Section 2)
-- To compute it: for each person multiply the distance from the mean of x by the distance from the mean of y, add up the products, and divide by n − 1 and by both standard deviations. (Section 3)
+- To compute it: for each person, multiply the distance from the mean of x by the distance from the mean of y, add up the products, and divide by n − 1 and by both standard deviations. (Section 3)
 - The **sum of products** decides the sign. Dividing by n − 1 gives the **covariance**, and dividing by the two standard deviations removes the units. (Section 3)
 - **r has no units.** Changing units, adding a constant, or swapping x and y leaves it the same. It is not a percent and not a slope. (Section 3)
 - In Excel, use `CORREL` with two ranges of the same size. Blank cells are skipped, and zeros count. (Section 5)
@@ -421,7 +421,7 @@ In one survey, hours worked and nights out have r = −0.75. Football games atte
 <details>
 <summary>Show the mistake</summary>
 
-The sign is the direction, not the strength. To compare strength, ignore the sign: 0.75 is further from 0 than 0.40. So work and nights out have the stronger relationship (strong and negative), and games and other sports the weaker one (moderate and positive). (Section 2)
+The sign is the direction, not the strength. To compare strength, ignore the sign: 0.75 is farther from 0 than 0.40. So work and nights out have the stronger relationship (strong and negative), and games and other sports the weaker one (moderate and positive). (Section 2)
 
 </details>
 :::
@@ -502,7 +502,7 @@ Which of these correlations shows the strongest relationship?
 - r = 0.75
 
 ::: {.explain}
-Strength is the distance from 0, ignoring the sign. 0.82 is the furthest from 0, so r = −0.82 is the strongest. It is a strong negative relationship.
+Strength is the distance from 0, ignoring the sign. 0.82 is the farthest from 0, so r = −0.82 is the strongest. It is a strong negative relationship.
 :::
 :::
 
@@ -539,7 +539,7 @@ Divide the sum of products by (n − 1) × s~x~ × s~y~: 12 ÷ (2 × 2 × 4) = 1
 Three friends have x values 1, 2 and 3 and y values 1, 3 and 2. What is r?
 
 ::: {.explain}
-Both means are 2. The distances are −1, 0, 1 for x and −1, 1, 0 for y. The products are 1, 0 and 0, which add to 1. Each list has squared distances that add to 2, so each standard deviation is the square root of 2 ÷ 2, which is 1. r = 1 ÷ (2 × 1 × 1) = 0.5.
+Both means are 2. The distances are −1, 0, 1 for x and −1, 1, 0 for y. The products are 1, 0, and 0, which add to 1. Each list has squared distances that add to 2, so each standard deviation is the square root of 2 ÷ 2, which is 1. r = 1 ÷ (2 × 1 × 1) = 0.5.
 :::
 :::
 
@@ -598,7 +598,7 @@ Continue with the [practice set for this chapter](../exercises/06-correlation-de
 
 - Opening photo: [friends at a table](https://stocksnap.io/photo/businessmeeting-people-QVIEE1UZSX), by Helena Lopes, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via StockSnap.
 - Galton's 1888 paper, "Co-relations and their Measurement, chiefly from Anthropometric Data": [full text at galton.org](https://galton.org/essays/1880-1889/galton-1888-co-relations-royal-soc/galton_corr.html). The 1884 laboratory and Galton's relation to Darwin: [Wikipedia, Francis Galton](https://en.wikipedia.org/wiki/Francis_Galton).
-- Pearson's development of r, its range and its lack of units: [Wikipedia, Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient).
+- Pearson's development of r, its range, and its lack of units: [Wikipedia, Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient).
 - Chocolate and Nobel laureates (Messerli, 2012, *New England Journal of Medicine*): summarized in [an open-access commentary at PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC3544694).
 - Anscombe's quartet (Anscombe, 1973, *The American Statistician*): [Wikipedia](https://en.wikipedia.org/wiki/Anscombe%27s_quartet).
 - Excel: [CORREL](https://support.microsoft.com/en-us/office/correl-function-995dcef7-0c0a-4bed-a3fb-239d7b68ca92) and [scatter charts](https://support.microsoft.com/en-us/office/present-your-data-in-a-scatter-chart-or-a-line-chart-4570a80f-599a-4d6b-a155-104a9018b86e). Google Sheets: [CORREL](https://support.google.com/docs/answer/3093990).

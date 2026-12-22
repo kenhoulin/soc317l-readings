@@ -6,7 +6,7 @@ description: "Compute the mean, median, and standard deviation in Excel and judg
 ## 1. A question in the group chat
 
 ::: {.story}
-It is Friday afternoon, and seven friends in a group chat are arguing about whether anyone here actually goes out to hear music. Someone asks, "How many live shows have you been to in Austin since August?" Six of you answer 0, 1, 1, 2, 2, and 3. The seventh friend spends most weekends at shows on Red River and has not typed a number yet.
+It is Friday evening, and seven friends in a group chat are arguing about whether anyone here actually goes out to hear live music. Someone asks, "How many live shows have you been to in Austin since August?" Six of you answer 0, 1, 1, 2, 2, and 3. The seventh friend—probably sitting under the string lights at an outdoor patio show right now—spends most weekends listening to bands around downtown and Red River and has not typed a number yet.
 
 Before she answers, a new question: what one number would describe how many shows this group goes to? And how much do the answers differ from friend to friend? Those are the two questions of this chapter, and we will answer them first with show counts and then with real records from Austin's city animal shelter.
 :::
@@ -34,7 +34,7 @@ There is a second reason, which is about this course. Nearly everything that com
 A **measure of center** is one number that says where the values sit. There are three.
 
 - The **mode** is the value that appears most often. A list can have more than one mode. If every value appears exactly once, the list has no mode.
-- The **median** is the middle value after you sort the list from smallest to largest. With an odd number of values, it is the one in the middle. With an even number, it is the midpoint of the middle two. For 1, 2, 3, 6 the middle two are 2 and 3, so the median is 2.5.
+- The **median** is the middle value after you sort the list from smallest to largest. With an odd number of values, it is the one in the middle. With an even number, it is the midpoint of the middle two. For 1, 2, 3, 6, the middle two are 2 and 3, so the median is 2.5.
 - The **mean** is the sum of the values divided by how many there are. It is the balance point of the list.
 
 ### One far-out value
@@ -60,7 +60,7 @@ The figure draws one example of each. Look at the tail first, and then at the tw
 
 ![The four shapes, with the mean and median marked.](../images/04-shapes.svg){fig-alt="Four small histograms of live-show counts from 0 to 10, in a two-by-two grid, each with a solid mean line and a dashed median line. Symmetric: a single hump centered at 5, with the mean and median both at 5. Skewed right: the tallest bars at 0 and 1 with a tail stretching right to 10; the mean, about 2.4, is to the right of the median, 2. Skewed left: the mirror image, with the tallest bars at 9 and 10 and a tail stretching left to 0; the mean, about 7.6, is to the left of the median, 8. Two peaks: one hump near 1 and another near 9, with few values between them; the mean, about 5.1, and the median, 6, both fall in the gap between the peaks."}
 
-Why does the tail pull the mean and not the median? The mean is a balance point, as you saw with one far-out value: it uses how far every value sits, so a few values far out on one side act like a long lever and drag it that way. The median only counts how many values sit on each side, so a far-out value counts no more than a nearby one.
+Why does the tail pull the mean and not the median? The mean is a balance point, as you saw with one far-out value: it takes into account how far out every value sits, so a few values far out on one side act like a long lever and drag it that way. The median only counts how many values sit on each side, so a far-out value counts no more than a nearby one.
 
 This is why the shape decides which center to report.
 
@@ -89,7 +89,7 @@ You cannot put "black" and "brown" in order, so there is no median. You can put 
 
 Two groups can have the same center and still be very different. The **range** is the largest value minus the smallest. It is easy to compute, but it uses only two values, so one extreme value changes it a lot.
 
-The **standard deviation** describes how far values tend to fall from the mean. A small one means the values bunch together. A large one means they are spread out. It is close to the average distance but not equal to it. For the list 1, 2, 3, 6, 8 the average distance from the mean is 2.4, and the standard deviation is 2.92. The next section shows where the difference comes from.
+The **standard deviation** describes how far values tend to fall from the mean. A small one means the values bunch together. A large one means they are spread out. It is close to the average distance but not equal to it. For the list 1, 2, 3, 6, 8, the average distance from the mean is 2.4, and the standard deviation is 2.92. The next section shows where the difference comes from.
 
 ::: {.box .remember}
 ### Remember: levels of measurement
@@ -127,7 +127,7 @@ Try it on five friends who went to 1, 2, 3, 6, and 8 shows. The top is 1 + 2 + 3
 
 Now change one piece at a time and watch what happens.
 
-- **Make one value bigger.** If the friend with 8 shows had been to 13, the top grows by 5, from 20 to 25, and the mean grows from 4 to 5. One friend changed, and the mean moved a whole show. Every value feeds the total, so every value can move the mean, and a huge value can move it a long way.
+- **Make one value bigger.** If the friend with 8 shows instead went to 13, the top would grow by 5, from 20 to 25, and the mean would grow from 4 to 5. One friend changed, and the mean moved a whole show. Every value feeds the total, so every value can move the mean, and a huge value can move it a long way.
 - **Add a value.** If a sixth friend with 4 shows joins, the top becomes 24 and the bottom becomes 6. The mean is still 4. A new value only moves the mean if it is above or below the mean.
 
 Two details are easy to miss. The mean is in the same units as the values, here shows. And the mean does not have to be a value anyone really has: a group can average 1.71 shows even though nobody can attend 1.71 of them. The bar over the x is only a label. It marks the mean of a sample.
@@ -188,7 +188,7 @@ Now the shelter dogs, one line at a time. Excel does the arithmetic (section 5).
 4. [s]{.term .term-a} = the square root of {{< var ch04.days.var >}} = {{< var ch04.days.sd >}} days.
 :::
 
-**Step 5. What it tells you.** If every value were the same, every distance would be 0 and s would be 0. The further values scatter from the mean, the larger s gets. A far-out value is squared, so it adds a great deal.
+**Step 5. What it tells you.** If every value were the same, every distance would be 0 and s would be 0. The farther values scatter from the mean, the larger s gets. A far-out value is squared, so it adds a great deal.
 
 ### Why n − 1, and not n?
 
@@ -240,7 +240,7 @@ $$\term{a}{\sigma} = \sqrt{\frac{\term{b}{\sum (x - \mu)^2}}{\term{c}{N}}}$$
 - [N]{.term .term-c} is the **number of values in the whole group**. There is no "minus 1," because nothing is being guessed.
 :::
 
-Put this next to the sample formula and only two things differ. The mean is written μ in place of x̄, and the bottom is N in place of n − 1. The five moves are the same: find each distance, square it, add them up, share the total out, take the square root. The change of letters follows a habit you will see all course long. Greek letters (μ, σ) stand for the true values of a whole population. Ordinary letters (x̄, s) stand for the same things computed from a sample.
+Put this next to the sample formula and only two things differ. The mean is written μ in place of x̄, and the bottom is N in place of n − 1. The five moves are the same: find each distance, square it, add them up, share the total out, take the square root. The change of letters follows a habit you will see throughout the course. Greek letters (μ, σ) stand for the true values of a whole population. Ordinary letters (x̄, s) stand for the same things computed from a sample.
 
 It matters less and less as the data grow. Here are both versions for two lists.
 
@@ -284,7 +284,7 @@ The plain distances above and below the mean always cancel to 0, so you have to 
 ::: {.box .watchout}
 ### Watch out: it is not the average distance
 
-It is tempting to read the standard deviation as "the average distance from the mean." It is close, but not equal. For 1, 2, 3, 6, 8 the average distance is 2.4 and the standard deviation is 2.92. The standard deviation is larger because squaring gives the far values extra weight.
+It is tempting to read the standard deviation as "the average distance from the mean." It is close, but not equal. For 1, 2, 3, 6, 8, the average distance is 2.4, and the standard deviation is 2.92. The standard deviation is larger because squaring gives the far values extra weight.
 
 So why not just use the average distance? It is a real measure of spread, it is easier to explain, and you may use it to check your intuition. Statisticians still prefer the standard deviation, for three reasons.
 
@@ -292,13 +292,13 @@ So why not just use the average distance? It is a real measure of spread, it is 
 - **It notices far-out values.** Take two lists with a mean of 4: the list 2, 2, 6, 6 and the list 1, 3, 4, 8. In both, the average distance is 2. But the second list has a value 4 away from the mean, and the first has none more than 2 away. The standard deviation tells them apart: 2.31 for the first and 2.94 for the second.
 - **The rest of the course is built on it.** Squared distances follow simple rules that plain distances do not. Those rules are what make the normal curve, the standard error, and regression work, and each of them uses the standard deviation.
 
-The price is that the standard deviation is more sensitive to extreme values than the average distance, for the same reason the mean is.
+The trade-off is that squaring makes the standard deviation more sensitive to extreme values than the average distance.
 :::
 
 ::: {.box .history}
 ### History: The brewer called Student
 
-William Sealy Gosset joined the Guinness brewery in Dublin as a chemist in 1899. A brewery cannot run huge experiments. He might have only a handful of measurements of a batch of barley, sometimes as few as three. From 1906 to 1907 he studied in Karl Pearson's laboratory in London, and in 1908 he published "The probable error of a mean" in the journal *Biometrika*, about what you can and cannot conclude from small samples. Guinness did not allow staff to publish under their own names or to mention the brewery or beer, so he signed it "Student."
+William Sealy Gosset joined the Guinness brewery in Dublin as a chemist in 1899. A brewery cannot run huge experiments. He might have only a handful of measurements of a batch of barley, sometimes as few as three. From 1906 to 1907 he studied in Karl Pearson's laboratory in London, and in 1908 he published "The Probable Error of a Mean" in the journal *Biometrika*, about what you can and cannot conclude from small samples. Guinness did not allow staff to publish under their own names or to mention the brewery or beer, so he signed it "Student."
 
 To test his mathematics, he ran a simulation by hand. He wrote the height and finger length of 3,000 prisoners on 3,000 pieces of cardboard, shuffled them, and dealt them into 750 samples of four. Here is a detail that fits this chapter: Gosset himself divided by n. In 1912 a young Ronald Fisher wrote to him about dividing by one less, and the two went on to exchange more than 150 letters. Told that his work was important, Gosset reportedly said, "Fisher would have discovered it all anyway." Later in this course, when we reach the t test, Student returns.
 :::
@@ -332,14 +332,14 @@ How long a dog waits matters in Austin, where someone has to care for every dog 
 
 In his 1835 book *Sur l'homme*, Adolphe Quetelet proposed *l'homme moyen*, "the average man," as an ideal, with real people seen as deviations from it. Quetelet also devised the height-and-weight ratio that Ancel Keys named the "body mass index" in 1972. Keys himself thought it suited populations, not individuals.
 
-Then, in 1952, First Lieutenant Gilbert S. Daniels of the Aero Medical Laboratory at Wright Air Development Center wrote a short report called "The 'Average Man'?" He had measurements of 4,063 Air Force flying personnel on ten body dimensions used in clothing design. For each dimension he counted who was "approximately average," roughly the middle 30 percent. Start with height: 1,055 people were average. Of those, 302 were also average in chest size, and 143 were also average in sleeve length. By the tenth dimension, none was left. Daniels called the average man "a misleading and illusory concept" for design and advised designing for the range of people.
+Then, in 1952, First Lieutenant Gilbert S. Daniels of the Aero Medical Laboratory at Wright Air Development Center wrote a short report called "The 'Average Man'?" He had measurements of 4,063 Air Force flying personnel on ten body dimensions used in clothing design. For each dimension he counted who was "approximately average," roughly the middle 30 percent. Start with height: 1,055 people were average. Of those, 302 were also average in chest size, and 143 were also average in sleeve length. By the tenth dimension, none were left. Daniels called the average man "a misleading and illusory concept" for design and advised designing for the range of people.
 
 The lesson for this chapter: an average describes a group. It can describe nobody in it. That is why we pair the mean with a measure of spread.
 :::
 
 ## 5. How to do it in Excel
 
-[Download the adopted dogs file](../datasets/adopted-dogs.xlsx) and open it in Excel. If Excel shows Protected View, click Enable Editing. The first row holds the variable names, and the {{< var src.dogs.n >}} adoptions are in rows 2 to {{< var ch04.days.last_row >}}. `DaysInShelter` is in column {{< var ch04.days.col >}}. Type each formula into an empty cell to the right of the data and press Enter. If you use a different file, check its column letters first.
+[Download the adopted dogs file](../datasets/adopted-dogs.xlsx) and open it in Excel. If Excel shows Protected View, click **Enable Editing**. The first row holds the variable names, and the {{< var src.dogs.n >}} adoptions are in rows 2 to {{< var ch04.days.last_row >}}. `DaysInShelter` is in column {{< var ch04.days.col >}}. Type each formula into an empty cell to the right of the data and press Enter. If you use a different file, check its column letters first.
 
 | You want | Type this |
 |---|---|
@@ -359,7 +359,7 @@ These all work in Google Sheets too. A few things to know:
 
 ### Blank cells, and check before you trust a mean
 
-Blank cells are skipped by these functions. To see it, use a second public file, the Music & Mental Health Survey ({{< var src.mxmh.cite >}} Get it from [Kaggle]({{< var src.mxmh.url >}}); this site does not host it). Its respondents joined online and are of any age, so they are not a sample of students. Column {{< var ch04.bpm.col >}} is `BPM`, the beats per minute of the respondent's favorite music, in rows 2 to {{< var ch04.bpm.last_row >}}.
+Blank cells are skipped by these functions. To see it, use a second public file, the Music & Mental Health Survey ({{< var src.mxmh.cite >}} Get it from [Kaggle]({{< var src.mxmh.url >}}); this site does not host it). Its respondents volunteered online and come from all age groups, so they are not a sample of UT students. Column {{< var ch04.bpm.col >}} is `BPM`, the beats per minute of the respondent's favorite music, in rows 2 to {{< var ch04.bpm.last_row >}}.
 
 - <code>{{< var ch04.formula.bpm_count >}}</code> gives {{< var ch04.bpm.n >}} answers, but <code>{{< var ch04.formula.bpm_rows >}}</code> counts {{< var ch04.bpm.rows >}} rows, so {{< var ch04.bpm.n_blank >}} are blank. <code>{{< var ch04.formula.bpm_blank >}}</code> counts the blanks directly. A cell with 0 in it is not blank, and it counts.
 
@@ -390,9 +390,9 @@ Move the seventh friend's show count yourself to see how one extreme value pulls
 ::: {.box .funfact}
 ### Fun fact: the bar joke
 
-You may have heard this one: when a billionaire walks into a bar, the average customer becomes a multimillionaire, and nobody got richer. It is folklore. Nobody knows who first said it, and the earliest printed version that the word historian Barry Popik has found is a 2003 online post. The joke is really a lesson about the mean, so let's run it on one night.
+You may have heard this one: when a billionaire walks into a bar, the average customer becomes a multimillionaire, and nobody actually gets richer. It is folklore. Nobody knows who first said it, and the earliest printed version that the word historian Barry Popik has found is a 2003 online post. The joke is really a lesson about the mean, so let's run it on one night.
 
-Nine customers sit at the bar, and each has \${{< var nm1.bar.usual >}}. The mean and the median are both \${{< var nm1.bar.mean_before >}}. Then a billionaire, with \${{< var nm1.bar.rich >}}, takes the tenth stool. Nobody else's wallet changed. But the mean is now \${{< var nm1.bar.mean >}}, and a bar full of people who can barely afford a round has an "average customer" worth more than a hundred million dollars. The median is still \${{< var nm1.bar.median >}}, the amount a typical customer really has. One person was enough to break the mean and not the median.
+Nine customers sit at the bar, and each has \${{< var nm1.bar.usual >}}. The mean and the median are both \${{< var nm1.bar.mean_before >}}. Then a billionaire, with \${{< var nm1.bar.rich >}}, takes the tenth stool. Nobody else's wallet changed. But the mean is now \${{< var nm1.bar.mean >}}, and a bar full of people who can barely afford a round has an "average customer" worth more than a hundred million dollars. The median is still \${{< var nm1.bar.median >}}, the amount a typical customer really has. One person was enough to break the mean, while the median did not budge.
 :::
 
 ## 7. Key ideas in review
@@ -413,7 +413,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 **Shape: the picture decides which center to report**
 
 - A tail names the skew. A long tail to the right is **skewed right**, and the mean is above the median. A long tail to the left is **skewed left**, and the mean is below the median. Report the median for either. (Section 2)
-- With **two peaks**, the mean and median can fall between the peaks, where few values sit. Look at each group on its own. If the picture is symmetric the mean and median agree, but equal values do not prove symmetry, so always look. (Section 2)
+- With **two peaks**, the mean and median can fall between the peaks, where few values sit. Look at each group on its own. If the picture is symmetric, the mean and median agree, but equal values do not prove symmetry, so always look. (Section 2)
 
 **Measures of spread: one number for how much the values differ**
 
@@ -490,12 +490,12 @@ The arithmetic is right, but the summary is wrong. Six of the seven friends are 
 ::: {.spot}
 **Mistake 5. Stopping one move early**
 
-For the list 1, 2, 3, 6, 8 a student finds that the squared distances add to 34, divides by 4, and writes: "The standard deviation is 8.5 shows." **Can you spot the mistake?**
+For the list 1, 2, 3, 6, 8, a student finds that the squared distances add to 34, divides by 4, and writes: "The standard deviation is 8.5 shows." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-The student stopped one move early. 8.5 is the **variance**, and its units are shows squared. The last move is the square root: the square root of 8.5 is about 2.92, so the standard deviation is 2.92 shows. A quick check would have caught it. No value in this list is even 5 away from the mean of 4, so a typical distance of 8.5 cannot be right. (Section 3)
+The student stopped one move early. That 8.5 is the **variance**, and its units are shows squared. The last move is the square root: the square root of 8.5 is about 2.92, so the standard deviation is 2.92 shows. A quick check would have caught it. No value in this list is even 5 away from the mean of 4, so a typical distance of 8.5 cannot be right. (Section 3)
 
 </details>
 :::
@@ -521,7 +521,7 @@ Two lists of weekly hours worked have a mean of 12 and a median of 12. A student
 <details>
 <summary>Show the mistake</summary>
 
-Equal values do not prove symmetry, and they do not prove the mean is typical. In the second list, nobody works 12 hours. The mean and median fall in the gap between the two peaks, where almost no one sits. The student never looked at the picture. With two peaks, describe each group on its own: those who do not work, and those who work part time. (Section 2)
+Equal values do not prove symmetry, and they do not prove the mean is typical. In the second list, nobody works 12 hours. The mean and median fall in the gap between the two peaks, where almost no one sits. The student never looked at the picture. With two peaks, describe each group on its own: those who do not work and those who work part time. (Section 2)
 
 </details>
 :::

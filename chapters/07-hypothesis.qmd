@@ -48,7 +48,7 @@ The **null hypothesis** says there is no difference, or no relationship, in the 
 
 Think of the null as the starting point. It is what we assume until the data give us a good reason to stop assuming it. It also gives us something to measure against. "Coat color matters" does not predict any particular number. "There is no difference" predicts one exactly: a difference of zero. That makes it possible to ask how far from zero our data landed, and whether that is far enough to notice.
 
-A null hypothesis can also name a specific value. "Restaurants in East Austin's 78702 average a score of 90" is a null hypothesis: the difference between the true average inspection score and 90 is zero. You will test that one in the [chapter on the Z test](11-z-test.qmd).
+A null hypothesis can also name a specific value. "Restaurants in East Austin's 78702 average an inspection score of 90" is a null hypothesis: the difference between the true average inspection score and 90 is zero. You will test that one in the [chapter on the Z test](11-z-test.qmd).
 
 ### The research hypothesis: something going on
 
@@ -117,7 +117,7 @@ $$\term{a}{H_0}: \quad \term{b}{\mu_1} - \term{c}{\mu_2} = \term{d}{0}$$
 - [0]{.term .term-d} is **no difference**. If the two means are equal, subtracting one from the other leaves nothing.
 :::
 
-**Step 3. How the pieces work together.** The Greek letter μ is doing quiet but important work. In the [chapter on center and spread](04-center-spread.qmd) you met the habit: Greek letters stand for the true values of a population, and ordinary letters such as x̄ stand for what you compute from a sample. So a hypothesis is written with μ, never with x̄. You will know both sample means once you open the file. You will never know μ₁ and μ₂, and that is why you need a hypothesis about them.
+**Step 3. How the pieces work together.** The Greek letter μ is doing quiet but important work. In the [chapter on center and spread](04-center-spread.qmd) you met the convention: Greek letters stand for the true values of a population, and ordinary letters such as x̄ stand for what you compute from a sample. So a hypothesis is written with μ, never with x̄. You will know both sample means once you open the file. You will never know μ₁ and μ₂, and that is why you need a hypothesis about them.
 
 The subtraction turns two unknown numbers into one. Suppose all black dogs average 50 days and all other dogs average 50. Then the difference is 0 and the null is true, no matter what the 50 is. Suppose instead they average 58 and 50. The difference is 8 days, and the null is false. The null does not say how long any dog waits. It says only that the two averages match.
 
@@ -141,7 +141,7 @@ You pick **one** research hypothesis to go with the null, not all three.
 4. **The claim.** [No difference]{.term .term-d} for the null. For the research hypothesis, "different," "longer," or "shorter."
 :::
 
-Put them in one sentence: *Among [population], average [dependent variable] is the same for [group 1] and [group 2].* That is a complete null hypothesis. Swap "the same for" for "different for" and you have the non-directional research hypothesis.
+Put them in one sentence: *Among [population], average [dependent variable] is the same for [group 1] and [group 2].* That is a complete null hypothesis. Replace "the same for" with "different for" and you have the non-directional research hypothesis.
 
 Try it on a question sociologists really argue about: do first-generation college students work more paid hours than other students? The population could be undergraduates at Texas public universities. The dependent variable is paid work hours per week. The groups are first-generation students and everyone else.
 
@@ -175,7 +175,7 @@ A study is a search. A small or noisy study is a ten-second search. When it find
 
 ::: {.callout-note}
 ## About the data
-**Who:** every dog adoption recorded by the Austin Animal Center from May 2025 to December 21, 2026, {{< var src.dogs.n >}} adoptions. It is a complete record of those months, not a random sample, and we treat those months as standing in for the shelter's longer run. **What:** whether the dog's primary coat color is exactly black (`BlackCoat`, Yes or No; mixes such as black brindle count as No) and the days from arrival to adoption (`DaysInShelter`), including time in foster care if the shelter counts it. **Source:** {{< var src.dogs.cite >}} [City data page]({{< var src.dogs.url >}}). [Download the file](../datasets/adopted-dogs.xlsx) or read its [codebook](../datasets.qmd#adopted-dogs).
+**Who:** every dog adoption recorded by the Austin Animal Center from May 2025 to December 21, 2026, {{< var src.dogs.n >}} adoptions. One row is an adoption, not a person. It is a complete record of those months, not a random sample, and we treat those months as standing in for the shelter's longer run. **What:** whether the dog's primary coat color is exactly black (`BlackCoat`, Yes or No; mixes such as black brindle count as No) and the days from arrival to adoption (`DaysInShelter`), including time in foster care if the shelter counts it. **Source:** {{< var src.dogs.cite >}} [City data page]({{< var src.dogs.url >}}). [Download the file](../datasets/adopted-dogs.xlsx) or read its [codebook](../datasets.qmd#adopted-dogs).
 :::
 
 Your housemate's claim can be checked against the shelter's own records. One limit comes first: the file holds only dogs that *were* adopted. It can tell you whether black dogs waited longer, not whether some were never taken.
@@ -211,7 +211,7 @@ The answer matters beyond one kitchen table. The shelter is a city service, and 
 
 ### Two more, written the same way
 
-**A question about cats and dogs.** Do cats and dogs wait different lengths of time? *Null:* Among animals adopted from the Austin Animal Center, average days from arrival to adoption are the same for cats and dogs. *Non-directional:* ...are different. A second file is a random sample of {{< var ch07.cat.n >}} cat adoptions and {{< var ch07.dog.n >}} dog adoptions from the same months ([download it](../datasets/pets-sample.xlsx), [codebook](../datasets.qmd#pets-sample), [city data page]({{< var src.pets.url >}})). In it, the dogs average {{< var ch07.dog.mean >}} days and the cats {{< var ch07.cat.mean >}}, a gap of {{< var ch07.pet_gap >}} days (computed before rounding). Real or chance? The same chapter 10 will tell us.
+**A question about cats and dogs.** Do cats and dogs wait different lengths of time? *Null:* Among animals adopted from the Austin Animal Center, average days from arrival to adoption are the same for cats and dogs. *Non-directional:* ...are different. A second file is a random sample of {{< var ch07.cat.n >}} cat adoptions and {{< var ch07.dog.n >}} dog adoptions from the same months ([download it](../datasets/pets-sample.xlsx), [codebook](../datasets.qmd#pets-sample), [city data page]({{< var src.pets.url >}})). In it, the dogs average {{< var ch07.dog.mean >}} days and the cats {{< var ch07.cat.mean >}}, a gap of {{< var ch07.pet_gap >}} days (computed before rounding). Real or chance? Chapter 10 will tell us.
 
 **A question about a city.** Suppose the city wants to know whether its pilot program of free bus fares for teenagers raised ridership. *Null:* Average weekly bus trips per Austin teenager are the same with and without free fares. *Directional:* ...are higher with free fares. A directional hypothesis is defensible here, because there is a clear reason in advance to expect that a lower price does not reduce ridership.
 
@@ -228,11 +228,11 @@ Excel cannot write a hypothesis for you. What it can do is give you the sample n
 | How many adoptions are of black dogs | <code>{{< var ch07.x.n1 >}}</code> |
 | How many are not | <code>{{< var ch07.x.n0 >}}</code> |
 
-`AVERAGEIF` has three parts: the column to check, the value to look for, and the column to average. Text such as `"Yes"` goes in quotation marks. The first two formulas return the means in section 4, {{< var ch07.black.mean >}} and {{< var ch07.other.mean >}} when rounded. All four work in Google Sheets.
+`AVERAGEIF` has three parts: the column to check, the value to look for, and the column to average. Text such as `"Yes"` goes in quotation marks. The first two formulas return the means in Section 4, {{< var ch07.black.mean >}} and {{< var ch07.other.mean >}} when rounded. All four work in Google Sheets.
 
 **A habit worth starting now.** At the top of any sheet where you plan to run a test, type the null and the research hypothesis in full sentences, before the first formula. It takes one minute. It keeps you honest about which came first, and in a team report it tells your teammates what the numbers underneath are for.
 
-**If you use an AI assistant.** Ask one for "hypotheses about black dogs and adoption" and you will get tidy sentences in seconds. Then do your three jobs. *Choose:* is it the question you have? *Check:* is each sentence about a population, are both about the same variable and groups, and is there a "no difference" in the null? *Explain:* can you say why it is directional or not? Tools often hand you a directional hypothesis because it sounds more interesting.
+**If you use an AI assistant.** Ask one for "hypotheses about black dogs and adoption" and you will get tidy sentences in seconds. Then do your three jobs. *Choose:* is it the question you have? *Check:* is each sentence about a population, are both about the same variable and groups, and is there a "no difference" in the null? *Explain:* can you say why it is directional or not? AI tools often hand you a directional hypothesis because it sounds more interesting.
 
 ## 6. Try it yourself: interactive
 
@@ -253,7 +253,7 @@ Sort ten statements into the null hypothesis, the two kinds of research hypothes
 
 *Keyboard: Tab moves between the buttons, and Enter or Space presses one.*
 
-**What you should have noticed.** One word usually gives it away: "same" for a null, "differs" for a non-directional hypothesis, "more," "less," or "longer" for a directional one. The three that failed were a statement about a sample, an opinion about what people *should* do, and a question. All three can be turned into hypotheses with one or two changes. And a null can name a benchmark, because "the average is 90" is another way to say "the gap from 90 is zero."
+**What you should have noticed.** One word usually gives it away: "same" for a null; "differs" for a non-directional hypothesis; and "more," "less," or "longer" for a directional one. The three that failed were a statement about a sample, an opinion about what people *should* do, and a question. All three can be turned into hypotheses with one or two changes. And a null can name a benchmark, because "the average is 90" is another way to say "the gap from 90 is zero."
 
 ## 7. Key ideas in review
 
@@ -267,7 +267,7 @@ Here is the chapter in one screen. If a line does not ring a bell, go back to th
 
 - A **hypothesis** is an educated, testable statement about a population. It is not a question, an opinion, or a description of the sample. (Section 2)
 - The **null hypothesis (H₀)** says there is no difference or no relationship in the population. It is the starting point, and it says exactly what to expect. (Sections 2 and 3)
-- The **research hypothesis (H₁)**, also called the alternative, says there is one. (Section 2)
+- The **research hypothesis (H₁)**, also called the alternative, says there is a difference or a relationship. (Section 2)
 - **Non-directional** means different, either way. **Directional** means more, or less. Use non-directional unless you have a good reason in advance. (Section 2)
 
 **Writing them**
@@ -293,7 +293,7 @@ A student surveys 60 members of a campus organization about commuting and writes
 <details>
 <summary>Show the mistake</summary>
 
-The hypothesis is about the sample. Nobody needs a hypothesis for that, because the student can compute both sample averages and look. A hypothesis is about the population: "Among all members of the organization (or all UT students), the average commute is the same for students who live in Riverside and in North Campus." (Section 2)
+The hypothesis is about the sample. Nobody needs a hypothesis for that, because the student can compute both sample averages and look. A hypothesis is about the population: "Among all members of the organization (or all UT students), the average commute is the same for students who live in Riverside and students who live in North Campus." (Section 2)
 
 </details>
 :::
@@ -345,7 +345,7 @@ A team tests whether average GPA differs between students with and without a job
 <details>
 <summary>Show the mistake</summary>
 
-Failing to find a difference is not proof that there is none. The study may have been too small to show it. The honest sentence is: "We fail to reject the null hypothesis. We did not find clear evidence that average GPA differs between students with and without a job." (Sections 2 and 3)
+Failing to find a difference is not proof that there is none. The study may have been too small to show it. The honest wording is: "We fail to reject the null hypothesis. We did not find clear evidence that average GPA differs between students with and without a job." (Sections 2 and 3)
 
 </details>
 :::
@@ -421,7 +421,7 @@ In the shelter's records, black dogs were adopted {{< var ch07.diff_abs >}} days
 - The null hypothesis is true, because {{< var ch07.diff_abs >}} days is small.
 
 ::: {.explain}
-Two means nearly always differ a little by chance. The size of the gap has to be compared with the gaps that chance usually produces, and that comes in the next chapters. Cause is a further question again.
+Two means nearly always differ a little by chance. The size of the gap has to be compared with the gaps that chance usually produces, and that comes in the next chapters. Causation is a separate question altogether.
 :::
 :::
 

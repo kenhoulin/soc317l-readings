@@ -6,7 +6,7 @@ description: "Interpret a p-value and a significance level without overstating w
 ## 1. Nine heads and a sink full of dishes
 
 ::: {.story}
-Your housing co-op in North Campus settles the dishes with a coin. Every night after dinner, Marcus flips it. Heads, you wash. Tails, he does. It is his coin. After ten nights, it has come up heads nine times, and your hands smell permanently of lemon soap.
+Your housing co-op in North Campus settles the dishes with a coin. Every night after dinner, Marcus flips it. Heads, you wash. Tails, he does. It is his coin. After ten nights, it has come up heads nine times, leaving you facing a sink piled high with a greasy pan, mugs, and bowls—and hands that smell permanently of lemon soap.
 
 "Bad luck," says Marcus.
 
@@ -122,7 +122,7 @@ No theorem says 5 percent. The number owes most of its fame to a sentence in a h
 
 Fisher pointed out that, on the normal curve, 1 value in 20 falls more than 1.96 standard deviations from the mean, "or nearly 2." Then came the famous line: "It is convenient to take this point as a limit in judging whether a deviation is to be considered significant or not."
 
-*Convenient.* That is the whole justification. Two standard deviations is easy to remember, and 1 in 20 seemed about right for deciding which results were worth a second look. A century later, that convenient round number helps to decide which studies get published and which drugs move forward.
+*Convenient.* That is the whole justification. Two standard deviations is easy to remember, and 1 in 20 seemed about right for deciding which results were worth a second look. A century later, that convenient round number helps decide which studies get published and which drugs move forward.
 
 So treat 0.05 as a custom, like driving on the right. It is useful because everybody has agreed on it. It does not mean that something magical happens between p = 0.049 and p = 0.051.
 :::
@@ -206,7 +206,7 @@ Your housemate does not get support here. Now read the fine print.
 - **"Not clear evidence" is not "no difference."** You may not write "coat color has no effect on the wait." Waits vary enormously from dog to dog, so a real difference of a few days could easily slip past. If we are wrong this time, it is a Type II error: there is a real difference, and this test did not see it.
 - **The gap points the other way.** Her claim was that black dogs do worse. In these records they were, if anything, adopted a little sooner.
 - **Only adopted dogs are in the file.** It says nothing about whether some black dogs were never taken.
-- **It is not cause.** Nobody hands out coat colors at random, and black dogs and other dogs can differ in other ways.
+- **It is not cause.** Nobody hands out coat colors at random, and black dogs and other dogs can differ in many ways.
 
 How long dogs wait is a practical question for Austin, because a city shelter has only so much room. It pays to know whether a belief about which dogs wait holds up before acting on it.
 
@@ -217,7 +217,7 @@ The second question from that chapter: do dogs and cats wait different lengths o
 Shuffle the species labels {{< var ch10.reps >}} times, and {{< var ch10.pets.hits >}} of the shuffles give a gap at least that large. So **p < 0.001**. Write it that way, not "p = 0": chance can produce such a gap, only very rarely. We **reject the null hypothesis**.
 
 - **We might still be wrong.** We rejected, so if we made a mistake, it is a Type I error: there is no difference, and this sample was a freak.
-- **It is not cause.** The test does not say that being a dog makes an animal wait. Dogs and cats differ in many ways at once, such as size and age.
+- **It is not cause.** The test does not say that being a dog makes an animal wait longer. Dogs and cats differ in many ways at once, such as size and age.
 - **Size matters separately.** A tiny p-value does not say the gap is large. Here you judge that from the {{< var ch10.pets.gap >}} days themselves.
 
 ::: {.box .funfact}
@@ -234,7 +234,7 @@ The lesson fits on a sticky note. One test at the 0.05 level has a 5 percent cha
 
 ## 5. How to do it in Excel
 
-Excel can shuffle, but there are quicker ways to get a p-value for averages, and you will learn them in the next chapters. What you can do now is check the coin and practice reading a p-value.
+Excel can shuffle, but there are quicker ways to get a p-value for averages, and you will learn them in the next few chapters. What you can do now is check the coin and practice reading a p-value.
 
 `BINOM.DIST` counts coin flips for you. It takes the number of heads, the number of flips, the chance of heads, and `TRUE` for "this many or fewer."
 
@@ -256,7 +256,7 @@ It gives the same 0.021 as counting by hand. The function works in Google Sheets
 
 Turn the significance dial and watch one kind of error shrink while the other grows.
 
-**What this shows.** The null hypothesis is that the restaurants in a neighborhood average an inspection score of 90. Suppose the population standard deviation is 8 points. The top panel shows the sample means you would get if that is true, and the bottom panel shows the ones you would get if the true mean is lower. The vertical lines are the cutoffs: a sample mean outside them leads you to reject. The shading marks Type I errors on top and Type II errors underneath.
+**What this shows.** The null hypothesis is that neighborhood restaurants average an inspection score of 90 (with a population standard deviation of 8 points). The top panel shows sample means when the null is true, and the bottom panel shows sample means when the true average is lower. Vertical lines mark the rejection cutoffs, and the shading marks Type I errors on top and Type II errors underneath.
 
 **What to try.**
 
@@ -271,7 +271,7 @@ Turn the significance dial and watch one kind of error shrink while the other gr
 
 *Keyboard: Tab moves between the controls, and the arrow keys change a slider or a menu.*
 
-**What you should have noticed.** A stricter α moves the cutoffs outward: fewer false alarms, many more misses. At 0.05, about 30 percent of studies like this miss a real 2-point difference. At 0.001, about 79 percent do. A larger sample cuts the misses without touching the false alarms, because you set α yourself. And when there is truly no difference, there is nothing to miss, so only a Type I error is possible.
+**What you should have noticed.** A stricter α moves the cutoffs outward: fewer false alarms, many more misses. At 0.05, about 30 percent of studies like this miss a real 2-point difference; at 0.001, about 79 percent do. A larger sample cuts the misses without touching the false alarms, because you set α yourself. And when there is truly no difference, there is nothing to miss, so only a Type I error is possible.
 
 ## 7. Key ideas in review
 
@@ -293,7 +293,7 @@ Turn the significance dial and watch one kind of error shrink while the other gr
 
 **What not to say**
 
-- A p-value is not the chance that the null is true, and significant does not mean large, important, or causal. (Sections 2 and 4)
+- A p-value is not the chance that the null is true, and "significant" does not mean large, important, or causal. (Sections 2 and 4)
 - Run enough tests and something will come out "significant." Ask how many were run. (Section 4)
 
 ## 8. Spot the mistake
@@ -360,7 +360,7 @@ A streaming app tests a new button on 2 million users. Average listening rises b
 <details>
 <summary>Show the mistake</summary>
 
-A tiny p-value says the 4 seconds are not chance. It does not say that 4 seconds is a lot. With 2 million people, the standard error is so small that almost any difference is significant. "Dramatically" needs a measure of size, not a p-value. (Section 2)
+A tiny p-value says the 4-second difference is not chance. It does not say that 4 seconds is a lot. With 2 million people, the standard error is so small that almost any difference is significant. "Dramatically" needs a measure of size, not a p-value. (Section 2)
 
 </details>
 :::

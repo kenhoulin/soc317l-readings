@@ -6,7 +6,7 @@ description: "Explain why sample means vary, compute a standard error, and say w
 ## 1. Five clipboards on Speedway
 
 ::: {.story}
-It is noon on Speedway, and five members of your student organization have spread out along the bricks with clipboards. Each one stops 25 students and asks the same question: "How many minutes did it take you to get here today?" At one o'clock you meet under a tree and read out your averages. 24. 29. 27. 22. 28.
+It is noon on Speedway, and five members of your student organization have spread out in the sun with clipboards and pens. Each one stops 25 students and asks the same question: "How many minutes did it take you to get here today?" At one o'clock you meet under a tree and read out your averages. 24. 29. 27. 22. 28.
 
 There is a silence. Same campus, same hour, same question, five different answers. "Somebody messed up," says the treasurer. Nobody messed up. This is what samples do. The useful question is a different one: how far apart *should* five honest answers be? If you could predict that, then you could take just one clipboard, one sample, and say how far its average is likely to be from the truth.
 
@@ -67,7 +67,7 @@ The spread of the sampling distribution is so useful that it gets its own name. 
 
 For samples of 25 scores, it is {{< var ch09.n25.se >}} points. Because the averages follow a normal curve, the 68-95-99.7 rule applies to them: about 95 percent of samples of 25 will have an average within 2 standard errors of the truth, which here is about {{< var ch09.two_se >}} points (before rounding). When we counted, {{< var ch09.within2se >}} percent of the {{< var ch09.reps >}} samples did.
 
-Stop on that for a moment. We could say how accurate a sample average is likely to be, and the only trouble is that we needed {{< var ch09.reps >}} samples to find out. The next section removes the trouble. There is a formula, and it works from one.
+Pause on that for a moment. We could say how accurate a sample average is likely to be, and the only trouble is that we needed {{< var ch09.reps >}} samples to find out. The next section removes the trouble. There is a formula, and it works from just one sample.
 
 ::: {.box .remember}
 ### Remember: parameter and statistic, σ and s
@@ -119,7 +119,7 @@ That flat stretch explains something about the world: why national polls so ofte
 
 The standard error is in the same units as the data: points, minutes, dollars.
 
-**Step 4. Put in the numbers.** First, does the formula agree with the computer game? For samples of 25 inspection scores:
+**Step 4. Put in the numbers.** First, does the formula agree with the computer simulation? For samples of 25 inspection scores:
 
 ::: {.formula-steps}
 1. [σ]{.term .term-b} = {{< var ch09.sigma >}} points, the standard deviation of all {{< var ch09.N >}} scores.
@@ -127,7 +127,7 @@ The standard error is in the same units as the data: points, minutes, dollars.
 3. [SE]{.term .term-a} = {{< var ch09.sigma >}} ÷ {{< var ch09.n25.root >}} = {{< var ch09.n25.formula >}} points.
 :::
 
-The game, with {{< var ch09.reps >}} real samples, gave {{< var ch09.n25.se >}}. One line of arithmetic did the work of {{< var ch09.reps >}} clipboards.
+The simulation, with {{< var ch09.reps >}} random samples, gave {{< var ch09.n25.se >}}. One line of arithmetic did the work of {{< var ch09.reps >}} clipboards.
 
 Now the realistic version, where you do not know σ. Suppose you had drawn only the one sample in the middle panel of the first figure. Its standard deviation is {{< var ch09.one.sd >}}, so your standard error is {{< var ch09.one.sd >}} ÷ 5 = {{< var ch09.one.se >}}. You never saw the population, and your estimate is still in the neighborhood of the true {{< var ch09.n25.formula >}}. With only 25 scores, s itself is a bit off. Larger samples pin it down better.
 
@@ -155,7 +155,7 @@ This is the tiny population from the chapter on center and spread: three friends
 
 Think of rolling dice. One die is flat: 1 through 6, all equally likely. Roll two and average them. There is only one way to average 1 (a 1 and a 1), but there are six ways to average 3.5 (1 and 6, 2 and 5, 3 and 4, and their reverses). Middle averages can be made in many ways. Extreme averages need every die to agree.
 
-Samples of people work the same way. To get a very high sample average, almost everyone you pick has to be high. To get an ordinary one, any mix will do, and there are enormously many mixes. The larger the sample, the more the mixes outnumber the extremes, and the count of ways turns into a bell. It does not matter much what shape you started from.
+Samples of people work the same way. To get a very high sample average, almost everyone you pick has to be high. To get an ordinary one, any mix will do, and there are far more mixes. The larger the sample, the more the mixes outnumber the extremes, and the count of ways turns into a bell. It does not matter much what shape you started from.
 :::
 
 ::: {.box .history}
@@ -172,9 +172,9 @@ So the allowance was far too generous. Wainer points out that somebody who under
 
 ::: {.callout-note}
 ## About the data
-**Who:** a random sample of {{< var ch09.trip.n >}} trips from the {{< var ch09.true.N >}} MetroBike trips taken between September 1, 2025 and May 23, 2026. One row is a trip, not a person. **What:** `Minutes`, the length of the trip (trips longer than 120 minutes are left out). **Source:** {{< var src.trips.cite >}} [City of Austin Open Data]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips).
+**Who:** a random sample of {{< var ch09.trip.n >}} trips from the {{< var ch09.true.N >}} MetroBike trips taken between September 1, 2025, and May 23, 2026. One row is a trip, not a person. **What:** `Minutes`, the length of the trip (trips longer than 120 minutes are left out). **Source:** {{< var src.trips.cite >}} [City of Austin Open Data]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips).
 
-The population in sections 2 and 3 was every score in {{< var src.food.short >}}. **Source:** {{< var src.food.cite >}} [City of Austin Open Data]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
+The population in Sections 2 and 3 was every score in {{< var src.food.short >}}. **Source:** {{< var src.food.cite >}} [City of Austin Open Data]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
 :::
 
 Back to real life, with one sample and no answer key, at least for a moment. The {{< var ch09.trip.n >}} trips lasted {{< var ch09.trip.mean >}} minutes on average, with a standard deviation of {{< var ch09.trip.s >}} minutes. How far is that average likely to be from the average for all the trips?
@@ -191,7 +191,7 @@ Back to real life, with one sample and no answer key, at least for a moment. The
 |---|---|---|
 | **Describes** | How much *trips* differ from each other | How much *sample averages* would differ from each other |
 | **Here** | {{< var ch09.trip.s >}} minutes | {{< var ch09.trip.se >}} minutes, about {{< var ch09.trip.se_sec >}} seconds |
-| **With a much larger sample** | Stays about the same. Trips do not become more alike because you drew more of them | Shrinks |
+| **With a much larger sample** | Stays about the same. Trips do not become more alike because you drew more of them. | Shrinks |
 | **Use it to say** | "Trips vary a lot in length" | "We know the average quite precisely" |
 
 Both sentences in the last row are true at once. We are unsure about any one trip and quite sure about the average.
@@ -231,7 +231,7 @@ Excel has no function called "standard error." You build it from three you alrea
 | The sample size | <code>{{< var ch09.x.n >}}</code> | {{< var ch09.trip.n >}} |
 | The standard error | <code>{{< var ch09.x.se >}}</code> | {{< var ch09.trip.se >}} |
 
-`SQRT` takes a square root. The last formula is the standard error exactly as section 3 writes it: the standard deviation, a slash, and the square root of n. All of it works in Google Sheets.
+`SQRT` takes a square root. The last formula is the standard error exactly as Section 3 writes it: the standard deviation, a slash, and the square root of n. All of it works in Google Sheets.
 
 - Use `COUNT`, not the number of rows. Blank cells do not count toward n.
 - Watch the parentheses. `=STDEV.S(...)/SQRT(COUNT(...))` divides by the square root. `=SQRT(STDEV.S(...)/COUNT(...))` is a different number and is wrong.
@@ -243,7 +243,7 @@ Excel has no function called "standard error." You build it from three you alrea
 
 Draw hundreds of samples in a few seconds and watch the bell appear, whatever the population looks like.
 
-**What this shows.** The top chart is a population, whose shape you choose. The bottom chart collects the averages of the samples you draw. The table compares the standard error seen in the simulation with the one from the formula.
+**What this shows.** The top chart is a population whose shape you choose. The bottom chart collects the averages of the samples you draw. The table compares the standard error seen in the simulation with the one from the formula.
 
 **What to try.**
 
@@ -432,4 +432,4 @@ Continue with the [practice set for this chapter](../exercises/09-clt-standard-e
 ### Sources
 
 - Opening photo: [interview score sheet](https://commons.wikimedia.org/wiki/File:2014_USAREUR_Best_Warrior_Competition_140917-A-BS310-391.jpg), by Markus Rauchenberger, U.S. Army, public domain, via Wikimedia Commons.
-- The Trial of the Pyx, the small-schools story and its numbers: Howard Wainer, ["The Most Dangerous Equation"](https://sites.stat.washington.edu/people/peter/498.Sp16/Equation.pdf), *American Scientist*, May–June 2007. For the trial's early dates, see also [Wikipedia, Trial of the Pyx](https://en.wikipedia.org/wiki/Trial_of_the_Pyx).
+- The Trial of the Pyx, the small-schools story, and its numbers: Howard Wainer, ["The Most Dangerous Equation"](https://sites.stat.washington.edu/people/peter/498.Sp16/Equation.pdf), *American Scientist*, May–June 2007. For the trial's early dates, see also [Wikipedia, Trial of the Pyx](https://en.wikipedia.org/wiki/Trial_of_the_Pyx).

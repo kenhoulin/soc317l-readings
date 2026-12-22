@@ -6,7 +6,7 @@ description: "Build and interpret a confidence interval for a mean, and read a m
 ## 1. Fifty-two percent, plus or minus
 
 ::: {.story}
-You are in a long line for coffee on South Congress, and the radio behind the counter has news. A new poll on the city's rail ballot measure: 52 percent in favor, 48 percent against, "with a margin of error of plus or minus three points."
+You are standing in line at a walk-up coffee window on South Congress—behind a couple of customers and two small dogs—while the radio inside has news. A new poll on the city's rail ballot measure: 52 percent in favor, 48 percent against, "with a margin of error of plus or minus three points."
 
 The person in front of you, who has a yard sign's worth of opinions, turns around. "See? It's winning."
 
@@ -25,7 +25,7 @@ You already know how to answer that kind of question better in daily life.
 
 - **"When will you be here?"** "Around 7:10" is a point. "Between 7:00 and 7:20" is a range, and your friend can plan around it.
 - **"What will the apartment cost?"** A landlord who says "utilities average \$90" has told you less than one who says "between \$60 and \$120."
-- **"How big is the gap?"** A study says that women in some occupation earn \$4,000 less a year than men. If the plausible range is \$3,500 to \$4,500, that is a solid finding. If it is −\$2,000 to \$10,000, the study has barely narrowed anything down.
+- **"How big is the gap?"** A study says that women in a particular occupation earn \$4,000 less a year than men. If the plausible range is \$3,500 to \$4,500, that is a solid finding. If it is −\$2,000 to \$10,000, the study has barely narrowed anything down.
 
 A **confidence interval** is that kind of answer: a range of plausible values for a population mean, built from one sample. Its two ends are called the **confidence limits**. It gives your best guess *and* how well you know it, in one line.
 
@@ -133,7 +133,7 @@ Everything is in the units of the data, here dollars.
 
 ### The same recipe for a percent
 
-The poll in the coffee line reports a percent, not a mean. The recipe does not change: estimate, plus or minus the multiplier times the standard error. Only the standard error has a different formula, because the spread of yes-or-no answers depends only on the percent itself.
+The poll in the coffee line reports a percent, not a mean. The recipe does not change: estimate, plus or minus the multiplier times the standard error. Only the standard error has a different formula, because the spread of yes-or-no answers depends solely on the percent itself.
 
 ::: {.formula}
 $$\text{CI} = \term{a}{\hat{p}} \pm \term{b}{1.96} \times \term{c}{\sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}}$$
@@ -171,12 +171,12 @@ The confidence interval is about where the *mean* is. A quick test: would the ra
 
 ::: {.callout-note}
 ## About the data
-**Who:** two files from the City of Austin. First, {{< var src.trips.n >}} MetroBike bike-share trips, drawn at random from the {{< var ch12.pop.n >}} trips taken between September 1, 2025 and May 23, 2026 (the City's file leaves out trips under 2 minutes and staff trips, and trips over 120 minutes are left out too). Second, the latest routine inspection of {{< var src.food.n >}} places that serve food, December 2023 to November 2026, of which this section uses ZIP codes 78702 (East Austin) and 78704 (South Austin). **What:** trip length in minutes (`Minutes`) and the inspection score out of 100 (`Score`). **Source:** {{< var src.trips.cite >}} [City data page]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips). {{< var src.food.cite >}} [City data page]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants). The household income figures below come from the U.S. Census Bureau.
+**Who:** two files from the City of Austin. First, {{< var src.trips.n >}} MetroBike bike-share trips, drawn at random from the {{< var ch12.pop.n >}} trips taken between September 1, 2025, and May 23, 2026 (the City's file leaves out trips under 2 minutes and staff trips, and trips over 120 minutes are left out too). Second, the latest routine inspection of {{< var src.food.n >}} places that serve food, December 2023 to November 2026, of which this section uses ZIP codes 78702 (East Austin) and 78704 (South Austin). **What:** trip length in minutes (`Minutes`) and the inspection score out of 100 (`Score`). **Source:** {{< var src.trips.cite >}} [City data page]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips). {{< var src.food.cite >}} [City data page]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants). The household income figures below come from the U.S. Census Bureau.
 :::
 
 ### Did the interval catch the truth?
 
-Usually you never find out. This time you can, because the {{< var ch12.trips.n >}} trips were drawn from a file that has all {{< var ch12.pop.n >}} of them. The true mean is {{< var ch12.pop.mean >}} minutes. The interval from section 3, {{< var ch12.trips.lo >}} to {{< var ch12.trips.hi >}}, contains it. This net caught. Trip length matters in Austin to anyone planning how many shared bikes and stations riders need, and a planner with only a sample should report the range, not one number.
+Usually you never find out. This time you can, because the {{< var ch12.trips.n >}} trips were drawn from a file that has all {{< var ch12.pop.n >}} of them. The true mean is {{< var ch12.pop.mean >}} minutes. The interval from Section 3, {{< var ch12.trips.lo >}} to {{< var ch12.trips.hi >}}, contains it. This net caught. Trip length matters in Austin to anyone planning how many shared bikes and stations riders need, and a planner with only a sample should report the range, not one number.
 
 ### Three confidence levels, one sample
 
@@ -200,7 +200,7 @@ The East Austin interval includes 90, and the test failed to reject 90. The Sout
 
 The pairs always match up: 95 percent with 0.05, 99 percent with 0.01, and 90 percent with 0.10. So you can run a test by looking: is the benchmark inside the interval or outside it?
 
-The interval tells you more than the test does, because it also shows the size. "Significant, p = {{< var ch12.south.p >}}" could describe a gap of {{< var ch12.south.gap >}} points or of 30. "Between {{< var ch12.south.lo >}} and {{< var ch12.south.hi >}} points" makes it plain that South Austin's average is below 90 by somewhere between {{< var ch12.south.near >}} and {{< var ch12.south.far >}} points. If you may report only one thing, report the interval.
+The interval tells you more than the test does, because it also shows the size. "Significant, p = {{< var ch12.south.p >}}" could describe a gap of {{< var ch12.south.gap >}} points or of 30. "Between {{< var ch12.south.lo >}} and {{< var ch12.south.hi >}} points" makes it plain that South Austin's average is below 90 by somewhere between {{< var ch12.south.near >}} and {{< var ch12.south.far >}} points. If you can report only one thing, report the interval.
 
 **Say it in words.** "We are 95 percent confident that places like these in ZIP code 78704 average between {{< var ch12.south.lo >}} and {{< var ch12.south.hi >}} points on inspection." It names the confidence, the population, the variable, the range, and the units.
 
@@ -216,7 +216,7 @@ Before you use it, read the small print. The Census Bureau uses **90 percent** c
 3. Interval: \${{< var ch12.acs.lo95 >}} to \${{< var ch12.acs.hi95 >}}.
 :::
 
-Why should you care? Because income figures like this one feed decisions about housing programs, school funding, and which neighborhoods count as poor. For a whole city the margin is about 3 percent of the estimate. For a single neighborhood, where far fewer households were interviewed, it can be a large slice of the number itself. When a news story says that a neighborhood's income "jumped" from one year to the next, look for the margin of error first. The jump may be smaller than the plus or minus.
+Why should you care? Because income figures like this one feed decisions about housing programs, school funding, and which neighborhoods count as poor. For a whole city, the margin is about 3 percent of the estimate. For a single neighborhood, where far fewer households were interviewed, it can be a large slice of the number itself. When a news story says that a neighborhood's income "jumped" from one year to the next, look for the margin of error first. The jump may be smaller than the plus or minus.
 
 ### What the margin of error leaves out
 
@@ -244,7 +244,7 @@ Compare the two files here. The trips were drawn at random. The restaurant score
 
 For a ZIP code interval, open [restaurants.xlsx](../datasets/restaurants.xlsx) and use the same formulas on {{< var ch12.erange >}} (78702) or {{< var ch12.srange >}} (78704).
 
-- **By hand.** <code>{{< var ch12.x.hand >}}</code> gives the same margin of error. It is the formula from section 3.
+- **By hand.** <code>{{< var ch12.x.hand >}}</code> gives the same margin of error. It is the formula from Section 3.
 - **Other levels.** Change 0.05 to 0.10 for 90 percent or 0.01 for 99 percent.
 - **A common slip.** Typing 0.95 in place of 0.05. Excel will not complain. It returns a tiny margin, because it thinks you want *5* percent confidence. If your interval is suspiciously narrow, check this first.
 - **Any multiplier.** `=NORM.S.INV(0.975)` returns 1.96. It is 0.975 and not 0.95 because the 5 percent outside is split between two tails, with 2.5 percent in each.
@@ -258,7 +258,7 @@ There is also a function called `CONFIDENCE.T`, for small samples. It belongs wi
 
 Throw the net yourself, a hundred times, and count how often it catches the truth.
 
-**What this shows.** Each horizontal line is the confidence interval from one new random sample of students' minutes to campus. The vertical line is the true mean, 25 minutes, which only the computer knows. Intervals that miss it are dashed. The table counts the hits.
+**What this shows.** Each horizontal line is the confidence interval from one new random sample of students' commute times to campus. The vertical line is the true mean, 25 minutes, which only the computer knows. Intervals that miss it are dashed, and the table counts the hits.
 
 **What to try.**
 
@@ -359,7 +359,7 @@ The first input is 1 minus the confidence level, so it should be 0.05. With 0.95
 ::: {.spot}
 **Mistake 5. Plus or minus nothing else**
 
-An influencer polls her followers. 40,000 people answer, and 81 percent say they buy clothes from sponsored posts. She writes: "81 percent of young adults buy clothes from sponsored posts, with a margin of error under half a point." **Can you spot the mistake?**
+An influencer polls her followers, and 40,000 people answer; 81 percent say they buy clothes from sponsored posts. She writes: "81 percent of young adults buy clothes from sponsored posts, with a margin of error under half a point." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -414,7 +414,7 @@ The 95 percent confidence interval for average weekly study hours is 12.4 to 14.
 - be impossible without more information.
 
 ::: {.explain}
-A 95 percent interval contains the values that a two-tailed test at 0.05 would not reject. 15 is not among them, so the test would reject it.
+A 95 percent interval contains the values that a two-tailed test at 0.05 would not reject. Because 15 is not among them, the test would reject it.
 :::
 :::
 

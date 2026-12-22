@@ -1,12 +1,12 @@
 ---
-title: "Data, unit of analysis, population and sample"
-description: "Name the unit of analysis, the population and the sample in a study, tell a statistic from a parameter, and judge whether a sample can speak for a population."
+title: "Data, unit of analysis, population, and sample"
+description: "Name the unit of analysis, the population, and the sample in a study, tell a statistic from a parameter, and judge whether a sample can speak for a population."
 ---
 
 ## 1. Saturday morning at the tailgate
 
 ::: {.story}
-It is Saturday morning, four hours before kickoff, and the tailgate outside the stadium is already loud. A friend of yours is writing a piece for a student blog. She walks from tent to tent with her phone and asks one question: "How much do you care about Longhorn football?" She asks {{< var ch02.tailgate.n >}} people. {{< var ch02.tailgate.x >}} of them say "a lot."
+It is Saturday morning, four hours before kickoff, and the street outside the stadium is already packed in burnt orange—crowds moving between the tailgate tents and the carnival booths. A friend of yours is writing a piece for a student blog. She weaves through the tailgate crowd with her phone and asks one question: "How much do you care about Longhorn football?" She asks {{< var ch02.tailgate.n >}} people, and {{< var ch02.tailgate.x >}} of them say "a lot."
 
 That evening her headline reads: "{{< var ch02.tailgate.pct >}} percent of UT students care a lot about Longhorn football." Her arithmetic is right. Is her headline? Something went wrong between the tailgate and the headline, and it was not the math. This chapter gives you the words for what went wrong: data, unit of analysis, population, sample, statistic, and parameter.
 :::
@@ -31,7 +31,7 @@ This is also the foundation for the rest of the course. Units 2 and 3 are about 
 
 **Data** are records gathered in an organized way: answers to a survey, notes from interviews, counts of what people did, measurements from an experiment, logs kept by an app. One record on its own is an anecdote. Many records of the same kind, collected the same way, are data.
 
-Data usually sit in a table. Each **row** is one case, and each **column** is one thing recorded about every case. In the Austin Music Census file used in section 4, each row is one person who works in Austin music and each column is one thing recorded about every person, such as role, housing, or age group. Columns are called variables, and they get their own chapter [next](03-variables-measurement.qmd).
+Data usually sit in a table. Each **row** is one case, and each **column** is one thing recorded about every case. In the Austin Music Census file used in section 4, each row is one person who works in Austin music, and each column is one thing recorded about every person, such as role, housing, or age group. Columns are called variables, and they get their own chapter [next](03-variables-measurement.qmd).
 
 A warning before going further: an analysis can only be as good as the data under it. A spreadsheet will happily compute an average of careless answers, to as many decimal places as you like.
 
@@ -102,7 +102,7 @@ The best protection is a **random sample**: every unit in the population has the
 So what about the music census as a sample of the people who work in Austin music? It is called a census, but nobody drew these people at random, and it is not a count of everyone. They are the people who chose to answer an online survey. Whether that matters depends on the question, and the test is this: *is the reason people ended up in the sample connected to the thing being measured?*
 
 - "Flour or corn tortillas?" Answering a survey about music work has little to do with tortillas. The sample may be a fair stand-in.
-- "How much do you care about having your say on Austin music policy?" Taking part has a great deal to do with it. The sample is a poor stand-in for people who would never fill in a survey.
+- "How much do you care about having your say on Austin music policy?" Taking part has a great deal to do with it. The sample is a poor stand-in for people who would never fill out a survey.
 - "Do you struggle to afford rent?" Hard to say, which is the honest answer for most real samples. You state who was asked and let the reader judge.
 
 ::: {.box .remember}
@@ -182,7 +182,7 @@ Now change one piece at a time.
 - **A bigger count.** If six of the ten had gone, the top doubles and so does the proportion: 6 ÷ 10 = 0.60.
 - **A bigger sample with the same count.** If three of twenty had gone, the bottom doubles and the proportion halves: 3 ÷ 20 = 0.15. The same three people are a smaller share of a bigger group.
 
-Three details. First, a proportion is always between 0 (nobody) and 1 (everybody), because the count can never be larger than the sample. If you get 1.4, the top and the bottom have been swapped or the wrong bottom was used. Second, a proportion has no units. It is a share. Multiply by 100 to say it as a percent: 0.30 is 30 percent. Third, the same recipe works for a whole population, with different letters: the count in the population divided by the population size N gives p, the parameter. The hat is the only thing that tells a reader which one they are looking at.
+Three details. First, a proportion is always between 0 (nobody) and 1 (everybody), because the count can never be larger than the sample. If you get 1.4, you swapped the top and bottom or used the wrong bottom. Second, a proportion has no units. It is a share. Multiply by 100 to say it as a percent: 0.30 is 30 percent. Third, the same recipe works for a whole population, with different letters: the count in the population divided by the population size N gives p, the parameter. The hat is the only thing that tells a reader which one they are looking at.
 
 **Step 4. Put in the numbers.** First the tailgate poll.
 
@@ -224,7 +224,7 @@ Three real samples appear in this section.
 
 **UT Healthyhorns. Who:** {{< var src.healthyhorns.n >}} UT students. **What:** a fall 2023 web survey, from which this section quotes only the published percentages. **Source:** {{< var src.healthyhorns.cite >}} ([Healthyhorns Issues Briefs]({{< var src.healthyhorns.url >}})).
 
-**MetroBike trips. Who:** a random sample of {{< var src.trips.n >}} bike-share trips out of {{< var ch02.trips.pop_n >}}, taken from September 1, 2025 to May 23, 2026. **What:** when each trip began, the kind of pass, and how long it lasted. **Source:** {{< var src.trips.cite >}} ([City of Austin data]({{< var src.trips.url >}})). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips).
+**MetroBike trips. Who:** a random sample of {{< var src.trips.n >}} bike-share trips (the rows are trips, not people) out of {{< var ch02.trips.pop_n >}}, taken from September 1, 2025, to May 23, 2026. **What:** when each trip began, the kind of pass, and how long it lasted. **Source:** {{< var src.trips.cite >}} ([City of Austin data]({{< var src.trips.url >}})). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips).
 
 Blank answers are left out of each calculation.
 :::
@@ -239,11 +239,11 @@ Your friend wanted to make a claim about UT students. Here are three real sample
 
 **3. The sample.** n = {{< var ch02.n >}} people. Many of them skipped questions, so n changes from question to question.
 
-**4. How did they get in?** They chose to answer an online survey. That is a **self-selected** sample, a kind of convenience sample where the units choose themselves. Missing: everyone who did not hear about the survey or did not care to fill it in. Trouble paying rent could be tied to who bothers to answer a survey about music work, so be careful.
+**4. How did they get in?** They chose to answer an online survey. That is a **self-selected** sample, a kind of convenience sample where the units choose themselves. Missing: everyone who did not hear about the survey or did not care to fill it out. Trouble paying rent could be tied to who bothers to answer a survey about music work, so be careful.
 
 **5. The numbers.** Two statistics, both sample proportions.
 
-- Whether they own, rent, or have some other housing. {{< var ch02.renter.x >}} of {{< var ch02.renter.n >}} who answered rent. The sample proportion is {{< var ch02.renter.x >}} ÷ {{< var ch02.renter.n >}} = **{{< var ch02.renter.phat >}}**, or {{< var ch02.renter.pct >}} percent.
+- Whether they own, rent, or have some other housing. Of the {{< var ch02.renter.n >}} who answered, {{< var ch02.renter.x >}} rent. The sample proportion is {{< var ch02.renter.x >}} ÷ {{< var ch02.renter.n >}} = **{{< var ch02.renter.phat >}}**, or {{< var ch02.renter.pct >}} percent.
 - Whether rent or mortgage is among the things they struggle to afford. The file records Yes or No. {{< var ch02.struggle.x >}} of {{< var ch02.struggle.n >}} said Yes. The sample proportion is **{{< var ch02.struggle.phat >}}**, or {{< var ch02.struggle.pct >}} percent. Another {{< var ch02.struggle.blank >}} people left it blank.
 
 So who can this sample speak for? Fully, for the people who answered. Cautiously, as a look at what people in Austin music can face. It cannot say what share of everyone in Austin music struggles with rent, and it says nothing about UT students. Still, what musicians can afford is part of what it takes for a city to keep live music, so these answers deserve a careful reading.
@@ -256,7 +256,7 @@ So who can this sample speak for? Fully, for the people who answered. Cautiously
 
 **3. The sample.** n = {{< var src.healthyhorns.n >}} respondents. The only UT enrollment count we have is from a later year: {{< var ch02.ut.term >}}, with {{< var ch02.ut.total >}} students in all ({{< var ch02.ut.undergrads >}} of them undergraduates). Because graduate students were in the survey, the total is the right one to compare with, and the sample is about one student in every {{< var ch02.ut.one_in >}}, or {{< var ch02.ut.pct_of_total >}} percent. (The survey ran in fall 2023 and the enrollment count is from {{< var ch02.ut.term >}}, three years later, so this comparison is approximate. Enrollment in fall 2023 was different, and we do not have that figure.)
 
-**4. How did they get in?** The brief says only that it was a web survey among UT students, taken October 8 to November 12, 2023. It does not say how students were chosen to receive it, or how many of those who received it answered. Those are the first two things to ask. A survey that reaches one student in twenty-odd is a good start, and still not proof that those students look like the rest.
+**4. How did they get in?** The brief says only that it was a web survey among UT students, taken October 8 to November 12, 2023. It does not say how students were chosen to receive it, or how many of those who received it answered. Those are the first two things to ask. A survey that reaches roughly one in twenty students is a good start, but still not proof that those students look like the rest.
 
 **5. The number.** UT published its percentages, and they are statistics. {{< var ch02.hh.serv_ug >}} percent of undergraduates in the sample received mental health services in the last year, and {{< var ch02.hh.serv_grad >}} percent of graduate students did. The parameters, the same percents among all undergraduates and all graduate students, are unknown. Note the two groups: each percent is a statistic for a different part of the sample, and the {{< var ch02.hh.gap >}}-point gap between them is a statistic too.
 
@@ -266,7 +266,7 @@ So who can this sample speak for? UT students, with the caveats in question 4. O
 
 **1. What is one row?** One bike-share trip. The unit of analysis is the trip, not the rider.
 
-**2. The population.** All {{< var ch02.trips.pop_n >}} trips the file was drawn from: MetroBike trips from September 1, 2025 to May 23, 2026, leaving out trips under 2 minutes or over 120 minutes and trips by staff.
+**2. The population.** All {{< var ch02.trips.pop_n >}} trips the file was drawn from: MetroBike trips from September 1, 2025, to May 23, 2026, leaving out trips under 2 minutes or over 120 minutes and trips by staff.
 
 **3. The sample.** n = {{< var ch02.trips.n >}} trips, about one in every {{< var ch02.trips.one_in >}}.
 
@@ -423,7 +423,7 @@ In the tailgate poll, 34 of 40 people said they care a lot. A student writes: "S
 <details>
 <summary>Show the mistake</summary>
 
-85 percent is a **statistic**. It describes the 40 people in the sample. The **parameter** is the percent among all UT students, and it is unknown. Because this sample was collected where fans gather, the statistic is probably well above the parameter. (Sections 2 and 3)
+Eighty-five percent is a **statistic**. It describes the 40 people in the sample. The **parameter** is the percent among all UT students, and it is unknown. Because this sample was collected where fans gather, the statistic is probably well above the parameter. (Sections 2 and 3)
 
 </details>
 :::
@@ -436,7 +436,7 @@ Told that 40 people at a tailgate is a weak sample, a student writes: "Then I wi
 <details>
 <summary>Show the mistake</summary>
 
-The problem was never the number of people. It was where they were found. Four hundred people at a tailgate are still people at a tailgate, so the sample is still **biased** toward fans. A bigger sample reduces the luck of the draw, not the bias. The fix is to change how people get into the sample, for example a random draw from a list of all students. (Section 6)
+The problem was never the number of people. It was where they were found. Four hundred people at a tailgate are still people at a tailgate, so the sample is still **biased** toward fans. A bigger sample reduces the luck of the draw, not the bias. The fix is to change how people get into the sample—for example, a random draw from a list of all students. (Section 6)
 
 </details>
 :::

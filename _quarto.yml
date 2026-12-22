@@ -67,9 +67,9 @@ website:
             href: chapters/01-why-statistics.qmd
           - text: "1a. Why statistics when AI exists: practice set"
             href: exercises/01-why-statistics.qmd
-          - text: "2. Data, unit of analysis, population and sample"
+          - text: "2. Data, unit of analysis, population, and sample"
             href: chapters/02-data-and-samples.qmd
-          - text: "2a. Data, unit of analysis, population and sample: practice set"
+          - text: "2a. Data, unit of analysis, population, and sample: practice set"
             href: exercises/02-data-and-samples.qmd
           - text: "3. Variables and measurement"
             href: chapters/03-variables-measurement.qmd

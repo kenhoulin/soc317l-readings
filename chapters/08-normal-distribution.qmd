@@ -6,7 +6,7 @@ description: "Use the normal distribution, z-scores, and Excel to find the share
 ## 1. The 8:20 bus and the 9:00 quiz
 
 ::: {.story}
-You live up North Lamar, and you take the 801 to campus. Your 9:00 class opens with a quiz, and nobody gets in after it starts. Door to door, the trip averages 35 minutes. Some mornings every light is green and you are there in 28. Some mornings it rains, and you watch 8:58 turn into 9:01 through a fogged window.
+You live up North Lamar, and you take the 801 to campus. Your 9:00 class opens with a quiz, and nobody gets in after it starts. Door to door, the trip averages 35 minutes. Some mornings every light is green and you are there in 28. Some mornings it rains, and you watch 8:58 turn into 9:01 through a fogged, rain-streaked window.
 
 If you leave at 8:20, you have 40 minutes. That is 5 more than the average trip, so you should be fine. But how fine? Late once a semester, or once a week? "Average 35 minutes" does not say. To answer, you need to know how the trip times are spread around that average, and for a great many things in the world the spread follows one famous shape.
 :::
@@ -126,13 +126,13 @@ And one below the mean, a trip of 28 minutes: 28 − 35 = −7, and −7 ÷ 5 = 
 
 ### From a z-score to a share of cases
 
-The 68-95-99.7 rule handles z-scores of 1, 2, and 3. For anything else you need the exact area under the curve. People once looked it up in a printed table. You will use Excel (section 5). Either way, the thinking is the same, and the thinking is the part Excel cannot do for you.
+The 68-95-99.7 rule handles z-scores of 1, 2, and 3. For anything else you need the exact area under the curve. People once looked it up in a printed table. You will use Excel (Section 5). Either way, the thinking is the same, and the thinking is the part Excel cannot do for you.
 
 **Draw it first.** Sketch a bell, mark the mean, mark your value, and shade the part you want. The next figure is that sketch for the bus: the shaded area is the share of trips longer than 40 minutes. The lower row of numbers gives the z-score of each time.
 
-![The share of trips longer than 40 minutes.](../images/08-late.svg){fig-alt="A bell curve centered at 35 minutes with the area to the right of 40 minutes shaded and labeled: longer than 40 minutes, about 16 percent of mornings. Under the axis, the times 20, 25, 30, 35, 40, 45 and 50 are paired with z-scores minus 3, minus 2, minus 1, 0, 1, 2 and 3."}
+![The share of trips longer than 40 minutes.](../images/08-late.svg){fig-alt="A bell curve centered at 35 minutes with the area to the right of 40 minutes shaded and labeled: longer than 40 minutes, about 16 percent of mornings. Under the axis, the times 20, 25, 30, 35, 40, 45, and 50 are paired with z-scores minus 3, minus 2, minus 1, 0, 1, 2, and 3."}
 
-There are only three kinds of question, and each has its own move. Excel, like most tables, always gives you the area to the **left** of a value, which is the share **below** it.
+There are only three kinds of questions, and each has its own move. Excel, like most tables, always gives you the area to the **left** of a value, which is the share **below** it.
 
 | You want the share | What to do | For the bus |
 |---|---|---|
@@ -142,7 +142,7 @@ There are only three kinds of question, and each has its own move. Excel, like m
 
 (The last line comes from unrounded areas, which is why it is not exactly 81.85.)
 
-The rule of thumb said 16 percent for "over 40 minutes," and the exact answer is 15.87. That is typical. The rule is good enough for a quick check, and you should use it as one: if Excel tells you 84 percent of trips are longer than 40 minutes, you know at once that you have the wrong side.
+The rule of thumb said 16 percent for "over 40 minutes," and the exact answer is 15.87 percent. That is typical. The rule is good enough for a quick check, and you should use it as one: if Excel tells you 84 percent of trips are longer than 40 minutes, you know at once that you have the wrong side.
 
 ### The other direction: from a share to a value
 
@@ -203,7 +203,7 @@ The hottest ground temperature averages {{< var ch08.temp.mean >}} degrees acros
 Close, though not exact: a few points short within 1 standard deviation and a couple over within 2. So let us use the curve. What share of neighborhoods have ground hotter than 123 degrees at its summer peak?
 
 - **The z-score.** (123 − {{< var ch08.temp.mean >}}) ÷ {{< var ch08.temp.sd >}} is about {{< var ch08.temp.z >}}.
-- **The sketch.** We want the area to the right, a tail. It lies between 1 and 2 standard deviations, so by the rule of thumb it should be less than 16 percent and more than 2.5.
+- **The sketch.** We want the area to the right, a tail. It lies between 1 and 2 standard deviations, so by the rule of thumb it should be less than 16 percent and more than 2.5 percent.
 - **The exact area.** {{< var ch08.temp.model_above >}} percent.
 
 Now count. In the file, {{< var ch08.temp.count_above >}} of the {{< var ch08.temp.n >}} tracts are hotter than 123 degrees. That is {{< var ch08.temp.real_above >}} percent. The curve knew only two numbers, the mean and the standard deviation, and it came within two percentage points.
@@ -216,7 +216,7 @@ If we had the whole file, why bother with the curve? Because often you do not. A
 
 ### A bad fit: eviction filings
 
-The eviction filing rate, recorded for {{< var ch08.evict.n >}} tracts, has a mean of {{< var ch08.evict.mean >}} per 100 renter homes and a standard deviation of {{< var ch08.evict.sd >}}. Put those into the same machinery and ask what share of tracts have a rate below 0. The curve answers without blinking: {{< var ch08.evict.neg >}} percent. By that logic, almost one neighborhood in four had fewer than no eviction cases.
+The eviction filing rate, recorded for {{< var ch08.evict.n >}} tracts, has a mean of {{< var ch08.evict.mean >}} per 100 renter homes and a standard deviation of {{< var ch08.evict.sd >}}. Put those into the same machinery and ask what share of tracts have a rate below 0. The curve answers without blinking: {{< var ch08.evict.neg >}} percent. By that logic, almost one neighborhood in four had fewer than zero eviction cases.
 
 Excel gives no warning. The arithmetic is right. What is wrong is the choice of tool. This variable is skewed right: the median is only {{< var ch08.evict.median >}}, and a few tracts have very high rates, up to {{< var ch08.evict.max >}}. The clue was in the two numbers all along. When a variable cannot go below zero and its standard deviation is larger than its mean, it cannot be normal, because there is no room on the left for the bell.
 
@@ -237,7 +237,7 @@ Four functions do everything in this chapter. In the two whose names contain `DI
 
 The order inside the first two is value, mean, standard deviation. The **S** in `NORM.S.DIST` stands for *standard*: it works on a z-score, so it needs no mean and no standard deviation. Both routes give the same answer. The results are proportions, so 0.8413 is 84.13 percent.
 
-For the other two kinds of question, do the subtraction yourself:
+For the other two kinds of questions, do the subtraction yourself:
 
 | You want | Type this | You get |
 |---|---|---|
@@ -247,7 +247,7 @@ For the other two kinds of question, do the subtraction yourself:
 **On the neighborhoods.** Download [`neighborhoods.xlsx`](../datasets/neighborhoods.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `SurfaceTempF` is in column {{< var ch08.col >}} of the `Neighborhoods` sheet.
 
 1. Find the mean and the standard deviation: <code>{{< var ch08.x.mean >}}</code> and <code>{{< var ch08.x.sd >}}</code>.
-2. Find the share the normal curve expects above 123 degrees: <code>{{< var ch08.x.above >}}</code>. With these rounded inputs Excel returns {{< var ch08.typed_above >}} percent. If you point at the two cells from step 1 instead of typing rounded numbers, you get {{< var ch08.temp.model_above >}}, the value in section 4.
+2. Find the share the normal curve expects above 123 degrees: <code>{{< var ch08.x.above >}}</code>. With these rounded inputs Excel returns {{< var ch08.typed_above >}} percent. If you point at the two cells from step 1 instead of typing rounded numbers, you get {{< var ch08.temp.model_above >}} percent, the value in Section 4.
 3. Count the real share: <code>{{< var ch08.x.count >}}</code>. It returns {{< var ch08.temp.real_above >}} percent.
 
 These functions also exist in Google Sheets. If `NORM.S.DIST` with two inputs gives an error there, leave out the `TRUE`.

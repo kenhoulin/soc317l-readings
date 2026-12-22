@@ -17,11 +17,11 @@ Your friend across the table leans over. "So what is the average going to be?" F
 
 ### The kind of answer decides what you can do with it
 
-The most common mistake in statistics is not a wrong calculation—it is a right calculation done on the wrong kind of answer. You already run into the difference every week.
+One of the most common mistakes in statistics is not a wrong calculation—it is a right calculation done on the wrong kind of answer. You already run into the difference every week.
 
 - **A class has 4.2 stars out of 5 on a rating site.** Somebody averaged the stars. That only makes sense if the step from 1 star to 2 is the same size as the step from 4 to 5. Is it? If you are not sure, you are not sure what 4.2 means.
 - **Your music app sends an end-of-year summary.** It gives your top genre and your minutes listened. The app can say you listened to twice as many minutes as a friend. It cannot say your top genre is twice your friend's top genre. One answer is an amount and the other is a name.
-- **Two apartment surveys ask about rent.** One asks for your rent in dollars. The other offers three choices: under \$1,000, \$1,000 to \$1,500, over \$1,500. The second is quicker to answer, but nobody can compute an average rent from it, now or ever. Whoever wrote the question made that decision for everyone who uses the data.
+- **Two apartment surveys ask about rent.** One asks for your rent in dollars. The other offers three choices: under \$1,000, \$1,000 to \$1,500, and over \$1,500. The second is quicker to answer, but nobody can compute an average rent from it, now or ever. Whoever wrote the question made that decision for everyone who uses the data.
 
 There is a second reason, which is about this course. Every method in the rest of the course starts with the same question: what kind of variables do I have? The [next chapter](04-center-spread.qmd) uses the answer to choose between the mean, the median, and the mode. Later chapters use it to choose a chart and a test. Software will not make this choice for you. Excel will average anything that looks like a number, including numbers that are only labels. That is the point of the [first chapter](01-why-statistics.qmd): a person still has to check, and this is one of the first things to check.
 
@@ -76,7 +76,7 @@ So why not always ask for the number? Because a number costs the person answerin
 
 Most variables are easy to classify. These four kinds cause nearly all the mistakes.
 
-- **Numbers that are only labels.** A jersey number, a room number and a code such as 1 = West Campus, 2 = Riverside are numbers on the page and names in meaning. They are nominal.
+- **Numbers that are only labels.** A jersey number, a room number, and a code such as 1 = West Campus, 2 = Riverside are numbers on the page and names in meaning. They are nominal.
 - **A quantity sorted into bins.** "How many hours a week do you spend on social media: less than 1 hour, 1 to 7 hours, or more than 7 hours?" The topic is hours, but the answer is one of three ranked bins, and the bins are different widths. You know that a student in the third bin spends more time than a student in the second. You do not know how much more. It is ordinal.
 - **A count with an open top.** "How many people do you live with: 0, 1, 2, 3, 4, or more than 4?" Strictly this is ordinal, because "more than 4" is not a number. If almost nobody picks the top choice, many researchers treat it as interval or ratio anyway. That is a judgment call, and you should say that you made it. (`YearsExperience` in the music census also has an open top, "More than 10," but its other choices are ranges, so it is ordinal either way.)
 - **A rating scale.** The Music & Mental Health survey asks people to rate their anxiety from 0 to 10 (`Anxiety`). The answers are digits, and 0 even sounds like "none." But the digits only number eleven ranked choices, and nobody knows that one person's 8 is the same amount of anxiety as another person's 8, or that the step from 1 to 2 is as big as the step from 8 to 9. Strictly, the variable is ordinal. Many researchers average such scales anyway, which treats the steps as equal. That is also a judgment call. For now this course uses the median and the mode for them, as the [next chapter](04-center-spread.qmd) explains.
@@ -175,7 +175,7 @@ This chapter has no formula. In its place is a method: three questions that deci
 
 The order of the questions is not arbitrary. You cannot have equal steps without an order, and a true zero is no use without equal steps. That is why you stop at the first "no."
 
-Here is why a mean really does need the third rung, equal steps. Seven people answer the question about staying in Austin: one says Maybe No, two say Unsure, one says Maybe Yes, and three say Definitely Yes. Code the five choices 1 to 5, from Definitely No to Definitely Yes, and the mean of the codes is {{< var ch03.chk.ord_mean_a >}}. Now code "Definitely Yes" as 10 instead of 5. The order of the answers is exactly the same, and nothing about the people has changed, but the mean of the codes is now {{< var ch03.chk.ord_mean_b >}}. The mean depends on a spacing that we made up. The median does not: under both codings the middle person of the seven answered "{{< var ch03.chk.ord_median >}}." That is the whole reason an ordinal variable gets a median and not a mean.
+Here is why a mean really does need the third rung, equal steps. Seven people answer the question about staying in Austin: one says Maybe No, two say Unsure, one says Maybe Yes, and three say Definitely Yes. Code the five choices 1 to 5, from Definitely No to Definitely Yes, and the mean of the codes is {{< var ch03.chk.ord_mean_a >}}. Now code "Definitely Yes" as 10 instead of 5. The order of the answers is exactly the same, and nothing about the people has changed, but the mean of the codes is now {{< var ch03.chk.ord_mean_b >}}. The mean depends on an arbitrary spacing that we chose. The median does not: under both codings the middle person of the seven answered "{{< var ch03.chk.ord_median >}}." That is the whole reason an ordinal variable gets a median and not a mean.
 
 ![The same seven answers, coded two ways. The mean moves; the middle answer does not.](../images/03-coding.svg){fig-alt="Two stacked number lines from 0 to 10 with the same seven answers: one Maybe No, two Unsure, one Maybe Yes, three Definitely Yes. Top, Definitely Yes coded as 5: the dashed mean line sits at {{< var ch03.chk.ord_mean_a >}}, just left of the solid middle line at Maybe Yes. Bottom, Definitely Yes coded as 10: the three Definitely Yes dots move to 10 and the dashed mean line moves to {{< var ch03.chk.ord_mean_b >}}, while the middle stays at Maybe Yes."}
 
@@ -219,13 +219,13 @@ There is a temperature scale with a true zero. On the kelvin scale, 0 is absolut
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. It is called a census, but people volunteered, so it is not a count of everyone and not a random sample. **What:** their role, housing, plans, and how far out they live, in {{< var ch03.survey.n_cols >}} columns. **Source:** {{< var src.music.cite >}} [City of Austin Open Data Portal]({{< var src.music.url >}}). [Download the file](../datasets/music-census.xlsx) or read its [codebook](../datasets.qmd#music-census). This section also uses the Music & Mental Health survey: {{< var src.mxmh.n >}} people who answered an online survey. It is a **self-selected** sample, so it is not UT students and not a sample of anyone in particular, and the respondents are of any age. **Source:** {{< var src.mxmh.cite >}} Blank answers are left out of each calculation, and every number below is computed from the two files.
+**Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. It is called a census, but people volunteered, so it is not a count of everyone and not a random sample. **What:** their role, housing, plans, and how far out they live, in {{< var ch03.survey.n_cols >}} columns. **Source:** {{< var src.music.cite >}} ([City of Austin Open Data Portal]({{< var src.music.url >}})). [Download the file](../datasets/music-census.xlsx) or read its [codebook](../datasets.qmd#music-census). This section also uses the Music & Mental Health survey: {{< var src.mxmh.n >}} people who answered an online survey. It is a **self-selected** sample, so it does not represent UT students or any defined population, and respondents span all ages. **Source:** {{< var src.mxmh.cite >}} Blank answers are left out of each calculation, and every number below is computed from the two files.
 :::
 
 Both files hold survey answers, so the first job is to sort some of their variables. Running the three questions on the {{< var ch03.survey.n_sorted >}} variables named here gives this.
 
 - **Nominal:** {{< var ch03.survey.n_nominal >}} variables: `Housing`, `RentStruggle`, `Fav genre`, and `Primary streaming service`.
-- **Ordinal:** {{< var ch03.survey.n_ordinal >}} variables: `StayInAustin`, `YearsExperience`, `Anxiety` (a 0 to 10 rating, a judgment call discussed below), and `Frequency [Rock]` (Never to Very frequently).
+- **Ordinal:** {{< var ch03.survey.n_ordinal >}} variables: `StayInAustin`, `YearsExperience`, `Anxiety` (a 0-to-10 rating, a judgment call discussed below), and `Frequency [Rock]` (Never to Very frequently).
 - **Interval:** {{< var ch03.survey.n_interval >}}.
 - **Ratio:** {{< var ch03.survey.n_ratio >}} variables: `DistanceMiles`, `Hours per day`, and `BPM` (beats per minute of a person's favorite music).
 
@@ -266,7 +266,7 @@ Average the codes of all {{< var ch03.stream.n >}} people who answered and the f
 
 With {{< var ch03.stay.n >}} people in line, the middle is at {{< var ch03.stay.mid_pos >}}. Read down the running total until it reaches the middle. The median answer is **{{< var ch03.stay.median >}}**. The mode is **{{< var ch03.stay.mode >}}** ({{< var ch03.stay.mode_n >}} people). The two differ: the mode is the most common answer, and the median is the answer of the person in the middle.
 
-**A 0 to 10 rating: `Anxiety`.** In the Music & Mental Health survey, {{< var ch03.anx.n >}} people rated their own anxiety from 0 to 10. The median rating is **{{< var ch03.anx.median >}}** and the mode is **{{< var ch03.anx.mode >}}** ({{< var ch03.anx.mode_n >}} people). Excel will also give you a mean, {{< var ch03.anx.mean >}}. Before you report that number, remember what it assumes: that moving from 1 to 2 is the same amount of anxiety as moving from 8 to 9, and that one person's 7 matches another person's 7. If you report it, say that you treated the scale as a number.
+**A 0-to-10 rating: `Anxiety`.** In the Music & Mental Health survey, {{< var ch03.anx.n >}} people rated their own anxiety from 0 to 10. The median rating is **{{< var ch03.anx.median >}}** and the mode is **{{< var ch03.anx.mode >}}** ({{< var ch03.anx.mode_n >}} people). Excel will also give you a mean, {{< var ch03.anx.mean >}}. Before you report that number, remember what it assumes: that moving from 1 to 2 is the same amount of anxiety as moving from 8 to 9, and that one person's 7 matches another person's 7. If you report it, say that you treated the scale as a number.
 
 **A ratio variable, taken down the ladder: `DistanceMiles`.** The census file records distance as a number of miles, so we can do everything, including the mean. The table below shows the same answers three ways: as recorded, sorted into four bins, and reduced to yes or no. Watch what can still be reported at each step down.
 
@@ -280,12 +280,12 @@ Each step down throws information away. From "{{< var ch03.miles.yes >}} yes, {{
 
 **Two variables at a time.** Finally, give variables their roles. "Do homeowners live farther out than renters?" has a nominal X (`Housing`) and a ratio Y (`DistanceMiles`). "Do people who listen to more hours of music like a faster tempo?" has a ratio X (`Hours per day`) and a ratio Y (`BPM`). Later in the course, the levels of X and Y are what pick the method. A nominal X with a ratio Y leads to comparing group means, in the chapters on the [t test](13-t-test.qmd) and [ANOVA](15-anova.qmd). Two ratio variables lead to [correlation](06-correlation-describing.qmd). Two nominal variables lead to [chi-square](19-chi-square.qmd).
 
-Where the people who work in Austin music live, and whether they plan to stay, matters to anyone who cares about live music in the city. Knowing each variable's level is what lets you report it without overstating it.
+Where the people who work in Austin music live and whether they plan to stay matter to anyone who cares about live music in the city. Knowing each variable's level is what lets you report it without overstating it.
 
 ::: {.box .history}
 ### History: The football numbers that did not know where they came from
 
-In 1953 Frederic Lord of the Educational Testing Service published a short story in the journal *The American Psychologist*. Its hero, Professor X, taught his students that numbers which are only ranks must never be added or averaged. In private he loved averaging test scores, and he did it behind a locked door. The guilt wore him down. He retired, and the university gave him the "football numbers" concession: a vending machine that sold players the cloth numbers for their uniforms.
+In 1953 Frederic Lord of the Educational Testing Service published a short story in the journal *The American Psychologist*. Its hero, Professor X, taught his students that numbers that are only ranks must never be added or averaged. In private he loved averaging test scores, and he did it behind a locked door. The guilt wore him down. He retired, and the university gave him the "football numbers" concession: a vending machine that sold players the cloth numbers for their uniforms.
 
 Then the freshman team came to complain. They had bought 1,600 numbers, and the sophomores were laughing at them because their numbers were so low. The professor asked a statistician, who added up every number that had been loaded into the machine and divided: 54.3. The freshmen's numbers averaged 50.3. The professor protested that football numbers are only labels and cannot be added. The statistician answered, "The numbers don't know that." A gap that size, he showed, would almost never happen by chance.
 
@@ -331,12 +331,12 @@ Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:
 | Is a cell stored as a number? | `=ISNUMBER(D2)` | TRUE |
 | Is a cell stored as text? | `=ISTEXT(A2)` | TRUE |
 
-`COUNTIF` takes two things inside its parentheses: the range of cells to look in, then what to count. It also exists in Google Sheets. A few things to know:
+`COUNTIF` takes two things inside its parentheses: the range of cells to look in, then what to count. It works the same way in Google Sheets. A few things to know:
 
 - **Text goes in quotation marks.** A number such as 4 does not need them. A comparison such as `">=10"` does.
-- **Spelling has to match.** Microsoft's help page says capital letters do not matter, so "renter" is counted too. It also warns that extra spaces before or after the text in a cell will throw the count off.
+- **Spelling has to match.** Capital letters do not matter, so "renter" is counted too—but extra spaces before or after the text in a cell will throw the count off.
 - **Make a full table and check the total.** List every category in a column, put a `COUNTIF` next to each one, and add the counts up. The total should equal the `COUNTA` result. If it is smaller, an answer is misspelled or a category is missing from your list. For this sheet, Renter ({{< var ch03.sheet.renter >}}), Homeowner ({{< var ch03.sheet.owner >}}), and Other ({{< var ch03.sheet.other >}}) add up to {{< var ch03.sheet.n >}}.
-- **Watch for numbers stored as text.** According to Microsoft, a number that Excel has stored as text sits at the left of its cell instead of the right, and may show a small green triangle in the corner. Such cells can cause problems in calculations. `=ISNUMBER(D2)` tells you for certain: it returns TRUE for a real number and FALSE for text.
+- **Watch for numbers stored as text.** A number that Excel has stored as text sits at the left of its cell instead of the right, and may show a small green triangle in the corner. Such cells can cause problems in calculations. `=ISNUMBER(D2)` tells you for certain: it returns TRUE for a real number and FALSE for text.
 
 **On the real file.** [Download the music census](../datasets/music-census.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `Housing` is in column {{< var ch03.file.col >}}, rows 2 to {{< var ch03.file.last_row >}}, so <code>{{< var ch03.file.formula >}}</code> returns {{< var ch03.file.renter >}}.
 
@@ -358,7 +358,7 @@ Practice the three-question method from section 3 on twelve variables—eight fr
 
 *Keyboard: Tab moves between buttons, and Enter or Space selects one.*
 
-**What you should have noticed.** Digits do not make a variable ratio: the jersey number is nominal and the 0 to 10 anxiety rating is ordinal. A topic measured in years or hours becomes ordinal once the answers are bins. And the two cards that stop at question 3, kickoff temperature and wake-up time, both have an arbitrary zero, so they are interval.
+**What you should have noticed.** Digits do not make a variable ratio: the jersey number is nominal and the 0-to-10 anxiety rating is ordinal. A topic measured in years or hours becomes ordinal once the answers are bins. And the two cards that stop at question 3, kickoff temperature and wake-up time, both have an arbitrary zero, so they are interval.
 
 ## 7. Key ideas in review
 
@@ -404,12 +404,12 @@ Each answer below contains a mistake that is easy to make in this chapter. Read 
 ::: {.spot}
 **Mistake 1. The average app**
 
-A survey stores the app students use most as a code: 1 = TikTok, 2 = Instagram, 3 = YouTube, 4 = Snapchat. Five students have the codes 1, 1, 2, 4 and 4. A student types `=AVERAGE` on the column, gets {{< var ch03.chk.app_mean >}}, and writes: "The average student is between Instagram and YouTube." **Can you spot the mistake?**
+A survey stores the app students use most as a code: 1 = TikTok, 2 = Instagram, 3 = YouTube, 4 = Snapchat. Five students have the codes 1, 1, 2, 4, and 4. A student types `=AVERAGE` on the column, gets {{< var ch03.chk.app_mean >}}, and writes: "The average student is between Instagram and YouTube." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-The codes are labels, so the variable is **nominal** and the mean means nothing. Nobody in the list even chose YouTube. Swap the code numbers around and the "average" changes although no student changed apps. Report counts: TikTok 2, Snapchat 2, Instagram 1. This list has two modes. (Sections 2 and 4)
+The codes are labels, so the variable is **nominal** and the mean is meaningless. Nobody in the list even chose YouTube. Swap the code numbers around and the "average" changes although no student changed apps. Report counts: TikTok 2, Snapchat 2, Instagram 1. This list has two modes. (Sections 2 and 4)
 
 </details>
 :::
@@ -417,7 +417,7 @@ The codes are labels, so the variable is **nominal** and the mean means nothing.
 ::: {.spot}
 **Mistake 2. It is about hours, so it is ratio**
 
-A question asks, "How many hours a week do you work for pay?" with the choices None, 1 to 10, 11 to 20 and More than 20. A student writes: "Hours are numbers with a true zero, so this variable is ratio and I can report the mean." **Can you spot the mistake?**
+A question asks, "How many hours a week do you work for pay?" with the choices None, 1 to 10, 11 to 20, and More than 20. A student writes: "Hours are numbers with a true zero, so this variable is ratio and I can report the mean." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -430,7 +430,7 @@ The level belongs to the answers, not to the topic. The answers here are four ra
 ::: {.spot}
 **Mistake 3. Twice as anxious**
 
-On a 0 to 10 scale for anxiety, Maya answers 8 and Jordan answers 4. A student writes: "Maya is twice as anxious as Jordan." **Can you spot the mistake?**
+On a 0-to-10 scale for anxiety, Maya answers 8 and Jordan answers 4. A student writes: "Maya is twice as anxious as Jordan." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -537,7 +537,7 @@ For which variable is the statement "twice as much" meaningful?
 - Jersey numbers: 22 against 11
 
 ::: {.explain}
-"Twice as much" needs a ratio variable: equal steps and a true zero. Minutes of listening has both, and 0 minutes means no listening. Fahrenheit has no true zero, the 1 to 5 scale is ordinal, and jersey numbers are nominal.
+"Twice as much" needs a ratio variable: equal steps and a true zero. Minutes of listening has both, and 0 minutes means no listening. Fahrenheit has no true zero, the 1-to-5 scale is ordinal, and jersey numbers are nominal.
 :::
 :::
 

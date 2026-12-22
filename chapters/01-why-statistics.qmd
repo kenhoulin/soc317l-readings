@@ -6,7 +6,7 @@ description: "Explain why a statistical claim still has to be checked by a perso
 ## 1. Lease season in West Campus
 
 ::: {.story}
-It is a weeknight in West Campus, and the renewal email from your leasing office has been sitting unread for three days. Your bed costs \${{< var ch01.bld.yours >}} a month. Your roommate does what anyone would do: she opens an AI chatbot and types, "Is \${{< var ch01.bld.yours >}} a month a good deal for West Campus?" Two seconds later she reads the answer to the room. "Yes. The average rent is about \${{< var ch01.bld.mean >}}, so you are paying less than average." She is already reaching for the pen.
+It is a sunny afternoon in West Campus, and the renewal email from your leasing office has been sitting unread for three days. Your bed costs \${{< var ch01.bld.yours >}} a month. Your roommate does what anyone would do: she opens an AI chatbot and types, "Is \${{< var ch01.bld.yours >}} a month a good deal for West Campus?" Two seconds later she reads the answer to the room. "Yes. The average rent is about \${{< var ch01.bld.mean >}}, so you are paying less than average." She is already hovering over the "Sign" button.
 
 You have questions. Average of what? Whose rents went into that number, and when? Is "average" the rent most people pay, or something else? Nobody in the room can say, and neither can the chatbot's answer. The arithmetic took two seconds. The questions are the hard part, and they are what this course teaches.
 :::
@@ -21,13 +21,13 @@ Why take a statistics course when a spreadsheet or an AI can do the arithmetic f
 
 - **You are about to sign a lease.** A chatbot, a leasing agent, or a website gives you an "average rent." If that number comes from the wrong buildings, or is the wrong kind of average, you can sign a bad deal and feel good about it. By the end of this chapter you will see how one building can honestly produce an average of \${{< var ch01.bld.mean >}} when almost nobody in it pays that much.
 - **An influencer tells you that "9 out of 10 students" love a study app.** Nine out of which ten? Who was asked, and who did the asking? The number can be perfectly true and still tell you nothing about whether the app will work for you.
-- **Your team has a report due.** In this course you will work with real data about Austin and about students in Excel. Excel will give you a number for anything you ask, including things that make no sense. Your grade depends on asking for the right thing, noticing when the output is wrong, and saying in plain words what it means.
+- **Your team has a report due.** In this course you will use Excel to work with real data about Austin and about students. Excel will give you a number for anything you ask, including things that make no sense. Your grade depends on asking for the right thing, noticing when the output is wrong, and saying in plain words what it means.
 
 That third situation is also your future job. Whatever you do after UT, someone will hand you a number that a machine produced and ask, "Can we trust this?" The person who can answer is useful. That is what the rest of this course builds, one tool at a time: how to describe a group (chapters 2 to 6), and then how to decide whether a pattern is real or just luck (the rest of the course).
 
 ### What statistics is
 
-**Statistics** is the craft of learning from data: collecting it, summarizing it, and deciding what it does and does not let you say.
+**Statistics** is the craft of learning from data: collecting them, summarizing them, and deciding what they do and do not let you say.
 
 Three words in that sentence will come back in every chapter.
 
@@ -45,7 +45,7 @@ That leaves three jobs, and they are yours.
 2. **Check.** Look at the output and ask whether it can possibly be right. A rent of \$14,000 is a typo. An average that almost nobody pays is a warning sign. An AI can also state things that are false in the same calm voice it uses for things that are true, so "it sounded sure" is not a check.
 3. **Explain.** Say in plain words what the number means, who it is about, and what it does not show.
 
-Can an AI help with these three jobs? Yes, and you may find it useful. But to brief it well and to catch it when it is wrong, you have to know what a good answer looks like. That knowledge is what you are here to get.
+Can an AI help with these three jobs? Yes, and you may find it useful. But to prompt it well and to catch it when it is wrong, you have to know what a good answer looks like. That knowledge is what you are here to get.
 
 ### Why a sociology student needs this
 
@@ -59,7 +59,7 @@ This is the first chapter, so here is how to read the rest. Every chapter has th
 
 - **Section 1** is a short scene. The rest of the chapter stays in that scene.
 - **Section 3** takes a formula apart. Each piece of the formula has its own color, and the same color marks that piece in the explanation. Section 3 of this chapter shows you the colors on a very gentle formula.
-- **Boxes** sit at the end of a section and never interrupt it. There are five kinds, and the title always names the kind: **Why** (a question a curious student would ask), **Watch out** (a common mistake), **Remember** (a reminder of an earlier chapter, starting in chapter 2), **History** and **Fun fact** (true stories, with sources listed at the end of the chapter).
+- **Boxes** sit at the end of a section and never interrupt it. There are five kinds, and the title always names the kind: **Why** (a question a curious student would ask), **Watch out** (a common mistake), **Remember** (a reminder of an earlier chapter, starting in chapter 2), and **History** and **Fun fact** (true stories, with sources listed at the end of the chapter).
 - **Section 6** has something to play with. If you only have time for one section, make it that one.
 - **Sections 7 to 9** are for testing yourself: a one-screen review, then "Spot the mistake" (sample wrong answers; select "Show the mistake" to see what went wrong), then "Check yourself" (a short quiz that tells you right away if you are right). None of it is graded and nothing you type is sent anywhere.
 - **Section 10** links to a practice set with more questions.
@@ -169,7 +169,7 @@ So when a number comes back from Excel, a website, or a chatbot, do not stop at 
 
 In 2023, in a federal court in New York, two lawyers filed a document for their client, Roberto Mata, in his case against Avianca. A document like that supports its argument by citing earlier court cases. This one had been researched with ChatGPT, and it cited court cases that did not exist. One of them was called *Varghese v. China Southern Airlines*. The chatbot had invented the judges' opinions, quotations included.
 
-Here is the part worth remembering. When one of the lawyers began to have doubts, he asked ChatGPT directly whether *Varghese* was a real case. It answered that the case "does indeed exist" and told him it could be found on Westlaw and LexisNexis, two legal databases. That was false too. On June 22, 2023 the judge imposed a \$5,000 penalty jointly on the two lawyers and their law firm.
+Here is the part worth remembering. When one of the lawyers began to have doubts, he asked ChatGPT directly whether *Varghese* was a real case. It answered that the case "does indeed exist" and told him it could be found on Westlaw and LexisNexis, two legal databases. That was false too. On June 22, 2023, the judge imposed a \$5,000 penalty jointly on the two lawyers and their law firm.
 
 The judge's order does not say "never use a chatbot." It says there is nothing wrong in itself with using a reliable AI tool for help, and that lawyers must still make sure that what they file is accurate. Asking the same tool "are you sure?" is not a check. A check goes around the tool: to the source, to the data, or to your own sense of whether the answer can be right.
 :::
@@ -178,7 +178,7 @@ The judge's order does not say "never use a chatbot." It says there is nothing w
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. **What:** each place's most recent routine inspection, with its score out of 100, from inspections made from December 2023 to November 2026. These are complete records of that period, not a random sample. **Source:** {{< var src.food.cite >}} ([City of Austin data]({{< var src.food.url >}})). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
+**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. **What:** each place's most recent routine inspection, with its score out of 100, from inspections between December 2023 and November 2026. These are complete records of that period, not a random sample. **Source:** {{< var src.food.cite >}} ([City of Austin data]({{< var src.food.url >}})). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
 :::
 
 Now the same path on real data, with a claim you might hear over dinner: "Austin restaurants are filthy." Is that true?
@@ -266,7 +266,7 @@ Human genes have short official names, and some of them look like something else
 
 In 2016 three researchers, Mark Ziemann, Yotam Eren, and Assam El-Osta, decided to find out how often this had slipped into published science. They screened 35,175 Excel files attached to papers in 18 journals from 2005 to 2015. Of the 3,597 papers that included lists of genes, 704 had gene names that had been turned into dates or numbers. That is 19.6 percent: about one in five of the papers that had lists of genes in Excel files.
 
-In the end it was the genes that changed. In 2020 it was reported that the committee in charge of human gene names had renamed 27 of them: SEPT1 is now SEPTIN1, and MARCH1 is now MARCHF1.
+In the end it was the genes that changed. In 2020, the committee in charge of human gene names renamed 27 of them: SEPT1 is now SEPTIN1, and MARCH1 is now MARCHF1.
 
 Nobody's arithmetic was wrong in any of those papers. What was missing was a person looking at the sheet and asking, "Is this what I put in?"
 :::
@@ -302,7 +302,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 **What statistics is**
 
-- **Statistics** is the craft of learning from data: collecting it, summarizing it, and deciding what it lets you say. (Section 2)
+- **Statistics** is the craft of learning from data: collecting them, summarizing them, and deciding what they let you say. (Section 2)
 - **Data** are recorded answers or measurements. A **summary** is a few numbers that stand in for the data. A **claim** is a sentence about the world that leans on the summary. (Section 2)
 - Sociology asks about groups, and questions about groups can only be answered with data from many people. (Section 2)
 
@@ -310,7 +310,7 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 - Every claim travels the same path: **question, data, summary, claim**. It is only as strong as its weakest step. (Section 3)
 - Software and AI do the summary step quickly and without arithmetic slips. Your three jobs are to **choose** (the question, the data, the summary), to **check** (can this output be right?), and to **explain** (what it means and what it does not). (Sections 2 and 3)
-- When someone hands you a number, walk the path backward: what is the claim, what summary is it, what data went in, what was the question? (Section 3)
+- When someone hands you a number, walk the path backward: what is the claim, what summary is it, what data went in, and what was the question? (Section 3)
 - Asking the same tool "are you sure?" is not a check. A check goes around the tool. (Section 3)
 
 **Two tools you already have**
@@ -342,7 +342,7 @@ She put a number in her paper without knowing anything on the path behind it. Wh
 ::: {.spot}
 **Mistake 2. The Gregory Gym survey**
 
-Outside Gregory Gym on a weekday afternoon, a student asks 30 people walking out whether they exercise regularly. 27 say yes. He writes: "90 percent of UT students exercise regularly." **Can you spot the mistake?**
+Outside Gregory Gym on a weekday afternoon, a student asks 30 people walking out whether they exercise regularly. Twenty-seven say yes. He writes: "90 percent of UT students exercise regularly." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -355,7 +355,7 @@ The percent is right: 27 ÷ 30 × 100 = 90. The data and the claim are the probl
 ::: {.spot}
 **Mistake 3. Out of what?**
 
-A survey goes to 50 students. 40 answer the question "Flour or corn tortillas?" and 10 leave it blank. 12 of those who answered say corn. A student writes: "24 percent of students who answered prefer corn." **Can you spot the mistake?**
+A survey goes to 50 students. Forty answer the question "Flour or corn tortillas?" and 10 leave it blank. Twelve of those who answered say corn. A student writes: "24 percent of students who answered prefer corn." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
@@ -381,7 +381,7 @@ The arithmetic is fine: 2 ÷ 2 × 100 = 100. But a percent hides its total, and 
 ::: {.spot}
 **Mistake 5. The range that stopped early**
 
-A club keeps a Data sheet with the credit hours of its 40 members in cells B2 to B41. A student types `=AVERAGE(B2:B31)` and reports the result as the club's mean. **Can you spot the mistake?**
+A club keeps a **Data** sheet with the credit hours of its 40 members in cells B2 to B41. A student types `=AVERAGE(B2:B31)` and reports the result as the club's mean. **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>

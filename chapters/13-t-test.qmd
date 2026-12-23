@@ -1,10 +1,494 @@
 ---
 title: "The two-sample t test"
-description: "Choose and run a two-sample t test and read the output."
+description: "Compare the means of two groups, or of the same cases measured twice, and decide whether the gap is more than chance."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Choose and run a two-sample t test and read the output.
+## 1. Moving bikes on Rio Grande Street
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+You have a part-time job moving bikes. Austin's bike-share system has stations all over the center of town, and the bikes never end up where people want them. So on Saturday morning you are on Rio Grande Street in a van, lifting bikes off a full rack in West Campus and driving them to an empty one near the lake.
+
+Your coworker has done this for three years and has theories. "Weekend people ride forever," she says, strapping down a wheel. "On a Tuesday, a bike is back in ten minutes. On a Saturday, you may as well wave goodbye to it." If she is right, it matters. Bikes that stay out longer are not there for the next person, and the system needs more of them on the street on weekends.
+
+But is she right, or does she just remember the Saturdays that annoyed her? The trip records are public. This time there is no benchmark to test against, no 90 points and no 60 minutes. There are two groups of days, and you want to know whether they differ.
 :::
+
+![Bikes on Rio Grande Street, in West Campus.](../images/photos/13-rio-grande.jpg){fig-alt="Three people on bicycles ride toward the camera in a two-way bike lane on a sunny, tree-lined street. A fourth rides away on the other side. A stop sign and parked cars are behind them."}
+
+## 2. The idea
+
+### Two groups, one question
+
+Most questions about people compare groups. Do students who are the first in their family to go to college work different hours from other students? Do patients recover faster on the new drug than on the old one? Do men and women with the same job earn the same pay?
+
+Each has the same shape. One variable puts cases into **two groups** (first-generation or not, new drug or old). The other is a **number you can average** (hours, days, dollars). In the language of [Chapter 3](03-variables-measurement.qmd), the independent variable is nominal with two values, and the dependent variable is interval or ratio. When you see that shape, use a **two-sample t test**.
+
+Figure 1 shows your coworker's claim as data. Each dot is one day, drawn at random from the bike system's records: 20 weekdays and 20 weekend days. The position of the dot is how long that day's trips lasted, on average. Look at the two means, and then at how much the dots overlap.
+
+![Figure 1. Average trip length on 40 days drawn at random.](../images/13-dots.svg){fig-alt="Two rows of dots on a scale from 6 to 24 minutes. The 20 weekdays run from about 8 to 15 minutes, with a mean of {{< var ch13.mi.m1 >}}. The 20 weekend days run from about 10 to 22 minutes, with a mean of {{< var ch13.mi.m2 >}}. The two rows overlap between 10 and 15 minutes."}
+
+Weekend days averaged {{< var ch13.mi.m2 >}} minutes and weekdays {{< var ch13.mi.m1 >}}. That is a gap of {{< var ch13.mi.gapabs >}} minutes. The rows overlap, though: some weekdays had longer trips than some weekend days. A different draw of 40 days would give a different gap. So the question is the one you know from [Chapter 10](10-statistical-significance.qmd). Could a gap this big be the luck of the draw?
+
+### The null: no gap
+
+The hypotheses are about the two **population** means, μ₁ and μ₂.
+
+- **H₀:** The two population means are equal (μ₁ = μ₂). Any gap in the sample is chance.
+- **H₁:** They are not equal (μ₁ ≠ μ₂).
+
+A Z test needed a benchmark from outside. Here the null brings its own: a gap of **zero**. That is why the two-sample test is used so much more than the one-sample test. You rarely know what a population average *should* be. You often want to know whether two of them are the same.
+
+### Why t and not z?
+
+In the [chapter on the Z test](11-z-test.qmd), the standard error used s, the sample standard deviation, in place of σ, the one for the population. With hundreds of cases that swap is harmless. With 20 it is not. A small sample can easily produce an s that is too small, and then the standard error is too small, and an ordinary gap looks enormous.
+
+William Gosset, the Guinness brewer you met in the [chapter on center and spread](04-center-spread.qmd), who signed his papers "Student," worked out the repair. When s comes from a small sample, compare your result with a curve that has fatter tails. That curve is the **t curve**, and there is a whole family of them, one for each amount of information you have about the spread. Figure 2 shows one of them beside the normal curve.
+
+![Figure 2. The t curve allows for more extreme results than the normal curve.](../images/13-curves.svg){fig-alt="Two bell curves centered at 0. The t curve with 3 degrees of freedom, a solid line, is lower in the middle than the dashed normal curve and higher in both tails. The areas beyond minus 2 and 2 under the t curve are shaded."}
+
+Figure 2 shows an extreme case, two groups with only 5 people in all. On the normal curve, {{< var ch13.curves.npct >}} percent of results land more than 2 standard errors from the center. On this t curve, {{< var ch13.curves.tpct >}} percent do. So with 5 people, a result 2 standard errors out is nothing special.
+
+The amount of information is called the **degrees of freedom**, or **df**. For two groups, it is the total number of cases minus 2. The more degrees of freedom, the closer the t curve is to the normal curve. By about 30 they are hard to tell apart, and by 200 you could swap them and nobody would notice. That is why people say to use a t test for small samples. In practice, software uses t for all of them, because it is right for small samples and just as right for large ones. The t curve repairs the shaky s and nothing else. The cases should be random and independent of one another within each group. With small groups, check that the values are not badly skewed and have no wild outliers.
+
+### Independent or paired?
+
+Before any arithmetic, ask how the two sets of numbers are related.
+
+- **Independent samples.** The cases in one group have nothing to do with the cases in the other. The 20 weekdays and the 20 weekend days are independent: no particular Tuesday belongs with a particular Saturday.
+- **Paired samples.** Each number in one set has a partner in the other. The usual case is *before and after*: the same person, restaurant, or city, measured twice. Twins and couples are pairs too.
+
+It is not a detail. A paired design is often far better at finding a difference, and it needs a different calculation. Section 3 does both.
+
+::: {.box .remember}
+### Remember: every sample mean wobbles
+
+In the [chapter on the Central Limit Theorem](09-clt-standard-error.qmd), one sample mean strayed from the truth by about one standard error, s ÷ √n. Now there are two sample means, and both of them wobble. The gap between them carries the wobble of both, so its standard error is larger than either one alone.
+:::
+
+::: {.box .why}
+### Why do we subtract 2 to get the degrees of freedom?
+
+In [Chapter 4](04-center-spread.qmd), the standard deviation divided by n − 1. Once you know the mean, the last value is not free to vary: it has to be whatever makes the average come out right. One piece of information was used up.
+
+Here we use two standard deviations, one for each group, so we measure from two means. Each mean uses up one piece. With 20 and 20 cases, that leaves 19 + 19 = 38, which is 40 − 2.
+:::
+
+::: {.box .history}
+### History: twenty thousand children and a kind mistake
+
+In the spring of 1930, researchers in Lanarkshire, Scotland, ran an enormous experiment. For four months, about 10,000 schoolchildren drank three-quarters of a pint of milk a day, and about 10,000 others got none. Everybody was weighed and measured before and after. Did milk help them grow?
+
+The groups were supposed to be chosen by ballot or by the alphabet. Then came a fatal act of kindness. If a group looked as though it had too many well-fed or too many hungry children, teachers were allowed to swap some of them. When the results arrived, the children *without* milk had started out taller and heavier than the children with it.
+
+Student, the inventor of the t test, wrote the review. The likely reason, he thought, was that teachers could not help giving the milk to the children who needed it most. So the two groups were never alike, and twenty thousand children could not fix that.
+
+His suggestion was humbling. Take 50 pairs of identical twins, he wrote, toss a coin to decide which twin gets raw milk and which gets pasteurized, and compare within each pair. He expected a more reliable answer from those hundred children than from the twenty thousand.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** Take the gap between the two sample means and divide it by the standard error of that gap.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{t} = \frac{\term{b}{\bar{x}_1 - \bar{x}_2}}{\term{c}{SE}}$$
+
+$$\term{c}{SE} = \sqrt{\frac{\term{d}{s_1^2}}{\term{e}{n_1}} + \frac{\term{d}{s_2^2}}{\term{e}{n_2}}}$$
+
+- [t]{.term .term-a} is the **test statistic**: how many standard errors apart the two means are.
+- [x̄₁ − x̄₂]{.term .term-b} is the **gap** between the two sample means. The null says the true gap is 0.
+- [SE]{.term .term-c} is the **standard error of the gap**, how far apart two sample means typically land by chance when the populations are the same.
+- [s₁² and s₂²]{.term .term-d} are the two sample **variances**, the standard deviations squared.
+- [n₁ and n₂]{.term .term-e} are the two sample sizes.
+:::
+
+**Step 3. How the pieces work together.** It is the same comparison as in the Z test: **the gap you saw, measured against the gaps luck produces.** Only the ruler is new.
+
+Look inside the square root. In Chapter 9, the standard error of one mean was s ÷ √n. Square that and you get s² ÷ n. So the formula takes the squared wobble of the first mean, adds the squared wobble of the second, and takes the square root to get back to ordinary units. When the two groups are the same size, this gives exactly the standard error behind Excel's `T.TEST` type 2, the course default (Section 5). When they are not, let Excel do the arithmetic.
+
+Here is a clean example. Suppose you ask 25 first-generation students and 25 other students how many hours a week they work for pay. The first group averages 14 hours with a standard deviation of 4. The second averages 12 with a standard deviation of 3.
+
+1. **Square each standard deviation and divide by n.** 16 ÷ 25 = 0.64, and 9 ÷ 25 = 0.36.
+2. **Add and take the square root.** 0.64 + 0.36 = 1, and √1 = 1. The standard error is 1 hour.
+3. **Divide.** The gap is 14 − 12 = 2 hours, so t = 2 ÷ 1 = 2.
+
+Now change one piece at a time.
+
+- **A bigger gap makes t bigger.** With a gap of 3 hours, t = 3.
+- **Bigger groups make t bigger.** With 100 students in each group, the standard error is 0.5, and t = 4.
+- **More variety inside the groups makes t smaller.** Double both standard deviations and the standard error is 2, so t = 1. When people in the same group differ a lot from one another, a gap of 2 hours *between* the groups means less.
+
+The sign of t only says which group you wrote first. If you put the others first, you get −2, and everything else stays the same.
+
+### From t to p
+
+As with z, p is the area beyond t in the tails of the curve. A non-directional hypothesis ("the means are *different*") counts both tails. In Excel, `=T.DIST.2T(2,48)` gives the two-tailed area beyond t = 2 with df = 25 + 25 − 2 = 48. It returns 0.051.
+
+So we fail to reject, by a hair. On the normal curve, the same 2 would have given 0.046, and we would have rejected. That is the difference Gosset's curve makes: with small groups, it asks for a little more.
+
+**Step 4. Put in the numbers.** The 20 weekdays have a mean of {{< var ch13.mi.m1 >}} minutes and a standard deviation of {{< var ch13.mi.s1 >}}. The 20 weekend days have a mean of {{< var ch13.mi.m2 >}} and a standard deviation of {{< var ch13.mi.s2 >}}.
+
+::: {.formula-steps}
+1. Squared, the standard deviations are {{< var ch13.mi.v1 >}} and {{< var ch13.mi.v2 >}} (using all the decimals). [s₁²]{.term .term-d} ÷ [n₁]{.term .term-e} = {{< var ch13.mi.v1 >}} ÷ 20 = {{< var ch13.mi.q1 >}}, and [s₂²]{.term .term-d} ÷ [n₂]{.term .term-e} = {{< var ch13.mi.v2 >}} ÷ 20 = {{< var ch13.mi.q2 >}}.
+2. [SE]{.term .term-c} = the square root of ({{< var ch13.mi.q1 >}} + {{< var ch13.mi.q2 >}}) = {{< var ch13.mi.se >}} minutes.
+3. [x̄₁ − x̄₂]{.term .term-b} = {{< var ch13.mi.m1 >}} − {{< var ch13.mi.m2 >}} = {{< var ch13.mi.gap >}} minutes.
+4. [t]{.term .term-a} = {{< var ch13.mi.gap >}} ÷ {{< var ch13.mi.se >}} = {{< var ch13.mi.t >}}, with df = 20 + 20 − 2 = {{< var ch13.mi.df >}}.
+5. Two-tailed, p is {{< var ch13.mi.p >}}.
+:::
+
+**Step 5. What it tells you.** The two means are {{< var ch13.mi.abst >}} standard errors apart. If weekdays and weekends had the same average, a gap this large would turn up less than once in a thousand draws. Reject the null. Your coworker has a point.
+
+### The paired t test
+
+When the numbers come in pairs, you do not need a new formula. You need one new step. **For each pair, find the change. Then test whether the average change is zero.**
+
+::: {.formula}
+$$\term{a}{t} = \frac{\term{b}{\bar{d}}}{\term{c}{s_d \div \sqrt{n}}}$$
+
+- [t]{.term .term-a} is the test statistic, with **n − 1** degrees of freedom.
+- [d̄]{.term .term-b} ("d-bar") is the **mean of the changes**, one change for each pair.
+- [s~d~ ÷ √n]{.term .term-c} is its standard error: the standard deviation **of the changes**, divided by the square root of the number of **pairs**.
+:::
+
+This is the one-sample test from Chapter 11 with a benchmark of 0, except that p comes from the t curve with n − 1 degrees of freedom. Suppose 9 students record their sleep before and after they stop keeping a phone by the bed. On average they gain 0.5 hours, and the changes have a standard deviation of 0.75. The standard error is 0.75 ÷ √9 = 0.25, so t = 0.5 ÷ 0.25 = 2. With df = 8, p = 0.081. Nine pairs are not enough to settle it.
+
+What makes pairing powerful is what disappears. People differ enormously in how much they sleep, and in an independent-samples test all of that variety goes into the standard error. In a paired test, each person is compared only with themselves. The night owls and the early birds cancel out, and only the *changes* are left to vary.
+
+<details>
+<summary>Equal or unequal variances: Excel's "type 2" and "type 3"</summary>
+
+The classic t test assumes that the two *populations* are equally spread out, even if their means differ. Under that assumption, it is best to pool both groups into one estimate of the variance:
+
+$$s_p^2 = \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$$
+
+$$SE = \sqrt{s_p^2 \left(\frac{1}{n_1} + \frac{1}{n_2}\right)}$$
+
+Excel's `T.TEST` function (Section 5) calls this **type 2**, and it is the version this course uses. When the two groups are the same size, as in this chapter's main example, it gives *exactly* the same standard error as the formula in Step 2. When the sizes differ, the answers are close as long as the two standard deviations are similar.
+
+**Type 3**, also called Welch's test, does not assume equal spread. It is the safer choice when one group is much more spread out than the other *and* the groups differ in size. For the bike data, both types give p less than 0.001.
+
+</details>
+
+::: {.box .watchout}
+### Watch out: paired or not is decided by the design
+
+Two columns of the same length are not a pair. Put the 20 weekday averages and the 20 weekend averages in two columns side by side, and the first weekday still has no connection with the first weekend day. You could shuffle one column and lose nothing. Try that with "before" and "after" columns and you would destroy the data. That is the check. **If you can shuffle one column without losing information, the samples are independent.**
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+- **MetroBike days.** {{< var src.daysample.n >}} days, 20 weekdays and 20 weekend days, drawn at random from the 264 days with trips between September 1, 2025, and May 24, 2026. The rows are days, not people. Each has the average length of that day's MetroBike trips (`MeanMinutes`) and the number of trips (`Trips`). **Source:** {{< var src.daysample.cite >}} [Austin MetroBike Trips on the City's data portal]({{< var src.daysample.url >}}). [Download bike-day-sample.xlsx](../datasets/bike-day-sample.xlsx) or read the [bike day sample codebook](../datasets.qmd#bike-day-sample). All 264 days are in [bike-days.xlsx](../datasets/bike-days.xlsx), with the [bike days codebook](../datasets.qmd#bike-days).
+- **Inspection pairs.** {{< var src.pairs.n >}} places that serve food, each with the scores of its two latest routine inspections. These are all such places, not a random draw. As in [Chapter 11](11-z-test.qmd), we treat them as a sample from a longer run. **Source:** {{< var src.pairs.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.pairs.url >}}). [Download inspection-pairs.xlsx](../datasets/inspection-pairs.xlsx) or read the [inspection pairs codebook](../datasets.qmd#inspection-pairs).
+:::
+
+### Do trip lengths differ on weekends?
+
+1. **Research question.** Do bike trips on weekends and on weekdays differ in length?
+2. **Hypotheses.** H₀: the mean of the daily average trip lengths is the same on weekdays and weekends (μ₁ = μ₂). H₁: it is different (μ₁ ≠ μ₂).
+3. **Significance level.** α = 0.05, two-tailed.
+4. **Data.** Weekdays: n = 20, x̄ = {{< var ch13.mi.m1 >}}, s = {{< var ch13.mi.s1 >}}. Weekend days: n = 20, x̄ = {{< var ch13.mi.m2 >}}, s = {{< var ch13.mi.s2 >}}.
+5. **Test.** t = {{< var ch13.mi.t >}}, df = {{< var ch13.mi.df >}}, p < 0.001.
+6. **Decision and plain-English conclusion.** Reject the null. "A day's average trip was {{< var ch13.mi.gapabs >}} minutes longer on weekend days than on weekdays, on average ({{< var ch13.mi.m2 >}} against {{< var ch13.mi.m1 >}} minutes). A difference this large would be very unlikely by chance, t({{< var ch13.mi.df >}}) = {{< var ch13.mi.t >}}, p < .001."
+
+The number in parentheses after t is the degrees of freedom. That is how results are written in published articles.
+
+The test does not say *why*. Perhaps weekend riders are visitors circling the lake, and weekday riders are students late for class. Perhaps the same people simply slow down on Saturdays. The records show trips, not reasons.
+
+### Does the number of trips differ on weekends?
+
+Same 40 days, different question: the number of trips per day.
+
+| Measure | Weekdays (n = 20) | Weekend days (n = 20) | Gap | t | p |
+|---|---|---|---|---|---|
+| Trip length (minutes) | {{< var ch13.mi.m1 >}} | {{< var ch13.mi.m2 >}} | {{< var ch13.mi.gap >}} | {{< var ch13.mi.t >}} | {{< var ch13.mi.p >}} |
+| Trips per day | {{< var ch13.tr.m1 >}} | {{< var ch13.tr.m2 >}} | {{< var ch13.tr.gap >}} | {{< var ch13.tr.t >}} | {{< var ch13.tr.p >}} |
+
+Weekdays had {{< var ch13.tr.gapabs >}} more trips (using all the decimals), which sounds like a lot. But p = {{< var ch13.tr.p >}}. We fail to reject the null. The number of trips varies wildly from day to day (weekdays have a standard deviation of {{< var ch13.tr.s1 >}} trips), perhaps because weather, exams, and holidays change how many people ride. Against that much noise, 20 days a side cannot show that the gap is real.
+
+So is there no difference? This is one of the rare times when you can look behind the curtain, because the City publishes every day. Across all 264 days, weekdays averaged {{< var ch13.atr.m1 >}} trips and weekend days {{< var ch13.atr.m2 >}}. Those days are the whole population: the gap is real, and it is about the size our sample showed. Our sample missed it. In the language of [Chapter 10](10-statistical-significance.qmd), that is a **Type II error**, and it is why we say "fail to reject" and not "there is no difference."
+
+### Same kitchens, measured twice
+
+Now a paired question. Did restaurants in one part of Austin do better or worse at their latest inspection than at the one before? Take ZIP code 78745, in far South Austin, where {{< var ch13.pair.n >}} places have two routine inspections on record. Each place gives one number: its latest score minus its previous one. Figure 3 shows those changes.
+
+![Figure 3. How {{< var ch13.pair.n >}} kitchens in 78745 changed from one inspection to the next.](../images/13-change.svg){fig-alt="Bar chart of changes in score, from about minus 18 to plus 19 points, with one tall cluster near 0. {{< var ch13.pair.down >}} places went down, {{< var ch13.pair.up >}} went up, and {{< var ch13.pair.same >}} did not change. A dashed line marks the mean change of about minus 1.3 points."}
+
+The average went from {{< var ch13.pair.before >}} to {{< var ch13.pair.after >}}, a mean change of {{< var ch13.pair.m >}} points. Here is the test done the right way, and then done as if the two columns were strangers.
+
+| Test | Mean change | What goes into the SE | SE | t | p |
+|----------|--------|--------------------|------|------|----------|
+| **Paired** | {{< var ch13.pair.m >}} | how much the *changes* vary (s~d~ = {{< var ch13.pair.s >}}) | {{< var ch13.pair.se >}} | {{< var ch13.pair.t >}} | {{< var ch13.pair.p >}} |
+| Independent (wrong here) | {{< var ch13.pair.m >}} | how much the *kitchens* vary (s = {{< var ch13.pair.up_s1 >}} and {{< var ch13.pair.up_s2 >}}) | {{< var ch13.pair.up_se >}} | {{< var ch13.pair.up_t >}} | {{< var ch13.pair.up_p >}} |
+
+The gap is identical. The ruler is not. Kitchens differ a good deal from one another, and the paired test removes those differences because each kitchen is compared with itself. The wrong test would have missed the change. As for its size, a drop of {{< var ch13.pair.mabs >}} points on a 100-point scale may not alarm anyone. Whether it should is a question for the [next chapter, on effect size](14-effect-size.qmd).
+
+One more warning. We picked 78745 because it makes a clear example. If you ran this test on every ZIP code with at least 30 places, you would run {{< var ch13.zips.n >}} tests, and about {{< var ch13.zips.chance >}} would be "significant" even if nothing had changed anywhere. ({{< var ch13.zips.sig >}} are, so something is probably going on.) Whenever a result was chosen from many, ask how many.
+
+::: {.box .funfact}
+### Fun fact: 41 shades of blue
+
+In 2009 a well-known designer named Douglas Bowman quit Google, and he explained why in a blog post. A team could not decide between two blues, he wrote, "so they're testing 41 shades between each blue."
+
+He did not mean a survey. Google did what this chapter does, at an enormous scale. Show some visitors one shade and other visitors another. Who sees which is decided by chance, so the groups differ in other ways only by chance. Then compare the averages and ask whether the gap is more than luck. In the technology business it is called an **A/B test**. If you used an app today, you may well have been in one, and nobody told you which group you were in.
+
+Bowman was not against data. He was tired of having to prove every small choice, including, he said, whether a line should be 3, 4, or 5 pixels wide. You may side with him or with Google. Either way, notice what the machine at the center of the argument is: groups chosen by chance, their averages, and the gaps between them. With 41 shades, that is many comparisons at once: ask how many.
+:::
+
+## 5. How to do it in Excel
+
+[Download bike-day-sample.xlsx](../datasets/bike-day-sample.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `MeanMinutes` is in column {{< var ch13.col >}}. The file is sorted, so weekdays are in rows 2 to 21 and weekend days in rows 22 to 41. Put the results in column I, with labels in column H.
+
+| Cell | Label | Type this | You get |
+|----|---------|----------------|-------|
+| I1 | Mean, weekdays | <code>{{< var ch13.x.m1 >}}</code> | {{< var ch13.mi.m1 >}} |
+| I2 | Mean, weekends | <code>{{< var ch13.x.m2 >}}</code> | {{< var ch13.mi.m2 >}} |
+| I3 | SD, weekdays | <code>{{< var ch13.x.s1 >}}</code> | {{< var ch13.mi.s1 >}} |
+| I4 | SD, weekends | <code>{{< var ch13.x.s2 >}}</code> | {{< var ch13.mi.s2 >}} |
+| I5 | SE of the gap | `=SQRT(I3^2/20+I4^2/20)` | {{< var ch13.mi.se >}} |
+| I6 | t | `=(I1-I2)/I5` | {{< var ch13.mi.t >}} |
+| I7 | df | `=20+20-2` | {{< var ch13.mi.df >}} |
+| I8 | p, two-tailed | `=T.DIST.2T(ABS(I6),I7)` | {{< var ch13.mi.p >}} |
+
+`T.DIST.2T` counts both tails for you, so do **not** double its answer. It refuses negative numbers, which is why `ABS` is there. Excel may show the result as {{< var ch13.mi.psci >}}. That is scientific notation: move the decimal point five places to the left.
+
+### The shortcut: T.TEST
+
+One function goes straight from the data to the p-value:
+
+<code>{{< var ch13.x.ttest >}}</code>
+
+It has four inputs: the first group, the second group, the number of **tails**, and the **type**.
+
+| Type | What it means | Use it for |
+|---|-----------|------------------|
+| `1` | Paired | The same cases measured twice, or matched pairs |
+| `2` | Independent, equal variances | Two separate groups (this course's default) |
+| `3` | Independent, unequal variances | Two separate groups with very different spreads and sizes |
+
+It returns the same p-value as your table. For the number of trips, change the column: <code>{{< var ch13.x.trips >}}</code> returns {{< var ch13.tr.p >}}.
+
+For the paired test, [download inspection-pairs.xlsx](../datasets/inspection-pairs.xlsx). `PreviousScore` is in column {{< var ch13.c1 >}} and `LatestScore` in column {{< var ch13.c2 >}}, and ZIP code 78745 is rows {{< var ch13.pair.first >}} to {{< var ch13.pair.last >}}. Type <code>{{< var ch13.x.paired >}}</code>, with 1 at the end for "paired." It returns a p-value {{< var ch13.pair.p >}}. Change the 1 to a 2 and you get the wrong test and {{< var ch13.pair.up_p >}}.
+
+`T.TEST` gives you a p-value and nothing else: no means, no gap, no t. Always put `AVERAGE` beside it, or you will know that two groups differ without knowing which one is higher. `T.TEST` works the same way in Google Sheets.
+
+::: {.box .watchout}
+### Watch out: T.TEST does not know what you predicted
+
+Enter 1 as the third input (tails), and Excel cuts the two-tailed p-value in half. It does not check that the gap went in the direction you predicted. If you predicted that weekday trips are *longer* and typed 1, Excel would hand you a tiny p-value for a result that went exactly the other way. Use one tail only if you set the direction before seeing the data, and look at the means before you believe the number.
+:::
+
+## 6. Try it yourself: interactive
+
+Move two groups apart, spread them out, or make them larger, and watch what t does.
+
+**What this shows.** The two curves are the trip lengths of individual riders in two groups, A (solid) and B (dashed). The table gives the gap, its standard error, t, p, and the decision.
+
+**What to try.**
+
+1. At the start, the means are 10 and 12, the standard deviation is 3, and each group has 20 people. What is the decision?
+2. Raise the standard deviation to 4.5. The gap is still 2 minutes. Why does the decision change?
+3. Put the standard deviation back to 3 and move B's mean to 11. How many people per group does it take for a 1-minute gap to be significant?
+4. Reset, and choose "A is greater than B (one-tailed)." What happens to p?
+
+<link rel="stylesheet" href="../widgets/unit3-widgets.css">
+<div class="u3-widget t-explorer"></div>
+<script src="../widgets/unit3-common.js" defer></script>
+<script src="../widgets/13-t-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, and the arrow keys change a slider or a menu.*
+
+**What you should have noticed.** The starting gap is significant (p = 0.042). With more spread, the same gap is not (p = 0.168), because the curves overlap more and the standard error grows. A 1-minute gap is not significant with 40 people per group and is with 80 (p = 0.037). And if you predict that A is greater when B is, p is 0.979: the evidence points the other way.
+
+## 7. Key ideas in review
+
+**When to use it**
+
+- Two groups and a number you can average: the **two-sample t test**. The null says that the two population means are equal, a gap of zero. (Section 2)
+- The cases (or pairs) should be random and independent of one another within each group. With small groups (under about 30 each), the values should not be badly skewed or have wild outliers. (Section 2)
+- **Independent** samples have no connection. **Paired** samples are the same cases measured twice, or matched. If you can shuffle one column without losing information, they are independent. (Sections 2 and 3)
+
+**The formula**
+
+- **t = (x̄₁ − x̄₂) ÷ SE**, with SE = √(s₁²/n₁ + s₂²/n₂) and df = n₁ + n₂ − 2. When the groups are the same size, this SE is exactly the one behind `T.TEST` type 2, the course default. (Sections 3 and 5)
+- **Paired:** find each change, then t = mean change ÷ (s~d~ ÷ √n), with df = n − 1. (Section 3)
+- t gets farther from 0 when the gap is bigger, the groups are bigger, or cases inside a group are more alike. (Section 3)
+
+**Reading the result**
+
+- The t curve has fatter tails than the normal curve, to allow for a shaky s in small samples. (Section 2)
+- `T.TEST(group 1, group 2, 2, type)` returns the two-tailed p. Type 1 is paired, and type 2 is two independent groups. Do not double it. (Section 5)
+- Report both means, the gap, t with its df, p, and a plain-English sentence. (Section 4)
+
+**Careful**
+
+- Failing to reject does not show that the groups are the same. A small sample can miss a real gap. (Section 4)
+- If a result was picked out of many tests, ask how many. (Section 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. Doubling it twice**
+
+H₁: "The two groups have different means." A student types `=T.TEST(B2:B31,C2:C31,2,2)`, gets 0.03, and writes: "The hypothesis is non-directional, so I double it. p = 0.06. Fail to reject." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The first 2 after the ranges already asked Excel for two tails. p is 0.03, and the decision is to reject the null at 0.05. Double a tail area only when what you have is *one* tail. (Section 5)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Strangers instead of partners**
+
+Thirty tenants report their monthly electricity bill before and after their landlord installs new windows. A student types `=T.TEST(B2:B31,C2:C31,2,2)`, gets 0.21, and writes: "The windows made no detectable difference." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+These are the same 30 tenants, so the samples are paired. The type should be 1. A type 2 test lets the big differences between large and small apartments swamp the change. With type 1, each tenant is compared with themselves, and the p-value could be far smaller. (Sections 3 and 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. The same number of trips**
+
+For the 40 days in the bike sample, the test of trips per day gives p = {{< var ch13.tr.p >}}. A student writes: "People take the same number of trips on weekends as on weekdays." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+p above 0.05 means that the sample did not provide enough evidence of a difference. It does not show that there is none. All 264 days show about {{< var ch13.atr.gapabs >}} more trips on weekdays. The honest sentence: "In this sample, the difference in trips was not statistically significant." (Section 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. Two tests against 90**
+
+In [Chapter 11](11-z-test.qmd), East Austin (78702) places were *not* significantly different from 90 points, and South Austin (78704) places *were*. A student writes: "So East Austin restaurants score significantly higher than South Austin restaurants." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Neither test compared the two neighborhoods with *each other*. To do that, you need one two-sample t test. The means are {{< var ch13.es.m1 >}} and {{< var ch13.es.m2 >}}, a gap of {{< var ch13.es.gapabs >}} points, and p = {{< var ch13.es.p >}}. That is nowhere near significant. Two results on opposite sides of the 0.05 line can come from almost the same average: here the means are about a quarter of a point apart. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. The missing n**
+
+Two groups of 25 have standard deviations of 4 and 3. A student writes: "SE = √(16 + 9) = 5." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Each variance has to be divided by its group's size before you add: √(16/25 + 9/25) = 1. Without that step, you have measured how much *individuals* differ, not how much *averages* wobble. (Section 3)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="mc" answer="2"}
+A researcher compares the commute times of 40 people who live north of the river with those of 40 people who live south of it. Which test fits?
+
+- A one-sample Z test
+- A two-sample t test with independent samples
+- A paired t test
+- No test is needed
+
+::: {.explain}
+Two separate groups and a number to average. Nobody in one group has a partner in the other, so the samples are independent. In Excel, that is type 2.
+:::
+:::
+
+::: {.check type="num" answer="3" tolerance="0"}
+Two groups have means of 30 and 24. The standard error of the gap is 2. What is t? Give the exact value.
+
+::: {.explain}
+t = (30 − 24) ÷ 2 = 3. The means are 3 standard errors apart.
+:::
+:::
+
+::: {.check type="num" answer="58" tolerance="0"}
+A two-sample t test compares 30 people with 30 other people. How many degrees of freedom does it have? Give the exact value.
+
+::: {.explain}
+30 + 30 − 2 = 58. One is used up for each group's mean.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: with the same two means and the same group sizes, t is closer to 0 when people inside each group differ more from one another.
+
+::: {.explain}
+True. More spread means larger variances, a larger standard error, and a smaller t.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+Twenty people take a memory test, sleep, and take a similar test again. How many degrees of freedom does the right test have?
+
+- 38
+- 20
+- 19
+- 18
+
+::: {.explain}
+The same people were tested twice, so it is a paired test on 20 changes, and df = 20 − 1 = 19.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+`=T.TEST(A2:A51,B2:B51,2,2)` returns 0.004. What do you know?
+
+- Group A has the higher mean.
+- The difference is large.
+- The difference will be found again in 99.6 percent of studies.
+- If the population means were equal, a gap this big or bigger would come up 4 times in 1,000.
+
+::: {.explain}
+That is what a p-value says and all that it says. To find out which mean is higher and by how much, use `AVERAGE` on each column.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+Which design would remove the differences *between* restaurants from the standard error?
+
+- Compare each restaurant's score this year with its own score last year.
+- Compare 50 restaurants inspected this year with 50 other restaurants inspected last year.
+- Inspect more restaurants once.
+- Use a one-tailed test.
+
+::: {.explain}
+That is a paired design. A restaurant that always scores low is compared only with itself.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: the t test is only for small samples, so with 500 people per group you should use something else.
+
+::: {.explain}
+False. With large samples the t curve and the normal curve are almost the same, so the t test still gives the right answer.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/13-t-test.qmd).
+
+### Sources
+
+- Opening photo: [Rio Grande Street](https://commons.wikimedia.org/wiki/File:Cycle_Track_Ribbon_Cutting-Rio_Grande_Street,_Austin,Texas_(7651054306).jpg), by BikeTexas, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), via Wikimedia Commons.
+- The milk experiment: Student (1931), "The Lanarkshire Milk Experiment," *Biometrika* 23, [text of Student's paper](https://www.gwern.net/doc/statistics/decision/1931-student.pdf).
+- Forty-one blues: Douglas Bowman, ["Goodbye, Google,"](https://stopdesign.com/archive/2009/03/20/goodbye-google.html) March 20, 2009.
+- Excel: [T.TEST](https://support.microsoft.com/en-us/office/t-test-function-d4e08ec3-c545-485f-962e-276f7cbed055) and [T.DIST.2T](https://support.microsoft.com/en-us/office/t-dist-2t-function-198e9340-e360-4230-bd21-f52f22ff5c28). Google Sheets: [T.TEST in Google Sheets](https://support.google.com/docs/answer/6055837).

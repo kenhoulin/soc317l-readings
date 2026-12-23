@@ -9,7 +9,7 @@ Files: [`pets-sample.xlsx`](../pets-sample.xlsx), [`pets-sample.csv`](../pets-sa
 | Variable | Level | Meaning |
 |:---|:---|:---|
 | `Species` | Nominal | Dog or Cat. |
-| `Name` | Nominal | The animal's name in the shelter's records. Blank if none. (173 blank.) |
+| `Name` | Nominal | The animal's name in the shelter's records. Blank if none or unknown. (175 blank.) |
 | `Sex` | Nominal | Male or Female. Blank if unknown. (2 blank.) |
 | `Breed` | Nominal | Primary breed, as judged by shelter staff. |
 | `Color` | Nominal | Primary coat color. |

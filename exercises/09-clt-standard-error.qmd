@@ -13,24 +13,24 @@ Questions 1 to 7 use one population. Suppose that, among all students at a large
 
 ## Questions
 
-::: {.check type="num" answer="2" tolerance="0.01"}
-**1.** You draw a random sample of 25 students. What is the standard error of the mean, in hours?
+::: {.check type="num" answer="2" tolerance="0"}
+**1.** You draw a random sample of 25 students. What is the standard error of the mean, in hours? Give the exact value.
 
 ::: {.explain}
 SE = 10 ÷ √25 = 10 ÷ 5 = 2 hours.
 :::
 :::
 
-::: {.check type="num" answer="1" tolerance="0.01"}
-**2.** What is the standard error with a random sample of 100 students?
+::: {.check type="num" answer="1" tolerance="0"}
+**2.** What is the standard error with a random sample of 100 students? Give the exact value.
 
 ::: {.explain}
 SE = 10 ÷ √100 = 1 hour. Four times as many students, half the standard error.
 :::
 :::
 
-::: {.check type="num" answer="400" tolerance="1"}
-**3.** How many students would you need to bring the standard error down to 0.5 hours?
+::: {.check type="num" answer="400" tolerance="0"}
+**3.** How many students would you need to bring the standard error down to 0.5 hours? Give the exact value.
 
 ::: {.explain}
 Half of 1 is 0.5, and halving takes four times the sample: 4 × 100 = 400. Check: 10 ÷ √400 = 10 ÷ 20 = 0.5.
@@ -63,8 +63,8 @@ Two standard errors are 2 × 1 = 2 hours, so 12 − 2 to 12 + 2. The third optio
 :::
 :::
 
-::: {.check type="num" answer="2.5" tolerance="0.01"}
-**6.** One sample of 100 students has a mean of 14.5 hours. How many standard errors is that from the true mean of 12?
+::: {.check type="num" answer="2.5" tolerance="0"}
+**6.** One sample of 100 students has a mean of 14.5 hours. How many standard errors is that from the true mean of 12? Give the exact value.
 
 ::: {.explain}
 (14.5 − 12) ÷ 1 = 2.5. That would be an unusual sample, since about 95 percent land within 2. You have just done most of a Z test, which is two chapters away.
@@ -128,8 +128,8 @@ False. The surprise of the theorem is that the population can have almost any sh
 :::
 :::
 
-::: {.check type="num" answer="3.91" tolerance="0.05"}
-**12.** Use a spreadsheet for this one. Nine riders report their commute in minutes: 20, 25, 30, 30, 35, 40, 45, 50, 55. What is the standard error of the mean?
+::: {.check type="num" answer="3.91" tolerance="0.005"}
+**12.** Use a spreadsheet for this one. Nine riders report their commute in minutes: 20, 25, 30, 30, 35, 40, 45, 50, 55. What is the standard error of the mean? Round to two decimals.
 
 ::: {.explain}
 With the values in A1:A9, `=STDEV.S(A1:A9)/SQRT(COUNT(A1:A9))` returns 3.91. The standard deviation is about 11.7 minutes, and √9 = 3. With only nine riders, treat it as arithmetic practice: small samples get their own test in the [chapter on the t test](../chapters/13-t-test.qmd).

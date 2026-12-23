@@ -3,6 +3,7 @@
 $body-bg: #12171c;
 $body-color: #e4e8eb;          // about 14:1 on the page background
 $link-color: #ffb27a;
+$link-hover-color: #ffc79d;    // hover brightens (Bootstrap would darken it): 9.3:1 or better on every surface
 $primary: #ffb27a;
 $code-color: #ff9ec7;
 $navbar-bg: #0a0e12;
@@ -56,3 +57,5 @@ code, p code, li code, td code { background-color: #232d37; color: #ffb0d2; }
 pre, pre code, div.sourceCode, div.sourceCode pre, pre.sourceCode { background-color: #1a2129; color: #e4e8eb; }
 pre code { background-color: transparent; }
 body.quarto-dark main.content a { text-decoration-color: rgba(255,178,122,.6); }
+/* The drawn figures have white backgrounds: soften them on the dark page. Photos are not touched. */
+body.quarto-dark main.content .quarto-figure img[src$=".svg"], body.quarto-dark main.content .ch05-svg { filter: brightness(.88); border-radius: var(--radius, 8px); }

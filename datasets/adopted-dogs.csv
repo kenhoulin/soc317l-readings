@@ -100,7 +100,7 @@ Lelee,Female,Labrador Retriever,White,No,3.0,2025-05,10
 Winter,Female,American Pit Bull Terrier,Blue,No,1.0,2025-05,198
 Kosa,Female,Siberian Husky,Black,Yes,4.0,2025-05,35
 Sammy,Female,Golden Retriever,Gold,No,0.5,2025-05,1
-Unknown,Male,German Shepherd,Black,Yes,0.3,2025-05,11
+,Male,German Shepherd,Black,Yes,0.3,2025-05,11
 ,Male,Coonhound,Brown Brindle,No,0.3,2025-05,6
 Blue,Male,American Staffordshire Terrier,Blue,No,5.1,2025-05,67
 Elly,Female,Border Collie,White,No,1.0,2025-05,12
@@ -128,7 +128,7 @@ Cookie Crisp,Male,Border Collie,White,No,0.4,2025-05,21
 Duke,Male,Boxer,Black,Yes,7.0,2025-05,111
 ,Male,Labrador Retriever,Black,Yes,0.3,2025-05,9
 Starfish,Female,Labrador Retriever,Tan,No,0.5,2025-05,19
-Unknown,Female,Australian Cattle Dog,Blue,No,0.4,2025-05,7
+,Female,Australian Cattle Dog,Blue,No,0.4,2025-05,7
 Grasshopper,Male,Labrador Retriever,Black,Yes,0.2,2025-05,5
 Elvis,Male,American Pit Bull Terrier,White,No,8.0,2025-05,67
 Trout,Male,American Pit Bull Terrier,Blue,No,0.5,2025-05,13
@@ -274,7 +274,7 @@ Estrella,Female,German Shepherd,Tan,No,1.6,2025-06,49
 Lola,Female,Border Collie,White,No,1.0,2025-06,78
 Fredrickson,Male,Rottweiler,Black,Yes,0.2,2025-06,19
 Toby,Male,Beagle,Brown,No,2.8,2025-06,1
-Unknown,Female,Border Collie,Black,Yes,0.3,2025-06,4
+,Female,Border Collie,Black,Yes,0.3,2025-06,4
 ,Male,Poodle - Miniature,Black,Yes,2.0,2025-06,8
 ,Male,Beagle,White,No,0.5,2025-06,7
 ,Male,Boxer,Ghost Grey,No,0.2,2025-06,7
@@ -284,7 +284,7 @@ Dapper,Male,Pyrenean Mountain Dog,White,No,0.6,2025-06,28
 Sherlock,Male,Rottweiler,Black,Yes,2.0,2025-06,17
 Lady Wigglebottom,Female,Chihuahua - Smooth,Black,Yes,1.7,2025-06,99
 Bear,Male,Schnauzer - Miniature,Wheaten,No,6.0,2025-06,8
-Unknown,Female,American Pit Bull Terrier,White,No,0.2,2025-06,11
+,Female,American Pit Bull Terrier,White,No,0.2,2025-06,11
 ,Female,Chihuahua - Smooth,Black,Yes,0.2,2025-06,12
 Caviar,Male,American Pit Bull Terrier,White,No,2.2,2025-06,411
 Marley,Female,Labrador Retriever,Cream,No,7.0,2025-06,301

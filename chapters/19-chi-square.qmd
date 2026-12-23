@@ -1,10 +1,518 @@
 ---
 title: "Chi-square tests"
-description: "Test whether a distribution or a relationship between two categorical variables departs from chance."
+description: "Test counts instead of means: whether categories are equally likely, and whether two yes-or-no or category variables are related."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Test whether a distribution or a relationship between two categorical variables departs from chance.
+## 1. Between songs
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+The band is good, and the backyard is full. There are string lights and a tent roof turning purple and pink. Between songs the guitarist tunes, the bass player opens a can, and the singer talks to fill the silence.
+
+"This might be one of our last ones here," he says. "Our landlord sold the house. So. If anybody knows a place..." People laugh, and then they notice that he is not joking.
+
+"Everybody's leaving," says the guy next to you. "Every musician I know who rents is looking at San Antonio." His girlfriend shakes her head. "Not everybody. The drummer bought a place in 2009. She's not going anywhere." You look at the drummer. She looks like somebody with a fixed monthly payment.
+
+It is an interesting theory: whether you stay in Austin depends on whether you own your home. The City asked its musicians both questions. But something is odd about the answers. "I rent." "I plan to stay." You cannot average those. There is no mean, no standard deviation, no r. All you can do is count.
 :::
+
+![Between songs, seen from the back of the stage.](../images/photos/19-from-the-stage.jpg){fig-alt="A band on a small outdoor stage at night, seen from behind. The guitarist faces away, one singer holds a microphone, and another drinks from a can. String lights and small flags hang over an audience by a wooden fence."}
+
+## 2. The idea
+
+### When all you have is counts
+
+Every test so far in this unit needed at least one variable made of numbers: minutes, days, percents, deaths. Many of the variables that sociologists care about are not numbers. Renter or owner. Married, divorced, never married. Voted or did not. In [Chapter 3](03-variables-measurement.qmd) you called them **nominal**, and learned that for them you may count and nothing more. (Chi-square also works for ordinal variables, such as "agree, neutral, disagree." It just ignores their order.)
+
+Counting is enough for a test. The question is always the same: **are these counts too far from what we would expect if nothing were going on?** The answer is called **chi-square**, written χ² and pronounced "kai," like *kite* without the *t*.
+
+### One variable: are the categories equally popular?
+
+Suppose 100 students choose one of four class times. If students did not care, each time would get about 25. That is the **expected count**. What really happened is the **observed count**.
+
+| Class time | 8:00 | 10:00 | 1:00 | 3:00 |
+|---|---:|---:|---:|---:|
+| Observed (O) | 10 | 35 | 30 | 25 |
+| Expected (E) | 25 | 25 | 25 | 25 |
+
+Observed and expected are never exactly equal, even when nobody cares about the time. If you flip a coin 100 times, you do not get 50 heads every time. So a gap alone proves nothing. The test asks whether the gaps, taken together, are larger than luck usually makes them.
+
+This is called a **goodness-of-fit** test: how well do the counts fit the expectation?
+
+### Two variables: do they have anything to do with each other?
+
+The band's question has two variables made of categories: housing, and plans. Count every combination, and you get a **contingency table** (you may know it as a pivot table, or a cross-tab). Here is a small one with 200 people.
+
+| Housing | Plans to stay | Does not | Total |
+|---|---:|---:|---:|
+| Owners | 60 | 40 | 100 |
+| Renters | 40 | 60 | 100 |
+| Total | 100 | 100 | 200 |
+
+What would the table look like if housing had *nothing* to do with plans? Look at the bottom row first. Overall, half of the people plan to stay. If housing made no difference, then half of the owners would plan to stay, and half of the renters: 50 and 50. Those are the expected counts. The observed counts are 60 and 40. Again you ask whether the gap is more than luck.
+
+This one is called a test of **independence**. Two variables are independent if knowing one tells you nothing about the other.
+
+- **H₀:** in the population, the two variables are unrelated (independent).
+- **H₁:** they are related.
+
+Notice what the null does *not* say. It does not say that every cell has the same number. If 90 percent of everybody plans to stay, the null expects 90 percent of the owners and 90 percent of the renters. **Same percentages in every group,** not same counts.
+
+::: {.box .remember}
+### Remember: percentages for reading, counts for testing
+
+To *see* a pattern in a table, turn the counts into percentages within each group: 60 percent of owners, 40 percent of renters. Groups of different sizes can be compared only that way.
+
+To *test* it, use the counts. A percentage hides how many people it stands for. Sixty percent of 10 people and 60 percent of 10,000 are very different evidence, and chi-square needs to know which one you have.
+:::
+
+::: {.box .why}
+### Why divide by the expected count?
+
+You will see in a minute that each squared gap is divided by E. Here is the reason. Suppose you are off by 10. If you expected 1,000 people, being off by 10 is nothing: it happens all the time. If you expected 12, being off by 10 is astonishing. Dividing by the expected count puts every gap on a fair scale. A gap of 10 counts 100 ÷ 1,000 = 0.1 in the first case, and 100 ÷ 12 = 8.3 in the second.
+:::
+
+::: {.box .history}
+### History: 315,672 dice
+
+In the 1890s an English zoologist named Raphael Weldon threw twelve dice. He wrote down how many showed a five or a six. Then he picked them up and threw them again. He did this 26,306 times, which makes 315,672 dice.
+
+He was not bored. He and his friends were working out how to tell chance from cause, in crabs, in shrimps, and in people, and they needed to know what pure chance looks like. A five or a six should come up one time in three, 33.33 percent of the time. Weldon's came up 33.77 percent of the time.
+
+Is that a lot? You could stare at 33.77 all day and not know. In 1900 Karl Pearson published a new test, made for exactly this kind of question, and tried it on Weldon's dice. If the dice were fair, counts at least this far off would come up less than twice in 100,000 tries. The dice were not fair. Pearson suspected the little hollows that are drilled for the dots. The six side has the most, so it is the lightest.
+
+In 2009 Zacariah Labby built a machine to throw twelve dice, over and over, and count them with a camera. He repeated all 26,306 throws. His fives and sixes came up 33.43 percent of the time, close to one in three. But when he ran the same test on all six faces, his dice failed it too: ones and sixes came up a little too often.
+
+The test that Pearson tried on the dice was chi-square.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** For each cell, take the gap between what you counted and what you expected. Square it. Divide by what you expected. Add up all the cells.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{\chi^2} = \sum \frac{(\term{b}{O} - \term{c}{E})^2}{\term{c}{E}}$$
+
+$$\term{c}{E} = \frac{\term{d}{\text{row total}} \times \term{e}{\text{column total}}}{\text{grand total}}$$
+
+- [χ²]{.term .term-a} is **chi-square**, the total misfit between the table and the null hypothesis.
+- [O]{.term .term-b} is an **observed count**: how many you really found in that cell.
+- [E]{.term .term-c} is the **expected count**: how many there would be, on average, if the null were true. The first formula uses it twice.
+- [row total]{.term .term-d} and [column total]{.term .term-e} are the sums at the edges of the table. The second formula is for tables with two variables. With one variable, E is the total divided by the number of categories, if the null says that they are equally likely.
+- Σ means "add up all the cells."
+:::
+
+**Step 3. How the pieces work together.** You have met this pattern twice. The standard deviation squares the gaps from the mean, and regression squares the gaps from the line. Chi-square squares the gaps from the expectation. Squaring stops the plus and minus gaps from canceling. It also makes one big gap count more than several small gaps that add up to the same amount.
+
+Then where does E come from? Think of the small table. Half of all people plan to stay: 100 ÷ 200. Take that share of the 100 owners, and you get 50. In one line: 100 × 100 ÷ 200. That is the row total times the column total, divided by the grand total. **The formula applies everybody's percentage to each group.**
+
+If every cell matches its expectation, χ² is 0. The worse the misfit, the larger it gets. It can never be negative.
+
+**Degrees of freedom** say how many cells are free to vary once the totals are fixed.
+
+- One variable: **number of categories − 1**. With four class times and 100 students, once you know three counts, you know the fourth.
+- Two variables: **(rows − 1) × (columns − 1)**. In a 2 × 2 table with its totals given, one cell decides the other three. So df = 1.
+
+Notice that n is not in there. For chi-square, the degrees of freedom depend on the size of the *table*, not on the number of people.
+
+You need the df because every extra cell adds something to χ², even when nothing is going on. These are the values to beat at α = 0.05:
+
+| df | 1 | 2 | 3 | 6 |
+|---|---:|---:|---:|---:|
+| Critical χ² | 3.84 | 5.99 | 7.81 | 12.59 |
+
+**The p-value** is the area to the right of your χ², and only to the right. As with F in [Chapter 15](15-anova.qmd), misfit in any direction makes χ² larger, so there is no left tail to add. Never double it.
+
+**Two quick examples.** For the class times, the four gaps are −15, 10, 5, and 0.
+
+χ² = 225 ÷ 25 + 100 ÷ 25 + 25 ÷ 25 + 0 ÷ 25 = 9 + 4 + 1 + 0 = 14
+
+With df = 3, that is well past 7.81, and p = 0.003. (In Excel, `=CHISQ.DIST.RT(14,3)` gives the area to the right of 14.) Students do care, and you can see where most of it comes from: 9 of the 14 points are the empty seats at 8:00.
+
+For the small housing table, every gap is 10 and every E is 50. So each cell adds 100 ÷ 50 = 2, and χ² = 8. With df = 1, p = 0.005.
+
+**Step 4. Put in the numbers.** For a real example, take the {{< var src.trips.n >}} trips in a random sample of MetroBike rides. Is every day of the week equally popular? Figure 1 shows the trips on each day.
+
+![Figure 1. Trips by day of the week.](../images/19-days.svg){fig-alt="Bar chart of {{< var src.trips.n >}} sampled bike trips by day: Monday {{< var ch19.days.mon >}}, Tuesday {{< var ch19.days.tue >}}, Wednesday {{< var ch19.days.wed >}}, Thursday {{< var ch19.days.thu >}}, Friday {{< var ch19.days.fri >}}, Saturday {{< var ch19.days.sat >}}, Sunday {{< var ch19.days.sun >}}. A dashed line marks the {{< var ch19.q.e1 >}} trips expected on each day."}
+
+::: {.formula-steps}
+1. [E]{.term .term-c} = {{< var src.trips.n >}} ÷ 7 = {{< var ch19.q.e >}} trips for each day, far above the 5 that the test needs.
+2. Saturday: [O]{.term .term-b} = {{< var ch19.days.sat >}}. The gap is {{< var ch19.dev.sat >}}. Squared and divided by E, that is {{< var ch19.part.sat >}}.
+3. The other six days: Monday {{< var ch19.part.mon >}}, Tuesday {{< var ch19.part.tue >}}, Wednesday {{< var ch19.part.wed >}}, Thursday {{< var ch19.part.thu >}}, Friday {{< var ch19.part.fri >}}, and Sunday {{< var ch19.part.sun >}}.
+4. [χ²]{.term .term-a} = the sum of all seven = {{< var ch19.q.chi >}}, with df = 7 − 1 = {{< var ch19.q.df >}}. (The rounded pieces add up to {{< var ch19.q.partsum >}}. Excel keeps all the decimals.)
+:::
+
+Figure 2 shows where {{< var ch19.q.chi >}} falls on the chi-square curve for {{< var ch19.q.df >}} degrees of freedom.
+
+![Figure 2. Where our sample falls.](../images/19-curve.svg){fig-alt="The chi-square curve for 6 degrees of freedom, a hump that peaks near 4 and has a long right tail. The sample's value of {{< var ch19.q.chi >}} is marked, with {{< var ch19.q.ppct >}} percent of the area beyond it. The critical value of {{< var ch19.q.crit >}} is farther right, with 5 percent beyond it."}
+
+**Step 5. What it tells you.** p = {{< var ch19.q.p >}}. If all days were equally popular, a sample at least this uneven would come up about one time in four. Fail to reject the null. Saturday looks quiet in Figure 1, but {{< var src.trips.n >}} trips are not enough to say so.
+
+As in [Chapter 13](13-t-test.qmd), you can look up the truth, because the City publishes *all* the trips. On an average Wednesday there were {{< var ch19.per.wed >}} trips, and on an average Sunday {{< var ch19.per.sun >}}. The days are not equally popular at all. We failed to find a difference that is really there, a **Type II error**. That is why we say "fail to reject" and never "accept."
+
+::: {.box .watchout}
+### Watch out: small expected counts, and cases counted twice
+
+The p-value of a chi-square test is an approximation, and it goes wrong when the expected counts are tiny. The usual rule is that **every expected count should be at least 5**. Look at the *expected* counts, not the observed ones: an observed 0 is fine.
+
+If some are too small, combine categories that belong together, such as "divorced" and "separated," or collect more data. Do not combine categories just to get a better p.
+
+Each case must also be counted once, in one cell only. If people could check several answers, or the same people were asked twice, this test does not fit.
+
+The p-value also assumes a random sample.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** {{< var ch19.tot.n >}} people who work in Austin music, answered an online survey in 2022, and said both that they own or rent and what they plan to do. It is called a census, but people volunteered, so it is not a random sample. **What:** `Housing` (homeowner or renter) and `StayInAustin`. We put "Definitely Yes" and "Maybe Yes" together as *stay*, and "Definitely No" and "Maybe No" as *leave*. **Source:** {{< var src.music.cite >}} [2022 Music Census on the City's data portal]({{< var src.music.url >}}). [Download music-census.xlsx](../datasets/music-census.xlsx) or read the [music-census codebook](../datasets.qmd#music-census). The bike trips in Section 3 are a random sample of {{< var src.trips.n >}} trips: [bike-trips.xlsx](../datasets/bike-trips.xlsx), [bike-trips codebook](../datasets.qmd#bike-trips).
+:::
+
+### Who plans to stay?
+
+First look at the percentages in Figure 3.
+
+![Figure 3. Plans to stay in Austin, by housing.](../images/19-plans.svg){fig-alt="Two stacked bars of rounded percentages. Of {{< var ch19.own.n >}} homeowners, {{< var ch19.own.stayp >}} percent plan to stay in Austin, {{< var ch19.own.unsurep >}} percent are unsure, and {{< var ch19.own.leavep >}} percent plan to leave. Of {{< var ch19.rent.n >}} renters, {{< var ch19.rent.stayp >}} percent plan to stay, {{< var ch19.rent.unsurep >}} percent are unsure, and {{< var ch19.rent.leavep >}} percent plan to leave."}
+
+1. **Research question.** Among people who work in Austin music, are plans to stay related to owning a home?
+2. **Hypotheses.** H₀: housing and plans are unrelated. H₁: they are related.
+3. **Significance level.** α = 0.05. (Right tail only.)
+4. **Expected counts.** Overall, {{< var ch19.tot.stayp >}} percent plan to stay. For the {{< var ch19.own.n >}} homeowners, that makes {{< var ch19.own.n >}} × {{< var ch19.tot.stay >}} ÷ {{< var ch19.tot.n >}} = {{< var ch19.own.staye >}}. The other five cells work the same way. The smallest expected count is {{< var ch19.rent.leavee >}}, far above 5, so the test applies.
+
+| Group | Stay | Unsure | Leave | Total |
+|---|---:|---:|---:|---:|
+| Homeowners, observed | {{< var ch19.own.stay >}} | {{< var ch19.own.unsure >}} | {{< var ch19.own.leave >}} | {{< var ch19.own.n >}} |
+| Homeowners, expected | {{< var ch19.own.staye >}} | {{< var ch19.own.unsuree >}} | {{< var ch19.own.leavee >}} | |
+| Renters, observed | {{< var ch19.rent.stay >}} | {{< var ch19.rent.unsure >}} | {{< var ch19.rent.leave >}} | {{< var ch19.rent.n >}} |
+| Renters, expected | {{< var ch19.rent.staye >}} | {{< var ch19.rent.unsuree >}} | {{< var ch19.rent.leavee >}} | |
+| Total | {{< var ch19.tot.stay >}} | {{< var ch19.tot.unsure >}} | {{< var ch19.tot.leave >}} | {{< var ch19.tot.n >}} |
+
+5. **Test statistic.** The six cells add {{< var ch19.own.stayx >}}, {{< var ch19.own.unsurex >}}, {{< var ch19.own.leavex >}}, {{< var ch19.rent.stayx >}}, {{< var ch19.rent.unsurex >}}, and {{< var ch19.rent.leavex >}}. Together, χ² = {{< var ch19.c.chi >}}, with df = (2 − 1) × (3 − 1) = {{< var ch19.c.df >}} and p {{< var ch19.c.p >}}. (The rounded pieces add up to {{< var ch19.c.partsum >}}. Excel keeps all the decimals.)
+6. **Decision and plain-English conclusion.** Reject the null. "Homeowners were more likely than renters to plan to stay in Austin ({{< var ch19.own.stayp >}} percent and {{< var ch19.rent.stayp >}} percent), χ²(2, N = {{< var ch19.tot.n >}}) = {{< var ch19.c.chi >}}, p < .001."
+
+A significant chi-square says that the variables are related. It does not say how, so your sentence needs the percentages. Chi-square is silent about direction. Owners could have been the ones who leave, with exactly the same χ².
+
+### Strong, or only significant?
+
+With {{< var ch19.tot.n >}} people, a small difference would also be significant. So ask how big it is ([Chapter 14](14-effect-size.qmd)). The simplest answer is the difference in percentages: more than 20 points, a gap worth noticing.
+
+<details>
+<summary>Cramér's V: an effect size for tables</summary>
+
+Because χ² grows with the number of people, it cannot tell you how strong a relationship is. **Cramér's V** takes the size of the sample back out:
+
+V = √(χ² ÷ (n × k)), where k is the number of rows minus 1 or the number of columns minus 1, whichever is smaller.
+
+Here, V = √({{< var ch19.c.chi >}} ÷ ({{< var ch19.tot.n >}} × 1)) = {{< var ch19.c.v >}}. V runs from 0 to 1. For a table with k = 1, a common rule of thumb calls 0.1 small, 0.3 medium, and 0.5 large, so this is between small and medium. Do not use the Chapter 6 words for r.
+
+</details>
+
+### What else could it be?
+
+Be careful with the next step. "They would stay if only they could buy a house" may be true, but the table does not show it. People who already feel settled in a city may be the ones who buy. And homeowners may simply be older. You know this problem from [Chapter 18](18-regression-2.qmd): age could be a confounder. You also know what to do about it. Compare people of the same age.
+
+| Age | Homeowners who plan to stay | Renters who plan to stay |
+|---|---:|---:|
+| 25 to 39 | {{< var ch19.age.a25.o >}} percent | {{< var ch19.age.a25.r >}} percent |
+| 40 to 54 | {{< var ch19.age.a40.o >}} percent | {{< var ch19.age.a40.r >}} percent |
+| 55 to 64 | {{< var ch19.age.a55.o >}} percent | {{< var ch19.age.a55.r >}} percent |
+| 65 or more | {{< var ch19.age.a65.o >}} percent | {{< var ch19.age.a65.r >}} percent |
+
+People under 25 are left out: only one of them owns a home. The smallest group, renters 65 or older, has {{< var ch19.age.a65.rn >}} people.
+
+In every row, the owners are ahead. So age is not the whole explanation. Income, children, or a career that is going well are still possible.
+
+One more limit. These people volunteered. Somebody who had already left Austin was unlikely to fill in the survey, and somebody angry about the rent may have been the first to do it. The result describes those who answered. Be modest about everybody else.
+
+The p-value assumes a random sample. Here it is only a rough guide, and it cannot correct for who chose to answer.
+
+### When nothing is going on
+
+Not every table has a story. Do creative people, industry people, and venue people differ in whether they have health insurance? The percentages with insurance are {{< var ch19.k.cre >}}, {{< var ch19.k.ind >}}, and {{< var ch19.k.ven >}}. For {{< var ch19.k.n >}} people, χ²(2) = {{< var ch19.k.chi >}}, p = {{< var ch19.k.p >}}. Fail to reject. You might have expected musicians to be worse off than the people who book them. In these data, there is no sign of it.
+
+::: {.box .history}
+### History: a table from 1912
+
+A few weeks after the *Titanic* sank, a British court of inquiry began asking how it could have happened. Its report contains a table that you could now test yourself. It has two variables made of categories: the class on your ticket, and whether you were saved.
+
+Of the 325 passengers in first class, 203 were saved. That is {{< var ch19.ti.p1 >}} percent. In second class it was 118 of 285, or {{< var ch19.ti.p2 >}} percent. In third class it was 178 of 706, or {{< var ch19.ti.p3 >}} percent.
+
+If class had made no difference, each class would have had the same share, {{< var ch19.ti.all >}} percent. Chi-square, with 2 degrees of freedom, is about {{< var ch19.ti.chi >}}. You needed 5.99. The test was already twelve years old by then.
+
+A chi-square cannot tell you *how* a ticket turns into a seat in a lifeboat. The inquiry decided that third class had not been treated unfairly. Those passengers, it said, had not wanted to leave their baggage, and their quarters were far from the boats. People have argued about that ever since. But think about what the table shows. An iceberg has no idea what anybody paid, and the water was equally cold for all. And still you can read the social order of 1912 in who was alive the next morning.
+:::
+
+## 5. How to do it in Excel
+
+Chi-square takes three steps: count, work out what was expected, and compare.
+
+### One variable: the bike trips
+
+[Download bike-trips.xlsx](../datasets/bike-trips.xlsx), open it, and click Enable Editing if you see Protected View. `Weekday` is in column {{< var ch19.col.w >}}. Type the seven days into K2 to K8, Monday first, spelled as they are in the file.
+
+| Cell | Label | Type this | You get |
+|----|---------|----------------|-------|
+| L2 | Observed | <code>{{< var ch19.x.day >}}</code>, then fill down to L8 | {{< var ch19.days.mon >}}, … |
+| M2 | Expected | `=SUM($L$2:$L$8)/7`, then fill down to M8 | {{< var ch19.q.e >}}, … |
+| L10 | p | `=CHISQ.TEST(L2:L8,M2:M8)` | {{< var ch19.q.p >}} |
+| L11 | χ² | `=SUMPRODUCT((L2:L8-M2:M8)^2/M2:M8)` | {{< var ch19.q.chi >}} |
+
+`CHISQ.TEST` wants the observed counts first and the expected counts second, and it returns the **p-value**, not χ². `SUMPRODUCT` runs the formula from Section 3 over all the cells at once. You need it because a report has to give χ² as well.
+
+### Two variables: housing and plans
+
+[Download music-census.xlsx](../datasets/music-census.xlsx). `Housing` is in column {{< var ch19.col.h >}} and `StayInAustin` in column {{< var ch19.col.s >}}. Build the table with headings Stay, Unsure, and Leave in L1 to N1, and Homeowner and Renter in K2 and K3.
+
+| Cell | Type this | You get |
+|---|-----------------|---|
+| L2 | <code>{{< var ch19.x.stay >}}</code> | {{< var ch19.own.stay >}} |
+| M2 | <code>{{< var ch19.x.unsure >}}</code> | {{< var ch19.own.unsure >}} |
+| N2 | <code>{{< var ch19.x.leave >}}</code> | {{< var ch19.own.leave >}} |
+
+The star means "anything," so `"*Yes"` counts both "Definitely Yes" and "Maybe Yes." In row 3, use the same three formulas with "Renter" in place of "Homeowner." Then add the totals: O2 is `=SUM(L2:N2)`, filled down to O3, and L4 is `=SUM(L2:L3)`, filled right to O4.
+
+| Cell | Label | Type this | You get |
+|----|---------|----------------|-------|
+| L7 | Expected | `=$O2*L$4/$O$4`, then fill right to N7 and down to row 8 | {{< var ch19.own.staye >}}, … |
+| L10 | p | `=CHISQ.TEST(L2:N3,L7:N8)` | {{< var ch19.c.excel >}} |
+| L11 | χ² | `=SUMPRODUCT((L2:N3-L7:N8)^2/L7:N8)` | {{< var ch19.c.chi >}} |
+
+The dollar signs keep the right pieces in place while you fill: `$O2` always takes the row total, and `L$4` always takes the column total. If your expected counts do not add up to the same totals as the observed ones, a dollar sign is missing.
+
+
+::: {.box .watchout}
+### Watch out: give it counts, and leave out the totals
+
+Two mistakes give a wrong p, and Excel says nothing.
+
+- **Percentages instead of counts.** Excel cannot tell 60 percent from 60 people. It will treat your 757 homeowners as 100.
+- **Totals in both ranges.** Excel counts them as cells, and the degrees of freedom are wrong. (With totals in only one of the ranges, you get #N/A, because the ranges have different shapes.)
+:::
+
+## 6. Try it yourself: interactive
+
+Find out how large a difference has to be before luck stops being an explanation.
+
+**What this shows.** Renters and homeowners say whether they plan to leave. You set the percentage in each group and the number of people in each group. The table shows the observed and expected counts and what each cell adds to χ².
+
+**What to try.**
+
+1. Look at the start: 60 percent and 50 percent, with 100 people in each group. Why is the expected count for leaving 55 in both rows?
+2. Without touching the percentages, raise the number of people to 400. What happens to χ²?
+3. Press **Reset**. With 100 people in each group, how high must the renters' percentage go before you can reject the null?
+4. Set both groups to 60 percent. What is χ² now, and what is p?
+
+<link rel="stylesheet" href="../widgets/unit3-widgets.css">
+<div class="u3-widget chi-explorer"></div>
+<script src="../widgets/unit3-common.js" defer></script>
+<script src="../widgets/19-chi-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, the arrow keys change a slider, and you can type a number in the box beside either percentage slider.*
+
+**What you should have noticed.** Overall, 55 percent plan to leave, and the null applies that to both groups. With 100 people in each, a gap of 10 points could be luck (p = 0.155). With 400, the same gap is strong evidence (p = 0.004), and χ² is exactly four times as large. With 100 people, the renters had to reach 64 percent. When both groups have the same percentage, observed and expected agree, χ² is 0, and p is 1.
+
+## 7. Key ideas in review
+
+**What chi-square does**
+
+- It compares **observed counts** with the counts **expected if the null were true**. (Section 2)
+- **One variable** (goodness of fit): are the categories as common as the null says? (Section 2)
+- **Two variables** (independence): are they related? The null says that every group has the same *percentages*. (Section 2)
+
+**The formula**
+
+- **χ² = Σ (O − E)² ÷ E**, with **E = row total × column total ÷ grand total**. (Section 3)
+- **df** = categories − 1, or (rows − 1) × (columns − 1). (Section 3)
+- The p-value is the right tail only. Never double it. (Section 3)
+- `CHISQ.DIST.RT(χ², df)` turns a chi-square into p. (Section 3)
+- Every expected count should be at least 5, and each case is counted in one cell only. (Section 3)
+- The p-value assumes a random sample. (Sections 3 and 4)
+
+**In Excel**
+
+- `CHISQ.TEST(observed, expected)` gives p. `SUMPRODUCT` gives χ². Use counts, without the totals. (Section 5)
+
+**Reporting**
+
+- Give the percentages, χ², df, N, and p. Chi-square alone does not say who is ahead or by how much. (Section 4)
+
+### Which test, when?
+
+This is the last chapter of the unit, and you now have a whole toolbox. The choice depends on what kind of variables you have.
+
+| Your question | What you have | Test | Ch. |
+|:----------|:----------|:-------|:-----|
+| Does this mean differ from a benchmark? | One numeric variable | Z test | [11](11-z-test.qmd) |
+| Do two groups differ? | Two groups, a numeric outcome | Two-sample t test | [13](13-t-test.qmd) |
+| Did the same cases change? | Two measurements of each case | Paired t test | [13](13-t-test.qmd) |
+| Do three or more groups differ? | Several groups, a numeric outcome | ANOVA (F) | [15](15-anova.qmd) |
+| Do two numbers go together? | Two numeric variables | Correlation (r) | [16](16-correlation-inference.qmd) |
+| How much does Y change with X? | Two numeric variables | Regression (b) | [17](17-regression-1.qmd) |
+| And if other things stay the same? | A numeric outcome, several predictors | Multiple regression | [18](18-regression-2.qmd) |
+| Are the counts what we expected? | One variable made of categories | χ² goodness of fit | 19 |
+| Are two such variables related? | Two variables made of categories | χ² test of independence | 19 |
+
+The logic never changed. Say what the world would look like if nothing were going on. Measure how far your data are from that. Ask how often luck would take you that far. Then say how big the difference is, and whether anybody should care. Those are your three jobs from [Chapter 1](01-why-statistics.qmd): choose the test, check that it fits, and explain what it shows.
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. Percentages in the table**
+
+In a survey of 50 renters and 50 owners, 30 renters and 20 owners support a new bus line. A student enters 60, 40, 40, and 60 (percent) and finds χ² = 8, p = 0.005. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Those are percentages, and chi-square needs counts: 30, 20, 20, and 30. The correct χ² is 4, with p = 0.046. By entering percentages, the student pretended to have asked twice as many people. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. The same number everywhere**
+
+There are 80 freshmen and 20 seniors in a survey, and 50 of the 100 students live on campus. A student writes: "If class year and housing are unrelated, there should be 25 people in each of the four cells." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The null says equal *percentages*, not equal counts. Half of everybody lives on campus, so it expects half of the 80 freshmen (40) and half of the 20 seniors (10). (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Two tails**
+
+A chi-square test gives p = 0.04. H₁ says that the variables are "related" without a direction, so a student doubles p to 0.08 and fails to reject. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Chi-square squares every gap, so a misfit in any direction ends up in the right tail. The p-value already covers all of them. It is 0.04: reject the null. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. Bigger is stronger**
+
+Study A has χ² = 87 with 1,445 people. Study B has χ² = 20 with 80 people, in a table of the same size. A student writes: "The relationship is stronger in Study A." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+χ² grows with the number of people. Study B reached 20 with only 80, so its groups must differ far more. Compare the percentages, or an effect size. (Section 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. The house made them stay**
+
+"Our chi-square was significant, so the City could keep its musicians by helping them buy homes." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Owning and planning to stay go together, but that does not show that one causes the other. Stayers may be the ones who buy, income may lie behind both, and the people in the file volunteered. (Section 4)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="mc" answer="4"}
+Which question calls for a chi-square test?
+
+- Do men and women differ in average hours of sleep?
+- Does income predict life expectancy?
+- Do three majors differ in average GPA?
+- Is marital status related to whether a person voted?
+
+::: {.explain}
+Both variables are nominal, so all you can do is count. The others have a numeric outcome.
+:::
+:::
+
+::: {.check type="num" answer="20" tolerance="0"}
+One hundred people choose among five snacks. If all snacks are equally popular, what is the expected count for each? Give the exact value.
+
+::: {.explain}
+100 ÷ 5 = 20.
+:::
+:::
+
+::: {.check type="num" answer="4" tolerance="0"}
+How many degrees of freedom does that test have? Give the exact value.
+
+::: {.explain}
+The number of categories minus 1: 5 − 1 = 4.
+:::
+:::
+
+::: {.check type="num" answer="30" tolerance="0"}
+In a table of 200 people, a row total is 60 and a column total is 100. What is the expected count in that cell? Give the exact value.
+
+::: {.explain}
+60 × 100 ÷ 200 = 30. Half of everybody is in that column, so half of the row should be.
+:::
+:::
+
+::: {.check type="num" answer="5" tolerance="0"}
+In another cell, you observed 30 people and expected 20. What does this cell add to χ²? Give the exact value.
+
+::: {.explain}
+(30 − 20)² ÷ 20 = 100 ÷ 20 = 5.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+A table has 3 rows and 4 columns. How many degrees of freedom are there?
+
+- 5
+- 6
+- 11
+- 12
+
+::: {.explain}
+(3 − 1) × (4 − 1) = 2 × 3 = 6. The number of people does not matter.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: `=CHISQ.TEST(observed,expected)` returns chi-square.
+
+::: {.explain}
+False. It returns the p-value. For χ² itself, use `SUMPRODUCT`.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+Two studies find that 60 percent of renters and 50 percent of owners plan to leave. Study A has 100 people in each group, and Study B has 400. Which statement is right?
+
+- Study B found a larger difference.
+- Both have the same χ², because the percentages are the same.
+- The difference is the same, but Study B has stronger evidence.
+- Study A is more convincing, because it is smaller.
+
+::: {.explain}
+Both differ by 10 points, but χ² is four times as large in Study B, and only B is significant.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/19-chi-square.qmd).
+
+### Sources
+
+- Opening photo: [a band on stage](https://www.flickr.com/photos/56544547@N00/55386635290/), by Andy Thrasher, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via Flickr.
+- Weldon's dice: Z. Labby (2009), ["Weldon's Dice, Automated,"](https://www.gwern.net/doc/statistics/probability/2009-labby.pdf) *Chance* 22, also for Pearson's result.
+- *Titanic*: British Wreck Commissioner's Inquiry (1912), [numbers carried and saved](https://www.titanicinquiry.org/BOTInq/BOTReport/botRepSaved.php), and its [findings on third class](https://www.titanicinquiry.org/BOTInq/BOTReport/botRep3rdClass.php), text at the Titanic Inquiry Project. Other sources give slightly different totals.
+- Expected counts of at least 5, and `CHISQ.TEST`: [Microsoft: CHISQ.TEST function](https://support.microsoft.com/en-us/office/chisq-test-function-2e8a7861-b14a-4985-aa93-fb88de3f260f). [CHISQ.DIST.RT](https://support.microsoft.com/en-us/office/chisq-dist-rt-function-dc4832e8-ed2b-49ae-8d7c-b28d5804c0f2). Google Sheets: [CHISQ.TEST](https://support.google.com/docs/answer/9386207).

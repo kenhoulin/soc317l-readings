@@ -1,4 +1,4 @@
-.outlier-explorer { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.outlier-explorer { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
 .outlier-explorer .ox-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
 .outlier-explorer .ox-field label { display: block; font-weight: 600; }
 .outlier-explorer .ox-field { min-width: 0; max-width: 100%; }
@@ -10,8 +10,12 @@
 .outlier-explorer .ox-table td { font-weight: 700; }
 .outlier-explorer .ox-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
 .outlier-explorer .ox-desc { margin-top: .75rem; }
-.outlier-explorer .ox-status { min-height: 1.5em; }
+/* Shown until the script has built the widget: JavaScript is off, or the script did not load. */
+.outlier-explorer:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
+/* Announcements for screen readers. Not shown. */
+.outlier-explorer .ox-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .outlier-explorer .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
 .outlier-explorer input:focus-visible, .outlier-explorer button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
 
 .outlier-explorer input[type=number], .outlier-explorer select { background: var(--c-bg, #fff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+@media (max-width: 480px) { .outlier-explorer { padding: .75rem .5rem; } }

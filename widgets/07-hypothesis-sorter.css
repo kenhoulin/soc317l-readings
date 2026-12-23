@@ -1,6 +1,8 @@
 /* Hypothesis sorter. Colors come from the site's custom properties, with light fallbacks. */
-.hyp-sorter { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.hyp-sorter { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
 .hyp-sorter [hidden] { display: none !important; }
+/* Shown until the script has built the widget: JavaScript is off, or the script did not load. */
+.hyp-sorter:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
 .hyp-sorter .hs-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; }
 .hyp-sorter .hs-head p { margin: 0 0 .5rem; }
 .hyp-sorter .hs-counter { font-weight: 700; }

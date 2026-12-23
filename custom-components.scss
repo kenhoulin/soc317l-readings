@@ -22,8 +22,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   outline: 3px solid var(--c-focus);
   outline-offset: 2px;
 }
+/* Bootstrap removes the outline on .nav-link and .btn and leaves a faint shadow (under 2:1). Put the ring back. */
+.nav-link:focus-visible, .btn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; box-shadow: none; }
+/* Skip link: added as the first element of the page by site-ui-body.html; shows when it has keyboard focus. */
+.skip-link { position: absolute; left: .5rem; top: -5rem; z-index: 3000; padding: .5rem 1rem; font-weight: 700;
+  color: var(--c-link); background: var(--c-bg); border: 2px solid var(--c-border); border-radius: var(--radius); }
+.skip-link:focus { top: .5rem; }
+main.content:focus { outline: none; }
+/* Scrolling blocks (wide tables, formulas, figures on a phone) get tabindex="0" from site-ui-body.html while they overflow. */
+.table-scroll:focus-visible, .formula:focus-visible, p[tabindex]:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
 .btn-primary { background-color: var(--c-btn-bg); border-color: var(--c-btn-bg); color: var(--c-btn-fg); }
 .btn-primary:hover { background-color: var(--c-btn-bg-hover); border-color: var(--c-btn-bg-hover); color: var(--c-btn-fg); }
+/* "Clear my answers" buttons: Bootstrap's gray (#6c757d) is 3.8:1 on the dark page. */
+.btn-outline-secondary { --bs-btn-color: var(--c-muted); --bs-btn-border-color: var(--c-border);
+  --bs-btn-hover-color: var(--c-bg); --bs-btn-hover-bg: var(--c-muted); --bs-btn-hover-border-color: var(--c-muted);
+  --bs-btn-active-color: var(--c-bg); --bs-btn-active-bg: var(--c-muted); --bs-btn-active-border-color: var(--c-muted); }
+/* The widget stylesheets set their own text color on these buttons, which left dark text on Bootstrap's focus
+   fill. Set both colors, with enough specificity to win over every widgets/*.css file. */
+main .btn.btn-outline-secondary:is(:hover, :focus-visible, :active) { background-color: var(--c-text); color: var(--c-bg); }
 
 /* ---- Tables: tinted header, zebra rows, tabular numerals, scroll instead of overflow ---- */
 main.content table { font-variant-numeric: tabular-nums; border-color: var(--c-border-soft); }
@@ -32,9 +48,18 @@ main.content table:not(.ox-table):not(.ss-table) thead th { background-color: va
 main.content table:not(.ox-table):not(.ss-table) tbody tr:nth-child(even) > * { background-color: var(--c-zebra); }
 main.content table:not(.ox-table):not(.ss-table) > :not(caption) > * > * { box-shadow: none; color: var(--c-text); }
 main.content table caption { color: var(--c-muted); }
+/* filters/tables.lua wraps each table in .table-scroll and marks row headers. The wrapper scrolls, so the
+   table stays a table for screen readers. Row headers look like the other cells. */
+.table-scroll { max-width: 100%; overflow-x: auto; margin: .5rem 0; }
+.table-scroll > table a:not(.uri) { word-break: normal; overflow-wrap: normal; } /* link text in a cell breaks between words; a table too wide for a phone scrolls in its wrapper */
+.table-scroll > table { margin-top: 0; margin-bottom: 0; } /* the wrapper carries the table's margins, so spacing is unchanged */
+main.content tbody th { font-weight: inherit; }
 @media screen and (max-width: 46rem) {
-  main.content table:not(.ox-table):not(.ss-table) { display: block; max-width: 100%; overflow-x: auto; }
+  /* tables that have no wrapper (inside a quiz question) */
+  main.content table:not(.ox-table):not(.ss-table):not(.table-scroll > table) { display: block; max-width: 100%; overflow-x: auto; }
   main.content :is(p, li) > code { white-space: pre-wrap; overflow-wrap: anywhere; } /* long Excel formulas wrap on phones */
+  main.content a.uri { overflow-wrap: anywhere; } /* a web address written out as link text */
+  .table-scroll td code { white-space: pre-wrap; overflow-wrap: anywhere; } /* and in table cells */
 }
 
 /* ---- Navigation ---- */
@@ -43,6 +68,8 @@ main.content table caption { color: var(--c-muted); }
 /* long numbered titles wrap in the phone menu instead of running off the edge */
 @media (max-width: 991.98px) { #quarto-sidebar .sidebar-item-text { white-space: normal; } }
 .sidebar nav[role=doc-toc] ul > li > a { color: var(--c-text); }
+div.sidebar-item-container { color: var(--c-muted); }
+div.sidebar-item-container:hover, div.sidebar-item-container:focus { color: var(--c-link); }
 .sidebar-navigation .sidebar-link.active, .sidebar-navigation .sidebar-item .active {
   color: var(--c-heading) !important; font-weight: 700; background: var(--c-nav-active-bg);
   border-radius: 4px; box-shadow: inset 3px 0 0 var(--c-accent); padding-left: .4rem; }
@@ -52,16 +79,60 @@ main.content table caption { color: var(--c-muted); }
   border-left-color: var(--c-accent) !important; }
 #quarto-margin-sidebar h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--c-muted); }
 .nav-footer { border-top: 1px solid var(--c-border-soft) !important; font-size: .85rem; color: var(--c-muted); }
-.nav-page { border-radius: var(--radius); }
-.nav-page a { font-weight: 600; }
+.nav-page { border-radius: var(--radius); min-width: 0; }
+.nav-page a { font-weight: 600; min-width: 0; white-space: normal; overflow-wrap: break-word; }
 .nav-page .nav-page-text, .quarto-page-breadcrumbs .breadcrumb-item, .quarto-page-breadcrumbs .breadcrumb-item.active,
 .quarto-page-breadcrumbs .breadcrumb-item::before { color: var(--c-muted); }
-#quarto-back-to-top { border-radius: 999px; left: auto; right: 1rem; transform: none; }
+/* Quarto colors these with Bootstrap's gray (#6c757d): 3.8:1 on the dark page. */
+.quarto-title-breadcrumbs .breadcrumb li:last-of-type a { color: var(--c-muted); }
+#quarto-back-to-top { border-radius: 999px; left: auto; right: 1rem; transform: none; color: var(--c-muted); }
+/* Quarto pulls a jumped-to section up over the end of the one before it; scroll-margin-top does the offset. */
+section:target::before { display: none !important; }
+@media (max-width: 991.98px) {
+  /* one line, cut with an ellipsis, so the phone header stays short */
+  .quarto-page-breadcrumbs, .quarto-page-breadcrumbs .breadcrumb { min-width: 0; flex-wrap: nowrap; }
+  .quarto-page-breadcrumbs .breadcrumb-item { display: flex; align-items: center; min-width: 0; }
+  .quarto-page-breadcrumbs .breadcrumb-item > a { min-width: 24px; min-block-size: 24px; line-height: 1.5;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media screen and (max-width: 600px) {
+  #quarto-back-to-top { display: none !important; } /* it covered text and the footer */
+}
+@media screen and (max-width: 575.98px) {
+  .page-navigation { flex-direction: column; }
+  .page-navigation .nav-page { width: 100%; }
+}
+/* the title gives up width (ellipsis) so that the menu button, theme switch, and search stay on one row */
+@media (max-width: 480px) {
+  .navbar .navbar-brand-container { flex: 1 1 0; min-width: 0; }
+  .navbar .navbar-brand { font-size: .85rem; margin-right: 0; }
+}
+details > summary { color: var(--c-info); }
+figcaption, .figure-caption, .blockquote { color: var(--c-muted); }
+/* Top-bar menu: the hovered or focused item keeps the theme's text color on a theme surface. */
+.dropdown-menu { --bs-dropdown-link-hover-color: var(--c-text); --bs-dropdown-link-hover-bg: var(--c-th-bg); }
 
 /* ---- PDF link (top right of the reading column) ---- */
 .pdf-download { float: right; display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 600;
   border: 1px solid var(--c-border); border-radius: 999px; padding: .15rem .7rem; margin: 0 0 .5rem .75rem; text-decoration: none; }
 .pdf-download:hover { background: var(--c-nav-active-bg); }
+
+/* ---- Figures on a phone: an SVG chart keeps a readable size and scrolls sideways inside its own block ---- */
+@media screen and (max-width: 600px) {
+  .quarto-figure > figure > p { overflow-x: auto; }
+  .quarto-figure > figure > p > img[src$=".svg"]:not([src$="11-tails.svg"]):not([src$="14-ad.svg"]) { width: max(100%, 560px); max-width: none; height: auto; }
+}
+/* Chapter 5's inline SVG charts keep their drawn size and scroll, so the scale labels stay readable. */
+@media screen and (max-width: 600px) {
+  .ch05-fig > p:has(> .ch05-svg) { overflow-x: auto; }
+  .ch05-fig .ch05-svg { max-width: none !important; }
+}
+/* A visible cue while a figure or formula runs off the side (site-ui-body.html sets data-scrolls). */
+@media screen {
+  .quarto-figure > figure > p[data-scrolls]::before, .ch05-fig > p[data-scrolls]::before, .formula[data-scrolls]::before {
+    content: "Scroll sideways \2192" / ""; display: block; position: sticky; left: 0; width: max-content;
+    font-size: .8rem; font-weight: 700; color: var(--c-muted); }
+}
 
 /* ---- Story, stub note ---- */
 .stub-note { border-left: 6px solid var(--c-border); background: var(--c-stub-bg); padding: 1rem 1.25rem; border-radius: var(--radius); }
@@ -83,9 +154,12 @@ main.content table caption { color: var(--c-muted); }
 .term-d { color: var(--term-d); }
 .term-e { color: var(--term-e); }
 math .term { font-weight: inherit; }
-.formula { border: 1px solid var(--c-border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.25rem 0; background: var(--c-surface-2); }
+.formula { border: 1px solid var(--c-border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.25rem 0; background: var(--c-surface-2);
+  overflow-x: auto; } /* a formula wider than the screen scrolls inside its box, not the page */
+main.content :not(.formula) > p:has(> math[display="block"]) { overflow-x: auto; overflow-y: hidden; padding-block: .3rem; }
 .formula math { font-size: 1.7rem; }
 .formula math[display="block"] { margin: .75rem 0 1.25rem; }
+@media (max-width: 480px) { .formula math { font-size: 1.35rem; } } /* long formulas fit a phone */
 .formula ul { margin-bottom: 0; }
 .formula-steps { border-left: 6px solid var(--c-info); padding-left: 1rem; }
 
@@ -120,7 +194,10 @@ math .term { font-weight: inherit; }
 .navbar .quarto-color-scheme-toggle .bi { display: none; }
 .navbar .quarto-color-scheme-toggle .theme-icon { font-size: 1rem; line-height: 1; }
 .navbar .quarto-color-scheme-toggle:hover { background: #ffffff; border-color: #ffffff; }
-.navbar .quarto-color-scheme-toggle:focus-visible, #sidebar-toggle-btn:focus-visible { outline: 3px solid #8cc8ff; outline-offset: 2px; }
+.navbar a:focus-visible, .navbar button:focus-visible, .navbar .nav-link:focus-visible,
+.navbar .quarto-color-scheme-toggle:focus-visible, #sidebar-toggle-btn:focus-visible { outline: 3px solid #8cc8ff; outline-offset: 2px; box-shadow: none; }
+/* the open menu has the page colors, not the navbar's */
+.navbar .dropdown-menu a:focus-visible { outline-color: var(--c-focus); outline-offset: -3px; }
 @media (max-width: 575.98px) { .navbar .quarto-color-scheme-toggle .theme-label { font-size: 0; }
   .navbar .quarto-color-scheme-toggle .theme-label .theme-icon { font-size: 1rem; }
   .navbar .quarto-color-scheme-toggle { padding: .2rem .5rem; } }
@@ -144,6 +221,6 @@ math .term { font-weight: inherit; }
 /* ---- Saved progress (site-progress.html) ---- */
 .progress-mark { margin-left: .4rem; font-size: .8rem; font-weight: 700; color: var(--c-accent); white-space: nowrap; }
 .progress-mark-read, .progress-clear-page { display: block; margin: 2rem 0 1rem; }
-.progress-mark-read[aria-pressed="true"] { font-weight: 700; }
+.progress-mark-read.is-read { font-weight: 700; }
 #progress-continue { margin: 0 0 1rem; font-weight: 600; }
 #progress-continue:empty, #progress-reset:empty { display: none; }

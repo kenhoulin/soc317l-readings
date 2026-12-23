@@ -14,5 +14,12 @@ Most are from Wikimedia Commons (01 and 05 on 2026-12-19, resized to 1,400 px wi
 | 10-dishes.jpg | 10, sink of dishes | https://commons.wikimedia.org/wiki/File:Sink_full_of_dirty_dishes.jpg | CC0 | Photo by Historyofspiders, CC0, via Wikimedia Commons |
 | 11-gregory-gym.jpg | 11, Gregory Gym with students (cropped) | https://commons.wikimedia.org/wiki/File:Gregory_Gym.jpg | Public domain | Photo by Enoch Lai, public domain, via Wikimedia Commons |
 | 12-coffee-line.jpg | 12, coffee line, South Congress (cropped) | https://commons.wikimedia.org/wiki/File:Jo%27s_Coffee_%26_Tacos,_Austin.jpg | CC BY 2.0 | Photo by Tom Purves, CC BY 2.0, via Wikimedia Commons |
+| 13-rio-grande.jpg | 13, bikes on Rio Grande Street | https://commons.wikimedia.org/wiki/File:Cycle_Track_Ribbon_Cutting-Rio_Grande_Street,_Austin,Texas_(7651054306).jpg | CC BY-SA 2.0 | Photo by BikeTexas, CC BY-SA 2.0, via Wikimedia Commons |
+| 16-unread-message.jpg | 16, a message about an eviction | https://www.flickr.com/photos/198826134@N02/53084626240/ | CC0 | Photo by Human Development Institute, CC0, via Flickr |
+| 17-red-river.jpg | 17, Sixth Street at Red River | https://www.flickr.com/photos/daverugby83/5565111720/ | CC BY 2.0 | Photo by Dave_B_, CC BY 2.0, via Flickr |
+| 18-swim-lanes.jpg | 18, laps on a hot day | https://www.flickr.com/photos/leanderad/698686064/ | CC BY 2.0 | Photo by jeri leandera, CC BY 2.0, via Flickr |
+| 19-from-the-stage.jpg | 19, a band between songs | https://www.flickr.com/photos/56544547@N00/55386635290/ | CC0 | Photo by Andy Thrasher, CC0, via Flickr |
 
 Chapter 7 opens with a drawing, `images/07-adoption.svg`: a shelter's adoption page.
+
+Chapters 14 and 15 open with drawings, `images/14-ad.svg` (an ad for an app that does not exist) and `images/15-lease.svg` (a pet addendum). Photos 13, 16, 17, 18, and 19 were placed on 2026-12-22, uncropped.

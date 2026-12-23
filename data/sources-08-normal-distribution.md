@@ -9,7 +9,7 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 | French conscripts: too many men just under the minimum height, taken as evidence of draft dodging. | https://bookdown.org/aquintela/EBE/el-papel-de-quetelet-en-la-relevancia-de-la-distribucion-normal.html and https://www.usu.edu/math/schneit/StatsHistory/EarlyDataAnalysts/Quetelet | SECONDARY. The two disagree on the figures (2,275 men against about 2,200 per 100,000; a cutoff of 1.57 m against 62 inches). |
 | Quetelet's "average man". | https://mnstats.morris.umn.edu/introstat/history/w98/Quetelet.html | SECONDARY |
 | Excel NORM.DIST, NORM.S.DIST, NORM.INV, STANDARDIZE: inputs and what they return. | https://support.microsoft.com/en-us/office/norm-dist-function-edb1cc14-a21c-4e53-839d-8082074c9f8d (others are linked in the chapter) | PRIMARY (vendor documentation) |
-| Google Sheets has the same functions. | https://support.google.com/docs/table/25273?hl=en | PRIMARY. Not tested: whether Sheets accepts NORM.S.DIST(z,TRUE) exactly as Excel does. |
+| Google Sheets has the same functions. | https://support.google.com/docs/table/25273?hl=en | PRIMARY for the list. The two-input form `NORM.S.DIST(z,TRUE)` was run in Google Sheets and matched Excel in an outside compatibility test (https://canispreadsheet.com/functions/norm.s.dist.html, tested August 31, 2026). SECONDARY; not run by us. |
 
 ## Not sourced, and how the chapter handles it
 

@@ -1,10 +1,489 @@
 ---
 title: "Regression II"
-description: "Judge a regression's fit and significance and spot problems in its output."
+description: "Put two or more predictors into one regression, compare like with like, and read the table that Excel prints."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Judge a regression's fit and significance and spot problems in its output.
+## 1. A hundred degrees at the pool
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+It is a hundred degrees, and it has been for days. You have found the only sensible place in Austin, which is under water. Two people are doing serious laps. You are not. You are holding on to the wall next to your friend, who grew up here, on the East Side.
+
+"You know our street was always hotter than this?" she says. "I don't mean it felt hotter. There were no trees. My grandmother used to say the heat would kill us all."
+
+She says it lightly, but you keep thinking about it while the swimmers go by. Austin's neighborhoods are not equally hot. They are not equally healthy, either. If people in the hot ones die younger, then maybe the city should plant trees, thousands of them, and start on her street. But the hot neighborhoods are also the poorer ones. So is it the heat? Is it the money? They come together, in the same places, for the same people. How would you ever pull them apart?
 :::
+
+![Laps on a hot day.](../images/photos/18-swim-lanes.jpg){fig-alt="Two swimmers do laps in the bright blue water of an outdoor pool, separated by blue and white lane lines. Behind them, a few people hold on to the edge."}
+
+## 2. The idea
+
+### Two things that travel together
+
+You have met this problem before. In [Chapter 6](06-correlation-describing.qmd), ice cream and crime went up together because of a third variable: the summer. In Austin, heat, income, and health are tangled in the same way. Hot neighborhoods tend to be poorer, and poorer neighborhoods tend to have shorter lives. So hot neighborhoods would have shorter lives **even if the heat did nothing at all**. A third variable that is related to both X and Y, and could explain why they go together, is called a **confounder**.
+
+If the third variable is a step on the way from X to Y (a **mediator**), holding it constant removes part of X's real effect. Ask which came first.
+
+One way out is an experiment: take 200 neighborhoods, flip a coin for each, and heat up half of them. You see the difficulty.
+
+The other way is to **compare like with like**. Don't compare a hot, poor neighborhood with a cool, rich one. Compare two neighborhoods with the *same* income, one hotter than the other. Does the hotter one have shorter lives? Then do it again at another income, and another, and average the answers. If heat still makes a difference *among neighborhoods with equal incomes*, then income is not the explanation.
+
+That is what **multiple regression** does. "Multiple" means more than one X. People say that it finds the slope of heat while **holding income constant**, or **controlling for** income. Nobody holds anything. It is arithmetic. But the arithmetic answers the question you would have asked: what goes with one more degree, for places with the same income?
+
+Figure 1 shows the same neighborhoods twice: on the left with one line, on the right with a line for each income group.
+
+![Figure 1. The same neighborhoods, without and with income.](../images/18-two.svg){fig-alt="Two scatterplots of {{< var ch18.n >}} Austin neighborhoods, life expectancy against surface temperature. On the left, one dashed line slopes clearly downward. On the right, the dots are marked by income third: diamonds (lowest), triangles (middle), and circles (highest). Three nearly flat parallel lines are stacked: dotted (lowest) at the bottom, dashed (middle), and solid (highest) on top."}
+
+Both panels of Figure 1 show the same dots. On the left, the line goes down: hotter places, shorter lives. On the right, the dots are marked by income, and the three lines come from one multiple regression. Each line shows what it predicts for places with that group's average income: dotted for the lowest third, dashed for the middle, and solid for the highest. The equation gives them different heights and the same slope, and that slope is the answer to your question: what goes with one more degree, at the same income? Hardly anything. Most of the slope on the left came from comparing poorer places with richer ones.
+
+### One equation, several slopes
+
+Nothing about the equation is new, except that it is longer:
+
+**Ŷ = a + b~1~X~1~ + b~2~X~2~**
+
+There is still one intercept. Each X now has its own slope. Suppose rent is predicted from size in hundreds of square feet and distance from campus in miles:
+
+**Ŷ = 600 + 120 × size − 40 × miles**
+
+A 500-square-foot apartment three miles away is predicted to cost 600 + 120 × 5 − 40 × 3 = \$1,080. Each slope is read with a small extra phrase. "Each additional mile goes with \$40 less rent, *for apartments of the same size*." Without that phrase, the sentence is wrong. Apartments farther out may also be larger, so a plain comparison of near and far would mix two things.
+
+### A yes or no as a predictor
+
+Some variables have no units. An apartment has parking, or it does not. To put a yes-or-no variable into a regression, write **1 for yes and 0 for no**. That is called a **dummy variable**, which is an unkind name for a useful idea.
+
+Add parking to the rent equation, with a slope of 150:
+
+**Ŷ = 600 + 120 × size − 40 × miles + 150 × parking**
+
+For an apartment without parking, the last term is 150 × 0 = 0, and it disappears. With parking it is 150 × 1 = 150. So the slope of a dummy is simply **the gap between the two groups**, with everything else in the equation held constant. The apartment above, with parking, is predicted to cost \$1,230.
+
+::: {.box .remember}
+### Remember: what a slope is
+
+In [Chapter 17](17-regression-1.qmd), a slope was the change in the predicted Y when X goes up by 1. That has not changed. The only addition is "while the other X's stay where they are." And the line still comes from least squares: Excel looks for the intercept and the slopes that together make the squared misses as small as possible.
+:::
+
+::: {.box .why}
+### Why does adding one variable change the slope of another?
+
+In a simple regression, the slope of heat gets credit for everything that comes *with* heat. Hot neighborhoods come with low incomes, so some of what low income does is counted as heat. Once income has its own place in the equation, it takes its own credit, and heat keeps only what is left.
+
+If two X's have nothing to do with each other, there is no credit to move, and adding one leaves the other's slope about the same. You can try this out in Section 6.
+:::
+
+::: {.box .history}
+### History: Berkeley's missing bias
+
+In the fall of 1973, about 44 percent of the men who applied to graduate school at the University of California, Berkeley, were admitted, and about 35 percent of the women. There were more than 12,000 applicants. A gap that size does not happen by luck. The university was worried, and asked one of its statisticians, Peter Bickel, to find out where it came from.
+
+Graduate students are not admitted by a university. They are admitted by departments. So he and two colleagues went through the departments one at a time, looking for the guilty ones, and hardly found any. Women did worse than men in some departments and better in about as many.
+
+How can that be? Women had applied more often to departments that turned most people away, and men to departments that let more people in. Each department was more or less even-handed, and the total was not.
+
+Department was the variable that explained the gap. Unlike a confounder, it came *after* sex: it was part of the path, not a common cause. Compare applicants to the *same* department, and the gap all but disappears. It does not follow that everything was fair. Why did women apply where the odds were bad? Why did those departments have so few places? Holding something constant does not make it go away. It moves the question.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** The prediction starts at the intercept, and each variable adds or subtracts its share: its own slope times its own value. Then every slope gets its own test: how many standard errors is it from zero?
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\hat{Y} = \term{a}{a} + \term{b}{b_1}\,\term{c}{X_1} + \term{b}{b_2}\,\term{c}{X_2}$$
+
+$$\term{d}{t} = \frac{\term{b}{b}}{\term{e}{SE_b}}$$
+
+- [a]{.term .term-a} is the **intercept**: the prediction when every X is 0. (Often no such case exists.)
+- [b~1~ and b~2~]{.term .term-b} are the **slopes**, also called **coefficients**. Each is the change in the predicted Y for one more unit of its X, with the other X held constant.
+- [X~1~ and X~2~]{.term .term-c} are the **predictors**, another name for the independent variables. There can be more than two.
+- [t]{.term .term-d} is the test for one slope. There is one t for each slope.
+- [SE~b~]{.term .term-e} is the **standard error** of that slope: how much it would wobble from sample to sample.
+:::
+
+**Step 3. How the pieces work together.** You will never compute these slopes by hand, and nobody else does either. (With one X, the formula was short. With each new X it grows, and soon it fills a page.) So put your effort into reading them.
+
+The second formula you already know. It is the shape of every t in this unit: what we found, divided by how much it would wobble by luck. For each slope, the hypotheses are:
+
+- H₀: in the population, this slope is 0, **once the other variables are in the equation**.
+- H₁: it is not 0.
+
+The degrees of freedom are n minus the number of coefficients that were estimated, counting the intercept. With two X's, that is n − 3. The p-value is two-tailed unless you predicted a direction beforehand, and Excel's is two-tailed already.
+
+The tests assume independent cases, a roughly straight-line relationship with each X, and residuals without wild outliers or very uneven spread. Look at the scatterplots first.
+
+A quick one: a slope of 0.30 with a standard error of 0.10 has t = 3. With 100 people and two X's (df = 97), p = 0.003. If the standard error were 0.20, t would be 1.5, p would be 0.137, and you could not rule out zero.
+
+**R²** also means what it meant before: the share of the variation in Y that all the X's account for *together*. It has one bad habit. Add any variable, even random numbers, and R² goes up a little, because the equation gets one more way to bend toward the dots. **Adjusted R²** charges a small fee for each variable. Use it when you compare equations with different numbers of X's.
+
+<details>
+<summary>What the computer does when it "holds income constant"</summary>
+
+For two X's, you could get the slope of heat in three ordinary regressions.
+
+1. Predict **heat** from income. Keep the residuals. They are the part of each neighborhood's heat that its income does not explain: how much hotter or cooler it is than other places with that income.
+2. Predict **life expectancy** from income. Keep those residuals, too: how much longer or shorter people live than in other places with that income.
+3. Predict the second set of residuals from the first.
+
+The slope in step 3 is exactly the slope of heat in the multiple regression. "Holding constant" means taking out of both variables whatever the third one can explain, and looking at what is left.
+
+</details>
+
+**Step 4. Put in the numbers.** For {{< var ch18.n >}} Austin neighborhoods, Excel finds this equation. Heat is in degrees Fahrenheit and income in units of \$10,000.
+
+Ŷ = {{< var ch18.m2.a.b2 >}} − {{< var ch18.m2.t.babs >}} × heat + {{< var ch18.m2.i.b >}} × income
+
+::: {.formula-steps}
+1. Take a neighborhood with a surface temperature of 117 degrees and a median income of \$80,000, so [X~1~]{.term .term-c} = 117 and [X~2~]{.term .term-c} = 8.
+2. Prediction: {{< var ch18.m2.a.b2 >}} − {{< var ch18.m2.t.babs >}} × 117 + {{< var ch18.m2.i.b >}} × 8 = {{< var ch18.ex >}} years.
+3. The [t]{.term .term-d} for heat: {{< var ch18.m2.t.b >}} ÷ {{< var ch18.m2.t.se >}} = {{< var ch18.m2.t.t >}}, with df = {{< var ch18.n >}} − 3 = {{< var ch18.m2.df >}} and p = {{< var ch18.m2.t.p >}}.
+4. The [t]{.term .term-d} for income: {{< var ch18.m2.i.b >}} ÷ {{< var ch18.m2.i.se >}} = {{< var ch18.m2.i.t >}}, p {{< var ch18.m2.i.p >}}.
+:::
+
+**Step 5. What it tells you.** Two neighborhoods with the same heat and \$10,000 more income in one of them: expect {{< var ch18.m2.i.b2 >}} more years of life there. Two neighborhoods with the same income and one more degree in one of them: expect {{< var ch18.m2.t.b2abs >}} years less, and that is well within what luck can do.
+
+::: {.box .watchout}
+### Watch out: slopes in one equation are not in one unit
+
+The slope of income ({{< var ch18.m2.i.b2 >}}) looks much larger than the slope of heat ({{< var ch18.m2.t.b2abs >}}). That compares \$10,000 with one degree, which means nothing. Measured per dollar, income's slope would be {{< var ch18.perdollar >}}. To compare fairly, use a change of similar size for each, such as moving across the middle half of the neighborhoods: {{< var ch18.iqr.t >}} degrees, which goes with {{< var ch18.iqr.tyears >}} fewer years, or \${{< var ch18.iqr.i >}}, which goes with {{< var ch18.iqr.iyears >}} more years. The t's tell you something else: how sure you can be that a slope is not zero.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** {{< var ch18.n >}} census tracts, neighborhoods of roughly 4,000 people. The rows are neighborhoods, not people. **What:** life expectancy at birth in years (`LifeExpectancy`), highest surface temperature in summer 2024 (`SurfaceTempF`), median household income in units of \$10,000 (`Income10K`), and the percent of adults without a high school diploma (`NoDiplomaPct`). Surface temperature comes from satellite images, and pavement gets much hotter than the air. Income and education are survey estimates. Tracts with a missing value are left out. These are nearly all the tracts in the city, so read each p as asking whether chance could produce such a pattern among this many places ([Chapter 16](16-correlation-inference.qmd)). **Source:** {{< var src.health.cite >}} [Levers of Economic Mobility Index on the City's data portal]({{< var src.health.url >}}). [Download neighborhood-health.xlsx](../datasets/neighborhood-health.xlsx) or read the [neighborhood-health codebook](../datasets.qmd#neighborhood-health).
+:::
+
+Life expectancy in these neighborhoods averages {{< var ch18.lmean >}} years, but it runs from {{< var ch18.lmin >}} to {{< var ch18.lmax >}}. That is a gap of twenty years inside one city. Surface temperatures run from {{< var ch18.tmin >}} to {{< var ch18.tmax >}} degrees.
+
+### Heat alone
+
+1. **Research question.** Is life expectancy related to heat in Austin's neighborhoods?
+2. **Hypotheses.** H₀: the slope of heat is 0. H₁: it is not 0.
+3. **Significance level.** α = 0.05, two-tailed.
+4. **Equation.** Ŷ = {{< var ch18.m1.a.b2 >}} − {{< var ch18.m1.t.babs >}} × heat.
+5. **Test and fit.** t = {{< var ch18.m1.t.t >}}, df = {{< var ch18.m1.df >}}, p {{< var ch18.m1.t.p >}}. R² = {{< var ch18.m1.r2 >}}.
+6. **Decision and plain-English conclusion.** Reject the null. "Life expectancy is lower in hotter neighborhoods. Ten more degrees go with about {{< var ch18.ten1 >}} fewer years of life."
+
+If you stopped here, you would order the trees. But you know what else is different about those neighborhoods. Heat and income are correlated, r = {{< var ch18.ti >}}. (In Chapter 6 it was {{< var ch06.main.r >}}, with {{< var ch06.main.n >}} tracts. This file keeps only the {{< var ch18.n >}} with no blanks.) The third of the neighborhoods with the lowest incomes average {{< var ch18.hot.lo >}} degrees, and the third with the highest incomes {{< var ch18.hot.hi >}}.
+
+### Heat and income together
+
+Researchers show the equations side by side, one column each. Here is that table, in the form you will meet in sociology articles.
+
+| Predictor | (1) Heat alone | (2) + income | (3) + education |
+|:---|---:|---:|---:|
+| Surface temperature (°F) | {{< var ch18.m1.t.b >}}{{< var ch18.m1.t.star >}} | {{< var ch18.m2.t.b >}} | {{< var ch18.m3.t.b >}} |
+| (standard error) | ({{< var ch18.m1.t.se >}}) | ({{< var ch18.m2.t.se >}}) | ({{< var ch18.m3.t.se >}}) |
+| Median income (\$10,000s) | | {{< var ch18.m2.i.b >}}{{< var ch18.m2.i.star >}} | {{< var ch18.m3.i.b >}}{{< var ch18.m3.i.star >}} |
+| (standard error) | | ({{< var ch18.m2.i.se >}}) | ({{< var ch18.m3.i.se >}}) |
+| No diploma (percent) | | | {{< var ch18.m3.nd.b >}}{{< var ch18.m3.nd.star >}} |
+| (standard error) | | | ({{< var ch18.m3.nd.se >}}) |
+| Intercept | {{< var ch18.m1.a.b2 >}} | {{< var ch18.m2.a.b2 >}} | {{< var ch18.m3.a.b2 >}} |
+| R² | {{< var ch18.m1.r2 >}} | {{< var ch18.m2.r2 >}} | {{< var ch18.m3.r2 >}} |
+| Adjusted R² | {{< var ch18.m1.adj >}} | {{< var ch18.m2.adj >}} | {{< var ch18.m3.adj >}} |
+| Neighborhoods | {{< var ch18.n >}} | {{< var ch18.n >}} | {{< var ch18.n >}} |
+
+Dependent variable: life expectancy in years. Standard errors in parentheses. \* p < .05, \*\* p < .01, \*\*\* p < .001.
+
+**How to read it.** Each column is one equation, read from top to bottom. To see what a control does, go along a row. Follow heat from left to right: {{< var ch18.m1.t.b >}}, then {{< var ch18.m2.t.b >}}. When income comes in, about {{< var ch18.shrink >}} percent of the slope disappears, and so do the stars. Ten more degrees now go with {{< var ch18.ten2 >}} fewer years, and that could be luck (p = {{< var ch18.m2.t.p >}}).
+
+In column 3, education comes in, and now income's slope shrinks. The same logic applies. Neighborhoods with higher incomes also have more people who finished school, and some of what looked like money was schooling. All three together account for {{< var ch18.m3.r2p >}} percent of the variation in life expectancy.
+
+**Write it as a sentence.** "Hotter neighborhoods in Austin have lower life expectancy (b = {{< var ch18.m1.t.b2 >}}, p < .001). But when neighborhoods with the same income are compared, heat no longer makes a significant difference (b = {{< var ch18.m2.t.b2 >}}, p = {{< var ch18.m2.t.prep >}}), while each additional \$10,000 of income goes with {{< var ch18.m2.i.b2 >}} more years of life (p < .001)."
+
+### So the heat is harmless?
+
+No. Read the conclusion again and notice what it does not say.
+
+- **It is about these differences, in this measure.** The data compare neighborhoods by their hottest ground. They do not follow people through a heat wave without air conditioning. Heat kills people, and nothing in this table says otherwise.
+- **"Not significant" is not "zero."** The slope is still negative. We failed to reject the null. We did not prove it.
+- **It is one slope for the whole city.** The equation assumes that a degree means the same everywhere. It may not. In the richest third, hotter neighborhoods have somewhat shorter lives, but once income within that third is held constant, the slope could be luck.
+- **Rows are neighborhoods.** We cannot say that a person who earns \$10,000 more will live longer. That would be the ecological fallacy from Chapter 16.
+- **Only what is in the table is held constant.** Smoking, age, traffic, jobs, and how long people have lived there are all left out. Any of them could be a confounder.
+
+What the table does say is useful to a city council. Planting trees on the hot streets may be a good idea for many reasons. If the goal is to close a gap of years in life expectancy, the numbers point first to what comes *with* the heat.
+
+### A t test in disguise
+
+One more regression, with a dummy variable. In [Chapter 13](13-t-test.qmd), you compared the average bike trip on 20 weekdays and 20 weekend days. Now predict trip length from `Weekend`, which is 1 for a weekend day and 0 for a weekday. Figure 2 shows the 40 days, with weekdays above 0 and weekend days above 1.
+
+![Figure 2. A regression with a dummy variable.](../images/18-dummy.svg){fig-alt="Average trip minutes for 20 weekdays, plotted above 0, and 20 weekend days, plotted above 1. The regression line passes through both group means: about 10.7 minutes at 0 and about 14.7 minutes at 1. The slope is labeled plus 4.0 minutes."}
+
+Ŷ = {{< var ch18.dm.a.b >}} + {{< var ch18.dm.w.b >}} × weekend, with t = {{< var ch18.dm.w.t >}}, df = {{< var ch18.dm.df >}}, p {{< var ch18.dm.w.p >}}.
+
+The intercept is the prediction for 0, which is the weekday mean. The slope is the gap. And t is the *same* t that you computed in Chapter 13. (There it had a minus sign, because we subtracted the weekend from the weekdays.) A t test is a regression with one dummy. (An ANOVA is a regression with several.) Under different names, you have been learning one method.
+
+Then why bother with the regression? Because now you can add things. Weekend trips are longer: is that still so on days with the same weather? One more column answers it. A t test cannot.
+
+::: {.box .history}
+### History: a map from 1935
+
+Why are some neighborhoods hotter? Trees and pavement, mostly. Then why do some have the trees and others the pavement?
+
+In the 1930s, a federal agency, the Home Owners' Loan Corporation, had maps drawn of American cities, to show where it was safe to lend money for houses. The best areas were colored green and graded A. The worst were colored red and graded D. Race was part of the grading, and it was not hidden: Black neighborhoods were almost always red. (The maps did not create that segregation. It was there already, and they wrote it down.) Austin's map is from 1935. You can look it up and find your street.
+
+In 2020, three researchers laid maps like these over satellite measurements of summer heat in 108 American cities. In 94 percent of them, the formerly red areas were hotter than the rest. On average, D areas were 2.6 °C, or about 5 °F, hotter than A areas. The maps were more than eighty years old.
+
+Think about what that does to our regression. Income and heat are not two separate things that happen to sit in the same place. They may be two results of the same history. "Holding income constant" is a sensible thing to do. It is also a question about a city that never existed, where the hot streets and the cool ones were equally rich.
+:::
+
+## 5. How to do it in Excel
+
+Multiple regression uses the **Analysis ToolPak**, which you switched on in [Chapter 15](15-anova.qmd). [Download neighborhood-health.xlsx](../datasets/neighborhood-health.xlsx), open it, and click Enable Editing if you see Protected View. `LifeExpectancy` is in column B, `SurfaceTempF` in C, `Income10K` in D, and `NoDiplomaPct` in E.
+
+1. On the Data tab, click **Data Analysis**, choose **Regression**, and click OK.
+2. **Input Y Range:** <code>{{< var ch18.x.y >}}</code>. Y first, again.
+3. **Input X Range:** <code>{{< var ch18.x.x >}}</code>. Select *both* X columns at once. They must be next to each other.
+4. Check **Labels**, because row 1 holds names.
+5. **Output Range:** click the circle, then the box, then cell H1. Click OK.
+
+For heat alone, use <code>{{< var ch18.x.x1 >}}</code> as the X range. For all three predictors, use <code>{{< var ch18.x.x3 >}}</code>.
+
+Excel prints three tables. Read them in this order.
+
+**The bottom table** has one row per coefficient. This is the one you came for.
+
+| Row | Coefficients | Standard Error | t Stat | P-value |
+|:---|---:|---:|---:|---:|
+| Intercept | {{< var ch18.m2.a.b >}} | {{< var ch18.m2.a.se >}} | {{< var ch18.m2.a.t >}} | {{< var ch18.m2.a.p >}} |
+| SurfaceTempF | {{< var ch18.m2.t.b >}} | {{< var ch18.m2.t.se >}} | {{< var ch18.m2.t.t >}} | {{< var ch18.m2.t.p >}} |
+| Income10K | {{< var ch18.m2.i.b >}} | {{< var ch18.m2.i.se >}} | {{< var ch18.m2.i.t >}} | {{< var ch18.m2.i.p >}} |
+
+The P-values are two-tailed already. To the right, Lower 95% and Upper 95% give a confidence interval for each slope. An interval that includes 0 goes with a p above 0.05. (Excel prints them twice, in case you asked for a second confidence level.) The intercept's p-value is rarely interesting.
+
+Excel prints tiny p-values in scientific notation, as in [Chapter 15](15-anova.qmd). For income it shows {{< var ch18.m2.i.pexcel >}}, which is {{< var ch18.m2.i.pplain >}}, so p < 0.001. For the intercept it shows {{< var ch18.m2.a.pexcel >}}.
+
+**The top table** gives R Square ({{< var ch18.m2.r2 >}}), Adjusted R Square ({{< var ch18.m2.adj >}}), Standard Error (the typical miss, in years), and Observations. Check that Observations is {{< var ch18.n >}}. If it is not, you selected the wrong rows.
+
+**The middle table** is an ANOVA. Its F ({{< var ch18.m2.F >}}) and "Significance F" test the whole equation at once: are *all* the slopes zero? A small number there does not tell you which one matters.
+
+<details>
+<summary>In Google Sheets, or without the ToolPak: LINEST</summary>
+
+Type <code>{{< var ch18.x.linest >}}</code> into an empty cell with free space around it. It fills five rows and three columns. (In older versions of Excel, you have to select that space first and press Ctrl+Shift+Enter.)
+
+- Row 1 has the coefficients, **in reverse order**: income, then heat, then the intercept.
+- Row 2 has their standard errors, in the same reverse order.
+- Row 3 starts with R², and row 4 starts with F, followed by the residual degrees of freedom.
+
+There are no p-values, so divide row 1 by row 2 to get t, and use `=T.DIST.2T(ABS(t),df)`.
+
+</details>
+
+::: {.box .watchout}
+### Watch out: when the tool complains, and when it does not
+
+- **It says the input range contains non-numeric data.** There is text or a blank cell in one of the columns, or you selected the labels without checking Labels. The tool does not skip blanks. Delete those rows first, and report how many you lost.
+- **It says the ranges do not have the same number of rows.** One of them starts or ends a row off.
+- **It says nothing, and should.** Put a column of ID numbers in as an X, and Excel will happily give you the slope of an ID number. Choosing the variables is your job.
+:::
+
+## 6. Try it yourself: interactive
+
+Build a small city, and decide how much of its heat gap is really about heat.
+
+**What this shows.** There are 60 neighborhoods, 20 in each of three income groups. The thick dashed line ignores income, and the thin lines compare neighborhoods within the same income group. You control how much hotter the poorer groups are, how much income itself matters, and how much heat itself matters.
+
+**What to try.**
+
+1. Look at the start. Heat's own effect is set to 0. What is the slope of the dashed line?
+2. Set **Income's own effect** to 0. What happens to the dashed line, and why?
+3. Press **Reset**, and set the **Heat gap** to 0. Now every group is equally hot. Compare the two slopes.
+4. Press **Reset**, and set **Heat's own effect** to −0.3. Which of the two lines gets it right?
+
+<link rel="stylesheet" href="../widgets/unit3-widgets.css">
+<div class="u3-widget control-explorer"></div>
+<script src="../widgets/unit3-common.js" defer></script>
+<script src="../widgets/18-control-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, and the arrow keys change a slider or the list.*
+
+**What you should have noticed.** At the start, heat does nothing in this city, and the dashed line still says −0.408 years per degree. The misleading slope needs *two* things: the groups differ in heat, and income matters for life expectancy, and without either one the two slopes agree. With a true effect of −0.3, the dashed line says −0.708 and the lines within groups say −0.300. Ignoring a confounder does not always invent an effect; sometimes it exaggerates a real one.
+
+## 7. Key ideas in review
+
+**What multiple regression does**
+
+- **Ŷ = a + b~1~X~1~ + b~2~X~2~ + …** One equation, with one slope for each predictor. (Section 2)
+- Each slope is the change in the predicted Y for one more unit of its X, **holding the other X's constant**. It compares like with like. (Section 2)
+- A **confounder** is related to both X and Y. Leave it out, and X gets credit, or blame, that belongs to it. (Section 2)
+- A **mediator** is a step on the way from X to Y. Holding it constant removes part of X's effect. (Section 2)
+- A **dummy variable** is 1 for yes and 0 for no. Its slope is the gap between the groups. (Sections 2 and 4)
+
+**Testing**
+
+- **t = b ÷ SE~b~** for each slope, df = n − the number of coefficients, counting the intercept. (Section 3)
+- The tests need independent cases, straight-line relationships, and no wild outliers or very uneven spread. (Section 3)
+- **R²** is the share of the variation that all X's account for together. **Adjusted R²** corrects for the number of X's. (Section 3)
+
+**In Excel**
+
+- Data Analysis, Regression. Y range first, X columns side by side, Labels checked, no blanks. P-values are two-tailed. (Section 5)
+
+**Careful**
+
+- Only the variables in the equation are held constant. Everything else is still loose. (Section 4)
+- A slope that loses its significance is not proved to be zero. (Section 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. The missing phrase**
+
+Rent is predicted by Ŷ = 600 + 120 × size − 40 × miles. A student writes: "Apartments a mile farther from campus are \$40 cheaper." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+They are \$40 cheaper *if they are the same size*. Apartments farther out may be larger, and then the actual difference between near and far could be smaller, or even go the other way. Say "holding size constant" or "for apartments of the same size." (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Heat does nothing**
+
+A student reads column 2 of the table (b = {{< var ch18.m2.t.b >}}, p = {{< var ch18.m2.t.p >}}) and writes: "This proves that heat has no effect on health." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Failing to reject the null is not proof of the null. The data do not show an effect of surface temperature on neighborhood life expectancy beyond income. A small effect could be hidden in the noise, and heat may harm health in ways this measure does not see. (Section 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Everything has been controlled for**
+
+A study finds that students who live on campus have higher GPAs, "controlling for family income." A student writes: "Since other factors were controlled for, living on campus must raise GPA." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+*One* other factor was controlled for. Year in school, work hours, and high school grades were not. "Controlling for" is always followed by a list, and the list is where to look for trouble. (Section 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. The dummy that was read as a unit**
+
+In a regression of weekly work hours, the variable `FirstGen` is 1 for first-generation students and 0 for others. Its slope is 3.5. A student writes: "Each additional first-generation student works 3.5 more hours." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+A dummy has only two values, so "one more unit" means going from "no" to "yes." The sentence is: "First-generation students work 3.5 hours more per week than other students, on average, holding the other variables constant." (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. More is better**
+
+In a survey of 50 students, hours of work and hours of sleep predict GPA with R² = 0.171. A student adds the last digit of each person's phone number, and R² goes up to 0.173. "My equation is better now." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+R² can never go down when you add a variable, even a silly one. Adjusted R², which charges a fee for each variable, falls from 0.136 to 0.119. More important, a predictor should be there for a reason that you can explain. (Section 3)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="num" answer="1000" tolerance="0"}
+Rent is predicted by Ŷ = 600 + 120 × size − 40 × miles, with size in hundreds of square feet. What rent, in dollars, is predicted for 500 square feet, 5 miles from campus? Give the exact value.
+
+::: {.explain}
+600 + 120 × 5 − 40 × 5 = 600 + 600 − 200 = \$1,000.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+In a regression of income on years of schooling and age, the slope of schooling is 4,000. What does it mean?
+
+- People with one more year of schooling earn \$4,000 more, whatever their age.
+- Among people of the same age, one more year of schooling goes with \$4,000 more income, on average.
+- One more year of schooling causes income to rise by \$4,000.
+- Schooling explains 4,000 times more than age.
+
+::: {.explain}
+The slope compares people with the same value on the other predictor. It is an average, and it is not proof of cause.
+:::
+:::
+
+::: {.check type="num" answer="2.5" tolerance="0"}
+A slope is 0.45, and its standard error is 0.18. What is t? Give the exact value.
+
+::: {.explain}
+t = b ÷ SE = 0.45 ÷ 0.18 = 2.5.
+:::
+:::
+
+::: {.check type="num" answer="76" tolerance="0"}
+That regression has 80 people and three predictors. How many degrees of freedom does the t have? Give the exact value.
+
+::: {.explain}
+Four coefficients were estimated: the intercept and three slopes. 80 − 4 = 76.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+When is a variable Z a confounder of the relationship between X and Y?
+
+- When Z is related to X but not to Y
+- When Z is related to Y but not to X
+- When Z is related to both X and Y, and is not a step on the way from X to Y
+- When Z has missing values
+
+::: {.explain}
+It takes both. The interactive showed that removing either link makes the misleading slope disappear.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: a regression with a single dummy variable gives the same t as an equal-variances t test comparing the two groups.
+
+::: {.explain}
+True. The slope is the difference between the means, and the test asks whether it is zero.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+The slope of X is significant in a regression by itself. When Z is added, it shrinks to almost zero and is no longer significant. What is the best reading?
+
+- Much of what looked like X's relationship with Y is accounted for by Z.
+- X and Z are unrelated.
+- The first regression was computed wrongly.
+- X has been proved to have no effect.
+
+::: {.explain}
+X was getting credit that belongs to Z, or X works through Z, or the two cannot be told apart. The first regression was correct arithmetic for a different question.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: if a regression controls for income, age, and education, then a significant slope of X must be causal.
+
+::: {.explain}
+False. It rules out those three as the explanation, as far as they were measured well. Something nobody measured could still be behind it.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/18-regression-2.qmd).
+
+### Sources
+
+- Opening photo: [swimmers in a pool](https://www.flickr.com/photos/leanderad/698686064/), by jeri leandera, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Flickr.
+- Berkeley admissions: P. J. Bickel, E. A. Hammel, and J. W. O'Connell (1975), ["Sex Bias in Graduate Admissions: Data from Berkeley,"](https://www.science.org/doi/10.1126/science.187.4175.398) *Science* 187. The background is told by [Alex Reinhart (2016)](https://www.refsmmat.com/posts/2016-05-08-simpsons-paradox-berkeley.html).
+- Redlining and heat: J. S. Hoffman, V. Shandas, and N. Pendleton (2020), ["The Effects of Historical Housing Policies on Resident Exposure to Intra-Urban Heat,"](https://www.mdpi.com/2225-1154/8/1/12) *Climate* 8. Austin's 1935 map: [Mapping Inequality](https://dsl.richmond.edu/panorama/redlining/map/TX/Austin), University of Richmond.
+- Excel: [Load the Analysis ToolPak](https://support.microsoft.com/en-us/excel/load-the-analysis-toolpak-in-excel) and [LINEST](https://support.microsoft.com/en-us/office/linest-function-84d7d0d9-6e50-4101-977a-fa7abf772b6d). Google Sheets: [LINEST in Google Sheets](https://support.google.com/docs/answer/3094249).

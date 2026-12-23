@@ -1,10 +1,444 @@
 ---
 title: "Correlation: testing a relationship"
-description: "Test whether a correlation in a sample is likely to exist in the population."
+description: "Decide whether a correlation in a sample is more than chance, and why the scatterplot comes first."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Test whether a correlation in a sample is likely to exist in the population.
+## 1. A message about an eviction
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+Your phone lights up in the middle of a group meeting. It is a friend from high school. Her aunt came home from work and found a notice on the door: a court date. She is one month behind on the rent. She has never been late before.
+
+You say something kind and useless, and then you tell the others, because it is on your mind. Somebody at the table shrugs. "That's how it is in poor neighborhoods." Somebody else says that evictions in Austin are happening everywhere now. A third person thinks it is mostly big new complexes that file on everybody the minute they are late. Nobody is being cruel. They are all just guessing.
+
+You know a better way to have this conversation. The City publishes a file with every neighborhood in it: how many eviction cases were filed there for every 100 rented homes, and how many residents live in poverty. You can compute a correlation in ten seconds. But even with every neighborhood in the file, how do you know that the pattern is more than luck?
 :::
+
+![Bad news, in the middle of something else.](../images/photos/16-unread-message.jpg){fig-alt="A young woman with long brown hair and a yellow cardigan sits at an office table, looking down at the phone in her hands with a serious expression. A blue notebook lies beside her."}
+
+## 2. The idea
+
+### From describing to deciding
+
+In [Chapter 6](06-correlation-describing.qmd), you learned to describe how two numbers move together. The correlation, **r**, runs from −1 to 1. The sign gives the direction, and the distance from 0 gives the strength. That chapter left one question for later. A sample always has *some* correlation. When should you believe that there is one in the population?
+
+Pick ten students and correlate the last digit of their phone numbers with their heights. The answer will not be exactly 0. It might be 0.2, or −0.3. Nobody would believe that phone numbers make people tall. But if the variables were hours of paid work and GPA, you might be tempted.
+
+### How large a correlation can luck make?
+
+Quite a large one, if the sample is small. For Figure 1, a computer set up a world in which X and Y have nothing to do with each other: the correlation in the population is exactly 0. Then it drew {{< var ch16.luck.k >}} random samples from that world and computed r for each. On the left, every sample has 10 cases. On the right, every sample has 225.
+
+![Figure 1. Correlations that are nothing but luck.](../images/16-luck.svg){fig-alt="Two histograms of sample correlations from a population with no correlation. With samples of 10, r is spread widely from about minus 0.9 to 0.9, and the bars at 0.5 or more in either direction are highlighted. With samples of 225, all the correlations are within about 0.3 of zero."}
+
+With 10 cases, about {{< var ch16.luck.p10 >}} percent of the samples had a correlation of 0.5 or stronger in one direction or the other. By the rule of thumb in Chapter 6, that is at least "moderate," and it means nothing at all. With 225 cases, it never happened. **The same r can be a coincidence in a small sample and strong evidence in a large one.**
+
+### The hypotheses
+
+The Greek letter **ρ** ("rho," rhymes with "go") stands for the correlation in the population, just as μ stands for its mean.
+
+- **H₀:** There is no correlation in the population (ρ = 0).
+- **H₁:** There is one (ρ ≠ 0).
+
+This is non-directional, so the test has two tails. If you had a reason to predict the direction before you saw the data, you could write ρ > 0 or ρ < 0 and use one.
+
+### An old friend, tested
+
+Chapter 6 began with five friends who compared how many nights they went out and how much they spent. Their correlation was {{< var ch16.friends.r >}}, "strong" by any standard. Is it statistically significant?
+
+It is not. With five people, p = {{< var ch16.friends.p >}}. Luck can produce a correlation this strong, in one direction or the other, in five people a little more than one time in twenty. That does not mean that nights out are free. It means that five people cannot settle it.
+
+::: {.box .remember}
+### Remember: what r can and cannot see
+
+From [Chapter 6](06-correlation-describing.qmd): r measures how closely the dots follow a **straight line**. It can miss a strong curve completely, and one unusual point can create it or destroy it. A significance test does not repair any of that. Always look at the scatterplot first.
+:::
+
+::: {.box .why}
+### Why do small samples make such big correlations?
+
+Take it to the limit. Suppose you have only *two* people. Put them on a scatterplot, and draw a line through the two dots. It fits perfectly. It always will. So with n = 2, the correlation is always exactly 1 or −1, whatever you measured. Two people's shoe sizes and their opinions about cilantro are perfectly correlated.
+
+A third person will probably miss the line a little, and a fourth will too. Each new case is a chance for the pattern to fail. A correlation that survives 223 chances to fail is worth more than one that survived three. That is why the formula in the next section does not count cases. It counts cases *minus 2*, because the first two could never have failed.
+:::
+
+::: {.box .funfact}
+### Fun fact: Nicolas Cage and the swimming pools
+
+Some years ago, a man named Tyler Vigen noticed something alarming. The number of films in which Nicolas Cage appeared in a given year was correlated with the number of Americans who drowned by falling into a swimming pool. The correlation was about 0.67, over 11 years. Should somebody stop him?
+
+Vigen did not find this by worrying about Nicolas Cage. He wrote a program that compares everything with everything. His website now holds more than 25,000 variables, from cheese consumption to the popularity of first names, and by his own count it has run more than 636 million correlations. He calls this by its proper name, "data dredging."
+
+You know what follows from testing 636 million pairs. At the 0.05 level, about one in twenty *unrelated* pairs is "significant," so there are tens of millions of these to choose from. The program picks the prettiest ones and draws the charts.
+
+The site is very funny. It is also a warning. Whenever you see a surprising correlation, there is one question you should always ask: how many others did they try?
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** Divide the correlation by its standard error. That gives a t, and you know what to do with a t.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{t} = \frac{\term{b}{r}}{\term{c}{SE_r}}$$
+
+$$\term{c}{SE_r} = \sqrt{\frac{\term{d}{1 - r^2}}{\term{e}{n - 2}}}$$
+
+- [t]{.term .term-a} is the **test statistic**: how many standard errors the correlation is from 0.
+- [r]{.term .term-b} is the **sample correlation**. The null says that the true one is 0, so r is already the gap.
+- [SE~r~]{.term .term-c} is the **standard error of the correlation**, how far r typically strays from 0 by chance.
+- [1 − r²]{.term .term-d} is the scatter around the line: what is left when the dots do not follow it exactly.
+- [n − 2]{.term .term-e} is the **degrees of freedom**: the number of pairs, minus 2.
+:::
+
+**Step 3. How the pieces work together.** It is the same machine as in the t test and ANOVA chapters: what you saw, divided by what luck usually does.
+
+The top of the standard error is the noise. If the dots lie close to a line, r² is near 1, and 1 − r² is nearly nothing. If they are scattered, it is nearly 1. The bottom is the sample size, doing what it always does: more cases, smaller standard error.
+
+Here is a clean example. Suppose that 18 students report their hours of paid work and their hours of sleep, and r = −0.6.
+
+1. **Square r and subtract from 1.** (−0.6)² = 0.36, and 1 − 0.36 = 0.64.
+2. **Divide by n − 2, and take the square root.** 0.64 ÷ 16 = 0.04, and √0.04 = 0.2. That is the standard error.
+3. **Divide.** t = −0.6 ÷ 0.2 = −3. With 16 degrees of freedom, `=T.DIST.2T(3,16)` returns 0.008. Reject the null.
+
+Now change one piece at a time.
+
+- **Fewer cases.** With 6 students and the same r, the standard error is √(0.64 ÷ 4) = 0.4, t = −1.5, and p = 0.208. Not significant.
+- **A weaker correlation.** With 18 students and r = −0.3, the standard error is √(0.91 ÷ 16) = 0.238, t = −1.26, and p = 0.226. Not significant.
+
+As always, the sign only gives the direction. A correlation of −0.6 is exactly as strong, and exactly as significant, as one of 0.6.
+
+**Conditions.** The test assumes independent cases (one case tells you nothing about another), a roughly straight-line pattern, and no extreme outliers. Neighboring tracts are not fully independent, so treat the p-values in Section 4 as approximate.
+
+**Step 4. Put in the numbers.** For {{< var ch16.pov.n >}} Austin neighborhoods, the correlation between the poverty rate and the eviction rate is r = {{< var ch16.pov.r3 >}}.
+
+::: {.formula-steps}
+1. [1 − r²]{.term .term-d} = 1 − {{< var ch16.pov.r3 >}}² = {{< var ch16.pov.one >}}.
+2. [n − 2]{.term .term-e} = {{< var ch16.pov.n >}} − 2 = {{< var ch16.pov.df >}}.
+3. [SE~r~]{.term .term-c} = the square root of ({{< var ch16.pov.one >}} ÷ {{< var ch16.pov.df >}}) = {{< var ch16.pov.se >}}.
+4. [t]{.term .term-a} = {{< var ch16.pov.r3 >}} ÷ {{< var ch16.pov.se >}} = {{< var ch16.pov.t >}}. (With the rounded numbers printed here you get {{< var ch16.pov.tprinted >}}.)
+5. Two-tailed, with {{< var ch16.pov.df >}} degrees of freedom, p = {{< var ch16.pov.p >}}.
+:::
+
+**Step 5. What it tells you.** If poverty and evictions were unrelated, the chance of a correlation this far from 0 would be p = {{< var ch16.pov.p >}}. Fail to reject.
+
+So eviction has nothing to do with poverty? Do not send that text yet.
+
+### How strong is strong enough?
+
+You can turn the test around and ask how far from 0 r has to be. These are the smallest correlations that are significant in a two-tailed test at α = 0.05.
+
+| Number of pairs (n) | 5 | 10 | 20 | 30 | 50 | 100 | 225 | 1,000 |
+|---|---|---|---|---|---|---|---|---|
+| r must be at least | 0.878 | 0.632 | 0.444 | 0.361 | 0.279 | 0.197 | 0.131 | 0.062 |
+
+The five friends had {{< var ch16.friends.r >}}. They missed by less than a hundredth. At the other end, look at the last column. With 1,000 cases, a correlation of 0.07 is "significant." It is also close to useless. This is the lesson of [Chapter 14](14-effect-size.qmd) again, with one convenience: **r is its own effect size.** You do not need another number. Just do not let the word "significant" distract you from it.
+
+::: {.box .watchout}
+### Watch out: n is the number of pairs
+
+r is computed only from cases that have *both* values. A row with a poverty rate and a blank eviction rate is skipped without a word. So n is the number of complete pairs, not the number of rows in the file. Here the file has {{< var ch16.rows >}} neighborhoods, and {{< var ch16.blank >}} have no eviction rate, which leaves {{< var ch16.pov.n >}}.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** {{< var src.hoods.n >}} census tracts that lie wholly or partly in Austin. A tract is a neighborhood of roughly 4,000 people. The rows are **places, not people**. **What:** eviction cases filed in 2024 for every 100 rented homes (`EvictionRate`), the percent of residents below the poverty line (`PovertyPct`), median household income, and the percent of adults without a high school diploma. A case filed is not always a family removed; some tenants pay, win, or leave first. {{< var ch16.blank >}} tracts, mostly outside Travis County, have no eviction rate. These are nearly all the tracts in the city, not a random sample. The test asks a narrower question: if eviction rates had nothing to do with poverty, how often would chance alone produce a correlation this far from 0? Take the p-value as a rough guide. **Source:** {{< var src.hoods.cite >}} [Levers of Economic Mobility Index on the City's data portal]({{< var src.hoods.url >}}). [Download neighborhoods.xlsx](../datasets/neighborhoods.xlsx) or read the [neighborhoods codebook](../datasets.qmd#neighborhoods).
+:::
+
+### Step zero: look
+
+You have the result already: r = {{< var ch16.pov.r >}}, p = {{< var ch16.pov.p >}}. We should have looked at the picture before computing it. Here it is, in Figure 2. Each mark is a neighborhood.
+
+![Figure 2. Poverty and eviction filings in Austin's neighborhoods.](../images/16-evict.svg){fig-alt="Scatterplot of {{< var ch16.pov.n >}} tracts. Most have poverty rates below 30 percent and eviction rates below 10 per 100 rentals, drifting loosely upward. Five diamonds at the far right have poverty rates of {{< var ch16.stupov >}} percent and eviction rates below 4. A dashed line for all tracts is nearly flat; a solid line without those five is steeper. Two tracts with rates of {{< var ch16.top2 >}} and {{< var ch16.top1 >}} are above the top of the chart."}
+
+Do you see the five diamonds in Figure 2, far off to the right by themselves? More than half of their residents are below the poverty line, and their eviction rates are ordinary or low: {{< var ch16.stuev >}} cases per 100 rentals, when the median tract has {{< var ch16.ymed >}}. What kind of neighborhood is extremely poor and has no more evictions than the rest?
+
+You may be living in one. They are West Campus and the other areas where more than half of the residents are between 18 and 24. College students have little income of their own, so the Census Bureau counts many of them as poor. But many have parents who help with the rent or guarantee the lease.
+
+So "poverty" is measuring two different things: families without money, and undergraduates. [Chapter 3](03-variables-measurement.qmd) called that a problem of validity.
+
+### Without the student neighborhoods
+
+Take those five tracts out, and run the same test on the other {{< var ch16.res.n >}}.
+
+| Correlation | n | r | t | p |
+|--------------------------------|------|------|------|----------|
+| Poverty and evictions, all tracts | {{< var ch16.pov.n >}} | {{< var ch16.pov.r >}} | {{< var ch16.pov.t >}} | {{< var ch16.pov.p >}} |
+| Poverty and evictions, without five student tracts | {{< var ch16.res.n >}} | {{< var ch16.res.r >}} | {{< var ch16.res.t >}} | {{< var ch16.res.p >}} |
+
+Five neighborhoods out of {{< var ch16.pov.n >}} were hiding the relationship. Without them it is twice as strong, and it is significant even at the 0.01 level.
+
+Is that cheating? It could be. If you may drop any five dots you like, you can prove anything. Three things make it defensible. The reason is about *meaning*, not about the answer we wanted: student poverty is a different kind of thing. The rule is stated and can be checked: more than 50 percent aged 18 to 24. And both results are reported, so that you can disagree. If you ever leave cases out, do all three.
+
+You might also wonder about the two tracts with extreme eviction rates, {{< var ch16.top1 >}} and {{< var ch16.top2 >}} cases per 100 rentals. We have no reason to think that they are errors, so they stay. (Without them, the result for all tracts hardly moves: r = {{< var ch16.noout.r >}}, p = {{< var ch16.noout.p >}}.)
+
+### Better measures of being poor
+
+If the poverty rate is confused by students, try variables that are not. Adults over 25 without a high school diploma are rarely undergraduates.
+
+| Eviction rate and… | n | r | p | Direction |
+|--------------------|------|------|----------|--------------------|
+| Poverty rate | {{< var ch16.pov.n >}} | {{< var ch16.pov.r >}} | {{< var ch16.pov.p >}} | None detected |
+| Median household income | {{< var ch16.inc.n >}} | {{< var ch16.inc.r >}} | {{< var ch16.inc.p >}} | Richer places, fewer evictions |
+| Percent of adults without a diploma | {{< var ch16.dip.n >}} | {{< var ch16.dip.r >}} | {{< var ch16.dip.p >}} | Less schooling, more evictions |
+
+Here is the last one, written up from start to finish.
+
+1. **Research question.** Are eviction rates related to education in Austin's neighborhoods?
+2. **Hypotheses.** H₀: ρ = 0. H₁: ρ ≠ 0.
+3. **Significance level.** α = 0.05, two-tailed.
+4. **Data.** {{< var ch16.dip.n >}} tracts with both values. The scatterplot (not shown here) drifts loosely upward. Without the two extreme tracts, r would be stronger, {{< var ch16.dipno.r >}}.
+5. **Test.** r = {{< var ch16.dip.r >}}, t = {{< var ch16.dip.t >}}, df = {{< var ch16.dip.df >}}, p {{< var ch16.dip.p >}}.
+6. **Decision and plain-English conclusion.** Reject the null. "Neighborhoods where more adults lack a high school diploma tend to have higher eviction rates, r({{< var ch16.dip.df >}}) = {{< var ch16.dip.r >}}, p < .001. The relationship is weak."
+
+So was the person at the table right, that this is how it is in poor neighborhoods? Partly. The pattern is real, and it is loose. If you square a correlation, you get the share of the variation in one variable that goes with the other (more on that in the [next chapter](17-regression-1.qmd)). Here {{< var ch16.dip.r >}}² is about {{< var ch16.dip.r2 >}} percent. Some {{< var ch16.dip.rest >}} percent of the differences in eviction rates go with something else, and that could include what the third person said: who the landlord is.
+
+### Three limits
+
+- **Places are not people.** Neighborhoods with less schooling have more evictions. That does not show that the *people* without diplomas are the ones evicted. Sliding from places to people is called the **ecological fallacy**.
+- **Significant is not causal.** Everything in Chapter 6 about third variables still holds. A small p-value makes luck an unlikely explanation. It says nothing about any other.
+- **How many did you try?** We ran several correlations with the eviction rate and told you about all of them. That is the only honest way. At the 0.05 level, about one test in 20 comes out significant even when nothing is related ([Chapter 10](10-statistical-significance.qmd)).
+
+::: {.box .history}
+### History: the sociologist who counted evictions
+
+For a long time, nobody could have done this for the country as a whole. There was no national count of evictions. Nobody could say how many families lost their homes in a year, or whether it was getting worse.
+
+Matthew Desmond started from the other end. In 2008 and 2009 he lived in Milwaukee, first in a trailer park and then in a rooming house, and followed eight families who were losing their homes. The book that came out of it, *Evicted*, won a Pulitzer Prize in 2017.
+
+A book about eight families cannot say how common their story is. So Desmond built the numbers. He founded the Eviction Lab at Princeton, which collected court records from across the country, and in 2018 it opened the first national database of evictions to the public, with about 83 million records. "We've been designing housing policy in the dark," he said.
+
+It takes both. The stories tell you what an eviction is. The numbers tell you that your friend's aunt is not alone.
+:::
+
+## 5. How to do it in Excel
+
+Excel gives you r, and you build the test. [Download neighborhoods.xlsx](../datasets/neighborhoods.xlsx), open it, and click Enable Editing if you see Protected View. On the Neighborhoods sheet, `PovertyPct` is in column {{< var ch16.col.povertypct >}} and `EvictionRate` in column {{< var ch16.col.evictionrate >}}. First select the two columns and insert a scatterplot, as in Section 5 of [Chapter 6](06-correlation-describing.qmd). (Hold Ctrl, or Command on a Mac, to select columns that are not next to each other.) Then put the results in column O, with labels in column N.
+
+| Cell | Label | Type this | You get |
+|----|---------|----------------|-------|
+| O1 | r | <code>{{< var ch16.x.r >}}</code> | {{< var ch16.pov.r3 >}} |
+| O2 | n, complete pairs | <code>{{< var ch16.x.n >}}</code> | {{< var ch16.pov.n >}} |
+| O3 | SE of r | `=SQRT((1-O1^2)/(O2-2))` | {{< var ch16.pov.se >}} |
+| O4 | t | `=O1/O3` | {{< var ch16.pov.t >}} |
+| O5 | p, two-tailed | `=T.DIST.2T(ABS(O4),O2-2)` | {{< var ch16.pov.p >}} |
+
+The formula for n needs a word. `ISNUMBER` checks each cell in a column: does it hold a number? Multiplying the two checks gives 1 only when both do, and `SUMPRODUCT` adds up the 1s. If your columns have no blanks, `=COUNT` of either one will do.
+
+**Leaving out the student neighborhoods.** Sort the sheet by `Age18to24Pct` (column {{< var ch16.col.age18to24pct >}}), largest to smallest, with "My data has headers" checked. The five student tracts move to rows 2 to 6. Then start both ranges at row 7: <code>{{< var ch16.x.r2 >}}</code>. Change n in the same way. You should get r = {{< var ch16.res.r3 >}}, n = {{< var ch16.res.n >}}, and p = {{< var ch16.res.p >}}.
+
+`CORREL` skips a pair when either value is blank, but it does **not** skip a zero. If somebody typed 0 for "no information," Excel will take them at their word.
+
+## 6. Try it yourself: interactive
+
+Choose a correlation and a number of cases, and find the edge of significance.
+
+**What this shows.** The scatterplot always has exactly the correlation you choose. The table gives t, the degrees of freedom, p, the decision, and the smallest correlation that would be significant with that many cases. Two menus set the research hypothesis and the significance level. Leave them at "different from 0 (two-tailed)" and 0.05.
+
+**What to try.**
+
+1. At the start, r = 0.30 with 20 cases. Is it significant? Raise the number of cases to 50.
+2. Rebuild the five friends: r = 0.87 with 5 cases. Then find the smallest n in the list at which 0.87 is significant.
+3. Set r to 0.09, about what we found for poverty and evictions, with 225 cases. Now raise n to 500. What changes in the picture, and what changes in the decision?
+4. Pick any r and flip its sign. What stays the same?
+
+<link rel="stylesheet" href="../widgets/unit3-widgets.css">
+<div class="u3-widget r-explorer"></div>
+<script src="../widgets/unit3-common.js" defer></script>
+<script src="../widgets/16-r-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, the arrow keys change a slider or a menu, and you can type a number in the box beside a slider.*
+
+**What you should have noticed.** A correlation of 0.30 is not significant with 20 cases (p = 0.199) and is with 50 (p = 0.034). The five friends just miss. With ten people, the next size in the list, the same r is clearly significant (p = 0.001). With 500 cases, r = 0.09 becomes significant (p = 0.044), although the cloud of dots still looks like nothing in particular. Flipping the sign changes the direction and nothing else.
+
+## 7. Key ideas in review
+
+**The question**
+
+- Every sample has some correlation. The test asks whether the *population* correlation, ρ, could be 0. (Section 2)
+- In small samples, luck alone produces large correlations. (Section 2)
+
+**The formula**
+
+- **t = r ÷ SE~r~**, with SE~r~ = √((1 − r²) ÷ (n − 2)) and df = n − 2. (Section 3)
+- t gets farther from 0 when r is stronger or when there are more cases. The sign of r does not affect the strength of the evidence. (Section 3)
+- n is the number of complete pairs. (Sections 3 and 5)
+
+**Reading the result**
+
+- r is its own effect size. With many cases, a tiny r can be significant and useless. (Section 3)
+- In Excel: `CORREL`, then the standard error, then `T.DIST.2T(ABS(t),n-2)`. (Section 5)
+
+**Careful**
+
+- Look at the scatterplot first. A few unusual cases can hide a relationship or create one. (Section 4)
+- The test assumes independent cases, a roughly straight-line pattern, and no extreme outliers. (Section 3)
+- If you leave cases out, give a reason that is not about the result, state the rule, and report both versions. (Section 4)
+- A correlation between places is not a correlation between people. Significant is not causal. Ask how many were tried. (Sections 2 and 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. Significant and strong**
+
+In a survey of 2,000 adults, the correlation between hours of television and happiness is r = −0.12, p less than 0.001. A student writes: "There is a very strong negative relationship between television and happiness." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The p-value is small because the sample is large. The strength is in r, and 0.12 is weak: squared, it is about 1 percent of the variation. "There is a weak but statistically significant negative relationship." (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Moderate and proven**
+
+A student correlates hours of tutoring with exam scores for 9 classmates and finds r = 0.55. "A moderate correlation. Tutoring and scores are clearly related." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+With 9 cases, r has to be about 0.67 to be significant. Here p = 0.125, so luck is a reasonable explanation. The sample shows a moderate correlation. It does not show that there is one in the population. (Sections 2 and 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Rows and pairs**
+
+A file has 300 rows. Income is missing in 60 of them. A student correlates income and rent, and uses n = 300 for the test. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+`CORREL` used only the rows with both values, so n is at most 240, and df is at most 238. Using 300 makes the standard error too small and the p-value too small. (Sections 3 and 5)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. The families without diplomas**
+
+r = {{< var ch16.dip.r >}} between eviction rates and the percent of adults without a diploma. A student writes: "People without a high school diploma are more likely to be evicted." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+It may well be true, but these data cannot show it. The rows are neighborhoods. In a neighborhood with less schooling, the people who are evicted could be anyone. The honest sentence is about places: "Neighborhoods where more adults lack a diploma have higher eviction rates." (Section 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. One winner**
+
+A student correlates GPA with 20 different habits and writes a paper about the only one with p below 0.05: number of houseplants, p = 0.04. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+With 20 tests at the 0.05 level, you expect about one false alarm even if nothing is related to GPA. The paper should say that 20 were tried, and the houseplants need a new sample before anybody buys a fern. (Section 4)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="num" answer="0.1" tolerance="0"}
+A sample has r = 0.8 and n = 38. What is the standard error of r? Give the exact value.
+
+::: {.explain}
+1 − 0.64 = 0.36. 0.36 ÷ 36 = 0.01, and √0.01 = 0.1.
+:::
+:::
+
+::: {.check type="num" answer="8" tolerance="0"}
+In the question above, what is t? Give the exact value.
+
+::: {.explain}
+0.8 ÷ 0.1 = 8. With 36 degrees of freedom, p is far below 0.001.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+Study A has r = 0.40 with 15 people. Study B has r = 0.15 with 900 people. Which statement is right?
+
+- A shows the stronger relationship, so it must have the smaller p-value.
+- A shows the stronger relationship in its sample, but B has the stronger evidence that there is a relationship at all.
+- B shows the stronger relationship, because it is significant.
+- They cannot be compared.
+
+::: {.explain}
+r measures strength, and p measures evidence. With 15 people, r would need to be about 0.51 to be significant. With 900, an r of 0.07 is enough.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: in a two-tailed test, r = −0.45 is less likely to be significant than r = 0.45 with the same number of cases.
+
+::: {.explain}
+False. In a two-tailed test the sign makes no difference. Both are 0.45 away from 0.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+What does the null hypothesis ρ = 0 say?
+
+- The sample correlation is 0.
+- The two variables have the same mean.
+- X does not cause Y.
+- There is no linear relationship between the two variables in the population.
+
+::: {.explain}
+It is about the population and about straight-line relationships. The sample correlation will almost never be exactly 0, even when the null is true.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+Why did leaving out five student neighborhoods change the result so much?
+
+- Because five is more than 2 percent of the cases
+- Because their eviction rates were typing errors
+- Because they had very high poverty without high eviction rates, unlike the rest
+- Because dropping cases always makes r stronger
+
+::: {.explain}
+They sat far from the other dots and pulled the line flat. Dropping cases can make r stronger or weaker, and that is why you need a reason that has nothing to do with the result.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+With 1,000 cases, r = 0.07 and p = 0.027. What is the best summary?
+
+- There is evidence of a relationship, and it is very weak.
+- There is a 7 percent chance that the variables are related.
+- X explains 7 percent of Y.
+- The relationship is important, because p is below 0.05.
+
+::: {.explain}
+The p-value is evidence that the correlation is not 0. The size of r says that it hardly matters. (Squared, 0.07 is about half of 1 percent.)
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: with only two cases, r is always 1 or −1, unless a value is repeated.
+
+::: {.explain}
+True. A straight line can always be drawn through two points. (If the two people have the same value on one variable, r cannot be computed.) It is the reason for n − 2.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/16-correlation-inference.qmd).
+
+### Sources
+
+- Opening photo: [woman reading a phone message](https://www.flickr.com/photos/198826134@N02/53084626240/), by Human Development Institute, CC0, via Flickr.
+- Nicolas Cage: Tyler Vigen, [Spurious Correlations](https://www.tylervigen.com/spurious-correlations), with the r reported in [The National](https://www.thenationalnews.com/uae/nicolas-cage-movies-linked-to-drownings-and-other-spurious-correlations-1.450759).
+- Matthew Desmond: [Princeton Alumni Weekly](https://paw.princeton.edu/article/sociology-studying-life-edge), [National Low Income Housing Coalition](https://nlihc.org/resource/national-database-evictions-released), [Wikipedia: Matthew Desmond](https://en.wikipedia.org/wiki/Matthew_Desmond), and [Wikipedia: Evicted](https://en.wikipedia.org/wiki/Evicted:_Poverty_and_Profit_in_the_American_City).
+- Excel: [CORREL](https://support.microsoft.com/en-us/office/correl-function-995dcef7-0c0a-4bed-a3fb-239d7b68ca92) and [T.DIST.2T](https://support.microsoft.com/en-us/office/t-dist-2t-function-198e9340-e360-4230-bd21-f52f22ff5c28). Google Sheets: [CORREL in Google Sheets](https://support.google.com/docs/answer/3093990).

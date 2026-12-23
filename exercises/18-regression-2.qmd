@@ -1,0 +1,160 @@
+---
+title: "Regression II: practice set"
+description: "Twelve practice questions on multiple regression, control variables, dummy variables, and regression tables."
+---
+
+## Before you start
+
+This practice set belongs to the [second chapter on regression](../chapters/18-regression-2.qmd). It is for practice only and is not graded. Have a calculator ready.
+
+Read each slope as "one more unit of this X goes with b more of Y, *holding the other variables constant*." The test for a slope is t = b ÷ SE.
+
+Questions 1 to 9 follow one study. Suppose a researcher surveys 200 working adults and predicts hourly wage in dollars.
+
+| Predictor | b | SE |
+|:---|---:|---:|
+| Schooling (years beyond high school) | 0.8 | 0.2 |
+| Experience (years) | 0.5 | 0.4 |
+| Woman (1 = yes, 0 = no) | −3.0 | 1.2 |
+| Intercept | 12.0 | |
+
+So Ŷ = 12 + 0.8 × schooling + 0.5 × experience − 3 × woman.
+
+## Questions
+
+::: {.check type="num" answer="20.2" tolerance="0"}
+**1.** What hourly wage is predicted for a man with 4 years of schooling beyond high school and 10 years of experience? Give the exact value.
+
+::: {.explain}
+12 + 0.8 × 4 + 0.5 × 10 − 3 × 0 = 12 + 3.2 + 5 = \$20.20.
+:::
+:::
+
+::: {.check type="num" answer="17.2" tolerance="0"}
+**2.** What wage is predicted for a woman with the same schooling and experience? Give the exact value.
+
+::: {.explain}
+\$20.20 − 3 × 1 = \$17.20. The two people differ only on the dummy variable.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**3.** What does the slope of −3.0 mean?
+
+- Women earn 3 percent less than men.
+- Each additional woman in a company lowers wages by \$3.
+- Women earn \$3 an hour less than men with the same schooling and experience, on average.
+- Women earn \$3 an hour less than men, on average, before anything is taken into account.
+
+::: {.explain}
+The slope of a dummy is the gap between the groups, with the other variables held constant.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**4.** What does the intercept of 12 mean here?
+
+- The predicted wage of a man with no schooling beyond high school and no experience
+- The average wage of all 200 people
+- The lowest wage in the sample
+- The predicted wage of a woman with no experience
+
+::: {.explain}
+It is the prediction when every X is 0. For the dummy, 0 means "man."
+:::
+:::
+
+::: {.check type="num" answer="4" tolerance="0"}
+**5.** What is t for schooling? Give the exact value.
+
+::: {.explain}
+0.8 ÷ 0.2 = 4.
+:::
+:::
+
+::: {.check type="num" answer="196" tolerance="0"}
+**6.** How many degrees of freedom does each t have? Give the exact value.
+
+::: {.explain}
+Four coefficients were estimated: the intercept and three slopes. 200 − 4 = 196.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**7.** With that many people, a t beyond about 1.97 in either direction is significant at the 0.05 level. Which slopes are significant?
+
+- All three
+- Schooling and woman
+- Only schooling
+- Schooling and experience
+
+::: {.explain}
+The t's are 4, 1.25, and −2.5. The sign does not matter in a two-tailed test, so −2.5 counts. Experience does not reach 1.97.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**8.** True or false: the result for experience proves that experience has no effect on wages.
+
+::: {.explain}
+False. We failed to reject the null. The slope is 0.5, and its standard error is large, so a real effect could be hiding in the noise.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**9.** The researcher adds each person's occupation to the equation, and the slope for women shrinks from −3.0 to −1.6. What is the best reading?
+
+- The first equation was computed wrongly.
+- The wage gap has been proved to be \$1.60.
+- Occupation has nothing to do with the wage gap.
+- Part of the gap goes together with men and women working in different occupations.
+
+::: {.explain}
+Some of the gap is between occupations. That does not make it go away. Why men and women end up in different jobs, and why some jobs pay less, are the next questions.
+:::
+:::
+
+Questions 10 to 12 use other studies.
+
+::: {.check type="mc" answer="2"}
+**10.** Children with bigger feet read better. Which variable should you hold constant?
+
+- Shoe brand
+- Age
+- Reading speed
+- Number of children in the study
+
+::: {.explain}
+Older children have bigger feet and read better. Age is related to both, so it is a confounder. Among children of the same age, the relationship should mostly disappear.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**11.** You add a variable to a regression. R² rises from 0.300 to 0.301, and adjusted R² falls from 0.290 to 0.287. What does that suggest?
+
+- The new variable is the most important one.
+- You made an error, because the two should move together.
+- The new variable adds almost nothing.
+- The relationship is not linear.
+
+::: {.explain}
+R² can only go up. Adjusted R² charges for each variable, and this one did not earn its place.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**12.** In Excel's Regression tool, your X variables are in columns B and E, with other columns between them. What should you do?
+
+- Move or copy them so that they are side by side, then select both at once.
+- Select B to E, and ignore the columns you do not want.
+- Run two separate regressions and add the slopes.
+- Put one in the Y range and one in the X range.
+
+::: {.explain}
+The tool wants one block of X columns. If you select B to E, everything in between goes into the equation, too. Two separate regressions would not hold anything constant.
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on chi-square](../chapters/19-chi-square.qmd). It is for variables that you cannot average at all.

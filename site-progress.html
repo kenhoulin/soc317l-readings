@@ -152,10 +152,12 @@
     if (content && isChapter && here !== DEMO) {
       var btn = el("button", "btn btn-outline-primary progress-mark-read");
       btn.type = "button";
+      // The label is the only place the state is given (no aria-pressed as well), and it names the action in
+      // words that fit a keyboard or a touch screen. The check mark is decoration.
       var paint = function () {
         var read = !!load().read[here];
-        btn.setAttribute("aria-pressed", read ? "true" : "false");
-        btn.textContent = read ? "\u2713 Read (click to undo)" : "Mark this chapter as read";
+        btn.classList.toggle("is-read", read);
+        btn.innerHTML = read ? '<span aria-hidden="true">\u2713 </span>Read (select to undo)' : "Mark this chapter as read";
       };
       btn.addEventListener("click", function () {
         var s = load();

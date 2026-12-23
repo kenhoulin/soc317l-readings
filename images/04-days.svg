@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Histogram of days in the shelter for 4,246 dog adoptions, median 25 days and mean 58.65 days.</title>
+<rect width="780" height="340" fill="#ffffff"/>
+<text x="390.0" y="24.0" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933">Days in the shelter, 4,246 dog adoptions</text>
+<line x1="72.0" y1="284.0" x2="756.0" y2="284.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="64.0" y="288.5" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">0</text>
+<line x1="72.0" y1="247.7" x2="756.0" y2="247.7" stroke="#d5dbe1" stroke-width="1"/>
+<text x="64.0" y="252.2" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">200</text>
+<line x1="72.0" y1="211.3" x2="756.0" y2="211.3" stroke="#d5dbe1" stroke-width="1"/>
+<text x="64.0" y="215.8" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">400</text>
+<line x1="72.0" y1="175.0" x2="756.0" y2="175.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="64.0" y="179.5" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">600</text>
+<line x1="72.0" y1="138.7" x2="756.0" y2="138.7" stroke="#d5dbe1" stroke-width="1"/>
+<text x="64.0" y="143.2" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">800</text>
+<line x1="72.0" y1="102.3" x2="756.0" y2="102.3" stroke="#d5dbe1" stroke-width="1"/>
+<text x="64.0" y="106.8" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">1,000</text>
+<line x1="72.0" y1="66.0" x2="756.0" y2="66.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="64.0" y="70.5" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">1,200</text>
+<rect x="72.5" y="80.7" width="48.0" height="203.3" fill="#1f6f8b"/>
+<rect x="121.5" y="155.2" width="48.0" height="128.8" fill="#1f6f8b"/>
+<rect x="170.5" y="190.4" width="48.0" height="93.6" fill="#1f6f8b"/>
+<rect x="219.5" y="221.9" width="48.0" height="62.1" fill="#1f6f8b"/>
+<rect x="268.5" y="241.1" width="48.0" height="42.9" fill="#1f6f8b"/>
+<rect x="317.5" y="251.8" width="48.0" height="32.2" fill="#1f6f8b"/>
+<rect x="366.5" y="255.1" width="48.0" height="28.9" fill="#1f6f8b"/>
+<rect x="415.5" y="260.4" width="48.0" height="23.6" fill="#1f6f8b"/>
+<rect x="464.5" y="265.8" width="48.0" height="18.2" fill="#1f6f8b"/>
+<rect x="513.5" y="272.7" width="48.0" height="11.3" fill="#1f6f8b"/>
+<rect x="562.5" y="272.0" width="48.0" height="12.0" fill="#1f6f8b"/>
+<rect x="611.5" y="274.2" width="48.0" height="9.8" fill="#1f6f8b"/>
+<rect x="692.0" y="179.2" width="50.0" height="104.8" fill="#1f6f8b"/>
+<text x="96.5" y="75.7" font-size="12" text-anchor="middle" font-weight="700" fill="#1f2933">1,119</text>
+<text x="717.0" y="174.2" font-size="12" text-anchor="middle" font-weight="700" fill="#1f2933">577</text>
+<line x1="72.0" y1="284.0" x2="660.0" y2="284.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="684.0" y1="284.0" x2="750.0" y2="284.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="72.0" y1="284.0" x2="72.0" y2="66.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="72.0" y1="284.0" x2="72.0" y2="289.0" stroke="#1f2933" stroke-width="1"/>
+<text x="72.0" y="304.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">0</text>
+<line x1="170.0" y1="284.0" x2="170.0" y2="289.0" stroke="#1f2933" stroke-width="1"/>
+<text x="170.0" y="304.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">20</text>
+<line x1="268.0" y1="284.0" x2="268.0" y2="289.0" stroke="#1f2933" stroke-width="1"/>
+<text x="268.0" y="304.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">40</text>
+<line x1="366.0" y1="284.0" x2="366.0" y2="289.0" stroke="#1f2933" stroke-width="1"/>
+<text x="366.0" y="304.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">60</text>
+<line x1="464.0" y1="284.0" x2="464.0" y2="289.0" stroke="#1f2933" stroke-width="1"/>
+<text x="464.0" y="304.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">80</text>
+<line x1="562.0" y1="284.0" x2="562.0" y2="289.0" stroke="#1f2933" stroke-width="1"/>
+<text x="562.0" y="304.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">100</text>
+<line x1="660.0" y1="284.0" x2="660.0" y2="289.0" stroke="#1f2933" stroke-width="1"/>
+<text x="660.0" y="304.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">120</text>
+<text x="717.0" y="304.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">120+</text>
+<text x="366.0" y="326.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">Days in the shelter</text>
+<text x="18.0" y="175.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560" transform="rotate(-90 18.0 175.0)">Adoptions</text>
+<line x1="194.5" y1="60.0" x2="194.5" y2="284.0" stroke="#1f2933" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="359.4" y1="60.0" x2="359.4" y2="284.0" stroke="#8a3d00" stroke-width="2"/>
+<text x="194.5" y="54.0" font-size="12" text-anchor="middle" font-weight="700" fill="#1f2933">median 25 days</text>
+<text x="359.4" y="54.0" font-size="12" text-anchor="middle" font-weight="700" fill="#8a3d00">mean 58.65 days</text>
+</svg>

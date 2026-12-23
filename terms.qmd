@@ -1,0 +1,315 @@
+---
+title: "Symbols and terms"
+description: "One name for each idea and each symbol used in these readings, with a link to where it is taught."
+---
+
+Use this page to look up the name these readings use for an idea or a symbol. Each entry links to the section that teaches it.
+
+## Symbols
+
+| Symbol | Say it | What it stands for | Taught in |
+|:---|:---|:------|:---|
+| x | x | One value of a variable; in the sample proportion formula, the count of units that have the feature. | [Chapter 2, Section 3: The sample proportion](chapters/02-data-and-samples.qmd#the-sample-proportion), [Chapter 8, Section 3: The formula, piece by piece](chapters/08-normal-distribution.qmd#the-formula-piece-by-piece) |
+| x̄ | x-bar | The mean of a sample. In regression and correlation, ȳ is the same for Y. | [Chapter 4, Section 3: The mean](chapters/04-center-spread.qmd#the-mean) |
+| μ | mu, said "mew" | The mean of a population. μ₁ and μ₂ are the means of two populations. | [Chapter 4, Section 3: When do I use n, and when n − 1?](chapters/04-center-spread.qmd#when-do-i-use-n-and-when-n-1), [Chapter 7, Section 3: The method, piece by piece](chapters/07-hypothesis.qmd#the-method-piece-by-piece) |
+| μ₀ | mew-naught | The benchmark: the population mean according to the null hypothesis. | [Chapter 11, Section 3: The formula, piece by piece](chapters/11-z-test.qmd#the-formula-piece-by-piece) |
+| Σ | the sum of | The sum: add up everything that follows. | [Chapter 4, Section 3: The mean](chapters/04-center-spread.qmd#the-mean) |
+| s | s | The standard deviation of a sample. s~x~ and s~y~ are those of X and Y. | [Chapter 4, Section 3: The standard deviation](chapters/04-center-spread.qmd#the-standard-deviation), [Chapter 6, Section 3: The formula, piece by piece](chapters/06-correlation-describing.qmd#the-formula-piece-by-piece) |
+| σ | sigma | The standard deviation of a population. | [Chapter 4, Section 3: When do I use n, and when n − 1?](chapters/04-center-spread.qmd#when-do-i-use-n-and-when-n-1) |
+| s² | s squared | The variance of a sample. s²~x̄~ is the variance of the group means. | [Chapter 4, Section 3: The variance](chapters/04-center-spread.qmd#the-variance), [Chapter 15, Section 3: The formula, piece by piece](chapters/15-anova.qmd#the-formula-piece-by-piece) |
+| s~p~ | s-p | The pooled standard deviation of two groups. | [Chapter 13, Section 3: The formula, piece by piece](chapters/13-t-test.qmd#the-formula-piece-by-piece), [Chapter 14, Section 3: The formula, piece by piece](chapters/14-effect-size.qmd#the-formula-piece-by-piece) |
+| n | n | The number of cases in a sample. In a paired test, the number of pairs. In the ANOVA formula, the number in each group. | [Chapter 2, Section 3: The sample proportion](chapters/02-data-and-samples.qmd#the-sample-proportion), [Chapter 15, Section 3: The formula, piece by piece](chapters/15-anova.qmd#the-formula-piece-by-piece) |
+| N | N | The number of units in a population. In a chi-square report, the total number of cases in the table. | [Chapter 2, Section 2: Statistic and parameter](chapters/02-data-and-samples.qmd#statistic-and-parameter), [Chapter 4, Section 3: When do I use n, and when n − 1?](chapters/04-center-spread.qmd#when-do-i-use-n-and-when-n-1), [Chapter 19, Section 4: Who plans to stay?](chapters/19-chi-square.qmd#who-plans-to-stay) |
+| p | p | Two meanings: the p-value of a test, and the proportion in a population. | [Chapter 10, Section 2: The p-value](chapters/10-statistical-significance.qmd#the-p-value), [Chapter 2, Section 2: Statistic and parameter](chapters/02-data-and-samples.qmd#statistic-and-parameter) |
+| p̂ | p-hat | The sample proportion. It is not the p-value. | [Chapter 2, Section 3: The sample proportion](chapters/02-data-and-samples.qmd#the-sample-proportion) |
+| w | w | The bin width of a histogram. | [Chapter 5, Section 3: Building a histogram: the bin width](chapters/05-charts.qmd#building-a-histogram-the-bin-width) |
+| k | k | The number of bins in a histogram. For Cramér's V, the smaller of rows − 1 and columns − 1. | [Chapter 5, Section 3: Building a histogram: the bin width](chapters/05-charts.qmd#building-a-histogram-the-bin-width), [Chapter 19, Section 4: Strong, or only significant?](chapters/19-chi-square.qmd#strong-or-only-significant) |
+| r | r | The correlation coefficient in a sample. | [Chapter 6, Section 2: One number for both: r](chapters/06-correlation-describing.qmd#one-number-for-both-r) |
+| ρ | rho, rhymes with "go" | The correlation in the population. | [Chapter 16, Section 2: The hypotheses](chapters/16-correlation-inference.qmd#the-hypotheses) |
+| z | z | A z-score, or the test statistic of a Z test: a distance counted in standard deviations or standard errors. | [Chapter 8, Section 3: The formula, piece by piece](chapters/08-normal-distribution.qmd#the-formula-piece-by-piece), [Chapter 11, Section 3: The formula, piece by piece](chapters/11-z-test.qmd#the-formula-piece-by-piece) |
+| z\* | z-star | The multiplier for a confidence level; a critical value. | [Chapter 12, Section 3: The formula, piece by piece](chapters/12-confidence-intervals.qmd#the-formula-piece-by-piece) |
+| SE | standard error | The standard error: how far a sample average typically lands from the true average. SE~r~ is that of a correlation, and SE~b~ that of a slope. | [Chapter 9, Section 3: The formula, piece by piece](chapters/09-clt-standard-error.qmd#the-formula-piece-by-piece), [Chapter 16, Section 3: The formula, piece by piece](chapters/16-correlation-inference.qmd#the-formula-piece-by-piece), [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece) |
+| CI | confidence interval | A confidence interval: a range of plausible values for a population value, built from one sample. | [Chapter 12, Section 3: The formula, piece by piece](chapters/12-confidence-intervals.qmd#the-formula-piece-by-piece) |
+| ± | plus or minus | Do it twice: once with minus for the lower limit, and once with plus for the upper limit. | [Chapter 12, Section 3: The formula, piece by piece](chapters/12-confidence-intervals.qmd#the-formula-piece-by-piece) |
+| α | alpha | The significance level. | [Chapter 10, Section 2: The significance level: where you draw the line](chapters/10-statistical-significance.qmd#the-significance-level-where-you-draw-the-line) |
+| β | beta | The chance of a Type II error. | [Chapter 10, Section 6: Try it yourself: interactive](chapters/10-statistical-significance.qmd#try-it-yourself-interactive) |
+| H₀ | H-naught | The null hypothesis. | [Chapter 7, Section 3: The method, piece by piece](chapters/07-hypothesis.qmd#the-method-piece-by-piece) |
+| H₁ | H-one | The research hypothesis. Some books write H~a~. | [Chapter 7, Section 3: The method, piece by piece](chapters/07-hypothesis.qmd#the-method-piece-by-piece) |
+| t | t | The test statistic of a t test, also used to test a correlation or a slope. | [Chapter 13, Section 3: The formula, piece by piece](chapters/13-t-test.qmd#the-formula-piece-by-piece) |
+| df | degrees of freedom | Degrees of freedom. In t tests, the information you have about the spread; in chi-square, the cells free to vary. The count depends on the test. | [Chapter 13, Section 2: Why t and not z?](chapters/13-t-test.qmd#why-t-and-not-z), [Chapter 15, Section 3: Two degrees of freedom](chapters/15-anova.qmd#two-degrees-of-freedom), [Chapter 16, Section 3: The formula, piece by piece](chapters/16-correlation-inference.qmd#the-formula-piece-by-piece), [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece), [Chapter 19, Section 3: The formula, piece by piece](chapters/19-chi-square.qmd#the-formula-piece-by-piece) |
+| d | d | Cohen's d, the gap between two means in standard deviations. | [Chapter 14, Section 3: The formula, piece by piece](chapters/14-effect-size.qmd#the-formula-piece-by-piece) |
+| d̄ | d-bar | The mean of the changes in a paired t test. s~d~ is the standard deviation of the changes. Not Cohen's d. | [Chapter 13, Section 3: The paired t test](chapters/13-t-test.qmd#the-paired-t-test) |
+| F | F | The test statistic of ANOVA. | [Chapter 15, Section 3: The formula, piece by piece](chapters/15-anova.qmd#the-formula-piece-by-piece) |
+| MS | mean square | A variance, in ANOVA: MS~between~ or MS~within~. | [Chapter 15, Section 3: The formula, piece by piece](chapters/15-anova.qmd#the-formula-piece-by-piece) |
+| SS | sum of squares | The total amount of variation between groups, within groups, or overall, before dividing by df. | [Chapter 15, Section 5: How to do it in Excel](chapters/15-anova.qmd#how-to-do-it-in-excel) |
+| X | X | The independent variable; the one you use to predict. X₁ and X₂ are two predictors. | [Chapter 17, Section 2: What a correlation leaves out](chapters/17-regression-1.qmd#what-a-correlation-leaves-out), [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece) |
+| Y | Y | The dependent variable; the one you want to predict. | [Chapter 17, Section 2: What a correlation leaves out](chapters/17-regression-1.qmd#what-a-correlation-leaves-out) |
+| Ŷ | Y-hat | The value of Y that the regression line predicts. | [Chapter 17, Section 2: A line is two numbers](chapters/17-regression-1.qmd#a-line-is-two-numbers) |
+| a | a | The intercept of a regression line, the prediction when X is 0. | [Chapter 17, Section 2: A line is two numbers](chapters/17-regression-1.qmd#a-line-is-two-numbers) |
+| b | b | The slope of a regression line, not the intercept as in algebra's y = mx + b. b₁ and b₂ are two slopes. | [Chapter 17, Section 2: A line is two numbers](chapters/17-regression-1.qmd#a-line-is-two-numbers), [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece) |
+| R² | R squared | The share of the variation in Y that the line, or all the X's together, account for. | [Chapter 17, Section 3: How good is the line? R²](chapters/17-regression-1.qmd#how-good-is-the-line-r²), [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece) |
+| χ² | chi-square, "kai" | Chi-square, the total misfit between a table and the null hypothesis. | [Chapter 19, Section 3: The formula, piece by piece](chapters/19-chi-square.qmd#the-formula-piece-by-piece) |
+| O | O | An observed count. | [Chapter 19, Section 3: The formula, piece by piece](chapters/19-chi-square.qmd#the-formula-piece-by-piece) |
+| E | E | An expected count. | [Chapter 19, Section 3: The formula, piece by piece](chapters/19-chi-square.qmd#the-formula-piece-by-piece) |
+| V | V | Cramér's V, an effect size for tables. | [Chapter 19, Section 4: Strong, or only significant?](chapters/19-chi-square.qmd#strong-or-only-significant) |
+
+## Terms
+
+### 0–9
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| 68-95-99.7 rule | In a normal distribution, about 68 percent of values are within 1 standard deviation of the mean, 95 within 2, and 99.7 within 3. | [Chapter 8, Section 2: The 68-95-99.7 rule](chapters/08-normal-distribution.qmd#the-68-95-99.7-rule) |
+
+### A
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| A/B test | An experiment that shows different versions to groups chosen by chance, then compares their averages. | [Chapter 13, Section 4: Fun fact: 41 shades of blue](chapters/13-t-test.qmd#fun-fact-41-shades-of-blue) |
+| Adjusted R² | A version of R² that charges a small fee for each variable; use it to compare equations with different numbers of X's. | [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece) |
+| ANOVA | Analysis of variance: the test for three or more groups and a number you can average. | [Chapter 15, Section 2: Three groups or more](chapters/15-anova.qmd#three-groups-or-more) |
+| Area under the curve | The share of values that fall in a range under the normal curve; the whole area is 100 percent. | [Chapter 8, Section 2: The shape](chapters/08-normal-distribution.qmd#the-shape) |
+| Asymptotic | Getting closer and closer to a line without touching it, as the tails of a normal curve do. | [Chapter 8, Section 2: The shape](chapters/08-normal-distribution.qmd#the-shape) |
+| Axis | One of the two edges of a chart that carry labels or numbers. | [Chapter 5, Section 2: Four stops before you believe a chart](chapters/05-charts.qmd#four-stops-before-you-believe-a-chart) |
+
+### B
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Bar chart | A chart with one bar for each category, whose length is the count or percent. Excel calls vertical bars a column chart. | [Chapter 5, Section 2: Bar charts: one bar for each category](chapters/05-charts.qmd#bar-charts-one-bar-for-each-category) |
+| Benchmark | The number that means something, from outside the sample, that a one-sample test compares the average against. Also called the null value. | [Chapter 11, Section 2: Claims that come with a number](chapters/11-z-test.qmd#claims-that-come-with-a-number) |
+| Biased sample | A sample collected in a way that favors some kinds of units over others. | [Chapter 2, Section 2: Why it matters who is in the sample](chapters/02-data-and-samples.qmd#why-it-matters-who-is-in-the-sample) |
+| Bin | One of the intervals of equal width that a histogram cuts the number line into. Also one of the ranges offered as an answer choice in a survey question, which need not be equal in width. | [Chapter 5, Section 2: Dot plots and histograms: charts for numbers](chapters/05-charts.qmd#dot-plots-and-histograms-charts-for-numbers) |
+| Bin width | How much of the number line each bar of a histogram covers. | [Chapter 5, Section 3: Building a histogram: the bin width](chapters/05-charts.qmd#building-a-histogram-the-bin-width) |
+| Bonferroni rule | Divide α by the number of tests you run. | [Chapter 15, Section 3: Watch out: after a significant F, the job is half done](chapters/15-anova.qmd#watch-out-after-a-significant-f-the-job-is-half-done) |
+
+### C
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Categorical variable | A nominal or ordinal variable: its values are categories. | [Chapter 3, Section 2: Four levels of measurement](chapters/03-variables-measurement.qmd#four-levels-of-measurement) |
+| Central Limit Theorem | Sample means center on the true mean and vary less than individuals. With large samples they form a near-normal bell, whatever the population's shape. | [Chapter 9, Section 2: The Central Limit Theorem](chapters/09-clt-standard-error.qmd#the-central-limit-theorem) |
+| Cherry-picking | Picking the range of data that tells the best story. | [Chapter 5, Section 2: Four ways a chart can mislead](chapters/05-charts.qmd#four-ways-a-chart-can-mislead) |
+| Chi-square | A test of whether counts are too far from what you would expect if nothing were going on. | [Chapter 19, Section 2: When all you have is counts](chapters/19-chi-square.qmd#when-all-you-have-is-counts) |
+| Claim | A sentence about the world that leans on the summary. | [Chapter 1, Section 2: What statistics is](chapters/01-why-statistics.qmd#what-statistics-is) |
+| Cohen's d | The gap between two means, counted in standard deviations. | [Chapter 14, Section 2: Second choice: how many standard deviations?](chapters/14-effect-size.qmd#second-choice-how-many-standard-deviations) |
+| Collectively exhaustive | Answer choices that cover every possible answer, so nobody is left without one. | [Chapter 3, Section 2: Two rules for answer choices](chapters/03-variables-measurement.qmd#two-rules-for-answer-choices) |
+| Confidence interval | A range of plausible values for a population value, such as a mean, built from one sample. | [Chapter 12, Section 2: One number is a guess. A range is an answer.](chapters/12-confidence-intervals.qmd#one-number-is-a-guess.-a-range-is-an-answer.) |
+| Confidence level | The success rate of the method: how often, over many samples, the interval catches the truth. | [Chapter 12, Section 2: What “95 percent confident” means](chapters/12-confidence-intervals.qmd#what-95-percent-confident-means) |
+| Confidence limits | The two ends of a confidence interval. | [Chapter 12, Section 2: One number is a guess. A range is an answer.](chapters/12-confidence-intervals.qmd#one-number-is-a-guess.-a-range-is-an-answer.) |
+| Confounder | A third variable related to both X and Y that could explain why they go together. | [Chapter 18, Section 2: Two things that travel together](chapters/18-regression-2.qmd#two-things-that-travel-together) |
+| Constant | A characteristic that has the same value for every unit. | [Chapter 3, Section 2: What a variable is](chapters/03-variables-measurement.qmd#what-a-variable-is) |
+| Contingency table | A table that counts every combination of two variables. Also called a pivot table or a cross-tab. | [Chapter 19, Section 2: Two variables: do they have anything to do with each other?](chapters/19-chi-square.qmd#two-variables-do-they-have-anything-to-do-with-each-other) |
+| Continuous variable | A variable that can take any value in a range. | [Chapter 3, Section 2: Discrete and continuous](chapters/03-variables-measurement.qmd#discrete-and-continuous) |
+| Convenience sample | A sample of whoever is easy to reach. | [Chapter 2, Section 2: Why it matters who is in the sample](chapters/02-data-and-samples.qmd#why-it-matters-who-is-in-the-sample) |
+| Correlation | A relationship in which one variable tends to go up or down steadily as the other goes up. | [Chapter 6, Section 2: Questions about two things at once](chapters/06-correlation-describing.qmd#questions-about-two-things-at-once) |
+| Correlation coefficient | The number r, from −1 to 1, that puts the direction and strength of a straight-line relationship into one number. | [Chapter 6, Section 2: One number for both: r](chapters/06-correlation-describing.qmd#one-number-for-both-r) |
+| Covariance | The sum of products divided by n − 1. | [Chapter 6, Section 3: The formula, piece by piece](chapters/06-correlation-describing.qmd#the-formula-piece-by-piece) |
+| Cramér's V | An effect size for tables that takes the size of the sample back out of chi-square; it runs from 0 to 1. | [Chapter 19, Section 4: Strong, or only significant?](chapters/19-chi-square.qmd#strong-or-only-significant) |
+| Credential inflation | The same diploma or degree buying a lower place in line as more people hold it. | [Chapter 8, Section 2: The z-score: distance measured in standard deviations](chapters/08-normal-distribution.qmd#the-z-score-distance-measured-in-standard-deviations) |
+| Critical value | The cutoff a test statistic must pass to be significant. For a two-tailed Z test at 0.05, 1.96 in either direction. Also the multiplier z\*. | [Chapter 11, Section 3: From z to p: one tail or two?](chapters/11-z-test.qmd#from-z-to-p-one-tail-or-two), [Chapter 12, Section 3: The formula, piece by piece](chapters/12-confidence-intervals.qmd#the-formula-piece-by-piece) |
+
+### D
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Data | Records gathered in an organized way, such as answers to a survey or measurements from an experiment. | [Chapter 2, Section 2: What data are](chapters/02-data-and-samples.qmd#what-data-are) |
+| Degrees of freedom | In t tests, the information you have about the spread. In chi-square, the cells free to vary. The count depends on the test. Written df. | [Chapter 13, Section 2: Why t and not z?](chapters/13-t-test.qmd#why-t-and-not-z), [Chapter 15, Section 3: Two degrees of freedom](chapters/15-anova.qmd#two-degrees-of-freedom), [Chapter 16, Section 3: The formula, piece by piece](chapters/16-correlation-inference.qmd#the-formula-piece-by-piece), [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece), [Chapter 19, Section 3: The formula, piece by piece](chapters/19-chi-square.qmd#the-formula-piece-by-piece) |
+| Dependent variable | The variable we think is influenced; its values depend on the other variable. Often called Y. | [Chapter 3, Section 2: Independent and dependent variables](chapters/03-variables-measurement.qmd#independent-and-dependent-variables) |
+| Descriptive statistics | Summaries of the data you have, with no claim beyond them. | [Chapter 2, Section 2: Describing and inferring](chapters/02-data-and-samples.qmd#describing-and-inferring) |
+| Directional hypothesis | A research hypothesis that says which way the difference goes. | [Chapter 7, Section 2: The research hypothesis: something going on](chapters/07-hypothesis.qmd#the-research-hypothesis-something-going-on) |
+| Discrete variable | A variable that can only take separate values with gaps between them. | [Chapter 3, Section 2: Discrete and continuous](chapters/03-variables-measurement.qmd#discrete-and-continuous) |
+| Distribution | The full pattern of a variable's values: which values occur, and how often. | [Chapter 5, Section 2: The shape of a distribution](chapters/05-charts.qmd#the-shape-of-a-distribution) |
+| Dot plot | A number line with one dot for each value. | [Chapter 5, Section 2: Dot plots and histograms: charts for numbers](chapters/05-charts.qmd#dot-plots-and-histograms-charts-for-numbers) |
+| Dummy variable | A yes-or-no variable written as 1 for yes and 0 for no. | [Chapter 18, Section 2: A yes or no as a predictor](chapters/18-regression-2.qmd#a-yes-or-no-as-a-predictor) |
+
+### E
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Ecological fallacy | Sliding from a pattern among places to a claim about people. | [Chapter 16, Section 4: Three limits](chapters/16-correlation-inference.qmd#three-limits) |
+| Effect size | A measure of how big a difference is that does not depend on how many people you studied. | [Chapter 14, Section 2: Why a tiny gap can have a tiny p](chapters/14-effect-size.qmd#why-a-tiny-gap-can-have-a-tiny-p) |
+| Eta squared | The share of all the variation that lies between the groups. | [Chapter 15, Section 4: How big, and what does it mean?](chapters/15-anova.qmd#how-big-and-what-does-it-mean) |
+| Expected count | The count you would expect in a category or cell if the null were true. | [Chapter 19, Section 2: One variable: are the categories equally popular?](chapters/19-chi-square.qmd#one-variable-are-the-categories-equally-popular) |
+| Extrapolation | Using a regression line beyond the range of X. | [Chapter 17, Section 4: How far can you trust the line?](chapters/17-regression-1.qmd#how-far-can-you-trust-the-line) |
+
+### F
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| F | The differences between groups divided by the differences within groups. | [Chapter 15, Section 2: Two kinds of differences](chapters/15-anova.qmd#two-kinds-of-differences) |
+| Fail to reject | What you say when the data are not very hard to square with the null; you never say you accept it. | [Chapter 7, Section 2: Why do we test the null and not our own idea?](chapters/07-hypothesis.qmd#why-do-we-test-the-null-and-not-our-own-idea) |
+
+### G
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Goodness-of-fit test | A chi-square test of how well the counts of one variable fit the expectation. | [Chapter 19, Section 2: One variable: are the categories equally popular?](chapters/19-chi-square.qmd#one-variable-are-the-categories-equally-popular) |
+
+### H
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Histogram | A chart of numbers that counts how many values fall in each bin, with bars that touch. | [Chapter 5, Section 2: Dot plots and histograms: charts for numbers](chapters/05-charts.qmd#dot-plots-and-histograms-charts-for-numbers) |
+| Holding constant | Comparing cases that are alike on another variable, so that its influence is removed. Also called controlling for. | [Chapter 18, Section 2: Two things that travel together](chapters/18-regression-2.qmd#two-things-that-travel-together) |
+| Hypothesis | An educated, testable statement about a population. | [Chapter 7, Section 2: What a hypothesis is](chapters/07-hypothesis.qmd#what-a-hypothesis-is) |
+
+### I
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Independent samples | Groups whose cases have nothing to do with the cases in the other group. | [Chapter 13, Section 2: Independent or paired?](chapters/13-t-test.qmd#independent-or-paired) |
+| Independent variable | The variable we think does the influencing. Often called X. Also called a predictor in regression. | [Chapter 3, Section 2: Independent and dependent variables](chapters/03-variables-measurement.qmd#independent-and-dependent-variables), [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece) |
+| Inferential statistics | Using a sample to say something about a population. | [Chapter 2, Section 2: Describing and inferring](chapters/02-data-and-samples.qmd#describing-and-inferring) |
+| Intercept | The height of the regression line where X is 0. | [Chapter 17, Section 2: A line is two numbers](chapters/17-regression-1.qmd#a-line-is-two-numbers) |
+| Interval | A level of measurement: numbers with equal steps, where zero does not mean "none." | [Chapter 3, Section 2: Four levels of measurement](chapters/03-variables-measurement.qmd#four-levels-of-measurement) |
+
+### L
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Least squares | The rule that the best line is the one with the smallest sum of squared residuals. | [Chapter 17, Section 2: Which line is best?](chapters/17-regression-1.qmd#which-line-is-best) |
+| Level of measurement | How much the values of a variable tell you; the levels are nominal, ordinal, interval, and ratio. | [Chapter 3, Section 2: Four levels of measurement](chapters/03-variables-measurement.qmd#four-levels-of-measurement) |
+| Line chart | A chart that joins one value per time point, to show change over time. | [Chapter 5, Section 4: Worked example on real data](chapters/05-charts.qmd#worked-example-on-real-data) |
+
+### M
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Margin of error | The distance a confidence interval reaches on each side of the estimate. | [Chapter 12, Section 2: Turning the standard error around](chapters/12-confidence-intervals.qmd#turning-the-standard-error-around) |
+| Mean | The sum of the values divided by how many there are; the balance point of the list. | [Chapter 4, Section 2: Three measures of center](chapters/04-center-spread.qmd#three-measures-of-center) |
+| Measure of center | One number that says where the values sit, such as the mode, median, or mean. | [Chapter 4, Section 2: Three measures of center](chapters/04-center-spread.qmd#three-measures-of-center) |
+| Median | The middle value after you sort the list from smallest to largest. | [Chapter 4, Section 2: Three measures of center](chapters/04-center-spread.qmd#three-measures-of-center) |
+| Mediator | A third variable that is a step on the way from X to Y. | [Chapter 18, Section 2: Two things that travel together](chapters/18-regression-2.qmd#two-things-that-travel-together) |
+| Mode | The value that appears most often. | [Chapter 4, Section 2: Three measures of center](chapters/04-center-spread.qmd#three-measures-of-center) |
+| Multiple regression | Regression with more than one X, which finds each slope while holding the other X's constant. | [Chapter 18, Section 2: Two things that travel together](chapters/18-regression-2.qmd#two-things-that-travel-together) |
+| Mutually exclusive | Answer choices that do not overlap, so nobody fits two of them. | [Chapter 3, Section 2: Two rules for answer choices](chapters/03-variables-measurement.qmd#two-rules-for-answer-choices) |
+
+### N
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Negative correlation | A relationship in which the two variables move in opposite directions. | [Chapter 6, Section 2: Direction: which way the dots drift](chapters/06-correlation-describing.qmd#direction-which-way-the-dots-drift) |
+| Neighborhoods (census tracts) | The places in the neighborhood data. Each row is one census tract, not a person. | [Chapter 6, Section 4: Worked example on real data](chapters/06-correlation-describing.qmd#worked-example-on-real-data) |
+| Nominal | A level of measurement: categories with no order built in. | [Chapter 3, Section 2: Four levels of measurement](chapters/03-variables-measurement.qmd#four-levels-of-measurement) |
+| Non-directional hypothesis | A research hypothesis that says there is a difference and does not say which way. | [Chapter 7, Section 2: The research hypothesis: something going on](chapters/07-hypothesis.qmd#the-research-hypothesis-something-going-on) |
+| Normal distribution | A symmetric, single-peaked curve whose mean, median, and mode are equal. Also called the bell curve. | [Chapter 8, Section 2: The shape](chapters/08-normal-distribution.qmd#the-shape) |
+| Null hypothesis | The statement that there is no difference, or no relationship, in the population. | [Chapter 7, Section 2: The null hypothesis: nothing going on](chapters/07-hypothesis.qmd#the-null-hypothesis-nothing-going-on) |
+
+### O
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Observed count | The count you really found in a category or cell. | [Chapter 19, Section 2: One variable: are the categories equally popular?](chapters/19-chi-square.qmd#one-variable-are-the-categories-equally-popular) |
+| One-sample Z test | A check of a claim about the average of one population against a benchmark. | [Chapter 11, Section 2: Claims that come with a number](chapters/11-z-test.qmd#claims-that-come-with-a-number) |
+| One-tailed test | A test that counts only the end you predicted, for a directional hypothesis. | [Chapter 10, Section 2: The p-value](chapters/10-statistical-significance.qmd#the-p-value), [Chapter 11, Section 3: From z to p: one tail or two?](chapters/11-z-test.qmd#from-z-to-p-one-tail-or-two) |
+| Ordinal | A level of measurement: categories with an order, with undefined distances between them. | [Chapter 3, Section 2: Four levels of measurement](chapters/03-variables-measurement.qmd#four-levels-of-measurement) |
+| Outlier | A value far from the rest. Also called a far-out value. | [Chapter 4, Section 2: One far-out value](chapters/04-center-spread.qmd#one-far-out-value) |
+
+### P
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| p-value | The chance of a result at least as far from the null as yours, if the null hypothesis is true. | [Chapter 10, Section 2: The p-value](chapters/10-statistical-significance.qmd#the-p-value) |
+| Paired samples | Two sets of numbers in which each number in one set has a partner in the other. | [Chapter 13, Section 2: Independent or paired?](chapters/13-t-test.qmd#independent-or-paired) |
+| Paired t test | The t test on the changes, one change for each pair. | [Chapter 13, Section 3: The paired t test](chapters/13-t-test.qmd#the-paired-t-test) |
+| Parameter | A number that describes a population. | [Chapter 2, Section 2: Statistic and parameter](chapters/02-data-and-samples.qmd#statistic-and-parameter) |
+| Percent | A count divided by a total, times 100. | [Chapter 1, Section 3: Your first formula: the percent](chapters/01-why-statistics.qmd#your-first-formula-the-percent) |
+| Pie chart | A circle cut into slices, where each slice is one category's share of the whole. | [Chapter 5, Section 2: Pie charts, and when they fail](chapters/05-charts.qmd#pie-charts-and-when-they-fail) |
+| Point estimate | One number used as your best guess. | [Chapter 12, Section 2: One number is a guess. A range is an answer.](chapters/12-confidence-intervals.qmd#one-number-is-a-guess.-a-range-is-an-answer.) |
+| Pooled standard deviation | One number that stands for the spread inside both groups. | [Chapter 14, Section 3: The formula, piece by piece](chapters/14-effect-size.qmd#the-formula-piece-by-piece) |
+| Population | Every unit you want to know about. | [Chapter 2, Section 2: Population and sample](chapters/02-data-and-samples.qmd#population-and-sample) |
+| Population distribution | The values of every unit in the population. | [Chapter 9, Section 2: Three distributions, and why people mix them up](chapters/09-clt-standard-error.qmd#three-distributions-and-why-people-mix-them-up) |
+| Positive correlation | A relationship in which the two variables move in the same direction. | [Chapter 6, Section 2: Direction: which way the dots drift](chapters/06-correlation-describing.qmd#direction-which-way-the-dots-drift) |
+| Practical significance | Being big enough to make a difference to somebody. | [Chapter 14, Section 4: Does it matter? Practical significance](chapters/14-effect-size.qmd#does-it-matter-practical-significance) |
+
+### R
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| R² | The share of the squared misses that the line removes, or the share of the variation in Y it accounts for. | [Chapter 17, Section 3: How good is the line? R²](chapters/17-regression-1.qmd#how-good-is-the-line-r²) |
+| Random sample | A sample in which every unit in the population has the same chance of being chosen. | [Chapter 2, Section 2: Why it matters who is in the sample](chapters/02-data-and-samples.qmd#why-it-matters-who-is-in-the-sample) |
+| Range | The largest value minus the smallest. | [Chapter 4, Section 2: Measures of spread](chapters/04-center-spread.qmd#measures-of-spread) |
+| Range (of cells) | In Excel, a block of cells, such as D2:D10. | [Chapter 1, Section 5: How to do it in Excel](chapters/01-why-statistics.qmd#how-to-do-it-in-excel) |
+| Ratio | A level of measurement: numbers with equal steps and a true zero. | [Chapter 3, Section 2: Four levels of measurement](chapters/03-variables-measurement.qmd#four-levels-of-measurement) |
+| Regression | A method that finds the straight line that fits the dots best, to describe and to predict. | [Chapter 17, Section 2: What a correlation leaves out](chapters/17-regression-1.qmd#what-a-correlation-leaves-out) |
+| Regression to the mean | The tendency for an extreme value to be followed by a more ordinary one. | [Chapter 17, Section 4: Regression to the mean](chapters/17-regression-1.qmd#regression-to-the-mean) |
+| Reject the null | What you do when the data are very hard to square with the null, as when p is less than α. | [Chapter 7, Section 2: Why do we test the null and not our own idea?](chapters/07-hypothesis.qmd#why-do-we-test-the-null-and-not-our-own-idea) |
+| Reliability | Consistency among repeated measurements of the same unit. | [Chapter 3, Section 2: Is the measurement any good? Reliability and validity](chapters/03-variables-measurement.qmd#is-the-measurement-any-good-reliability-and-validity) |
+| Representative sample | A sample that resembles its population. | [Chapter 2, Section 2: Why it matters who is in the sample](chapters/02-data-and-samples.qmd#why-it-matters-who-is-in-the-sample) |
+| Research hypothesis | The statement that there is a difference, or a relationship, in the population. Also called the alternative hypothesis. | [Chapter 7, Section 2: The research hypothesis: something going on](chapters/07-hypothesis.qmd#the-research-hypothesis-something-going-on) |
+| Residual | What happened minus what the regression line predicted. | [Chapter 17, Section 2: Which line is best?](chapters/17-regression-1.qmd#which-line-is-best) |
+| Resistant | Barely moved by extreme values, as the median is. | [Chapter 4, Section 2: One far-out value](chapters/04-center-spread.qmd#one-far-out-value) |
+
+### S
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Sample | The units you actually have data on. | [Chapter 2, Section 2: Population and sample](chapters/02-data-and-samples.qmd#population-and-sample) |
+| Sample distribution | The values of the units in one sample. | [Chapter 9, Section 2: Three distributions, and why people mix them up](chapters/09-clt-standard-error.qmd#three-distributions-and-why-people-mix-them-up) |
+| Sample proportion | The share of the sample that has a feature, written p̂. | [Chapter 2, Section 3: The sample proportion](chapters/02-data-and-samples.qmd#the-sample-proportion) |
+| Sample size | The number of units in the sample, written n. | [Chapter 2, Section 3: The sample proportion](chapters/02-data-and-samples.qmd#the-sample-proportion) |
+| Sampling distribution of the mean | The distribution of the averages of many samples, where one unit is a whole sample. | [Chapter 9, Section 2: Three distributions, and why people mix them up](chapters/09-clt-standard-error.qmd#three-distributions-and-why-people-mix-them-up) |
+| Sampling variability | The movement of a result from one sample to the next; it is not a mistake. | [Chapter 9, Section 2: You only ever get one clipboard](chapters/09-clt-standard-error.qmd#you-only-ever-get-one-clipboard) |
+| Scale | How the numbers are laid out along an axis: where it starts, and whether the steps are even. | [Chapter 5, Section 2: Four stops before you believe a chart](chapters/05-charts.qmd#four-stops-before-you-believe-a-chart) |
+| Scatterplot | A chart of two numeric variables for the same cases, with one dot for each case. | [Chapter 5, Section 2: A preview: two numeric variables at once](chapters/05-charts.qmd#a-preview-two-numeric-variables-at-once) |
+| Self-selected sample | A kind of convenience sample where the units choose themselves. | [Chapter 2, Section 4: Sample 1: the Austin Music Census](chapters/02-data-and-samples.qmd#sample-1-the-austin-music-census) |
+| Sensitive | Able to be pulled a long way by extreme values, as the mean is. | [Chapter 4, Section 2: One far-out value](chapters/04-center-spread.qmd#one-far-out-value) |
+| Shape | The picture the whole pile of values makes, such as symmetric, skewed, or two-peaked. | [Chapter 4, Section 2: The shape of a distribution](chapters/04-center-spread.qmd#the-shape-of-a-distribution) |
+| Significance level | The line for p, chosen before you see the data and written α; in this course it is usually 0.05. | [Chapter 10, Section 2: The significance level: where you draw the line](chapters/10-statistical-significance.qmd#the-significance-level-where-you-draw-the-line) |
+| Skewed left | A tail of a few low values stretches out to the left. Also called negative skew. | [Chapter 4, Section 2: The shape of a distribution](chapters/04-center-spread.qmd#the-shape-of-a-distribution) |
+| Skewed right | A tail of a few high values stretches out to the right. Also called positive skew. | [Chapter 4, Section 2: The shape of a distribution](chapters/04-center-spread.qmd#the-shape-of-a-distribution) |
+| Slope | The change in the predicted Y when X goes up by 1, with any other X's held constant. Also called a coefficient. | [Chapter 17, Section 2: A line is two numbers](chapters/17-regression-1.qmd#a-line-is-two-numbers), [Chapter 18, Section 3: The formula, piece by piece](chapters/18-regression-2.qmd#the-formula-piece-by-piece) |
+| Standard deviation | How far values tend to fall from the mean. | [Chapter 4, Section 2: Measures of spread](chapters/04-center-spread.qmd#measures-of-spread) |
+| Standard error | The standard deviation of the sampling distribution: how far a sample average typically lands from the true average. | [Chapter 9, Section 2: The standard error](chapters/09-clt-standard-error.qmd#the-standard-error) |
+| Standard Error (in Excel's regression output) | In the top table, the typical miss of the predictions, in the units of Y. In the coefficient table, the standard error of each coefficient. | [Chapter 18, Section 5: How to do it in Excel](chapters/18-regression-2.qmd#how-to-do-it-in-excel) |
+| Statistic | A number that describes a sample. | [Chapter 2, Section 2: Statistic and parameter](chapters/02-data-and-samples.qmd#statistic-and-parameter) |
+| Statistically significant | A result with p less than α, so that you reject the null hypothesis. | [Chapter 10, Section 2: The significance level: where you draw the line](chapters/10-statistical-significance.qmd#the-significance-level-where-you-draw-the-line) |
+| Statistics | The craft of learning from data: collecting them, summarizing them, and deciding what they do and do not let you say. | [Chapter 1, Section 2: What statistics is](chapters/01-why-statistics.qmd#what-statistics-is) |
+| Strength | How closely the dots follow a straight line. | [Chapter 6, Section 2: Strength: how tightly the dots follow a line](chapters/06-correlation-describing.qmd#strength-how-tightly-the-dots-follow-a-line) |
+| Sum of products | Each case's distance from the mean of x times its distance from the mean of y, added up. | [Chapter 6, Section 3: The formula, piece by piece](chapters/06-correlation-describing.qmd#the-formula-piece-by-piece) |
+| Summary | A small number of figures that stand in for all the data, such as a count, a percent, or an average. | [Chapter 1, Section 2: What statistics is](chapters/01-why-statistics.qmd#what-statistics-is) |
+| Surface temperature | The temperature of the land surface, measured from satellite images; the site's data give each neighborhood's highest in summer 2024. | [Chapter 8, Section 4: Worked example on real data](chapters/08-normal-distribution.qmd#worked-example-on-real-data) |
+| Symmetric | A shape in which one side mirrors the other. | [Chapter 4, Section 2: The shape of a distribution](chapters/04-center-spread.qmd#the-shape-of-a-distribution) |
+
+### T
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| t curve | A family of curves that allows for a shaky estimate of the spread, one curve for each number of degrees of freedom. | [Chapter 13, Section 2: Why t and not z?](chapters/13-t-test.qmd#why-t-and-not-z) |
+| Test of independence | A chi-square test of whether two variables are related. | [Chapter 19, Section 2: Two variables: do they have anything to do with each other?](chapters/19-chi-square.qmd#two-variables-do-they-have-anything-to-do-with-each-other) |
+| Test statistic | The number a test computes from the sample and compares with what chance produces (z, t, F, χ²). | [Chapter 11, Section 3: The formula, piece by piece](chapters/11-z-test.qmd#the-formula-piece-by-piece) |
+| Third variable | A variable that drives both of two others. Also called a lurking variable. | [Chapter 6, Section 2: Correlation is not causation](chapters/06-correlation-describing.qmd#correlation-is-not-causation), [Chapter 18, Section 2: Two things that travel together](chapters/18-regression-2.qmd#two-things-that-travel-together) |
+| Truncated axis | A vertical axis that does not start at zero. | [Chapter 5, Section 2: Four ways a chart can mislead](chapters/05-charts.qmd#four-ways-a-chart-can-mislead) |
+| Two-peaked | A shape with two separate humps. Also called bimodal. | [Chapter 4, Section 2: The shape of a distribution](chapters/04-center-spread.qmd#the-shape-of-a-distribution) |
+| Two-sample t test | The test for two groups and a number you can average. | [Chapter 13, Section 2: Two groups, one question](chapters/13-t-test.qmd#two-groups-one-question) |
+| Two-tailed test | A test that counts both ends, for a non-directional hypothesis. | [Chapter 10, Section 2: The p-value](chapters/10-statistical-significance.qmd#the-p-value), [Chapter 11, Section 3: From z to p: one tail or two?](chapters/11-z-test.qmd#from-z-to-p-one-tail-or-two) |
+| Type I error | Rejecting a null hypothesis that is true: a false alarm. | [Chapter 10, Section 2: Two ways to be wrong](chapters/10-statistical-significance.qmd#two-ways-to-be-wrong) |
+| Type II error | Failing to reject a null hypothesis that is false: a miss. | [Chapter 10, Section 2: Two ways to be wrong](chapters/10-statistical-significance.qmd#two-ways-to-be-wrong) |
+
+### U
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Unit of analysis | The kind of thing your conclusion is about; in a data table, what one row stands for. | [Chapter 2, Section 2: The unit of analysis](chapters/02-data-and-samples.qmd#the-unit-of-analysis) |
+
+### V
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Validity | Agreement between the measurement and the concept it is supposed to measure. | [Chapter 3, Section 2: Is the measurement any good? Reliability and validity](chapters/03-variables-measurement.qmd#is-the-measurement-any-good-reliability-and-validity) |
+| Values | The different answers a variable can take. | [Chapter 3, Section 2: What a variable is](chapters/03-variables-measurement.qmd#what-a-variable-is) |
+| Variable | A characteristic that varies across the units of analysis in a sample or a population. | [Chapter 3, Section 2: What a variable is](chapters/03-variables-measurement.qmd#what-a-variable-is) |
+| Variance | The standard deviation before the square root. | [Chapter 4, Section 3: The variance](chapters/04-center-spread.qmd#the-variance) |
+
+### W
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| Welch's test (type 3) | The two-sample t test that does not assume equal spread in the two populations. | [Chapter 13, Section 3: The formula, piece by piece](chapters/13-t-test.qmd#the-formula-piece-by-piece) |
+
+### Z
+
+| Term | What it means | Taught in |
+|:---|:------|:---|
+| z-score | A value's distance from the mean, counted in standard deviations. Also called a standard score. | [Chapter 8, Section 2: The z-score: distance measured in standard deviations](chapters/08-normal-distribution.qmd#the-z-score-distance-measured-in-standard-deviations) |

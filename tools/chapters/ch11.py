@@ -15,7 +15,8 @@ def ztest(v, mu0):
 
 def pack(t, mu0):
     return {"n": str(t["n"]), "mean": f(t["m"]), "s": f(t["s"]), "root": f(math.sqrt(t["n"])), "se": f(t["se"], 4),
-            "se3": f(t["se"], 3), "z": f(t["z"]), "absz": f(abs(t["z"])), "tail": f(t["tail"], 3), "tailpct": pct(t["tail"]),
+            "se3": f(t["se"], 3), "z": f(t["z"]), "absz": f(abs(t["z"])), "tail": f(t["tail"], 3), "tail4": f(t["tail"], 4),
+            "tailpct": pct(t["tail"]), "tailpct2": pct(t["tail"], 2),
             "p": pval(t["p"]), "p4": pval(t["p"], 4), "ppct": pct(t["p"]), "gap": f(t["m"] - mu0), "gapabs": f(abs(t["m"] - mu0))}
 
 
@@ -38,21 +39,22 @@ def fig_ruler(t):
 
 
 def fig_tails(t):
-    W, H = 760, 300
+    # panels stacked, so both fit on a phone screen at once
+    W, H = 400, 565
     out = []
     z = abs(t["z"])
-    for i, (name, areas, lab) in enumerate((("One-tailed: less than 90", 1, t["tail"]), ("Two-tailed: different from 90", 2, t["p"]))):
-        x0 = 25 + i * 375
-        p = Panel(x0, x0 + 335, 60, 210, -3.6, 3.6, 0.43)
+    for i, (name, areas, lab) in enumerate((("One-tailed: less than 90", 1, f(t["tail"], 3)), ("Two-tailed: different from 90", 2, f(t["p"], 3)))):
+        y0 = i * 285
+        p = Panel(30, 370, y0 + 60, y0 + 210, -3.6, 3.6, 0.43)
         p.shade(N01, -3.6, -z, ORANGE, 0.75)
         if areas == 2:
             p.shade(N01, z, 3.6, ORANGE, 0.75)
         p.curve(N01)
         p.axis([-3, -2, -1, 0, 1, 2, 3], "z", lambda q: f(q, 0))
-        p.out += [text(x0 + 168, 26, name, 15, weight=700), text(p.sx(-2.45), p.sy(0.13), f"{100 * t['tail']:.1f}%", 15, weight=700)]
+        p.out += [text(200, y0 + 26, name, 16, weight=700), text(p.sx(-2.45), p.sy(0.13), f(t["tail"], 4), 15, weight=700)]
         if areas == 2:
-            p.out.append(text(p.sx(2.45), p.sy(0.13), f"{100 * t['tail']:.1f}%", 15, weight=700))
-        p.out.append(text(x0 + 168, 280, f"p = {lab:.3f}", 17, weight=700, fill=ORANGE))
+            p.out.append(text(p.sx(2.45), p.sy(0.13), f(t["tail"], 4), 15, weight=700))
+        p.out.append(text(200, y0 + 273, f"p = {lab}", 17, weight=700, fill=ORANGE))
         out += p.out
     return doc(W, H, out, "One-tailed and two-tailed p-values for the same z")
 
@@ -76,18 +78,21 @@ def variables(data):
     assert min(ev) < 70 and max(ev) == 100
     assert f(t["z"]) == f(-1.72) and f(t["tail"], 3) == "0.043" and f(t["p"], 3) == "0.085"
     assert f(u["z"]) == f(-2.60) and f(u["p"], 3) == "0.009" and f(w["z"]) == "1.07"
+    # the printed doubling must reconcile: 2 x the four-decimal tail = the three-decimal p
+    assert f(2 * float(f(t["tail"], 4)), 3) == pval(t["p"])
+    assert f(2 * float(f(t["tail"], 4)), 3) == f(t["p"], 3)  # figure: two tails of 0.0425 make p = 0.085
     save("11-ruler.svg", fig_ruler(t))
     save("11-tails.svg", fig_tails(t))
     # typed: the gym example, 100 visits, mean 64, SD 20, claim 60; and with n = 25 and n = 400
-    assert 20 / math.sqrt(100) == 2 and (64 - 60) / 2 == 2 and f"{2 * N01.cdf(-2):.4f}" == "0.0455" and f"{N01.cdf(-2):.4f}" == "0.0228"
+    assert 20 / math.sqrt(100) == 2 and (64 - 60) / 2 == 2 and f"{2 * N01.cdf(-2):.3f}" == "0.046" and f"{N01.cdf(-2):.3f}" == "0.023"
     assert 4 / (20 / 5) == 1 and f"{2 * N01.cdf(-1):.2f}" == "0.32" and 4 / (20 / 20) == 4 and 2 * N01.cdf(-4) < 0.001
     assert f"{2 * N01.cdf(-1.96):.3f}" == "0.050" and f"{2 * N01.cdf(-2.58):.3f}" == "0.010"
     # typed: the widget's starting values and prompts (claim 90, n 250)
     wz = lambda m, s, n: (m - 90) / (s / math.sqrt(n))
     wp = lambda z: 2 * N01.cdf(-abs(z))
     assert f"{wz(89.1, 7.2, 250):.2f}" == "-1.98" and f"{wp(wz(89.1, 7.2, 250)):.3f}" == "0.048"
-    assert f"{wz(89.1, 9.6, 250):.2f}" == "-1.48" and wp(wz(89.4, 7.2, 250)) > 0.05 > 0.01 > wp(wz(89.4, 7.2, 1000))
-    assert wp(wz(89.4, 7.2, 400)) > 0.05 and N01.cdf(-wz(89.1, 7.2, 250)) > 0.97
+    assert f"{wz(89.1, 9.6, 250):.2f}" == "-1.48" and f"{wp(wz(89.4, 7.2, 500)):.3f}" == "0.062" and f"{wp(wz(89.4, 7.2, 600)):.3f}" == "0.041"
+    assert N01.cdf(-wz(89.1, 7.2, 250)) > 0.97
     cols = data["food_columns"]
     c = letter(cols, "Score")
     r = f"{c}{e1}:{c}{e2}"
@@ -96,6 +101,7 @@ def variables(data):
             "rounded": f(step), "col": c, "zipcol": letter(cols, "ZIP"), "first": str(e1), "last": str(e2),
             "sfirst": str(s1), "slast": str(s2), "range": r, "srange": f"{c}{s1}:{c}{s2}",
             "min": f(min(ev), 0), "max": f(max(ev), 0), "upper": f(1 - N01.cdf(t["z"]), 3),
+            "allmean": f(mean(col(food, "Score"))),
             "x": {"mean": f"=AVERAGE({r})", "sd": f"=STDEV.S({r})", "n": f"=COUNT({r})", "ztest": f"=Z.TEST({r},90)",
                   "two": f"=2*MIN(Z.TEST({r},90),1-Z.TEST({r},90))"}}
 
@@ -105,7 +111,7 @@ def _check_practice():
     from math import sqrt
     from statistics import NormalDist
     p2 = lambda z: 2 * NormalDist().cdf(-abs(z))
-    assert 9 / sqrt(144) == 0.75 and round(p2(2), 4) == 0.0455 and round(p2(2.4), 3) == 0.016
+    assert 9 / sqrt(144) == 0.75 and round(p2(2), 3) == 0.046 and round(p2(2.4), 3) == 0.016
     assert abs(1.2 / (8 / sqrt(400)) - 3) < 1e-9
 
 

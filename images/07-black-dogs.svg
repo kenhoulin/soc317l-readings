@@ -2,6 +2,10 @@
 <title>Two histograms of days from arrival to adoption: black dogs and other dogs</title>
 <rect width="720" height="400" fill="#ffffff"/>
 <text x="360.0" y="26.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">Days from arrival to adoption, black dogs and other dogs</text>
+<line x1="70.0" y1="143.4" x2="685.0" y2="143.4" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="147.4" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">10</text>
+<line x1="70.0" y1="101.8" x2="685.0" y2="101.8" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="105.8" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">20</text>
 <rect x="70.5" y="75.2" width="42.3" height="109.8" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
 <rect x="113.8" y="114.3" width="42.3" height="70.7" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
 <rect x="157.2" y="134.7" width="42.3" height="50.3" fill="#1f6f8b" fill-opacity="0.7" stroke="none"/>
@@ -36,6 +40,10 @@
 <text x="337.0" y="90.0" font-size="14" text-anchor="start" font-weight="700" fill="#1f2933">mean 59.8 days</text>
 <text x="590.0" y="66.0" font-size="14" text-anchor="end" font-weight="700" fill="#1f2933">Other dogs (n = 3,166)</text>
 <text x="28.0" y="123.5" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560" transform="rotate(-90 28.0 123.5)">% of group</text>
+<line x1="70.0" y1="308.4" x2="685.0" y2="308.4" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="312.4" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">10</text>
+<line x1="70.0" y1="266.8" x2="685.0" y2="266.8" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="270.8" font-size="12" text-anchor="end" font-weight="400" fill="#4a5560">20</text>
 <rect x="70.5" y="241.0" width="42.3" height="109.0" fill="#b45309" fill-opacity="0.7" stroke="none"/>
 <rect x="113.8" y="284.1" width="42.3" height="65.9" fill="#b45309" fill-opacity="0.7" stroke="none"/>
 <rect x="157.2" y="299.2" width="42.3" height="50.8" fill="#b45309" fill-opacity="0.7" stroke="none"/>

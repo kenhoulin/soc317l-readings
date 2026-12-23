@@ -1,12 +1,17 @@
 /* Confidence-interval coverage simulator. Vanilla JS, no dependencies, no network, nothing stored. Colors come from the site's custom properties, with light fallbacks. */
-.ci-catcher { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.ci-catcher { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
 .ci-catcher [hidden] { display: none !important; }
+/* Shown until the script has built the widget: JavaScript is off, or the script did not load. */
+.ci-catcher:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
+/* Announcements for screen readers. Not shown. */
+.ci-catcher .ci-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ci-catcher .ci-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
 .ci-catcher .ci-field { min-width: 0; max-width: 100%; }
 .ci-catcher .ci-field label { display: block; font-weight: 600; }
 .ci-catcher .ci-field input[type=range] { width: 15rem; max-width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
 .ci-catcher select { max-width: 100%; padding: .25rem; background: var(--c-bg, #ffffff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
 .ci-catcher .ci-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.ci-catcher .ci-buttons .btn { padding-left: .6rem; padding-right: .6rem; }
 .ci-catcher .ci-reset { margin-bottom: .75rem; }
 .ci-catcher .ci-svg { display: block; width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
 .ci-catcher .ci-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
@@ -20,6 +25,7 @@
 .ci-catcher select:focus-visible, .ci-catcher input:focus-visible, .ci-catcher button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
 @media (max-width: 480px) { .ci-catcher { padding: .75rem .5rem; } }
 .ci-catcher .ci-key { font-size: .9rem; margin: .5rem 0 0; }
+.ci-catcher .ci-note { border-left: 6px solid var(--c-info, #0b4f8a); background: var(--c-bg, #ffffff); padding: .5rem .75rem; margin: .5rem 0 0; }
 
 /* PDF: tools/print-prepare.js puts a note with the page address before the widget. */
 @media print { .ci-catcher { display: none !important; } }

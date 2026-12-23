@@ -13,32 +13,32 @@ Questions 1 to 8 take place behind the counter of a campus coffee shop, where yo
 
 ## Questions
 
-::: {.check type="num" answer="1.5" tolerance="0.01"}
-**1.** An order takes 5.2 minutes. What is its z-score?
+::: {.check type="num" answer="1.5" tolerance="0"}
+**1.** An order takes 5.2 minutes. What is its z-score? Give the exact value.
 
 ::: {.explain}
 z = (5.2 − 4) ÷ 0.8 = 1.2 ÷ 0.8 = 1.5. It took one and a half standard deviations longer than average.
 :::
 :::
 
-::: {.check type="num" answer="-2" tolerance="0.01"}
-**2.** An order takes 2.4 minutes. What is its z-score?
+::: {.check type="num" answer="-2" tolerance="0"}
+**2.** An order takes 2.4 minutes. What is its z-score? Give the exact value.
 
 ::: {.explain}
 z = (2.4 − 4) ÷ 0.8 = −1.6 ÷ 0.8 = −2. The minus sign says that it was faster than average.
 :::
 :::
 
-::: {.check type="num" answer="68" tolerance="0.5"}
-**3.** By the 68-95-99.7 rule, about what percent of orders take between 3.2 and 4.8 minutes?
+::: {.check type="num" answer="68" tolerance="0"}
+**3.** By the 68-95-99.7 rule, about what percent of orders take between 3.2 and 4.8 minutes? Give the exact value from the rule.
 
 ::: {.explain}
 3.2 and 4.8 are one standard deviation below and above the mean, so about 68 percent.
 :::
 :::
 
-::: {.check type="num" answer="2.5" tolerance="0.25"}
-**4.** By the same rule, about what percent of orders take longer than 5.6 minutes?
+::: {.check type="num" answer="2.5" tolerance="0"}
+**4.** By the same rule, about what percent of orders take longer than 5.6 minutes? Give the exact value from the rule.
 
 ::: {.explain}
 5.6 is 2 standard deviations above the mean. About 95 percent of orders are within 2, which leaves 5 percent outside, split evenly between the very fast and the very slow. So 2.5 percent. (Excel gives 2.3, because the rule is rounded.)
@@ -58,24 +58,24 @@ z = (2.4 − 4) ÷ 0.8 = −1.6 ÷ 0.8 = −2. The minus sign says that it was f
 :::
 :::
 
-::: {.check type="num" answer="10.6" tolerance="0.2"}
-**6.** What percent of orders take **more** than 5 minutes? Give your answer as a percent, such as 12.3.
+::: {.check type="num" answer="10.6" tolerance="0.05"}
+**6.** What percent of orders take **more** than 5 minutes? Give your answer as a percent, such as 12.3. Round to one decimal.
 
 ::: {.explain}
 "More than" is the area on the right: `=1-NORM.DIST(5,4,0.8,TRUE)` returns 0.106, or 10.6 percent. It equals the share under 3 minutes, because 3 and 5 are equally far from the mean and the curve is symmetric.
 :::
 :::
 
-::: {.check type="num" answer="78.9" tolerance="0.3"}
-**7.** What percent of orders take between 3 and 5 minutes?
+::: {.check type="num" answer="78.9" tolerance="0.1"}
+**7.** What percent of orders take between 3 and 5 minutes? Round to one decimal.
 
 ::: {.explain}
 Subtract the smaller area from the larger: `=NORM.DIST(5,4,0.8,TRUE)-NORM.DIST(3,4,0.8,TRUE)` returns 0.789, or 78.9 percent. As a check, 78.9 plus the two tails of 10.6 is about 100.
 :::
 :::
 
-::: {.check type="num" answer="5.03" tolerance="0.02"}
-**8.** The manager wants a sign that says "90 percent of orders are ready within ___ minutes." What number goes in the blank?
+::: {.check type="num" answer="5.03" tolerance="0.01"}
+**8.** The manager wants a sign that says "90 percent of orders are ready within ___ minutes." What number goes in the blank? Round to two decimals.
 
 ::: {.explain}
 Now you have the share and want the value, so use `NORM.INV`: `=NORM.INV(0.9,4,0.8)` returns 5.03. The manager will write 5 and hope for the best.
@@ -85,15 +85,15 @@ Now you have the share and want the value, so use `NORM.INV`: `=NORM.INV(0.9,4,0
 Questions 9 to 12 leave the coffee shop.
 
 ::: {.check type="mc" answer="2"}
-**9.** You scored 84 on a sociology exam (class mean 76, standard deviation 8) and 78 on a statistics exam (class mean 66, standard deviation 6). On which exam did you do better compared with your classmates?
+**9.** Suppose one friend pays \$1,650 a month for a studio in Austin (city mean \$1,500, standard deviation \$300) and another pays \$1,300 for a studio in Waco (city mean \$1,000, standard deviation \$150). Which rent is higher compared with others in its city?
 
-- Sociology, because 84 is higher than 78
-- Statistics, because your z-score is 2 there and 1 in sociology
-- Both the same, because you beat the mean both times
-- It cannot be decided, because the exams are different
+- Austin, because \$1,650 is more than \$1,300
+- Waco, because its z-score is 2 and Austin's is 0.5
+- Both the same, because both are above the mean
+- It cannot be decided, because the cities are different
 
 ::: {.explain}
-Sociology: (84 − 76) ÷ 8 = 1. Statistics: (78 − 66) ÷ 6 = 2. Z-scores put both exams on one scale, which is what they are for.
+Austin: (1,650 − 1,500) ÷ 300 = 0.5. Waco: (1,300 − 1,000) ÷ 150 = 2. Z-scores put both rents on one scale.
 :::
 :::
 
@@ -118,8 +118,8 @@ Zero is only about one standard deviation below the mean, so the curve would giv
 :::
 :::
 
-::: {.check type="num" answer="13.4" tolerance="0.3"}
-**12.** In any normal distribution, what percent of values are **more than 1.5 standard deviations from the mean**, in either direction? Use a spreadsheet.
+::: {.check type="num" answer="13.4" tolerance="0.05"}
+**12.** In any normal distribution, what percent of values are **more than 1.5 standard deviations from the mean**, in either direction? Use a spreadsheet, and round to one decimal.
 
 ::: {.explain}
 One tail is `=1-NORM.S.DIST(1.5,TRUE)`, about 0.0668. There are two tails, so double it: 0.134, or 13.4 percent. Keep this move in your pocket. You will use it for every two-tailed test.

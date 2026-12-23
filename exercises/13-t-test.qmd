@@ -1,0 +1,141 @@
+---
+title: "The two-sample t test: practice set"
+description: "Twelve practice questions on comparing two means: independent and paired samples, the standard error, and Excel's T.TEST."
+---
+
+## Before you start
+
+This practice set belongs to the [chapter on the t test](../chapters/13-t-test.qmd). It is for practice only and is not graded. Have a calculator ready, and a spreadsheet for question 12.
+
+Remember from the [chapter on the Z test](../chapters/11-z-test.qmd): the test statistic is the gap you saw, divided by a standard error. The two-sample t test does the same with the gap between two means, and its standard error is √(s₁²/n₁ + s₂²/n₂). Use this by hand when the two groups are the same size. When they are not, let `T.TEST` do the arithmetic.
+
+Questions 1 to 7 follow one test. Suppose two community clinics want to compare how long patients wait. Each clinic times a random sample of 50 patients. At the first, the mean wait is 27 minutes. At the second, it is 24 minutes. The standard deviation is 5 minutes at both. Nobody predicted which clinic would be slower.
+
+## Questions
+
+::: {.check type="mc" answer="2"}
+**1.** Which pair of hypotheses is right?
+
+- H₀: x̄₁ = x̄₂ and H₁: x̄₁ ≠ x̄₂
+- H₀: μ₁ = μ₂ and H₁: μ₁ ≠ μ₂
+- H₀: μ₁ ≠ μ₂ and H₁: μ₁ = μ₂
+- H₀: μ₁ = 27 and H₁: μ₂ = 24
+
+::: {.explain}
+Hypotheses are about the population means, and the null says that they are equal. We already know that the *sample* means are different, 27 and 24.
+:::
+:::
+
+::: {.check type="num" answer="1" tolerance="0"}
+**2.** What is the standard error of the gap, in minutes? Give the exact value.
+
+::: {.explain}
+5² ÷ 50 = 0.5 for each clinic. 0.5 + 0.5 = 1, and √1 = 1 minute.
+:::
+:::
+
+::: {.check type="num" answer="3" tolerance="0"}
+**3.** What is t? Give the exact value.
+
+::: {.explain}
+t = (27 − 24) ÷ 1 = 3.
+:::
+:::
+
+::: {.check type="num" answer="98" tolerance="0"}
+**4.** How many degrees of freedom does the test have? Give the exact value.
+
+::: {.explain}
+50 + 50 − 2 = 98.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**5.** `=T.DIST.2T(3,98)` returns 0.003. What is the decision at the 0.05 level?
+
+- Reject the null. The average waits at the two clinics are different.
+- Reject the null, but only after doubling p to 0.006.
+- Fail to reject the null, because the gap is only 3 minutes.
+- Accept the null.
+
+::: {.explain}
+`T.DIST.2T` already counts both tails, so p is 0.003, well below 0.05. The size of the gap is a separate question from whether it is more than chance.
+:::
+:::
+
+::: {.check type="num" answer="1.5" tolerance="0"}
+**6.** Suppose the standard deviation had been 10 minutes at both clinics, with the same means and sample sizes. What would t be? Give the exact value.
+
+::: {.explain}
+10² ÷ 50 = 2 for each clinic. 2 + 2 = 4, and √4 = 2. So t = 3 ÷ 2 = 1.5, and p is 0.137. The same 3-minute gap is no longer significant, because individual waits vary so much more.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**7.** With the original numbers, which sentence is the best report?
+
+- The first clinic is worse than the second.
+- There is a 0.3 percent chance that the clinics are the same.
+- The study proves that patients wait longer at the first clinic because it is badly managed.
+- Patients at the first clinic waited 3 minutes longer on average (27 against 24 minutes), a statistically significant difference, t(98) = 3.00, p = .003.
+
+::: {.explain}
+It gives both means, the size and direction of the gap, and the test. The others judge, misread p, or name a cause that nobody measured.
+:::
+:::
+
+Questions 8 to 12 are about choosing and running the right test.
+
+::: {.check type="mc" answer="3"}
+**8.** Sixteen tenants report their monthly water bill in the year before and the year after their building was sold. Which test fits?
+
+- A two-sample t test, type 2, because there are two columns
+- A Z test, because bills are in dollars
+- A paired t test, type 1, because each tenant is measured twice
+- No test, because 16 is less than 30
+
+::: {.explain}
+Each "after" bill belongs with one "before" bill. If you shuffled one column, you would lose that information.
+:::
+:::
+
+::: {.check type="num" answer="3" tolerance="0"}
+**9.** In question 8, the bills rose by \$45 on average, and the standard deviation of the 16 changes is \$60. What is t? Give the exact value.
+
+::: {.explain}
+The standard error is 60 ÷ √16 = 15. t = 45 ÷ 15 = 3, with 15 degrees of freedom, and p = 0.009. Reject the null: the average bill went up.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**10.** True or false: in question 9, the test shows that the sale of the building caused the bills to rise.
+
+::: {.explain}
+False. It shows that the rise is more than chance would explain. Something else may have changed between the two years, such as the price of water. To blame the sale, you would want to compare these tenants with tenants in similar buildings that were not sold.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**11.** A study of 12 people per group finds p = 0.20. A study of the same question with 1,200 people per group finds p less than 0.001 and a gap of about the same size. What is the most likely story?
+
+- One of the studies must contain an arithmetic mistake.
+- The gap is real, and the small study was too small to detect it.
+- The gap appeared only recently.
+- The large study is biased because it has too many people.
+
+::: {.explain}
+With 12 people per group, the standard error is ten times as large as with 1,200. A real gap can easily hide in that much noise. Missing it is a Type II error.
+:::
+:::
+
+::: {.check type="num" answer="0.019" tolerance="0.0005"}
+**12.** Use a spreadsheet for this one. Two groups of 15 people give t = −2.5. What is the two-tailed p-value? Round to three decimals.
+
+::: {.explain}
+df = 15 + 15 − 2 = 28, and `=T.DIST.2T(ABS(-2.5),28)` returns 0.0186, or 0.019 to three decimals. If you left out `ABS`, Excel gave you an error, because the function does not accept a negative t.
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on effect size](../chapters/14-effect-size.qmd). It asks the question that a p-value cannot answer: how big is the difference, and does it matter?

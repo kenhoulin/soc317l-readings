@@ -72,8 +72,8 @@
 <line x1="766.0" y1="258.0" x2="766.0" y2="263.0" stroke="#1f2933"/>
 <text x="766.0" y="278.0" font-size="12" text-anchor="middle" font-weight="400" fill="#4a5560">640</text>
 <text x="404.0" y="160.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560" transform="rotate(-90 404.0 160.0)">Answers</text>
-<line x1="510.9" y1="56.0" x2="510.9" y2="258.0" stroke="#1f2933" stroke-width="2"/>
-<line x1="512.6" y1="56.0" x2="512.6" y2="258.0" stroke="#8a3d00" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="510.9" y1="56.0" x2="510.9" y2="258.0" stroke="#1f2933" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="512.6" y1="56.0" x2="512.6" y2="258.0" stroke="#8a3d00" stroke-width="2"/>
 <text x="506.9" y="50.0" font-size="12" text-anchor="end" font-weight="700" fill="#1f2933">median 120</text>
 <text x="516.6" y="50.0" font-size="12" text-anchor="start" font-weight="700" fill="#8a3d00">mean 123.4</text>
 <text x="609.0" y="306.0" font-size="13" text-anchor="middle" font-weight="400" fill="#4a5560">Beats per minute</text>

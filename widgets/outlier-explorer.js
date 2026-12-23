@@ -37,12 +37,16 @@
              range: sorted[n - 1] - sorted[0], sd: sd, sorted: sorted };
   }
 
-  function fmt(x) { return (Math.round(x * 100) / 100).toFixed(2); }
+  function fmt(x) { var r = Math.round(x * 100) / 100; return Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : r.toFixed(2); }
 
   function init(root) {
+    while (root.firstChild) root.removeChild(root.firstChild);   // anything already in the div (a fallback message) goes
+    root.classList.add("is-ready");                               // turns off the "needs JavaScript" message in the css
     var uid = "oe" + Math.floor(Math.random() * 1e6);
     var X0 = 30, X1 = 490, W = 520, H = 190, AXIS = 110;
     function sx(v) { return X0 + ((v - MIN) / (MAX - MIN)) * (X1 - X0); }
+    // True on a phone-width page: the chart is then drawn narrower, with larger text.
+    function narrow() { var w = root.clientWidth; return w > 0 && w < 480; }
 
     var moving = START;
 
@@ -95,23 +99,28 @@
 
     function draw(s) {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
-      var i;
+      var i, slim = narrow(), fs = slim ? 15 : 13;
+      W = slim ? 360 : 520; X1 = W - 30;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      // A label centered on x, pulled in from the edge of the chart when it would be cut off.
+      function inside(x, text) { var half = text.length * fs * 0.3 + 4; return Math.max(half, Math.min(W - half, x)); }
       // axis and ticks
       svg.appendChild(svgEl("line", { x1: X0, x2: X1, y1: AXIS, y2: AXIS, stroke: "#1f2933", "stroke-width": 2 }));
-      for (var t = MIN; t <= MAX; t += 10) {
-        svg.appendChild(svgEl("line", { x1: sx(t), x2: sx(t), y1: AXIS, y2: AXIS + 6, stroke: "#1f2933", "stroke-width": 1 }));
-        var tl = svgEl("text", { x: sx(t), y: AXIS + 20, "text-anchor": "middle", "font-size": 13, fill: "#1f2933" });
+      for (var t = MIN; t <= MAX; t++) {
+        svg.appendChild(svgEl("line", { x1: sx(t), x2: sx(t), y1: AXIS, y2: AXIS + (t % 10 ? 3 : 6), stroke: "#1f2933", "stroke-width": 1 }));
+        if (t % 10) continue;            // only every tenth tick is labeled
+        var tl = svgEl("text", { x: sx(t), y: AXIS + 20, "text-anchor": "middle", "font-size": fs, fill: "#1f2933" });
         tl.textContent = String(t);
         svg.appendChild(tl);
       }
-      var al = svgEl("text", { x: (X0 + X1) / 2, y: H - 4, "text-anchor": "middle", "font-size": 13, fill: "#1f2933" });
+      var al = svgEl("text", { x: (X0 + X1) / 2, y: H - 4, "text-anchor": "middle", "font-size": fs, fill: "#1f2933" });
       al.textContent = "Live shows since August";
       svg.appendChild(al);
 
       // median line (dark) with label above
       var mx = sx(s.median);
       svg.appendChild(svgEl("line", { x1: mx, x2: mx, y1: 30, y2: AXIS, stroke: "#1f2933", "stroke-width": 2, "stroke-dasharray": "5 3" }));
-      var ml = svgEl("text", { x: mx, y: 22, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#1f2933" });
+      var ml = svgEl("text", { x: inside(mx, "Median " + fmt(s.median)), y: 22, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: "#1f2933" });
       ml.textContent = "Median " + fmt(s.median);
       svg.appendChild(ml);
 
@@ -123,14 +132,15 @@
         var isMoving = (i === vals.length - 1);
         var stack = seen[v] || 0;
         seen[v] = stack + 1;
-        var cx = sx(v), cy = AXIS - 11 - stack * 17;
+        // On the narrow chart one show is only 7.5 units wide, so the marks are smaller and stack closer.
+        var cx = sx(v), cy = AXIS - (slim ? 7 : 11) - stack * (slim ? 9 : 17), half = slim ? 5.5 : 6;
         if (isMoving) {
           svg.appendChild(svgEl("polygon", {
-            points: (cx) + "," + (cy - 9) + " " + (cx + 9) + "," + cy + " " + cx + "," + (cy + 9) + " " + (cx - 9) + "," + cy,
-            fill: "#8a1c4f", stroke: "#ffffff", "stroke-width": 1.5
+            points: (cx) + "," + (cy - half) + " " + (cx + half) + "," + cy + " " + cx + "," + (cy + half) + " " + (cx - half) + "," + cy,
+            fill: "#8a1c4f", stroke: "#ffffff", "stroke-width": slim ? 1 : 1.5
           }));
         } else {
-          svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 7, fill: "#1f6f8b", stroke: "#ffffff", "stroke-width": 1.5 }));
+          svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: slim ? 3.7 : 5, fill: "#1f6f8b", stroke: "#ffffff", "stroke-width": slim ? 1 : 1.5 }));
         }
       }
 
@@ -140,7 +150,7 @@
         points: ax + "," + (AXIS + 4) + " " + (ax - 8) + "," + (AXIS + 20) + " " + (ax + 8) + "," + (AXIS + 20),
         fill: "#8a3d00"
       }));
-      var al2 = svgEl("text", { x: ax, y: AXIS + 38, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#8a3d00" });
+      var al2 = svgEl("text", { x: inside(ax, "Mean " + fmt(s.mean)), y: AXIS + 38, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: "#8a3d00" });
       al2.textContent = "Mean " + fmt(s.mean);
       svg.appendChild(al2);
     }
@@ -197,6 +207,11 @@
       update(true);
     });
 
+    var wasNarrow = narrow();
+    window.addEventListener("resize", function () {
+      var now = narrow();
+      if (now !== wasNarrow) { wasNarrow = now; update(false); }
+    });
     update(false);
   }
 

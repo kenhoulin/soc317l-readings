@@ -244,8 +244,14 @@ class Browser:
                   'justify-content:space-between;font-family:Arial,Helvetica,sans-serif;">'
                   f'<span>SOC 317L: {t}</span>'
                   '<span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>')
-        res = dt.call("Page.printToPDF", printBackground=True, preferCSSPageSize=True,
-                      displayHeaderFooter=True, headerTemplate="<div></div>", footerTemplate=footer)
+        opts = dict(printBackground=True, preferCSSPageSize=True,
+                    displayHeaderFooter=True, headerTemplate="<div></div>", footerTemplate=footer)
+        try:
+            # Bookmarks made from the page's headings (they need a tagged PDF).
+            res = dt.call("Page.printToPDF", generateTaggedPDF=True, generateDocumentOutline=True, **opts)
+        except PrintError as err:                      # a browser that does not know these options
+            print(f"make_pdfs: NOTE: {html_path.name} printed without bookmarks ({err})")
+            res = dt.call("Page.printToPDF", **opts)
         return base64.b64decode(res["data"])
 
 

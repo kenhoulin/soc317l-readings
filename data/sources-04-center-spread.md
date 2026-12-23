@@ -18,6 +18,7 @@ Re-verify a figure before relying on it elsewhere.
 | Dividing by n - 1 is called Bessel's correction, after Friedrich Bessel (no year stated); Gauss was using it by 1823. | https://mathworld.wolfram.com/BesselsCorrection.html ; https://en.wikipedia.org/wiki/Bessel%27s_correction | SECONDARY. The 1823 date rests on one secondary source (MathWorld). |
 | The billionaire-in-a-bar joke is folklore with no known author; earliest print version found by word historian Barry Popik is a 2003 online post. The story's numbers (nine customers with $50,000, one with $1 billion) are hypothetical, computed in tools/compute.py. | https://barrypopik.com/blog/bill_gates_walks_into_a_bar | SECONDARY (blog) |
 | Excel: STDEV.S divides by n - 1 (sample); STDEV.P divides by n (population). | https://support.microsoft.com/en-us/office/stdev-s-function-7d69cf97-0c1f-4acf-be27-f3e83904cc23 ; https://support.microsoft.com/en-us/office/stdev-p-function-6e917c05-31a0-496f-ade7-4f4e7462f285 | PRIMARY (vendor documentation) |
+| Excel: MODE.SNGL returns the most frequent value and #N/A when no value repeats. For ties, the value that comes first in the list was returned in a test run in Excel (2026-12-23). | https://support.microsoft.com/en-us/excel/functions/mode-sngl-function | PRIMARY (vendor documentation; tie rule tested) |
 
 ## Notes
 

@@ -58,7 +58,7 @@ SOURCES = {
     "healthyhorns": {
         "cite": ("University Health Services, UT Austin (2024). Healthyhorns Issues Brief. "
                  "ACHA-NCHA III, fall 2023."),
-        "url": "https://healthyhorns.utexas.edu/docs/",
+        "url": "https://healthyhorns.utexas.edu/docs/IssuesBrief_MentalHealth_2024.pdf",
         "short": "the UT Healthyhorns Issues Briefs (fall 2023, n = 2,478 UT students)",
     },
 }
@@ -73,6 +73,10 @@ AUSTIN = {
     "music": ("music-census", "Austin Arts, Culture, Music, and Entertainment", "2022 Music Census Details", "an3p-3yqx", "the 2022 Austin Music Census"),
     "trips": ("bike-trips", "Austin Transportation and Public Works", "Austin MetroBike Trips", "tyfh-5r8s", "a random sample of Austin MetroBike trips"),
     "days": ("bike-days", "Austin Transportation and Public Works", "Austin MetroBike Trips", "tyfh-5r8s", "Austin MetroBike trips, added up by day"),
+    "daysample": ("bike-day-sample", "Austin Transportation and Public Works", "Austin MetroBike Trips", "tyfh-5r8s", "a random sample of days from Austin's MetroBike records"),
+    "pairs": ("inspection-pairs", "Austin Public Health", "Food Establishment Inspection Scores", "ecmv-9xxi", "the City of Austin's restaurant inspections, two per place"),
+    "breeds": ("dog-breeds", "Austin Animal Services", "Austin Animal Center Outcomes", "gsvs-ypi7", "random samples from the Austin Animal Center's adoption records"),
+    "health": ("neighborhood-health", "Austin Equity and Inclusion", "Levers of Economic Mobility Index (LEMI), 2026 release data", "q7j6-qjnj", "the City of Austin's neighborhood data"),
     "crash": ("crash-victims", "Austin Transportation and Public Works, Vision Zero", "Austin Crash Report Data: Crash Victim Demographic Records", "xecs-rpy9", "the City of Austin's records of serious crash victims"),
     "years": ("crashes-by-year", "Austin Transportation and Public Works, Vision Zero", "Austin Crash Report Data: Crash Level Records", "y2wy-tgr5", "Austin crash records, added up by year"),
 }

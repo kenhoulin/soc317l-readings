@@ -49,6 +49,9 @@ def fig_groups(black, other):
     for i, (v, name, c) in enumerate(((other, "Other dogs", BLUE), (black, "Black dogs", ORANGE))):
         edges, share, over = shares(v)
         p = Panel(70, 590, 62 + i * 165, 185 + i * 165, 0, CUT, top)
+        for t in (10, 20, 30):   # percent scale
+            if t < top:
+                p.out += [line(p.x0, p.sy(t), 685, p.sy(t), GRID, 1), text(p.x0 - 8, p.sy(t) + 4, str(t), 12, "end", fill=MUTED)]
         p.bars(edges, share, c, 0.7)
         p.axis(range(0, CUT + 1, 20), "Days from arrival to adoption" if i else None)
         # the long tail, as one separate bar
@@ -91,10 +94,11 @@ def variables(data):
     assert mean(black) > 1.5 * st.median(black) and mean(other) > 1.5 * st.median(other)  # skewed
     assert age_b < age_o and mean(dog) > mean(cat) and len(dog) == len(cat) == 500
     g = lambda v: {"n": f"{len(v):,}", "mean": f(mean(v), 1), "median": f(st.median(v), 0), "sd": f(sd(v), 1),
-                   "within30": f(within(v, 30), 0)}
+                   "within30": f(within(v, 30), 0), "over": f(shares(v)[2], 0)}
     return {
         "black": dict(g(black), age=f(age_b, 1)), "other": dict(g(other), age=f(age_o, 1)),
         "diff_abs": f(abs(d), 1),
+        "all_mean": f(mean(col(s, "DaysInShelter")), 1),
         "cut": str(CUT), "width": str(WIDTH),
         "dog": g(dog), "cat": g(cat), "pet_gap": f(mean(dog) - mean(cat), 1),
         "col": {"black": c1, "days": c2},

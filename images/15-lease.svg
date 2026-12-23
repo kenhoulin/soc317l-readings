@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Drawing of a pet addendum to an apartment lease</title>
+<rect width="720" height="460" fill="#ffffff"/>
+<rect x="0.0" y="0.0" width="720.0" height="460.0" fill="#e4ddd0" fill-opacity="1.0" stroke="none"/>
+<g transform="rotate(-2 360 240)"><rect x="118" y="22" width="484" height="470" fill="#ffffff" stroke="#b9b2a4" stroke-width="1.5"/>
+<text x="146.0" y="66.0" font-size="24" text-anchor="start" font-weight="800" fill="#1f2933">PET ADDENDUM</text>
+<text x="146.0" y="90.0" font-size="14" text-anchor="start" font-weight="400" fill="#4a5560">Attached to and made part of the lease</text>
+<line x1="146.0" y1="104.0" x2="574.0" y2="104.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="146.0" y="134.0" font-size="15" text-anchor="start" font-weight="400" fill="#1f2933">Pets allowed: 2 at most. Weight limit: 50 pounds each.</text>
+<text x="146.0" y="160.0" font-size="15" text-anchor="start" font-weight="400" fill="#1f2933">Pet rent: $30 a month. Deposit: $300.</text>
+<text x="146.0" y="196.0" font-size="16" text-anchor="start" font-weight="700" fill="#1f2933">Restricted breeds, including any mix:</text>
+<rect x="150" y="213" width="16" height="16" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="153.0" y1="216.0" x2="163.0" y2="226.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="163.0" y1="216.0" x2="153.0" y2="226.0" stroke="#1f2933" stroke-width="2"/>
+<text x="178.0" y="226.0" font-size="16" text-anchor="start" font-weight="400" fill="#1f2933">Pit bull terrier, any type</text>
+<rect x="150" y="244" width="16" height="16" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="153.0" y1="247.0" x2="163.0" y2="257.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="163.0" y1="247.0" x2="153.0" y2="257.0" stroke="#1f2933" stroke-width="2"/>
+<text x="178.0" y="257.0" font-size="16" text-anchor="start" font-weight="400" fill="#1f2933">German shepherd</text>
+<rect x="150" y="275" width="16" height="16" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="153.0" y1="278.0" x2="163.0" y2="288.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="163.0" y1="278.0" x2="153.0" y2="288.0" stroke="#1f2933" stroke-width="2"/>
+<text x="178.0" y="288.0" font-size="16" text-anchor="start" font-weight="400" fill="#1f2933">Rottweiler</text>
+<rect x="150" y="306" width="16" height="16" fill="none" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="153.0" y1="309.0" x2="163.0" y2="319.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="163.0" y1="309.0" x2="153.0" y2="319.0" stroke="#1f2933" stroke-width="2"/>
+<text x="178.0" y="319.0" font-size="16" text-anchor="start" font-weight="400" fill="#1f2933">Doberman pinscher</text>
+<ellipse cx="262" cy="221" rx="126" ry="18" fill="none" stroke="#b45309" stroke-width="3.5"/>
+<text x="404.0" y="227.0" font-size="18" text-anchor="start" font-weight="700" fill="#b45309">but look at him??</text>
+<text x="146.0" y="356.0" font-size="15" text-anchor="start" font-weight="400" fill="#1f2933">Breed is decided by the property manager.</text>
+<line x1="146.0" y1="412.0" x2="350.0" y2="412.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="146.0" y="431.0" font-size="13" text-anchor="start" font-weight="400" fill="#4a5560">Resident signature</text>
+<line x1="400.0" y1="412.0" x2="574.0" y2="412.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="400.0" y="431.0" font-size="13" text-anchor="start" font-weight="400" fill="#4a5560">Date</text>
+</g>
+</svg>

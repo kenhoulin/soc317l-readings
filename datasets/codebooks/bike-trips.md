@@ -4,7 +4,7 @@ Files: [`bike-trips.xlsx`](../bike-trips.xlsx), [`bike-trips.csv`](../bike-trips
 
 **One row is:** one bike-share trip.
 
-**Who or what:** A random sample of 500 trips from the 298,781 MetroBike trips taken between September 1, 2025 and May 23, 2026.
+**Who or what:** A random sample of 500 trips from the 298,781 MetroBike trips taken between September 1, 2025 and May 24, 2026.
 
 | Variable | Level | Meaning |
 |:---|:---|:---|
@@ -20,7 +20,7 @@ Files: [`bike-trips.xlsx`](../bike-trips.xlsx), [`bike-trips.csv`](../bike-trips
 
 - The City's file already leaves out trips under 2 minutes and trips by staff.
 - Left out 589 trips longer than 120 minutes (0.2 percent), many of which look like bikes that were not docked properly.
-- September 1, 2025 to May 23, 2026, the last day before the service paused for the summer.
+- September 1, 2025 to the morning of May 24, 2026, when the service paused for the summer.
 - Drawn at random once with a fixed seed (317).
 
 **Source:** Austin Transportation and Public Works. (n.d.). Austin MetroBike Trips [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/tyfh-5r8s>

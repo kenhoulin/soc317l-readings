@@ -2,7 +2,9 @@
 // printed to PDF. Only the browser copy changes; the page in _site is never touched.
 //  1. Each interactive widget gets a printed note with the page URL.
 //  2. Each check-yourself item is numbered, and all answers with explanations are collected
-//     under "Answers to Check yourself" at the end of the document.
+//     under "Answers to Check yourself" at the end of the document. Radio buttons and answer
+//     fields become plain text (a form control in a PDF is an object with no name).
+//  3. Links to other pages of the site point at the public site, not at a file on the build machine.
 (function (pageUrl) {
   "use strict";
   var main = document.querySelector("main.content") || document.body;
@@ -20,7 +22,7 @@
   }
 
   // 1. Widgets
-  var widgets = document.querySelectorAll(".outlier-explorer, .sampling-sim, .hyp-sorter, .normal-explorer, .error-explorer, .z-explorer, .ci-catcher");
+  var widgets = document.querySelectorAll(".outlier-explorer, .sampling-sim, .hyp-sorter, .normal-explorer, .error-explorer, .z-explorer, .ci-catcher, .u3-widget");
   Array.prototype.forEach.call(widgets, function (w) {
     var note = el("div", "print-widget-note",
       "<strong>This section has an interactive chart.</strong> Open it on the course reading site: " +
@@ -84,8 +86,29 @@
       item.appendChild(el("div", "pa-head", (own ? "Question " : "Check yourself ") + label + ". Answer: " + text));
       if (ex && ex.innerHTML.trim()) item.appendChild(el("div", "pa-body", ex.innerHTML));
       section.appendChild(item);
+      // Plain text in place of the form controls (after the option labels were read above).
+      Array.prototype.forEach.call(root.querySelectorAll("input[type=radio]"), function (r) {
+        var mark = el("span", "cy-print-mark", "\u25CB");
+        mark.setAttribute("aria-hidden", "true");
+        r.parentNode.replaceChild(mark, r);
+      });
+      var field = root.querySelector("input.cy-input");
+      if (field) field.parentNode.replaceChild(el("span", "cy-print-line", "&nbsp;"), field);
     });
     main.appendChild(section);
   }
+  // 3. Links. The page is loaded from a file, so a link to another page of the site would be written into
+  //    the PDF as a file:// address on the build machine. Point it at the public site (pageUrl is this page's
+  //    address there); when the site URL is not known, leave the words and drop the link. Links inside the
+  //    page (#...) and links to other sites are left alone.
+  var publicUrl = /^https?:\/\//i.test(String(pageUrl || "")) ? String(pageUrl) : null;
+  Array.prototype.forEach.call(document.querySelectorAll("a[href]"), function (a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || a.protocol !== "file:") return;
+    if (publicUrl) {
+      try { a.setAttribute("href", new URL(raw, publicUrl).href); return; } catch (e) { /* fall through */ }
+    }
+    a.removeAttribute("href");
+  });
   window.__printReady = true;
 })(window.__PAGE_URL__);

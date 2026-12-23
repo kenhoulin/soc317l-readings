@@ -81,9 +81,16 @@ def variables(data):
         z, shift = N01.inv_cdf(1 - alpha / 2), d / (8 / math.sqrt(n))
         return N01.cdf(z - shift) - N01.cdf(-z - shift)
     assert 0.28 < beta(0.05) < 0.31 and f"{100 * beta(0.001):.0f}" == "79"
+    assert f"{100 * (1 - beta(0.05, d=1)):.0f}" == "24"   # prompt 3: a 1-point difference with n = 100
+    # typed percents for the coin, and the percents quoted in the chapter
+    assert f"{100 * 11 / 1024:.0f}" == "1" and f"{100 * 22 / 1024:.0f}" == "2"
+    assert f(mean(a), 1) == f(mean(a2), 1)               # typed: "by coincidence, the same figure as the black dogs"
+    ex = {"half": f(100 * math.comb(1000, 500) / 2 ** 1000, 1), "twenty": f(100 * (1 - 0.95 ** 20), 0),
+          "beta05": f(100 * beta(0.05), 0), "beta001": f(100 * beta(0.001), 0),
+          "power1": f(100 * (1 - beta(0.05, d=1)), 0)}
     g = lambda x, y: {"n1": f"{len(x):,}", "n0": f"{len(y):,}", "m1": f(mean(x), 1), "m0": f(mean(y), 1)}
-    return {"reps": f"{REPS:,}",
-            "dogs": dict(g(a, b), gap=f(abs(obs), 1), hits=f"{hits:,}", p=f(p, 2), pct=pct(p, 0)),
+    return {"reps": f"{REPS:,}", "ex": ex,
+            "dogs": dict(g(a, b), gap=f(abs(obs), 1), hits=f"{hits:,}", p=f(p, 3), pct=pct(p, 0)),
             "pets": dict(g(a2, b2), gap=f(abs(obs2), 1), hits=f"{hits2:,}")}
 
 

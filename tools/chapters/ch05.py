@@ -107,7 +107,7 @@ def columns(x, y, w, h, cats, vals, title, ytitle, xtitle, ymin=0, ymax=None, st
         top = ymin + math.ceil((max(vals) - ymin) / step - 1e-9) * step
     L, R, T, B = x + 70, x + w - 14, y + 52, y + h - 62
     sy = lambda v: B - (v - ymin) / (top - ymin) * (B - T)
-    fmt = (lambda v: "$" + commas(v)) if money else plain
+    fmt = (lambda v: "$" + commas(v)) if money else (lambda v: commas(v) if abs(v) >= 1000 else plain(v))
     out = [text(x + w / 2, y + 22, title, 15, "middle", 700)]
     v = ymin
     while v <= top + 1e-9:
@@ -451,7 +451,7 @@ STAY_ORDER = ["Definitely No", "Maybe No", "Unsure", "Maybe Yes", "Definitely Ye
 # Primary streaming service: shorter names for the chart labels (the file's own wording is long)
 STREAM_LABEL = {"I do not use a streaming service.": "No streaming service",
                 "Other streaming service": "Other service"}
-FAR_MINUTES = 45       # "far-out" cut for the trip prose: this many minutes or more
+FAR_MINUTES = 55       # "far-out" cut for the trip prose: this many minutes or more
 
 
 def pct(a, b, d=0):
@@ -538,6 +538,7 @@ def variables(data):
                          + ". Numbered markers point to the title, the two axes, the units and the scale, which starts at 0.")
     out["watch"] = {"n": str(sum(wv)), "top": wc[wv.index(max(wv))], "top_n": str(max(wv)),
                     "top_pct": pct(max(wv), sum(wv))}
+    out["seven"] = {"mean": f"{st.mean(SEVEN):.2f}"}
 
     # ---- dot plot of the seven friends (chapter 04)
     fig["dots7"] = svg(640, 170, dotplot(0, 0, 640, 170, SEVEN, "Live shows since August: seven friends",
@@ -550,7 +551,7 @@ def variables(data):
     assert wp["n"] == 20 and wp["k"] == 5 and wp["rng"] == 23 and abs(wp["raw"] - 4.6) < 1e-9
     assert wp["width"] == 5 and wp["edges"] == [5, 10, 15, 20, 25, 30] and wp["counts"] == [4, 6, 5, 3, 2]
     assert min(WALK) == 6 and max(WALK) == 29 and st.median(WALK) == 14.5 and st.mean(WALK) == 15.4
-    out["walk"] = {"n": "20", "min": "6", "max": "29", "range": "23", "k": "5", "raw": "4.6", "width": "5",
+    out["walk"] = {"sqrt_n": f"{math.sqrt(20):.2f}", "n": "20", "min": "6", "max": "29", "range": "23", "k": "5", "raw": "4.6", "width": "5",
                    "mean": plain(st.mean(WALK)), "median": plain(st.median(WALK))}
     d = dotplot(0, 0, 640, 170, WALK, "Dot plot: minutes from front door to first class, 20 friends",
                 "Minutes", 5, 30, 5)
@@ -662,8 +663,8 @@ def variables(data):
     fig["stay"] = svg(600, 340, columns(0, 0, 600, 340, STAY_ORDER, s_vals,
                                         "Do you plan to stay in Austin? Music census", "Number of people",
                                         "Answer, from Definitely No to Definitely Yes", wrapw=10),
-                      "Column chart, in the order of the scale: "
-                      + ", ".join(f"{c} {v}" for c, v in zip(STAY_ORDER, s_vals)) + ".")
+                      "Column chart: Do you plan to stay in Austin? Music census. In the order of the scale: "
+                      + ", ".join(f"{c} {str_c(v)}" for c, v in zip(STAY_ORDER, s_vals)) + ".")
 
     # SurfaceTempF (neighborhoods): interval, one row per census tract. Bins from the method in section 3.
     tp = [float(r["SurfaceTempF"]) for r in data["hoods"] if r["SurfaceTempF"].strip() != ""]
@@ -685,55 +686,60 @@ def variables(data):
         "sqrt_n": f"{math.sqrt(len(tp)):.2f}", "k": str(k), "raw": f"{raw:.2f}", "width": plain(width),
         "start": plain(edges[0]), "end": plain(edges[-1]), "nbins": str(len(counts)),
         "top_bin": bin_label(edges, stop), "top_n": str(counts[stop]), "top_pct": pct(counts[stop], len(tp)),
-        "mean": f"{t_mean:.1f}", "median": f"{t_med:.1f}", "shape_sentence": describe_shape(sp, tp, "degrees"),
+        "mean": f"{t_mean:.1f}", "median": f"{t_med:.1f}".rstrip("0").rstrip("."), "shape_sentence": describe_shape(sp, tp, "degrees"),
         "under_n": str(under_n), "under_pct": pct(under_n, len(tp)), "under_edge": plain(edges[stop + 1]),
     }
     fig["temp"] = svg(640, 340, histogram(0, 0, 640, 340, edges, counts,
-                                          "Summer ground temperature of Austin neighborhoods",
+                                          "Summer surface temperature of Austin neighborhoods",
                                           "Highest surface temperature, summer 2024 (degrees F)",
-                                          "Number of census tracts"),
-                      f"Histogram of summer surface temperature for {len(tp)} census tracts in bins {width} degrees wide. "
+                                          "Number of neighborhoods"),
+                      f"Histogram of summer surface temperature for {len(tp)} neighborhoods in bins {width} degrees wide. "
                       + bins_sentence(edges, counts, "degrees") + ".")
 
     # Same temperatures, three bin widths: too narrow, the section 3 width, too wide. One shared horizontal range.
     bw_lo, bw_hi = 108, 126
     bw_body, bw_parts, bw_counts = [], [], []
-    for i, wd in enumerate([0.5, width, 6]):
+    for i, wd in enumerate([1, width, 6]):
         be, bc = make_bins(tp, wd, bw_lo)
         assert sum(bc) == len(tp) and be[-1] <= bw_hi + 1e-9
         bw_counts.append(bc)
-        bw_body.append(mini_hist(i * 253, 0, 253, 300, be, bc, f"Bins {plain(wd)} degrees wide", bw_lo, bw_hi,
-                                 [108, 114, 120, 126], "Degrees F", "Tracts"))
-        bw_parts.append(f"bins {plain(wd)} degrees wide, {len([c for c in bc if c])} bins with tracts, tallest bar {max(bc)}")
+        bw_body.append(mini_hist(i * 253, 0, 253, 300, be, bc, f"Bins {plain(wd)} degree{'' if wd == 1 else 's'} wide", bw_lo, bw_hi,
+                                 [108, 114, 120, 126], "Degrees F", "Neighborhoods"))
+        look = ["a jagged outline with a small extra bump", "one clear peak", "three blocks"][i]
+        bw_parts.append(f"bins {plain(wd)} degree{'' if wd == 1 else 's'} wide, {look}, tallest bar {max(bc)}")
     assert len(bw_counts[2]) == 3
     fig["binwidths"] = svg(760, 300, "".join(bw_body),
-                           f"Three histograms of the same {len(tp)} census tracts’ summer surface temperatures, with the "
+                           f"Three histograms of the same {len(tp)} neighborhoods’ summer surface temperatures, with the "
                            "same horizontal range: " + "; ".join(bw_parts) + ".")
 
     # Minutes (random sample of bike trips): ratio, long tail to the right. Mean and median drawn on the chart.
     mn = [float(r["Minutes"]) for r in data["trips"] if r["Minutes"].strip() != ""]
     dp = bin_plan(mn)
     m_mean, m_med = st.mean(mn), st.median(mn)
+    med_s = f"{m_med:.1f}".rstrip("0").rstrip(".")  # an exact median is not padded
     dtop = dp["counts"].index(max(dp["counts"]))
     far_n = sum(1 for v in mn if v >= FAR_MINUTES)
     assert shape_word(mn) == "skewed to the right" and m_mean - m_med > 2 and far_n < 0.05 * len(mn) and dtop == 0
+    assert sorted(dp["counts"], reverse=True)[:2] == dp["counts"][:2], "alt text: the first two bins are the tallest"
     assert second_peak(dp["counts"]) is not None or dp["counts"][4] > dp["counts"][3], "prose: a small bump"
     out["ride"] = {
         "n": str(dp["n"]), "k": str(dp["k"]), "width": plain(dp["width"]), "nbins": str(len(dp["counts"])),
         "start": plain(dp["edges"][0]), "end": plain(dp["edges"][-1]),
         "top_bin": bin_label(dp["edges"], dtop), "top_n": str(dp["counts"][dtop]),
         "top_pct": pct(dp["counts"][dtop], dp["n"]),
-        "mean": f"{m_mean:.1f}", "median": f"{m_med:.1f}", "shape": shape_word(mn),
+        "mean": f"{m_mean:.1f}", "median": med_s, "shape": shape_word(mn),
         "compare": "above" if m_mean > m_med else "below",
         "far_cut": str(FAR_MINUTES), "far_n": str(far_n), "max": f"{max(mn):.1f}",
     }
     fig["ride"] = svg(640, 340, histogram(0, 0, 640, 340, dp["edges"], dp["counts"],
                                           "Length of 500 MetroBike trips", "Minutes", "Number of trips",
-                                          marks=[(m_med, f"Median {m_med:.1f}", INK, "6 4"),
+                                          marks=[(m_med, f"Median {med_s}", INK, "6 4"),
                                                  (m_mean, f"Mean {m_mean:.1f}", ACCENT, None)]),
-                      f"Histogram of trip length for {dp['n']} bike trips in bins {plain(dp['width'])} minutes wide. "
-                      + bins_sentence(dp["edges"], dp["counts"], "minutes")
-                      + f". A dashed line marks the median, {m_med:.1f}, and a solid line marks the mean, {m_mean:.1f}.")
+                      f"Histogram of {dp['n']} bike trips in {plain(dp['width'])}-minute bins from "
+                      f"{plain(dp['edges'][0])} to {plain(dp['edges'][-1])}. Tallest: {bin_label(dp['edges'], 0)} "
+                      f"({dp['counts'][0]}) and {bin_label(dp['edges'], 1)} ({dp['counts'][1]}). The bars fall to a thin "
+                      f"right tail reaching {max(mn):.1f} minutes. Dashed median line at {med_s}, solid mean line "
+                      f"at {m_mean:.1f}.")
 
     # Serious crash victims: percent killed by how the person was traveling (nominal: sorted bars).
     crash = data["crash"]
@@ -796,7 +802,7 @@ def variables(data):
     fig["ex_food"] = svg(560, 320, columns(0, 0, 560, 320, fcats, fvals,
                                            "Favorite game-day food of 40 students",
                                            "Number of students", "Food"),
-                         "Column chart. " + ", ".join(f"{c} {v}" for c, v in zip(fcats, fvals)) + ".")
+                         "Column chart: Favorite game-day food of 40 students. " + ", ".join(f"{c} {v}" for c, v in zip(fcats, fvals)) + ".")
     ledges, lcounts = EX_LISTEN
     assert sum(lcounts) == 30 and lcounts[0] + lcounts[1] == 7 and sum(lcounts[:2]) < 15 <= sum(lcounts[:3])
     assert sum(lcounts[4:]) == 7
@@ -812,7 +818,6 @@ def variables(data):
     assert (1300 - 1200) / (1250 - 1200) == 2 and 100 * (1300 - 1250) / 1250 == 4       # check yourself
     assert math.ceil(math.sqrt(36)) == 6 and (74 - 20) / 6 == 9                         # check yourself
     assert make_bins([3, 5, 8, 10, 10, 12, 14, 15, 19], 5, 0)[1] == [1, 2, 4, 2]         # check yourself
-    assert (105 - 100) / (101 - 100) == 5 and round(100 * (105 - 101) / 101) == 4        # spot the mistake
 
     out["fig"] = fig
     return out

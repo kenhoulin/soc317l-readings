@@ -21,7 +21,7 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 
 ## Dataset numbers
 
-- Everything under `ch11.*` in `_variables.yml` is a summary computed by `tools/chapters/ch11.py` from `datasets/restaurants.csv`. Typed numbers in hand-worked examples, the widget prompts, and the practice set are checked by `assert` in the same file.
+- Everything under `ch11.*` in `_variables.yml` is a summary computed by `tools/chapters/ch11.py` from `datasets/restaurants.csv`, including the mean of all places in the file (`ch11.allmean`). Typed numbers in hand-worked examples, the widget prompts, and the practice set are checked by `assert` in the same file.
 - The figures `images/11-*.svg` are drawn by the same script. Original work for this course; no outside image is used.
 
 ## Dataset used

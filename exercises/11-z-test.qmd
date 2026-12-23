@@ -26,27 +26,27 @@ The null takes its number from the claim, not from the sample, and it is about t
 :::
 :::
 
-::: {.check type="num" answer="0.75" tolerance="0.005"}
-**2.** What is the standard error, in minutes?
+::: {.check type="num" answer="0.75" tolerance="0"}
+**2.** What is the standard error, in minutes? Give the exact value.
 
 ::: {.explain}
 SE = 9 ÷ √144 = 9 ÷ 12 = 0.75 minutes.
 :::
 :::
 
-::: {.check type="num" answer="2" tolerance="0.01"}
-**3.** What is z?
+::: {.check type="num" answer="2" tolerance="0"}
+**3.** What is z? Give the exact value.
 
 ::: {.explain}
 z = (16.5 − 15) ÷ 0.75 = 1.5 ÷ 0.75 = 2. The sample mean is 2 standard errors above the agency's claim.
 :::
 :::
 
-::: {.check type="num" answer="0.0456" tolerance="0.001"}
-**4.** The area above z = 2 is 0.0228. What is the p-value for this test?
+::: {.check type="num" answer="0.046" tolerance="0.0005"}
+**4.** The area above z = 2 is 0.023. What is the p-value for this test? Round to three decimals.
 
 ::: {.explain}
-The research hypothesis says "different from," so count both tails: 2 × 0.0228 = 0.0456. (With unrounded numbers, Excel gives 0.0455.)
+The research hypothesis says "different from," so count both tails: 2 × 0.023 = 0.046.
 :::
 :::
 
@@ -63,8 +63,8 @@ The research hypothesis says "different from," so count both tails: 2 × 0.0228 
 :::
 :::
 
-::: {.check type="num" answer="1" tolerance="0.01"}
-**6.** Suppose the group had timed only 36 waits and got the same mean and standard deviation. What would z be?
+::: {.check type="num" answer="1" tolerance="0"}
+**6.** Suppose the group had timed only 36 waits and got the same mean and standard deviation. What would z be? Give the exact value.
 
 ::: {.explain}
 SE = 9 ÷ √36 = 1.5, and z = 1.5 ÷ 1.5 = 1. The same 1.5-minute gap would no longer be significant. A quarter of the sample doubles the standard error and cuts z in half.
@@ -74,10 +74,10 @@ SE = 9 ÷ √36 = 1.5, and z = 1.5 ÷ 1.5 = 1. The same 1.5-minute gap would no 
 ::: {.check type="mc" answer="4"}
 **7.** Suppose the group had predicted, before timing any bus, that waits are *longer* than 15 minutes. With the original 144 waits, what would p be?
 
-- 0.0456, because p-values are always doubled
-- 0.9772
-- 0.0114
-- 0.0228, because only the predicted side counts
+- 0.046, because p-values are always doubled
+- 0.977
+- 0.011
+- 0.023, because only the predicted side counts
 
 ::: {.explain}
 A directional hypothesis written in advance uses one tail. "In advance" is the important part. If the group chose the direction after seeing 16.5, it would have to count both tails.
@@ -86,8 +86,8 @@ A directional hypothesis written in advance uses one tail. "In advance" is the i
 
 Questions 8 to 12 use other benchmarks.
 
-::: {.check type="num" answer="3" tolerance="0.01"}
-**8.** Suppose a random sample of 400 warehouse workers averages 41.2 hours a week, with a standard deviation of 8. The benchmark is 40 hours. What is z?
+::: {.check type="num" answer="3" tolerance="0"}
+**8.** Suppose a random sample of 400 warehouse workers averages 41.2 hours a week, with a standard deviation of 8. The benchmark is 40 hours. What is z? Give the exact value.
 
 ::: {.explain}
 SE = 8 ÷ √400 = 0.4. The gap is 1.2 hours. z = 1.2 ÷ 0.4 = 3, which is beyond 2.58, so a two-tailed test rejects the null at both 0.05 and 0.01.
@@ -111,25 +111,25 @@ False. It shows that the difference is hard to explain by chance. The size is 1.
 - A Z test cannot use dollars.
 
 ::: {.explain}
-With fewer than about 30 cases, s is a shaky stand-in for σ, and the normal curve cannot be taken for granted. The [t test](../chapters/13-t-test.qmd) is built for this.
+With fewer than about 30 cases, s is a shaky stand-in for σ, and the normal curve cannot be taken for granted. A t test compares the same kind of ratio with a t curve, as the [chapter on the t test](../chapters/13-t-test.qmd) shows.
 :::
 :::
 
 ::: {.check type="mc" answer="3"}
 **11.** A sample mean is below the benchmark, and `=Z.TEST(B2:B201,40)` returns 0.97. The hypothesis is non-directional. What is the p-value?
 
-- 0.97
-- 0.03
-- 0.06
-- 1.94
+- 0.970
+- 0.030
+- 0.060
+- 1.940
 
 ::: {.explain}
-`Z.TEST` gives the area on the right. The tail is on the left: 1 − 0.97 = 0.03. Double it for two tails: 0.06. A p-value can never be above 1, so the last option should set off an alarm.
+`Z.TEST` gives the area on the right. The tail is on the left: 1 − 0.97 = 0.03. Double it for two tails: 0.060. A p-value can never be above 1, so the last option should set off an alarm.
 :::
 :::
 
-::: {.check type="num" answer="0.016" tolerance="0.001"}
-**12.** Use a spreadsheet for this one. A two-tailed test gives z = −2.4. What is p?
+::: {.check type="num" answer="0.016" tolerance="0.0005"}
+**12.** Use a spreadsheet for this one. A two-tailed test gives z = −2.4. What is p? Round to three decimals.
 
 ::: {.explain}
 `=2*(1-NORM.S.DIST(ABS(-2.4),TRUE))` returns 0.016. It is significant at 0.05 and not at 0.01. `ABS` lets the same formula work for a z on either side.

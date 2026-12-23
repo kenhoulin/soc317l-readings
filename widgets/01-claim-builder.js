@@ -14,7 +14,8 @@
   var GROUPS = [
     { key: "question", legend: "1. Question", options: [
       { value: "typical", label: "What does a typical renter pay?" },
-      { value: "perbed", label: "How much rent does the owner collect per bed?" } ] },
+      { value: "perbed", label: "How much rent does the owner collect per bed?" },
+      { value: "deal", label: "Is my rent a good deal?" } ] },
     { key: "data", legend: "2. Data", options: [
       { value: "all", label: "All nine beds in the building" },
       { value: "ad", label: "The three beds in the leasing office's ad" } ] },
@@ -26,6 +27,7 @@
       { value: "building", label: "This building" },
       { value: "west", label: "All of West Campus" } ] }
   ];
+  var YOURS = 1150;   // keep in step with YOURS in tools/chapters/ch01.py
   var START = { question: "typical", data: "all", summary: "mean", claim: "building" };
 
   function el(tag, attrs, text) {
@@ -68,11 +70,18 @@
     if (state.question === "perbed" && state.claim === "building") {
       sentence = "The owner of this building collects about " + money(value) + " per bed each month.";
     }
+    if (state.question === "deal") {
+      // No summary of these rents equals YOURS, so it is always above or below.
+      sentence = "My " + money(YOURS) + " rent is " + (YOURS < value ? "a good deal" : "not a good deal") + " in " + where +
+        ": it is " + (YOURS < value ? "below " : "above ") + money(value) + ".";
+    }
 
     var steps = [];
-    steps.push({ name: "Question", ok: true, why: state.question === "typical"
-      ? "Clear. It asks about a person: what one ordinary renter pays. (Both questions here are clear, so this step is always OK. \"Is my rent a good deal?\" would not be.)"
-      : "Clear. It asks about money coming in: the total, shared out over the beds. (Both questions here are clear, so this step is always OK. \"Is my rent a good deal?\" would not be.)" });
+    steps.push(state.question === "deal"
+      ? { name: "Question", ok: false, why: "Good compared with what? A clear question names a group and a quantity." }
+      : { name: "Question", ok: true, why: state.question === "typical"
+          ? "Clear. It asks about a person: what one ordinary renter pays."
+          : "Clear. It asks about money coming in: the total, shared out over the beds." });
 
     steps.push(state.data === "all"
       ? { name: "Data", ok: true, why: "All nine beds in the building are in. Nobody was left out." }
@@ -83,9 +92,10 @@
     var luck = state.data === "ad" ? ", and it does not repair the data" : "";
     if (state.summary === "lowest") {
       s = { ok: false, why: "The lowest rent, " + money(lowest) + ", describes one bed: the cheapest. It answers \"what is the least anyone pays?\", which is a different question." };
-    } else if (state.question === "typical") {
+    } else if (state.question !== "perbed") {   // "deal" compares your rent with what other renters pay
       if (state.summary === "median") {
         s = { ok: true, why: "The median is the middle rent. It sits in the middle: at least half pay this or less, and at least half pay this or more. That is what \"typical\" asks for." };
+        if (state.question === "deal") s.why = "The median is the middle rent, a fair mark to compare one renter's rent with.";
       } else if (same) {
         s = { ok: true, why: "For these " + n + " rents the mean and the median are both " + money(mean) + ", so the choice of summary makes no difference here. That is luck, not a rule" + luck + "." };
       } else {
@@ -120,7 +130,11 @@
 
   // ---- the page ---------------------------------------------------------------------------------
   function init(root) {
+    while (root.firstChild) root.removeChild(root.firstChild);   // anything already in the div (a fallback message) goes
+    root.classList.add("is-ready");                               // turns off the "needs JavaScript" message in the css
     var uid = "cb" + Math.floor(Math.random() * 1e6);
+    // True on a phone-width page: the chart is then drawn narrower, with larger text.
+    function narrow() { var w = root.clientWidth; return w > 0 && w < 480; }
     var state = {};
     for (var k in START) state[k] = START[k];
 
@@ -185,8 +199,12 @@
     var claimText = el("p", { "class": "cb-claim-text" });
     claimBox.appendChild(claimText);
 
+    // The table's title is a paragraph above it, so it wraps on a phone, where the table scrolls sideways.
+    // The caption itself stays for screen readers.
+    var CAPTION = "How each step holds up (updates when you change a choice)";
+    var tableTitle = el("p", { "class": "cb-table-title", "aria-hidden": "true" }, CAPTION);
     var table = el("table", { "class": "cb-table" });
-    table.appendChild(el("caption", null, "How each step holds up (updates when you change a choice)"));
+    table.appendChild(el("caption", { "class": "cb-sr" }, CAPTION));
     var thead = el("thead"), hr = el("tr");
     ["Step", "Verdict", "Why"].forEach(function (h) { hr.appendChild(el("th", { scope: "col" }, h)); });
     thead.appendChild(hr); table.appendChild(thead);
@@ -199,40 +217,45 @@
     root.appendChild(reset);
     root.appendChild(svg);
     root.appendChild(claimBox);
+    root.appendChild(tableTitle);
     root.appendChild(table);
     root.appendChild(overall);
     root.appendChild(status);
 
     function draw(r) {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
-      var INK = "#1f2933", i;
-      svg.appendChild(svgEl("text", { x: LEFT, y: 16, "font-size": 13, "font-weight": 700, fill: INK },
+      var INK = "#1f2933", i, slim = narrow(), fs = slim ? 14 : 12, dy = slim ? 2 : 0;
+      // Narrow layout: a narrower chart with taller rows, so the same words are larger on a phone.
+      W = slim ? 360 : 560; RIGHT = slim ? 296 : 480; ROW = slim ? 24 : 22;
+      H = TOP + RENTS.length * ROW + 34;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.appendChild(svgEl("text", { x: LEFT, y: 16, "font-size": fs + 1, "font-weight": 700, fill: INK },
         "Monthly rent of each bed"));
       for (i = 0; i < RENTS.length; i++) {
         var inUse = state.data === "all" || AD[i];
         var y = TOP + i * ROW;
-        svg.appendChild(svgEl("text", { x: LEFT - 8, y: y + 13, "text-anchor": "end", "font-size": 12, fill: INK }, "Bed " + (i + 1)));
+        svg.appendChild(svgEl("text", { x: LEFT - 8, y: y + 13 + dy, "text-anchor": "end", "font-size": fs, fill: INK }, "Bed " + (i + 1)));
         svg.appendChild(svgEl("rect", { x: LEFT, y: y + 2, width: sx(RENTS[i]) - LEFT, height: ROW - 7,
           fill: inUse ? "#1f6f8b" : "#ffffff", stroke: inUse ? "#1f6f8b" : "#5b6770",
           "stroke-width": 1.5, "stroke-dasharray": inUse ? "none" : "4 3" }));
         // the rent is written inside the bar, at its left end, so the summary line never crosses it
-        svg.appendChild(svgEl("text", { x: LEFT + 6, y: y + 14, "font-size": 12, "font-weight": 700,
+        svg.appendChild(svgEl("text", { x: LEFT + 6, y: y + 14 + dy, "font-size": fs, "font-weight": 700,
           fill: inUse ? "#ffffff" : INK }, money(RENTS[i])));
         if (!inUse) {
-          svg.appendChild(svgEl("text", { x: sx(RENTS[i]) + 6, y: y + 14, "font-size": 12, fill: INK }, "not used"));
+          svg.appendChild(svgEl("text", { x: sx(RENTS[i]) + 6, y: y + 14 + dy, "font-size": fs, fill: INK }, "not used"));
         }
       }
       var bottom = TOP + RENTS.length * ROW;
       svg.appendChild(svgEl("line", { x1: LEFT, x2: RIGHT, y1: bottom, y2: bottom, stroke: INK, "stroke-width": 1.5 }));
       for (var t = 0; t <= XMAX; t += 1000) {
         svg.appendChild(svgEl("line", { x1: sx(t), x2: sx(t), y1: bottom, y2: bottom + 5, stroke: INK, "stroke-width": 1 }));
-        svg.appendChild(svgEl("text", { x: sx(t), y: bottom + 18, "text-anchor": "middle", "font-size": 12, fill: INK }, money(t)));
+        svg.appendChild(svgEl("text", { x: sx(t), y: bottom + 18, "text-anchor": "middle", "font-size": fs, fill: INK }, money(t)));
       }
       // the summary: a dashed line through the bars, labelled at the foot
       var vx = sx(r.value);
       svg.appendChild(svgEl("line", { x1: vx, x2: vx, y1: TOP - 6, y2: bottom, stroke: "#8a1c4f", "stroke-width": 2.5, "stroke-dasharray": "6 3" }));
       var name = state.summary === "mean" ? "Mean" : state.summary === "median" ? "Median" : "Lowest";
-      svg.appendChild(svgEl("text", { x: vx - 4, y: TOP - 10, "text-anchor": "start", "font-size": 13, "font-weight": 700, fill: "#8a1c4f" },
+      svg.appendChild(svgEl("text", { x: vx - 4, y: TOP - 10, "text-anchor": "start", "font-size": fs + 1, "font-weight": 700, fill: "#8a1c4f" },
         name + " " + money(r.value)));
     }
 
@@ -254,7 +277,7 @@
       overall.className = "cb-overall " + (r.problems ? "cb-overall-bad" : "cb-overall-ok");
       var name = state.summary === "mean" ? "mean" : state.summary === "median" ? "median" : "lowest rent";
       svg.setAttribute("aria-label", "Bar chart of nine monthly rents: " + RENTS.map(money).join(", ") +
-        ". " + r.n + " of the nine are used. The " + name + " of the rents in use is " + money(r.value) + ".");
+        ". " + (r.n === RENTS.length ? "All nine are used." : "Only the three cheapest, the beds in the ad, are used.") + " The " + name + " of the rents in use is " + money(r.value) + ".");
       if (announce) {
         var bad = r.steps.filter(function (s) { return !s.ok; }).map(function (s) { return s.name; });
         status.textContent = "Claim: " + r.sentence + " " + r.overall +
@@ -262,6 +285,11 @@
       }
     }
 
+    var wasNarrow = narrow();
+    window.addEventListener("resize", function () {
+      var now = narrow();
+      if (now !== wasNarrow) { wasNarrow = now; update(false); }
+    });
     update(false);
   }
 

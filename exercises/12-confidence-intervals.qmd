@@ -13,24 +13,24 @@ Questions 1 to 7 use one survey. Suppose a campus food pantry asks a random samp
 
 ## Questions
 
-::: {.check type="num" answer="6" tolerance="0.01"}
-**1.** What is the standard error, in dollars?
+::: {.check type="num" answer="6" tolerance="0"}
+**1.** What is the standard error, in dollars? Give the exact value.
 
 ::: {.explain}
 SE = 90 ÷ √225 = 90 ÷ 15 = \$6.
 :::
 :::
 
-::: {.check type="num" answer="11.76" tolerance="0.1"}
-**2.** What is the margin of error for a 95 percent confidence interval, in dollars?
+::: {.check type="num" answer="11.76" tolerance="0"}
+**2.** What is the margin of error for a 95 percent confidence interval, in dollars? Give the exact value.
 
 ::: {.explain}
 1.96 × 6 = \$11.76.
 :::
 :::
 
-::: {.check type="num" answer="248.24" tolerance="0.2"}
-**3.** What is the lower limit of the 95 percent confidence interval, in dollars?
+::: {.check type="num" answer="248.24" tolerance="0"}
+**3.** What is the lower limit of the 95 percent confidence interval, in dollars? Give the exact value.
 
 ::: {.explain}
 260 − 11.76 = \$248.24. The upper limit is 260 + 11.76 = \$271.76.
@@ -76,8 +76,8 @@ The 95 percent interval, \$248.24 to \$271.76, holds the values that a two-taile
 :::
 :::
 
-::: {.check type="num" answer="900" tolerance="2"}
-**7.** How many students would the pantry need to cut the margin of error in half?
+::: {.check type="num" answer="900" tolerance="0"}
+**7.** How many students would the pantry need to cut the margin of error in half? Give the exact value.
 
 ::: {.explain}
 Four times as many: 4 × 225 = 900. Check: 90 ÷ √900 = 3, and 1.96 × 3 = \$5.88, half of \$11.76.
@@ -86,8 +86,8 @@ Four times as many: 4 × 225 = 900. Check: 90 ÷ √900 = 3, and 1.96 × 3 = \$5
 
 Questions 8 to 12 are about polls and published figures.
 
-::: {.check type="num" answer="0.048" tolerance="0.001"}
-**8.** In a random sample of 400 registered voters in a county, 60 percent support a new library. What is the 95 percent margin of error, as a proportion?
+::: {.check type="num" answer="0.048" tolerance="0.0005"}
+**8.** In a random sample of 400 registered voters in a county, 60 percent support a new library. What is the 95 percent margin of error, as a proportion? Round to three decimals.
 
 ::: {.explain}
 The standard error is √(0.60 × 0.40 ÷ 400) = 0.0245. Times 1.96, that is 0.048, or 4.8 percentage points. The quick estimate, 1 ÷ √400, gives 0.05.
@@ -107,8 +107,8 @@ The standard error is √(0.60 × 0.40 ÷ 400) = 0.0245. Times 1.96, that is 0.0
 :::
 :::
 
-::: {.check type="num" answer="10" tolerance="0.1"}
-**10.** Suppose 200 research teams each draw their own random sample and build a 95 percent confidence interval. About how many of the intervals should miss the true mean?
+::: {.check type="num" answer="10" tolerance="0"}
+**10.** Suppose 200 research teams each draw their own random sample and build a 95 percent confidence interval. On average, how many of the intervals should miss the true mean? Give the exact value.
 
 ::: {.explain}
 Five percent of 200 is 10. None of the ten teams will know.
@@ -128,8 +128,8 @@ Each figure could be off by several thousand dollars, so a change of \$5,000 is 
 :::
 :::
 
-::: {.check type="num" answer="11.76" tolerance="0.02"}
-**12.** Use a spreadsheet for this one. Type the `CONFIDENCE.NORM` formula for the grocery survey: 95 percent confidence, a standard deviation of 90, and 225 students. What does it return?
+::: {.check type="num" answer="11.76" tolerance="0.005"}
+**12.** Use a spreadsheet for this one. Type the `CONFIDENCE.NORM` formula for the grocery survey: 95 percent confidence, a standard deviation of 90, and 225 students. What does it return? Round to two decimals.
 
 ::: {.explain}
 `=CONFIDENCE.NORM(0.05,90,225)` returns 11.76, the margin of error from question 2. If you got 0.38, you typed 0.95 as the first input. Excel wants 1 minus the confidence level.

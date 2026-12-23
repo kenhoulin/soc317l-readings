@@ -47,7 +47,7 @@ def fig_n(allm):
         p.bars(edges, share, [PLUM, ORANGE, BLUE][i], 0.75)
         p.axis(range(75, 101, 5), "Sample mean, inspection score (points)" if i == 2 else None)
         p.out.append(text(60, p.yt + 14, f"n = {n}", 17, "start", 700))
-        p.out.append(text(60, p.yt + 34, f"standard error {sd(vals, True):.2f}", 14, "start"))
+        p.out.append(text(60, p.yt + 34, f"standard error in the simulation: {sd(vals, True):.2f}", 14, "start"))
         out += p.out
     return doc(W, H, out, "Three histograms of sample means that get narrower as the sample size grows")
 
@@ -105,6 +105,7 @@ def variables(data):
     se = ts / math.sqrt(len(t))
     true = data["trips_pop"]["mean"]
     assert abs(tm - true) / se < 1 and tm > true                               # landed well within one SE
+    assert f(abs(tm - true)) == f(float(f"{tm:.3f}") - float(f"{true:.3f}"))   # the printed subtraction gives the printed gap
     assert sorted(t)[len(t) // 2] < tm                                         # typical trip is short
     cols = data["food_columns"]
     c = letter(cols, "Score")
@@ -119,9 +120,9 @@ def variables(data):
         "five": {f"m{i + 1}": f(x) for i, x in enumerate(five)},
         "reps": f"{REPS:,}",
         "mid_lo": f(mid_lo, 0), "mid_hi": f(mid_hi, 0),
-        "trip": {"n": str(len(t)), "mean": f(tm), "s": f(ts), "root": f(math.sqrt(len(t))), "se": f(se),
+        "trip": {"n": str(len(t)), "mean": f(tm), "mean3": f(tm, 3), "s": f(ts), "root": f(math.sqrt(len(t))), "se": f(se),
                  "se_sec": f(60 * se, 0), "median": f(sorted(t)[len(t) // 2], 0)},
-        "true": {"mean": f(true), "N": f"{data['trips_pop']['n']:,}", "gap": f(abs(tm - true)), "ses": f(abs(tm - true) / se)},
+        "true": {"mean": f(true), "mean3": f(true, 3), "N": f"{data['trips_pop']['n']:,}", "gap": f(abs(tm - true)), "ses": f(abs(tm - true) / se)},
         "within2se": pct(w196, 1), "two_se": f(2 * sig / 5),
         "col": c, "colm": ct,
         "game": "=AVERAGE(" + ",".join([pick] * 4) + ")",

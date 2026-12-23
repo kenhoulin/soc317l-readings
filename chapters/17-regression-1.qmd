@@ -1,10 +1,448 @@
 ---
 title: "Regression I"
-description: "Fit a simple regression and interpret the slope and intercept."
+description: "Draw the best line through a scatterplot, read its slope and intercept, and use it to predict without going too far."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Fit a simple regression and interpret the slope and intercept.
+## 1. Sixth Street, just before dark
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+The sun is going down behind the bank tower, and Sixth Street is closed to cars. You are standing in the middle of the road at Red River, which feels wonderful and slightly illegal. A guy walks his bike across in front of you. The signal shows a walking man to a street with nobody driving on it.
+
+"It should be like this all the time," your friend says. Then, after a minute: "Somebody I went to school with got hit on Lamar last year. On a bike. He's okay. Sort of." You both look at the empty lanes. "It's getting worse, isn't it?" she says. "It feels like it's getting worse."
+
+You know by now what to do with a feeling. The City keeps a record of every reported crash. In the middle of the last decade it also made a promise, called Vision Zero: no more deaths on Austin's streets. So is it getting worse? By how much, each year? And if things go on like this, what comes next? A correlation can answer the first question. For the other two you need a line.
 :::
+
+![Sixth Street at Red River, closed to cars.](../images/photos/17-red-river.jpg){fig-alt="A street intersection at sunset, closed to traffic. People stroll across it, and a man walks beside a bicycle in the foreground. A sign says Red River Street, a pedestrian signal shows the walk symbol, and a glass office tower stands against the sun."}
+
+## 2. The idea
+
+### What a correlation leaves out
+
+The correlation told you how *tightly* two things go together. In [Chapter 6](06-correlation-describing.qmd), five friends' nights out and spending had r = {{< var ch17.friends.r >}}. That is a tight pattern. But if one of them asks "so what does an extra night cost me?", {{< var ch17.friends.r >}} is no answer. It has no dollars in it.
+
+**Regression** gives the answer in dollars. It finds the straight line that fits the dots best, and then the line does two jobs.
+
+- **It describes.** For every extra night out, spending goes up by *this many dollars*.
+- **It predicts.** Somebody who goes out three nights will spend *about this much*.
+
+From now on it matters which variable is which. You named them in [Chapter 3](03-variables-measurement.qmd). The one you use to predict is the **independent variable**, X. The one you want to predict is the **dependent variable**, Y. Swap them and you get a different line. (The correlation did not care.)
+
+### A line is two numbers
+
+You met this in algebra as y = mx + b. Statisticians write the same thing in a different order, and the letters move. Algebra's m (the slope) is now b, and algebra's b (the intercept) is now a:
+
+**Ŷ = a + bX**
+
+- **a** is the **intercept**: the height of the line where X is 0.
+- **b** is the **slope**: how much the line rises when X goes up by 1.
+- **Ŷ** ("Y-hat") is the **predicted** value. The hat means "according to the line." Plain Y is what really happened.
+
+For the five friends, the best line is Ŷ = 22 + 24X. A person who stays home all week is predicted to spend \$22. Each night out adds \$24. So three nights means 22 + 24 × 3 = \$94.
+
+### Which line is best?
+
+You could draw many lines through five dots. "Best" needs a rule. Start from the misses. The friend who went out three nights really spent \$60, and the line said \$94. The difference is a **residual**: what happened minus what the line predicted, 60 − 94 = −\$34. Every dot has one.
+
+A good line has small residuals. As with the standard deviation, you cannot just add them up, because the misses above the line cancel the misses below it. So square them first. **The best line is the one with the smallest sum of squared residuals.** That rule is called **least squares**.
+
+Figure 1 shows it as actual squares. The side of each square is one friend's residual. On the left, the line is flat, at the average of \$70: it ignores nights out and predicts the same spending for everybody. On the right is the best line. No other line you could draw would leave a smaller total area.
+
+![Figure 1. Squared misses, for a flat line and for the best line.](../images/17-friends.svg){fig-alt="Two scatterplots of the five friends, nights out against dollars spent. On the left, a flat line at 70 dollars, with squares drawn from each dot to the line; one square is very large, and the total is 7,600. On the right, a rising line from 22 dollars, with much smaller squares; the total is 1,840."}
+
+The total area went from 7,600 to 1,840. Remember those two numbers. In Section 3, they turn into a measure of how good the line is.
+
+::: {.box .remember}
+### Remember: the mean was a least-squares answer too
+
+In [Chapter 4](04-center-spread.qmd) you added up squared distances from the mean. The mean is the single number that makes that sum as small as possible. Regression does the same with a line instead of a number. The flat line on the left of Figure 1 *is* the mean. If X is no help at all, the best line is flat, and the best prediction for everybody is the average.
+:::
+
+::: {.box .why}
+### Why squares? Why not just the size of each miss?
+
+You could add up the misses without their signs. Some methods do. Squaring has two advantages. It punishes one big miss more than several small ones: a miss of 10 counts 100, and ten misses of 1 count only 10. And there is always exactly one best line, with a simple formula for it.
+
+The price is that a single far-away dot has enormous pull, because its squared distance is enormous. One more reason to look at the scatterplot first.
+:::
+
+::: {.box .history}
+### History: the planet that went missing
+
+On the first night of 1801, an Italian astronomer named Giuseppe Piazzi saw a small light that was not on his star chart. It moved. He followed it for 41 days, and then it slipped behind the glare of the Sun. By the time it should have come out on the other side, nobody knew where to look. The new object, Ceres, was lost, and Piazzi's few observations covered only a sliver of its path.
+
+Carl Friedrich Gauss was 24. He took the observations, worked out an entire orbit from them, and told the astronomers where to point their telescopes. In December, Ceres was found again, close to where he had said. It made him famous.
+
+A few years later came a fight. In 1805 Adrien-Marie Legendre published the method of least squares. In 1809 Gauss published it too, and mentioned that he had been using it since 1795. Legendre was not amused, and historians have argued about it ever since. (They also argue about how much of a part it played in finding Ceres.)
+
+It was the same problem you have now: a few scattered dots, all of them slightly wrong, and one curve that comes as close as possible to all of them.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** The slope is the correlation, stretched from "standard deviations" into the real units of Y per unit of X. The intercept is whatever makes the line pass through the point where both averages meet.
+
+**Step 2. In color.**
+
+::: {.formula}
+$$\term{a}{b} = \term{c}{r} \times \frac{\term{d}{s_y}}{\term{e}{s_x}}$$
+
+$$\term{b}{a} = \bar{y} - \term{a}{b}\,\bar{x}$$
+
+- [b]{.term .term-a} is the **slope**: how much the predicted Y changes when X goes up by 1.
+- [r]{.term .term-c} is the **correlation** between X and Y. It brings the direction and the strength.
+- [s~y~]{.term .term-d} is the standard deviation of Y. It brings the units you want, such as dollars.
+- [s~x~]{.term .term-e} is the standard deviation of X.
+- [a]{.term .term-b} is the **intercept**, the prediction when X is 0. It uses the two means, ȳ and x̄.
+:::
+
+**Step 3. How the pieces work together.** Think in steps of one standard deviation. When X goes up by one standard deviation, the prediction for Y goes up by r standard deviations. With a perfect correlation, it would go up by a full one. With r = 0, it would not move, and the line would be flat. Multiplying by s~y~ and dividing by s~x~ turns "standard deviations" back into dollars and nights.
+
+For the five friends, r = {{< var ch17.friends.r >}}, s~y~ = \${{< var ch17.friends.sy >}}, s~x~ = {{< var ch17.friends.sx >}} nights, ȳ = \$70, and x̄ = 2 nights.
+
+1. **Slope.** {{< var ch17.friends.r >}} × {{< var ch17.friends.sy >}} ÷ {{< var ch17.friends.sx >}} = 24. (Using all the decimals.) Each extra night goes with \$24 more.
+2. **Intercept.** 70 − 24 × 2 = 22.
+3. **Line.** Ŷ = 22 + 24X.
+
+Slope and correlation always have the same sign, but they are different things. If the friends had reported their spending in cents, r would still be {{< var ch17.friends.r >}}, and the slope would be 2,400.
+
+### How good is the line? R²
+
+Go back to the squares in Figure 1. If you know nothing about a friend's nights out, your best guess is the average, and the squared misses add up to 7,600. With the line, they add up to 1,840. So the line got rid of 7,600 − 1,840 = 5,760 of the original 7,600.
+
+**R² = the share of the squared misses that the line removes** = 5,760 ÷ 7,600 = {{< var ch17.friends.r2 >}}
+
+People say it like this: "Nights out **account for {{< var ch17.friends.r2p >}} percent of the variation** in spending." The rest, {{< var ch17.friends.rest >}} percent, is everything else about the friends. R² runs from 0 (the line is no better than the average) to 1 (every dot is on it). With one X, it is exactly the correlation squared: {{< var ch17.friends.r >}}² = {{< var ch17.friends.r2 >}}. That is what [Chapter 16](16-correlation-inference.qmd) meant by "squaring r."
+
+### Could the slope be luck?
+
+A sample of dots will always have *some* slope. The test is the usual one. H₀ says that the slope in the population is 0, a flat line. Divide the slope by its standard error, and you get a t with n − 2 degrees of freedom.
+
+You already did this test. With one X, testing the slope and testing the correlation give exactly the same t and exactly the same p. If r is significant, so is b. For the five friends, neither is (p = {{< var ch16.friends.p >}}). In the [next chapter](18-regression-2.qmd), Excel will print the slope's standard error for you.
+
+The line and the test assume a roughly straight-line pattern, independent cases, similar scatter all along the line, and no single dot that pulls the line. Check the scatterplot first.
+
+### The line for Austin
+
+**Step 4. Put in the numbers.** For Austin, Y is the number of people killed in crashes each year, from 2010 to 2025. X is the number of years since 2010, so 2010 is 0 and 2025 is 15.
+
+::: {.formula-steps}
+1. [r]{.term .term-c} = {{< var ch17.r3 >}}, [s~y~]{.term .term-d} = {{< var ch17.sy >}} deaths, and [s~x~]{.term .term-e} = {{< var ch17.sx >}} years.
+2. [b]{.term .term-a} = {{< var ch17.r3 >}} × {{< var ch17.sy >}} ÷ {{< var ch17.sx >}} = {{< var ch17.b >}} deaths per year ({{< var ch17.b3 >}} with all the decimals).
+3. ȳ = {{< var ch17.ym >}} deaths, and x̄ = {{< var ch17.xm >}} years.
+4. [a]{.term .term-b} = {{< var ch17.ym >}} − {{< var ch17.b3 >}} × {{< var ch17.xm >}} = {{< var ch17.a >}} deaths.
+:::
+
+**Step 5. What it tells you.** The line is Ŷ = {{< var ch17.a >}} + {{< var ch17.b >}}X. It starts at {{< var ch17.a >}} deaths in 2010 and climbs by {{< var ch17.b >}} deaths a year. After ten years, that makes about {{< var ch17.ten >}} more deaths in a year than at the start. (Predictions use the slope and intercept before rounding.)
+
+::: {.box .watchout}
+### Watch out: the intercept is not always about anything real
+
+The intercept is the prediction for X = 0, and sometimes nothing has an X of 0. Suppose apartment rent is predicted by Ŷ = 500 + 1.4 × square feet. The intercept says that an apartment of zero square feet rents for \$500, which sounds like a joke about Austin. The line needs the 500 to be at the right height for real apartments. Read an intercept aloud only when an X of 0 makes sense and is within your data.
+
+That is why we count years *since 2010*. If X were the calendar year itself, the slope would be the same, and the intercept would be {{< var ch17.rawa >}} deaths, a prediction for the year 0.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** {{< var ch17.n >}} years, 2010 to 2025. The rows are years, not people. **What:** the number of people killed in traffic crashes in Austin (`Deaths`) and the number of crashes on record (`Crashes`). The City may still revise recent years. Years are not a random sample of anything, and one year can carry over into the next, so take the p-value as a rough guide to whether the trend stands out from the ups and downs. **Source:** {{< var src.years.cite >}} [Austin crash records on the City's data portal]({{< var src.years.url >}}). [Download crashes-by-year.xlsx](../datasets/crashes-by-year.xlsx) or read the [crashes-by-year codebook](../datasets.qmd#crashes-by-year).
+:::
+
+In Figure 2, each dot is a year. The dashed lines are the residuals.
+
+![Figure 2. Traffic deaths in Austin, with the regression line.](../images/17-deaths.svg){fig-alt="Scatterplot of deaths by year, from {{< var ch17.y.y2010.d >}} in 2010 to {{< var ch17.y.y2025.d >}} in 2025, with a rising line from about {{< var ch17.pop.line10 >}} to about {{< var ch17.pop.line25 >}}. Dashed segments join each dot to the line. The largest residual is in 2015, with {{< var ch17.y.y2015.d >}} deaths, {{< var ch17.big >}} above the line. The years 2021 and 2022 are also well above it."}
+
+1. **Research question.** Has the number of traffic deaths in Austin changed since 2010, and by how much each year?
+2. **Hypotheses.** H₀: the slope is 0. H₁: it is not 0.
+3. **Significance level.** α = 0.05, two-tailed.
+4. **Line.** Ŷ = {{< var ch17.a >}} + {{< var ch17.b >}}X, where X is years since 2010.
+5. **Test and fit.** t = {{< var ch17.t >}}, df = {{< var ch17.df >}}, p {{< var ch17.p >}}. R² = {{< var ch17.r2 >}}. The slope's standard error is {{< var ch17.seb >}}, so t = {{< var ch17.b3 >}} ÷ {{< var ch17.seb >}} = {{< var ch17.t >}} (before rounding).
+6. **Decision and plain-English conclusion.** Reject the null. "Traffic deaths in Austin rose by about 3 a year between 2010 and 2025 (b = {{< var ch17.b >}}, p < .001). The trend accounts for {{< var ch17.r2p >}} percent of the variation from year to year."
+
+So your friend is right. It has been getting worse, and the deadliest year of all, 2022, came years after the City promised zero.
+
+### Predictions and misses
+
+Put a value of X into the line, and you get a prediction.
+
+| Year | X | Deaths (Y) | Predicted (Ŷ) | Residual (Y − Ŷ) |
+|---|---:|---:|---:|---:|
+| 2010 | 0 | {{< var ch17.y.y2010.d >}} | {{< var ch17.y.y2010.fit >}} | {{< var ch17.y.y2010.res >}} |
+| 2015 | 5 | {{< var ch17.y.y2015.d >}} | {{< var ch17.y.y2015.fit >}} | {{< var ch17.y.y2015.res >}} |
+| 2020 | 10 | {{< var ch17.y.y2020.d >}} | {{< var ch17.y.y2020.fit >}} | {{< var ch17.y.y2020.res >}} |
+| 2025 | 15 | {{< var ch17.y.y2025.d >}} | {{< var ch17.y.y2025.fit >}} | {{< var ch17.y.y2025.res >}} |
+
+For 2015, the line says {{< var ch17.y.y2015.fit >}}, and {{< var ch17.y.y2015.d >}} people died. That residual of {{< var ch17.y.y2015.res >}} is the largest in the file. Residuals are where the stories are. They point to the cases that your variable does not explain.
+
+In the last three years, the residuals are all negative: fewer deaths than the line expected. That might be the start of a turn. It might also be three dots.
+
+### How far can you trust the line?
+
+Inside the data, a prediction is a reasonable guess, give or take. (The typical miss here is about 13 deaths. Excel's regression output, in the next chapter, calls this kind of number the Standard Error. It is not the slope's standard error from Section 3, which Excel prints in a different table.) Outside the data, the line knows nothing. It just keeps going.
+
+- **One step out.** For 2026, X = 16, and the line says about {{< var ch17.next0 >}}. Not crazy.
+- **Far out.** For 2050, it says {{< var ch17.y2050 >}}. By then there may be driverless cars, or no cars, or twice as many of them. The line has never heard of any of that.
+- **Backward.** For 1991, it says {{< var ch17.y1991 >}}. In 1991, according to the line, minus one person died in traffic.
+
+Using a line beyond the range of X is called **extrapolation**. The arithmetic never complains, so you have to.
+
+### What else changed?
+
+Regression describes a trend. It does not explain it. The first objection you should raise is that Austin grew. In 2010 it had {{< var ch17.pop.p10 >}} residents, and by the middle of 2025 an estimated {{< var ch17.pop.p25 >}}. More people, more traffic, more crashes?
+
+That is part of it, but not all. The population grew by about {{< var ch17.pop.grow >}} percent. Deaths, going by the line, grew by about {{< var ch17.pop.linegrow >}} percent, from about {{< var ch17.pop.line10 >}} to about {{< var ch17.pop.line25 >}}. Per 100,000 residents, deaths went from {{< var ch17.pop.r10 >}} in 2010 to {{< var ch17.pop.r25 >}} in 2025.
+
+Nor are there more crashes on record: {{< var ch17.crash.first >}} in 2010 and {{< var ch17.crash.last >}} in 2025. Be careful with that count, though. It peaked in 2019 and fell sharply in 2020. Since October 2021, the police no longer come out to minor crashes, so fewer of them may be recorded. Across the 16 years, the number of crashes and the number of deaths have almost no relationship (r = {{< var ch17.crash.r >}}, p = {{< var ch17.crash.p >}}). Deaths per 1,000 recorded crashes went from {{< var ch17.crash.per10 >}} in 2010 to {{< var ch17.crash.per25 >}} in 2025. Part of that rise may come from minor crashes that are no longer recorded. But even in 2020, before the change, the figure was {{< var ch17.crash.per20 >}}. The records suggest deadlier crashes, not more of them, but they cannot settle it. A line of deaths against years cannot tell you why. It tells you where to start asking.
+
+### Regression to the mean
+
+An extreme value tends to be followed by a more ordinary one. This is called **regression to the mean**. Austin had {{< var ch17.y.y2015.d >}} deaths in 2015, far above the line, and {{< var ch17.y.y2016.d >}} in 2016. Suppose the City had launched a safety campaign that January: the drop would have looked like proof. To judge a change, compare with cases that did not get it.
+
+::: {.box .funfact}
+### Fun fact: why shouting seems to work
+
+The psychologist Daniel Kahneman, who later won a Nobel Prize, was once telling Israeli flight instructors that praise works better than punishment. One of them disagreed. When he praised a cadet for a perfect maneuver, he said, the next one was usually worse. When he screamed at a cadet for a terrible one, the next was usually better. So don't tell us that praise works.
+
+The instructor had seen something true and explained it wrongly. A perfect maneuver is partly skill and partly luck, and luck does not repeat on request. After an unusually good performance, the next is likely to be closer to that pilot's average, whatever you say to him. After an unusually bad one, too. Kahneman later called this the most satisfying "Eureka" moment of his career.
+
+It is called **regression to the mean**, and it gave this chapter its name. In the 1880s Francis Galton noticed that very tall parents had tall children who were, on average, less extreme than they were. He called it "regression," meaning "going back," and the word stuck to the line.
+:::
+
+## 5. How to do it in Excel
+
+[Download crashes-by-year.xlsx](../datasets/crashes-by-year.xlsx), open it, and click Enable Editing if you see Protected View. On the Years sheet, `Year` is in column {{< var ch17.ycol >}} and `Deaths` in column {{< var ch17.dcol >}}. First make X: in {{< var ch17.new >}}1 type `YearsSince2010`, in {{< var ch17.new >}}2 type <code>{{< var ch17.x.since >}}</code>, and fill down to row 17. Put the results in column H, with labels in column G.
+
+| Cell | Label | Type this | You get |
+|----|---------|----------------|-------|
+| H1 | Slope, b | <code>{{< var ch17.x.slope >}}</code> | {{< var ch17.b3 >}} |
+| H2 | Intercept, a | <code>{{< var ch17.x.int >}}</code> | {{< var ch17.a3 >}} |
+| H3 | R² | <code>{{< var ch17.x.rsq >}}</code> | {{< var ch17.r2 >}} |
+| H4 | Prediction for 2026 | `=H2+H1*16` | {{< var ch17.next >}} |
+| H5 | r | <code>{{< var ch17.x.corr >}}</code> | {{< var ch17.r3 >}} |
+| H6 | t | `=H5/SQRT((1-H5^2)/14)` | {{< var ch17.t >}} |
+| H7 | p, two-tailed | `=T.DIST.2T(ABS(H6),14)` | {{< var ch17.p >}} |
+
+The last three lines are the test from Chapter 16, and they test the slope as well. For the prediction, <code>{{< var ch17.x.fc >}}</code> gives the same answer in one step, where 16 is the X you want a prediction for.
+
+**To draw the line,** select columns {{< var ch17.dcol >}} and {{< var ch17.new >}} (hold Ctrl, or Command on a Mac, to select both), insert a scatterplot, click on a dot, and add a **Trendline**. In its options, check "Display Equation on chart" and "Display R-squared value on chart." Excel puts whichever column is farther to the left on the horizontal axis. Here that is `Deaths`, so the chart starts out backward. Swap the axes: on the Chart Design tab, click Select Data, then Edit, and exchange the ranges in "Series X values" and "Series Y values." The equation on the chart should now have a slope of about {{< var ch17.b >}} and an intercept of about {{< var ch17.a >}}.
+
+`SLOPE`, `INTERCEPT`, `RSQ`, and `FORECAST.LINEAR` work the same way in Google Sheets.
+
+::: {.box .watchout}
+### Watch out: Y comes first
+
+`SLOPE`, `INTERCEPT`, `RSQ`, and `FORECAST.LINEAR` all want the **Y values first** and the X values second, which is the opposite of how most people say it. Swap them and Excel gives you no error. (`RSQ` and `CORREL` give the same answer either way.) `SLOPE` gives you the slope of a different line: <code>{{< var ch17.x.swap >}}</code> returns {{< var ch17.swap >}}, the number of *years* that go with one more *death*. Check it against the line in Figure 2, which rises from about {{< var ch17.pop.line10 >}} to about {{< var ch17.pop.line25 >}} in 15 years, so the slope has to be around 3.
+:::
+
+## 6. Try it yourself: interactive
+
+Draw your own line through the five friends, and try to beat the computer.
+
+**What this shows.** The five dots are fixed. You control the line's intercept and slope. Dashed lines show the residuals, and the table adds up their squares.
+
+**What to try.**
+
+1. The line starts flat, at the mean of \$70. Note the sum of squares. Now tilt it, and lower the intercept as you go. How small can you make the sum?
+2. Check **Show squares**. Which friend's square is the hardest to shrink?
+3. Press **Show the best line**. How close did you come?
+4. Set the intercept to 22 and the slope to 24, the best line. Now change either one by a little, in any direction. Does the sum ever go down?
+
+<link rel="stylesheet" href="../widgets/unit3-widgets.css">
+<div class="u3-widget line-fitter"></div>
+<script src="../widgets/unit3-common.js" defer></script>
+<script src="../widgets/17-line-fitter.js" defer></script>
+
+*Keyboard: Tab moves between the controls, the arrow keys change a slider, the space bar checks the box, and Enter presses a button. You can also type a number in the box beside a slider.*
+
+**What you should have noticed.** The flat line has a sum of 7,600, and the best line has 1,840. A line that is close, such as 30 + 20X, does almost as well, with 2,000. Near the best line, the friend with three nights and \$60 keeps a large square. You can shrink it, but then the others' squares grow by more. And from the best line, every change makes the sum larger. That is what "best" means.
+
+## 7. Key ideas in review
+
+**What regression does**
+
+- It finds the line **Ŷ = a + bX** that makes the squared misses as small as possible (least squares). (Section 2)
+- The **slope**, b, is the change in the predicted Y when X goes up by 1, in Y's units. The **intercept**, a, is the prediction when X is 0. (Sections 2 and 3)
+- A **residual** is Y − Ŷ, what happened minus what the line said. (Section 2)
+
+**The formulas**
+
+- **b = r × s~y~ ÷ s~x~** and **a = ȳ − b x̄**. (Section 3)
+- **R²** is the share of the variation in Y that the line accounts for. With one X, it is r². (Section 3)
+- Testing the slope and testing r give the same p-value. (Section 3)
+
+**In Excel**
+
+- `SLOPE(Y, X)`, `INTERCEPT(Y, X)`, `RSQ(Y, X)`. Y first. (Section 5)
+
+**Careful**
+
+- Do not predict far outside the range of your data. (Section 4)
+- The line and the slope test need a roughly straight pattern, independent cases, similar scatter along the line, and no single dot that pulls the line. (Section 3)
+- A trend is a description. Something else may be changing at the same time. (Section 4)
+- After an extreme value, expect a more ordinary one. That is regression to the mean, not proof that something worked. (Section 4)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. The backward slope**
+
+A student wants to predict rent (column C) from square feet (column B) and types `=SLOPE(B2:B101,C2:C101)`. The answer is 0.5. "Each extra square foot adds 50 cents to the rent." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+Y goes first. This formula predicts square feet from rent, so 0.5 means that each extra *dollar* of rent goes with half a square foot more. The student needs `=SLOPE(C2:C101,B2:B101)`. (Section 5)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. A month of nights out**
+
+From the five friends' line, Ŷ = 22 + 24X, a student predicts that somebody who goes out 30 nights in a month will spend \$742. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The data cover 0 to 4 nights in *one week* and spending over one weekend. X = 30 is far outside that range, and it is a different kind of number. That is extrapolation. (Section 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Percent of what?**
+
+R² = {{< var ch17.r2 >}} for deaths and years. A student writes: "The line is right {{< var ch17.r2p >}} percent of the time." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+R² is not a rate of correct predictions. Almost no dot is exactly on the line. It says that the trend accounts for {{< var ch17.r2p >}} percent of the variation in deaths from year to year. The other {{< var ch17.rest >}} percent is the scatter around the line. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. The bigger slope**
+
+A study predicts test scores from hours of sleep (b = 2.0) and from family income in dollars (b = 0.0003). A student writes: "Sleep matters far more, because its slope is thousands of times larger." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+A slope depends on its units: points per *hour* and points per *dollar*. An extra \$20,000 of income goes with 6 points, as much as three hours of sleep. You cannot compare slopes with different units directly. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. The campaign that worked**
+
+A city picks the intersection with the most crashes last year and installs a sign. This year there are fewer crashes there. The city announces: "The sign prevented crashes." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The intersection was chosen *because* it had an extreme year. Extreme years are partly bad luck, so the next one would probably have been better without any sign. This is regression to the mean. A fair test would compare it with similar intersections that got no sign. (Section 4)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="num" answer="1340" tolerance="0"}
+Rent is predicted by Ŷ = 500 + 1.4 × square feet. What rent, in dollars, does the line predict for an apartment of 600 square feet? Give the exact value.
+
+::: {.explain}
+500 + 1.4 × 600 = 500 + 840 = \$1,340.
+:::
+:::
+
+::: {.check type="num" answer="-90" tolerance="0"}
+That 600-square-foot apartment actually rents for \$1,250. What is its residual? (Include the sign.) Give the exact value.
+
+::: {.explain}
+Residual = actual − predicted = 1,250 − 1,340 = −\$90. It is \$90 cheaper than the line expects.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+What does the slope of 1.4 mean?
+
+- Apartments cost \$1.40.
+- Each additional square foot goes with \$1.40 more rent, on average.
+- Rent and size have a correlation of 1.4.
+- Rent goes up by 1.4 percent for each square foot.
+
+::: {.explain}
+A slope is the change in the predicted Y for one more unit of X, in Y's units. A correlation can never be larger than 1.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+The correlation between X and Y is −0.5. What is R², and what is the sign of the slope?
+
+- −0.25, and the slope is negative
+- 0.25, and the slope is positive
+- 0.25, and the slope is negative
+- 0.5, and the slope is negative
+
+::: {.explain}
+Squaring removes the sign, so R² is 0.25. The slope always has the same sign as r.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: if the correlation between X and Y in your data is exactly 0, the least-squares line is flat, at the mean of Y.
+
+::: {.explain}
+True. The slope would be 0, and the best prediction for everybody would be the average.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+A line is fitted to families with incomes between \$20,000 and \$150,000. Which prediction is safest?
+
+- A family with \$80,000
+- A family with \$1,000,000
+- A family with \$0
+- They are equally safe, because it is the same line.
+
+::: {.explain}
+Only \$80,000 is inside the range of the data. The other two are extrapolation.
+:::
+:::
+
+::: {.check type="num" answer="0.6" tolerance="0"}
+The squared misses around the mean add up to 500. Around the regression line, they add up to 200. What is R²? Give the exact value.
+
+::: {.explain}
+The line removed 300 of the 500: 300 ÷ 500 = 0.6.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: a slope that is statistically significant shows that X causes Y.
+
+::: {.explain}
+False. It shows that the pattern is hard to explain by chance. Deaths rose with the years, but years do not kill people. Something that changed over those years does.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/17-regression-1.qmd).
+
+### Sources
+
+- Opening photo: [Sixth Street at Red River](https://www.flickr.com/photos/daverugby83/5565111720/), by Dave_B_, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Flickr.
+- Vision Zero: [City of Austin](https://www.austintexas.gov/visionzero); the original goal and date in [KUT (2019)](https://www.kut.org/transportation/2019-09-26/austin-eliminating-traffic-deaths-by-2025-a-remote-possibility-city-audit-finds).
+- Austin's population: U.S. Census Bureau, [QuickFacts](https://www.census.gov/quickfacts/fact/table/austincitytexas/PST045225) (2010 census) and [city estimates for July 1, 2025](https://www.census.gov/newsroom/press-releases/2026/vintage-2025-city-town-pop-estimates.html).
+- Police response to minor crashes: [Community Impact (2021)](https://communityimpact.com/central-austin/austin-police-department-to-no-longer-respond-to-scene-of-some-nonemergency-calls/).
+- Gauss and Ceres: [MacTutor, the missing planet](https://mathshistory.st-andrews.ac.uk/HistTopics/Missing_Planet/) and Stigler (1981), ["Gauss and the Invention of Least Squares"](https://projecteuclid.org/journals/annals-of-statistics/volume-9/issue-3/Gauss-and-the-Invention-of-Least-Squares/10.1214/aos/1176345451.full).
+- Flight instructors: Daniel Kahneman's [biographical essay for the Nobel Prize](https://www.nobelprize.org/prizes/economic-sciences/2002/kahneman/biographical/). Galton: ["Regression towards Mediocrity in Hereditary Stature" (1886)](https://www.york.ac.uk/depts/maths/histstat/galton_reg.htm), text at the University of York.
+- Excel: [SLOPE](https://support.microsoft.com/en-us/office/slope-function-11fb8f97-3117-4813-98aa-61d7e01276b9), [INTERCEPT](https://support.microsoft.com/en-us/office/intercept-function-2a9b74e2-9d47-4772-b663-3bca70bf63ef), and [RSQ](https://support.microsoft.com/en-us/office/rsq-function-d7161715-250d-4a01-b80d-a8364f2be08f), and [FORECAST.LINEAR](https://support.microsoft.com/en-us/office/forecast-and-forecast-linear-functions-50ca49c9-7b40-4892-94e4-7ad38bbeda99). Google Sheets: [SLOPE in Google Sheets](https://support.google.com/docs/answer/3094048), [INTERCEPT in Google Sheets](https://support.google.com/docs/answer/3093632), [RSQ in Google Sheets](https://support.google.com/docs/answer/3094099), and [FORECAST in Google Sheets](https://support.google.com/docs/answer/3094000).

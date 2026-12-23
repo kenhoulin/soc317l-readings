@@ -12,11 +12,12 @@
   var bar = document.getElementById("reading-progress");
   var hasSidebar = !!document.getElementById("quarto-sidebar");
 
+  // The visible label is the button's name and says what selecting it will do ("Show menu" / "Hide menu").
+  // That is the only place the state is given: aria-expanded is in the markup for tools/check_site.py and for
+  // readers without JavaScript, and is removed here so that a screen reader does not hear the state twice.
   function update() {
     var hidden = root.classList.contains("sidebar-hidden");
-    btn.setAttribute("aria-expanded", hidden ? "false" : "true");
     btn.querySelector(".stb-label").textContent = hidden ? "Show menu" : "Hide menu";
-    btn.setAttribute("aria-label", hidden ? "Show menu" : "Hide menu");
   }
   if (btn) {
     if (!hasSidebar) {
@@ -27,6 +28,7 @@
       var tools = document.querySelector(".quarto-navbar-tools");
       if (tools) { tools.insertBefore(btn, tools.firstChild); }
       btn.hidden = false;   // CSS still shows it only at desktop widths
+      btn.removeAttribute("aria-expanded");
       update();
       btn.addEventListener("click", function () {
         root.classList.toggle("sidebar-hidden");
@@ -57,6 +59,13 @@
     });
   }
   if (toggles.length) {
+    // Quarto writes the switch as a link (<a href="">). It acts on the page, so it is a button: say so, and let Space work.
+    Array.prototype.forEach.call(toggles, function (t) {
+      t.setAttribute("role", "button");
+      t.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Spacebar") { e.preventDefault(); t.click(); }
+      });
+    });
     labelTheme();
     new MutationObserver(labelTheme).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
@@ -74,6 +83,158 @@
     }, { passive: true });
     window.addEventListener("resize", draw);
     draw();
+  }
+})();
+</script>
+<script>
+/* Accessibility patches for the page shell that Quarto writes (Quarto 1.9). No network access.
+   One place for all of them: a skip link, names and roles for navigation, the current page, and
+   keyboard access to blocks that scroll sideways. Each patch does nothing if its element is missing. */
+(function () {
+  "use strict";
+  var doc = document;
+  // Parts of the shell (the previous/next links, the footer) come after this script in the page: wait for all of it.
+  if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", patch); } else { patch(); }
+
+  function patch() {
+  function each(sel, fn) { Array.prototype.forEach.call(doc.querySelectorAll(sel), fn); }
+  function onKeys(el, withEnter) {     // Space (and Enter, for elements that are not links) acts like a click
+    el.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Spacebar" || (withEnter && e.key === "Enter")) { e.preventDefault(); el.click(); }
+    });
+  }
+
+  // 1. Skip link: the first stop on the page, visible when it has keyboard focus (custom-components.scss).
+  var main = doc.getElementById("quarto-document-content");
+  var skip = null;
+  if (main && !doc.querySelector(".skip-link")) {
+    main.setAttribute("tabindex", "-1");
+    skip = doc.createElement("a");
+    skip.className = "skip-link";
+    skip.href = "#quarto-document-content";
+    skip.textContent = "Skip to main content";
+    skip.addEventListener("click", function (e) {
+      e.preventDefault();
+      main.focus();
+      main.scrollIntoView();
+    });
+    doc.body.insertBefore(skip, doc.body.firstChild);
+  }
+
+  // 2. The phone menu button is a button, not a menu.
+  each(".navbar-toggler[role=menu]", function (b) { b.removeAttribute("role"); });
+
+  // 3. Current page: Quarto marks "Home" as current on every page and leaves the sidebar link unmarked.
+  function norm(path) { return String(path).replace(/index\.html$/, "").replace(/\.html$/, ""); }
+  var here = norm(window.location.pathname);
+  each(".navbar-nav a.nav-link[href], .navbar-nav a.dropdown-item[href]", function (a) {
+    if (a.getAttribute("href") === "#") return;
+    var same;
+    try { same = norm(new URL(a.href).pathname) === here; } catch (e) { return; }
+    if (same) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
+    if (a.classList.contains("nav-link")) { a.classList.toggle("active", same); }
+  });
+  each("#quarto-sidebar a.sidebar-link.active[href]", function (a) { a.setAttribute("aria-current", "page"); });
+
+  // 4. Sidebar unit headings open and close a list: buttons that the keyboard can reach. The arrow next to each
+  //    one does the same thing, so it is hidden from screen readers. Quarto gives both role="navigation".
+  each("#quarto-sidebar a[data-bs-toggle=collapse]", function (a) {
+    if (a.classList.contains("sidebar-item-toggle")) {
+      a.removeAttribute("role");
+      a.setAttribute("aria-hidden", "true");
+    } else {
+      a.setAttribute("role", "button");
+      a.setAttribute("tabindex", "0");
+      onKeys(a, true);
+    }
+  });
+  each(".quarto-secondary-nav a[role=navigation]", function (a) {   // empty strip beside the phone's menu button
+    a.removeAttribute("role");
+    a.setAttribute("aria-hidden", "true");
+  });
+
+  // 5. Names for the navigation landmarks.
+  function name(sel, label) {
+    each(sel, function (n) {
+      if (!n.getAttribute("aria-label") && !n.getAttribute("aria-labelledby")) n.setAttribute("aria-label", label);
+    });
+  }
+  name("nav.navbar", "Site");
+  name("nav.quarto-secondary-nav", "Section");
+  name("#quarto-sidebar", "Chapters and practice sets");
+  name("nav.page-navigation", "Previous and next page");
+  var toc = doc.getElementById("TOC");
+  if (toc && !toc.getAttribute("aria-label") && !toc.getAttribute("aria-labelledby")) {
+    if (doc.getElementById("toc-title")) { toc.setAttribute("aria-labelledby", "toc-title"); }
+    else { toc.setAttribute("aria-label", "On this page"); }
+  }
+
+  // 6. Previous and next page links say which is which (the arrows are pictures).
+  function direction(sel, word) {
+    each(sel, function (a) {
+      var t = a.getAttribute("aria-label") || a.textContent.replace(/\s+/g, " ").replace(/^ | $/g, "");
+      if (t && t.indexOf(word + ": ") !== 0) a.setAttribute("aria-label", word + ": " + t);
+    });
+  }
+  direction(".nav-page-previous a.pagination-link", "Previous");
+  direction(".nav-page-next a.pagination-link", "Next");
+
+  // 7. "Back to top" has no href, so the keyboard cannot reach it. After a keyboard press, focus goes to the top too.
+  var top = doc.getElementById("quarto-back-to-top");
+  if (top) {
+    if (!top.getAttribute("href")) top.setAttribute("href", "#");
+    onKeys(top, false);
+    top.addEventListener("click", function (e) { if (e.detail === 0 && skip) skip.focus(); });
+  }
+
+  // 8. The "Practice sets" trigger opens a menu: a button, not a link.
+  each(".navbar a.dropdown-toggle", function (a) {
+    a.setAttribute("role", "button");
+    a.setAttribute("aria-haspopup", "true");
+    onKeys(a, false);
+  });
+
+  // 9. Blocks that scroll sideways (a wide table, a long formula, a chart on a phone) can be reached and
+  //    scrolled with the keyboard while they overflow, and only then.
+  function scrollers() {
+    var list = [];
+    each(".table-scroll", function (el) { list.push([el, "Table"]); });
+    each("main .formula", function (el) { list.push([el, "Formula"]); });
+    each("main math[display=block]", function (m) {
+      var p = m.parentNode;
+      if (p && p.nodeName === "P" && !(p.parentNode && p.parentNode.classList && p.parentNode.classList.contains("formula"))) {
+        list.push([p, "Formula"]);
+      }
+    });
+    each(".quarto-figure > figure > p, .ch05-fig > p", function (el) { list.push([el, "Figure"]); });
+    return list;
+  }
+  function markScrollers() {
+    scrollers().forEach(function (pair) {
+      var el = pair[0];
+      var over = el.scrollWidth > el.clientWidth + 1;
+      if (over && !el.hasAttribute("data-scrolls")) {
+        el.setAttribute("data-scrolls", "");
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "group");
+        el.setAttribute("aria-label", pair[1] + ". Scroll sideways to see all of it.");
+      } else if (!over && el.hasAttribute("data-scrolls")) {
+        el.removeAttribute("data-scrolls");
+        el.removeAttribute("tabindex");
+        el.removeAttribute("role");
+        el.removeAttribute("aria-label");
+      }
+    });
+  }
+  var waiting = false;
+  function later() {
+    if (waiting) return;
+    waiting = true;
+    window.setTimeout(function () { waiting = false; markScrollers(); }, 150);
+  }
+  markScrollers();
+  window.addEventListener("load", markScrollers);
+  window.addEventListener("resize", later);
   }
 })();
 </script>

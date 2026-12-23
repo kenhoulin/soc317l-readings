@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Correlations in 2,000 random samples from a population with no correlation</title>
+<rect width="720" height="320" fill="#ffffff"/>
+<rect x="30.5" y="245.0" width="14.5" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="46.0" y="241.6" width="14.5" height="3.4" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="61.5" y="227.9" width="14.5" height="17.1" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="77.0" y="219.3" width="14.5" height="25.7" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="92.5" y="185.1" width="14.5" height="59.9" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="108.0" y="156.0" width="14.5" height="89.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="123.5" y="108.9" width="14.5" height="136.1" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="139.0" y="84.1" width="14.5" height="160.9" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="154.5" y="77.3" width="14.5" height="167.7" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="170.0" y="59.3" width="14.5" height="185.7" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="185.5" y="67.0" width="14.5" height="178.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="201.0" y="80.7" width="14.5" height="164.3" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="216.5" y="84.1" width="14.5" height="160.9" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="232.0" y="126.9" width="14.5" height="118.1" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="247.5" y="147.4" width="14.5" height="97.6" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="263.0" y="168.0" width="14.5" height="77.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="278.5" y="197.1" width="14.5" height="47.9" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="294.0" y="226.2" width="14.5" height="18.8" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="309.5" y="241.6" width="14.5" height="3.4" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="325.0" y="245.0" width="14.5" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<line x1="30.0" y1="245.0" x2="340.0" y2="245.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="30.0" y1="245.0" x2="30.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="30.0" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">−1.0</text>
+<line x1="107.5" y1="245.0" x2="107.5" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="107.5" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">−0.5</text>
+<line x1="185.0" y1="245.0" x2="185.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="185.0" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0.0</text>
+<line x1="262.5" y1="245.0" x2="262.5" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="262.5" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0.5</text>
+<line x1="340.0" y1="245.0" x2="340.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340.0" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">1.0</text>
+<text x="185.0" y="284.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">Sample correlation, r</text>
+<text x="185.0" y="30.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">Samples of 10</text>
+<text x="309.0" y="138.0" font-size="14" text-anchor="middle" font-weight="700" fill="#b45309">0.5 or</text>
+<text x="309.0" y="156.0" font-size="14" text-anchor="middle" font-weight="700" fill="#b45309">more</text>
+<rect x="380.5" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="388.2" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="396.0" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="403.8" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="411.5" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="419.2" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="427.0" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="434.8" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="442.5" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="450.2" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="458.0" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="465.8" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="473.5" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="481.2" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="489.0" y="244.3" width="6.8" height="0.7" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="496.8" y="244.7" width="6.8" height="0.3" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="504.5" y="236.7" width="6.8" height="8.3" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="512.2" y="210.4" width="6.8" height="34.6" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="520.0" y="136.7" width="6.8" height="108.3" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="527.8" y="73.2" width="6.8" height="171.8" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="535.5" y="59.3" width="6.8" height="185.7" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="543.2" y="129.1" width="6.8" height="115.9" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="551.0" y="213.1" width="6.8" height="31.9" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="558.8" y="238.0" width="6.8" height="7.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="566.5" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="574.2" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="582.0" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="589.8" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="597.5" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="605.2" y="245.0" width="6.8" height="0.0" fill="#1f6f8b" fill-opacity="0.75" stroke="none"/>
+<rect x="613.0" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="620.8" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="628.5" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="636.2" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="644.0" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="651.8" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="659.5" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="667.2" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="675.0" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<rect x="682.8" y="245.0" width="6.8" height="0.0" fill="#b45309" fill-opacity="0.75" stroke="none"/>
+<line x1="380.0" y1="245.0" x2="690.0" y2="245.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="380.0" y1="245.0" x2="380.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="380.0" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">−1.0</text>
+<line x1="457.5" y1="245.0" x2="457.5" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="457.5" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">−0.5</text>
+<line x1="535.0" y1="245.0" x2="535.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="535.0" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0.0</text>
+<line x1="612.5" y1="245.0" x2="612.5" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="612.5" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0.5</text>
+<line x1="690.0" y1="245.0" x2="690.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="690.0" y="264.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">1.0</text>
+<text x="535.0" y="284.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">Sample correlation, r</text>
+<text x="535.0" y="30.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">Samples of 225</text>
+<text x="360.0" y="310.0" font-size="14" text-anchor="middle" font-weight="400" fill="#4a5560">Every sample comes from a population with a correlation of exactly 0.</text>
+</svg>

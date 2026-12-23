@@ -1,4 +1,4 @@
-.corr-explorer { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.corr-explorer { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
 .corr-explorer .cx-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
 .corr-explorer .cx-field { min-width: 0; max-width: 100%; }
 .corr-explorer .cx-field label { display: block; font-weight: 600; }
@@ -7,16 +7,22 @@
 .corr-explorer .cx-toggle { margin-bottom: .75rem; }
 .corr-explorer .cx-toggle input { width: 1.1rem; height: 1.1rem; margin-right: .5rem; vertical-align: middle; }
 .corr-explorer .cx-toggle label { font-weight: 600; vertical-align: middle; }
-.corr-explorer .cx-svg { width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
-.corr-explorer .cx-diamond { cursor: grab; }
+.corr-explorer .cx-svg { width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+/* Only the diamond (and the unseen disc around it) takes over touch: the rest of the chart lets the page scroll. */
+.corr-explorer .cx-grab { cursor: grab; touch-action: none; }
 .corr-explorer .cx-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
 .corr-explorer .cx-table th { text-align: left; font-weight: 400; padding-right: 1rem; }
 .corr-explorer .cx-table td { font-weight: 700; }
 .corr-explorer .cx-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
 .corr-explorer .cx-desc { margin-top: .75rem; }
-.corr-explorer .cx-status { min-height: 1.5em; }
+/* Shown until the script has built the widget: JavaScript is off, or the script did not load. */
+.corr-explorer:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
+/* Announcements for screen readers. Not shown. */
+.corr-explorer .cx-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .corr-explorer .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
 .corr-explorer input:focus-visible, .corr-explorer button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+
+@media (max-width: 480px) { .corr-explorer { padding: .75rem .5rem; } }
 
 /* PDF: the chart is replaced by a note with the page address (the note is hidden on screen by print.css). */
 @media print {

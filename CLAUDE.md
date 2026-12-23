@@ -47,14 +47,34 @@ This file captures the **editorial, pacing, and style standards** established af
 - **Oxford comma:** Use the serial comma consistently in lists of three or more (`mean, median, and standard deviation`).
 - **Made-up data:** The home page (`index.qmd`, "About the numbers") says once that data without a named source are made up for teaching. Do not repeat it in chapters, figure captions, alt text, or practice sets: no "(made up)", "made-up students", or "The numbers here are invented for practice." Name the source when data are real.
 - **Site self-reference:** Call the site **"this site"** or **"these readings"**—never *"this book"*.
-- **"About the data" callout (`{{< var src.NAME.cite >}}`):** Section 4 opens with a `.callout-note` titled "About the data" that says who, what, where and when, the sample size, and the citation, using the `src.KEY.*` variables. Then link the file and its codebook: `[Download the file](../datasets/NAME.xlsx) or read its [codebook](../datasets.qmd#NAME).` Say plainly when a sample is self-selected, and when the rows are places or animals, not people. The site uses no class data.
+- **"About the data" callout (`{{< var src.NAME.cite >}}`):** Section 4 opens with a `.callout-note` titled "About the data" that says who, what, where and when, the sample size, and the citation, using the `src.KEY.*` variables. Then link the file and its codebook by name: `[Download NAME.xlsx](../datasets/NAME.xlsx)` and `[NAME codebook](../datasets.qmd#NAME)`. When a callout covers several datasets, give each its own bullet. Say plainly when a sample is self-selected, and when the rows are places or animals, not people. The site uses no class data.
 - **Practice sets (`exercises/NN-*.qmd`):**
   - Always include a `## Before you start` heading above the opening paragraphs.
   - Always end with a `## Next` section linking to the corresponding lab and/or the next chapter.
 
 ---
 
-## 5. Quick Pre-Render Checklist
+## 5. Accuracy, Consistency & Access
+
+Rules from the December 2026 review of all 19 chapters.
+
+- **Link text names its target.** Never "here," "Download the file," "codebook" alone, or a bare "Wikipedia" (write "Wikipedia: Title").
+- **One name per thing.** Use the names on the Symbols and terms page (`terms.qmd`): outlier, two-peaked, neighborhoods (census tracts), surface temperature, benchmark, critical value, research hypothesis, fail to reject. When a chapter adds a term or symbol, add it to `terms.qmd`.
+- **Define before use.** Explain a term, symbol, or Excel function where it first appears, or link to the chapter that teaches it.
+- **Tested content goes in the text.** Anything a review, a practice set, or a later chapter relies on is in the body, not only in a History or Fun fact box.
+- **Two-tailed by default.** A non-directional H₁ gets a two-tailed p, and its research question is worded without a direction.
+- **State when a method applies.** Put the condition (equal group sizes for the hand t formula, independent cases, expected counts of at least 5) in the text and in the review.
+- **Printed arithmetic reconciles.** When the text shows a chain (a − b = c, pieces adding to a total), print enough decimals for the reader's own arithmetic to match, or say "before rounding."
+- **Number formats.** "p = 0.003" in prose; the ".003" style only inside quoted report sentences. Thousands separators in numbers of four or more digits.
+- **P-values to three decimals.** Show every p-value to three decimals ("p = 0.003"; "p < 0.001" when smaller). The rule covers p-values only. Never pad an exact value (median 7, 32.2 percent), a count, a given scenario value, or a published figure.
+- **Numeric Check yourself items** say how to round ("Round to three decimals." for a p-value) or, when the answer is exact, "Give the exact value." Set the tolerance so only the correctly rounded answer passes (0.0005 for three decimals, 0 for an exact value).
+- **Figures.** Number every figure except the opening photo ("Figure 2. Caption") and refer to it by number. Refer to a part of a figure by label, shape, or position, never by color alone. Alt text says what the figure is and what it shows, in under 400 characters.
+- **Tables.** Label the top-left header cell. No empty first cells.
+- **Test Excel claims.** Run a formula in Excel before saying what it returns. Do not describe Google Sheets behavior without a source.
+
+---
+
+## 6. Quick Pre-Render Checklist
 
 Before committing a new chapter and practice set:
 
@@ -65,4 +85,7 @@ Before committing a new chapter and practice set:
 5. At least 1–2 examples connect to broader sociological questions beyond campus lifestyle.
 6. US punctuation, US spelling (`labeled`, `uncheck`), Oxford commas, and *"this site"* (not *"this book"*) are consistent. No "made up" or "invented" disclaimers on data.
 7. Practice set has `## Before you start` and a forward link in `## Next`.
-8. Run `quarto render` and `python tools/check_site.py` and confirm `check_site: OK`.
+8. Figures are numbered and referred to by number; alt text is under 400 characters; every table has a labeled first header cell.
+9. Links name their target; numeric Check yourself items say how to round; printed arithmetic reconciles.
+10. New terms and symbols are on the Symbols and terms page (`terms.qmd`), under the name the chapter uses.
+11. Run `quarto render` and `python tools/check_site.py` and confirm `check_site: OK`.

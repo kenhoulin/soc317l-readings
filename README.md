@@ -18,7 +18,11 @@ quarto preview             # live preview while writing
 broken internal links and anchors, unresolved `{{< var >}}` shortcodes, and the
 strings "TODO" or "coming soon" on any page that is not a stub chapter, and any
 `.csv`, `.tsv`, `.xls` or `.xlsx` file in `_site/` that is not one of the
-Excel files in `datasets/`, and missing or blank PDFs (see below).
+Excel files in `datasets/`, and missing or blank PDFs (see below). It also reports: a `file:` link inside a PDF, images in the
+text with no alt text, alt text over 400 characters or equal to the caption, a table inside a question's legend, unlabeled quiz
+controls, duplicate ids, link text used for two targets on one page or that names nothing ("here", "Download the file"), a
+table whose top-left header cell is empty, and a numeric Check yourself item that neither says how to round nor says
+"Give the exact value."
 
 ## Explain before you show
 
@@ -92,8 +96,9 @@ Every chapter has one image right after the `.story` box in section 1.
 2. Keep the ten sections in the template order.
 3. Add the file to the sidebar in `_quarto.yml`. Give it numbered text that matches the page title (`text: "7. Hypotheses"`), and number its practice set with an "a" (`text: "7a. Hypotheses: practice set"`), in the sidebar and in the "Practice sets" menu. Stubs already exist for every topic: replace the stub's content instead of creating a new file, and remove its `.stub-note` block.
 4. Copy `exercises/_template.qmd` for the practice set and link it in section 10.
-5. Add the opening image (see Opening image).
-6. Run `quarto render` and `python tools/check_site.py`.
+5. Add the opening image (see Opening image). Number every other figure in its caption ("Figure 2. Caption") and refer to it by number.
+6. Add the chapter's new terms and symbols to `terms.qmd` (Symbols and terms), under the name the chapter uses.
+7. Run `quarto render` and `python tools/check_site.py`.
 
 See `chapters/00-template-demo.qmd` for a complete example. It stays in the repository but is not published.
 
@@ -146,7 +151,8 @@ Put a vanilla JS file (and optional CSS) in `widgets/`, and load it from the
 chapter with a relative path, as the demo chapter does. Files in `widgets/` are
 copied to the site automatically (see `resources` in `_quarto.yml`). Every
 widget needs keyboard operation and a text description. Do not load scripts
-from a CDN.
+from a CDN. The Unit 3 widgets share `widgets/unit3-common.js` and
+`widgets/unit3-widgets.css`: load both with the chapter's own script.
 
 ## Data and privacy
 
@@ -160,7 +166,7 @@ No class data, ever. The readings use public data from the City of Austin, hoste
   It removes what could identify people (race, gender, exact crash dates and places). Keep files small: only the columns the
   chapters use, and a random sample or daily totals when the source is large.
 - **Vary the data.** No dataset runs through the whole site. `AUSTIN` in `tools/compute.py` lists the keys: `food`, `dogs`,
-  `pets`, `hoods`, `music`, `trips`, `days`, `crash`, `years`.
+  `pets`, `hoods`, `music`, `trips`, `days`, `crash`, `years`, `daysample`, `pairs`, `breeds`, `health`.
 
   | Chapter | Data |
   |---|---|
@@ -171,6 +177,12 @@ No class data, ever. The readings use public data from the City of Austin, hoste
   | 5 | Music Census, neighborhoods, bike trips, crashes |
   | 6, 8 | Neighborhoods |
   | 9, 12 | Restaurant inspections, bike trips |
+  | 13, 14 | Bike days (random sample), restaurant inspection pairs |
+  | 15 | Dogs by breed label |
+  | 16 | Neighborhoods |
+  | 17 | Crashes by year |
+  | 18 | Neighborhood heat and health, bike days (random sample) |
+  | 19 | Bike trips, Music Census |
 
 - **Side examples** stay outside the repository in `../external-data/` (or the folder named by `SOC317_EXTERNAL_DIR`) and are never
   hosted: the Music & Mental Health survey (CC0; figures may plot points), the Columbia speed-dating experiment (summaries only, no
@@ -212,7 +224,9 @@ $$\term{a}{SE} = \frac{\term{b}{s}}{\sqrt{\term{c}{n}}}$$
 :::
 ```
 
-`filters/formula.lua` turns this into native MathML with colored pieces. Nothing is loaded from
+`filters/formula.lua` turns this into native MathML with colored pieces. It writes each name in its `NAMES` table (SE, SD, MS,
+SS, df, between, within, total) as one token, so a screen reader says the name and does not spell it: add a new multi-letter
+name there. It also copies the "Step 1. In words." sentence into the `alttext` of the first formula in the block that follows. Nothing is loaded from
 outside the site. Rules: always explain every colored piece in the list (color must never be the
 only cue); do not use `\boxed` in a formula that uses `\term`; take numbers from `{{{< var >}}}`.
 
@@ -292,6 +306,8 @@ See `chapters/_template.qmd` for one example of each, and `chapters/04-center-sp
 - **Light and dark.** `_quarto.yml` lists two themes: light is `custom.scss` + `custom-components.scss`, dark is `custom-dark.scss` + `custom-components.scss`. Dark is the default (it is listed first, and `respect-user-color-scheme` is false). The navbar has a labelled switch ("Light mode" / "Dark mode"; the label is added in `site-ui-body.html`) and the choice is remembered. PDFs are always light: `tools/print-prepare.js` switches the page to light before printing.
 - **Colors are variables.** Every component color (boxes, term colors `.term-a` to `.term-e`, formulas, quiz, widgets) is a CSS custom property such as `--box-why-bg` or `--term-a`. Light values are in `custom.scss`, dark values in `custom-dark.scss`. When you add a component, add its colors to both files, and use `var(--name, light-fallback)` in any other css file. Aim for 7:1 contrast for text (never below 4.5:1) and 3:1 for borders.
 - **Hide the menu.** A "Hide menu" button (in the top bar, desktop widths only) shows or hides the left sidebar. The menu is hidden by default (the button then reads "Show menu") and the reader's choice is remembered. The code is in `site-ui-head.html` (restores the choice before the page paints) and `site-ui-body.html` (button and reading-progress bar).
+- **Tables.** `filters/tables.lua` adds `scope` to header cells, makes a short text first column into row headers, and wraps each table in a focusable scroll region for narrow screens. Give every table a label in its top-left header cell. The filter is registered with `at: post-quarto` in `_quarto.yml`: run earlier, Quarto drops the header attributes of plain tables.
+- **Printing from the browser.** `print.css` repeats the light theme variables inside `@media print`, so a page printed from the dark theme is readable. When a light color changes in `custom.scss`, change it there too.
 - **PDFs stay light.** `tools/make_pdfs.py` forces the light theme, and `print.css` hides the buttons and the progress bar.
 
 ## Publishing

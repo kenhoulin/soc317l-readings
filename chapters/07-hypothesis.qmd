@@ -20,7 +20,7 @@ Is that true? She sounds sure, but she is going on an impression. You could ask 
 You carry hunches around all day. Most of them are too loose to check.
 
 - **"Nobody takes the black dogs."** Nobody, ever? Or do they only wait longer? Compared with which dogs?
-- **"Everybody in this town is getting priced out."** Everybody? Out of what, and since when? A housing researcher would have to turn that into something like "renters in neighborhoods near a rail stop pay more, on average, than renters elsewhere in Austin."
+- **"Everybody in this town is getting priced out."** Everybody? Out of what, and since when? A housing researcher would have to turn that into something like "among Austin renters, the average share of income spent on rent is higher now than it was ten years ago."
 - **"This new study app works."** Works compared with what? If grades went up for people who use it, were they going up anyway?
 
 Each hunch hides a real question. The work of this chapter is to pull it out and write it so that data could prove you wrong. That last part matters most. A claim that no possible data could embarrass is not a strong claim. It is an untestable one.
@@ -31,10 +31,10 @@ There is a practical payoff too. In the chapters ahead, Excel will run the tests
 
 A **hypothesis** is an educated, testable statement about a **population**. Each of those words does a job.
 
-- **Educated:** you have a reason to expect it, from earlier research, theory, or careful observation.
+- **Educated:** you have a reason to expect it, from earlier research, theory, or careful observation. (This describes the research hypothesis. The null is the no-difference claim it is tested against.)
 - **Testable:** there are data that could count against it.
 - **Statement:** it is a sentence that is either true or false. "Do black dogs wait longer to be adopted?" is a research question. "Black dogs wait longer to be adopted, on average" is a hypothesis.
-- **About a population:** it describes everyone you want to talk about, not only the people you measured.
+- **About a population:** it describes every case you want to talk about, not only the ones you measured.
 
 The last one trips people up. If you want to know what is true in your sample, you do not need a hypothesis. You can just look. Hypotheses exist because the population is out of sight.
 
@@ -48,7 +48,7 @@ The **null hypothesis** says there is no difference, or no relationship, in the 
 
 Think of the null as the starting point. It is what we assume until the data give us a good reason to stop assuming it. It also gives us something to measure against. "Coat color matters" does not predict any particular number. "There is no difference" predicts one exactly: a difference of zero. That makes it possible to ask how far from zero our data landed, and whether that is far enough to notice.
 
-A null hypothesis can also name a specific value. "Restaurants in East Austin's 78702 average an inspection score of 90" is a null hypothesis: the difference between the true average inspection score and 90 is zero. You will test that one in the [chapter on the Z test](11-z-test.qmd).
+A null hypothesis can also name a specific value, called a **benchmark**. "Restaurants in East Austin's 78702 average an inspection score of 90" is a null hypothesis: the difference between the true average inspection score and 90 is zero. You will test that one in the [chapter on the Z test](11-z-test.qmd).
 
 ### The research hypothesis: something going on
 
@@ -62,15 +62,15 @@ A **directional** research hypothesis says which way:
 
 > Among dogs adopted from the Austin Animal Center, black dogs wait **longer** on average than other dogs.
 
-The figure puts the three hypotheses on the same line. The line shows every possible value of the true difference in average days between the two groups in the population, with zero in the middle. In each row, look at how much of the line the hypothesis claims.
+Figure 1 puts the three hypotheses on the same line. The line shows every possible value of the true difference in average days between the two groups in the population, with zero in the middle. In each row, look at how much of the line the hypothesis claims.
 
-![Three claims about one unknown number.](../images/07-directions.svg){fig-alt="Three rows on a shared line running from black dogs wait fewer days, on the left, through zero in the middle, to black dogs wait more days, on the right. The null hypothesis is a single filled dot at zero. The non-directional research hypothesis covers everything on both sides of zero, with an open circle at zero. The directional research hypothesis covers only the right side."}
+![Figure 1. Three claims about one unknown number.](../images/07-directions.svg){fig-alt="Three rows on a shared line running from black dogs wait fewer days, on the left, through zero in the middle, to black dogs wait more days, on the right. The null hypothesis is a single filled dot at zero. The non-directional research hypothesis covers everything on both sides of zero, with an open circle at zero. The directional research hypothesis covers only the right side."}
 
 The null claims a single point. The non-directional hypothesis claims everything except that point. The directional one claims a single side. So a directional hypothesis says more, and it can be wrong in one more way: if black dogs turned out to be adopted *faster*, your housemate's hypothesis would be wrong even though there was a difference.
 
 ### Which kind should you write?
 
-Use a **non-directional** hypothesis unless you have a good reason, stated in advance, to look in only one direction. "I have a feeling" is not a good reason. A solid theory or a run of earlier studies is. So is a question that only has one side: a city that wants to know whether a free-fare program *raised* ridership may have no plans that depend on whether it fell.
+Use a **non-directional** hypothesis unless you have a good reason, stated in advance, to look in only one direction. "I have a feeling" is not a good reason. A solid theory or a run of earlier studies is. So is a question where only one direction matters. A city deciding whether to keep free fares needs to know whether ridership *rose*. A drop and no change would lead to the same decision.
 
 One rule has no exceptions. **Write the hypotheses before you look at the data.** If you see that black dogs waited longer in your sample and *then* write "black dogs wait longer," you have drawn the target around the arrow. The data suggested the claim, so the same data cannot also be an honest test of it.
 
@@ -78,9 +78,9 @@ One rule has no exceptions. **Write the hypotheses before you look at the data.*
 
 It feels backwards. Your housemate believes the directional hypothesis, so why not go and prove it?
 
-Because evidence works better at ruling things out. Suppose you believe that every swan is white. A thousand white swans do not prove it, since the next one might be black. One black swan settles the matter. The null hypothesis is built to be knocked down in the same way: it says something exact, so data can clearly disagree with it. If the data are very hard to square with "no difference," we **reject the null hypothesis**, and that is support for the research hypothesis. If they are not, we **fail to reject the null hypothesis**.
+Because evidence works better at ruling things out. Take the claim "every swan is white." A thousand white swans do not prove it, but one black swan knocks it down. The null hypothesis is built to be knocked down too: it says something exact, so data can clearly disagree with it, though the disagreement is a matter of degree, never one swan. If the data are very hard to square with "no difference," we **reject the null hypothesis**, and that is support for the research hypothesis. If they are not, we **fail to reject the null hypothesis**.
 
-Notice what is missing from that list. We never "accept" or "prove" the null. Data that fit "no difference" may also fit "a small difference that this sample was too small to show." How to decide between rejecting and failing to reject is the subject of the next four chapters.
+Notice what is missing from that list. We never "accept" or "prove" the null. Data that fit "no difference" may also fit "a small difference that this sample was too small to show." How to decide between rejecting and failing to reject is the subject of the next three chapters.
 
 ::: {.box .remember}
 ### Remember: populations, samples, and the two kinds of variables
@@ -89,7 +89,7 @@ From the [chapter on data and samples](02-data-and-samples.qmd): a **parameter**
 :::
 
 ::: {.box .history}
-### History: The lady who could taste the milk
+### History: The lady who said she could taste the milk
 
 In the early 1920s, at the Rothamsted agricultural research station in England, a scientist named Muriel Bristol was handed a cup of tea and turned it down. The milk had gone in after the tea, she explained, and she liked it poured in first. (Accounts differ on which order she preferred.) Ronald Fisher, a statistician who worked there, said it could not possibly make a difference. William Roach, a chemist who later married Bristol, is said to have replied, "Let's test her."
 
@@ -97,12 +97,12 @@ Fisher turned the episode into the opening example of his 1935 book *The Design 
 
 Look at what Fisher tested. It was not "she can taste it." It was "she cannot," because that claim says exactly what to expect. The null hypothesis, he wrote, "is never proved or established, but is possibly disproved."
 
-The book does not say how she did. According to people who were there, she got every cup right.
+The book does not say how she did. According to a later secondhand account, she got every cup right.
 :::
 
 ## 3. The method, piece by piece
 
-Hypotheses are sentences, but they can also be written in symbols, and you will see the symbols in lecture and in Excel output. They say the same thing in less space.
+Hypotheses are sentences, but they can also be written in symbols, and you will see the symbols in lecture, in other textbooks, and in research articles. They say the same thing in less space.
 
 **Step 1. In words.** The null hypothesis says that the average of one population minus the average of the other is zero.
 
@@ -117,7 +117,7 @@ $$\term{a}{H_0}: \quad \term{b}{\mu_1} - \term{c}{\mu_2} = \term{d}{0}$$
 - [0]{.term .term-d} is **no difference**. If the two means are equal, subtracting one from the other leaves nothing.
 :::
 
-**Step 3. How the pieces work together.** The Greek letter μ is doing quiet but important work. In the [chapter on center and spread](04-center-spread.qmd) you met the convention: Greek letters stand for the true values of a population, and ordinary letters such as x̄ stand for what you compute from a sample. So a hypothesis is written with μ, never with x̄. You will know both sample means once you open the file. You will never know μ₁ and μ₂, and that is why you need a hypothesis about them.
+**Step 3. How the pieces work together.** The Greek letter μ is doing quiet but important work. In the [chapter on center and spread](04-center-spread.qmd) you met the convention: Greek letters stand for the true values of a population, and ordinary letters such as x̄ stand for what you compute from a sample. So a hypothesis about averages is written with μ, never with x̄. You will know both sample means once you open the file. You will never know μ₁ and μ₂, and that is why you need a hypothesis about them.
 
 The subtraction turns two unknown numbers into one. Suppose all black dogs average 50 days and all other dogs average 50. Then the difference is 0 and the null is true, no matter what the 50 is. Suppose instead they average 58 and 50. The difference is 8 days, and the null is false. The null does not say how long any dog waits. It says only that the two averages match.
 
@@ -127,8 +127,10 @@ The research hypothesis is labeled **H₁** (some books write H~a~). It is the s
 |---|---|---|
 | Null | H₀: μ₁ − μ₂ = 0 | The averages are the same |
 | Non-directional research | H₁: μ₁ − μ₂ ≠ 0 | The averages are different |
-| Directional research | H₁: μ₁ − μ₂ < 0 | The first average is lower |
-| Directional research, the other way | H₁: μ₁ − μ₂ > 0 | The first average is higher |
+| Directional research | H₁: μ₁ − μ₂ > 0 | The first average is higher (black dogs wait longer) |
+| Directional research, the other way | H₁: μ₁ − μ₂ < 0 | The first average is lower |
+
+You will also see these written as μ₁ = μ₂ and μ₁ ≠ μ₂. Saying that μ₁ − μ₂ = 0 and saying that μ₁ = μ₂ are the same thing.
 
 You pick **one** research hypothesis to go with the null, not all three.
 
@@ -143,11 +145,11 @@ You pick **one** research hypothesis to go with the null, not all three.
 
 Put them in one sentence: *Among [population], average [dependent variable] is the same for [group 1] and [group 2].* That is a complete null hypothesis. Replace "the same for" with "different for" and you have the non-directional research hypothesis.
 
-Try it on a question sociologists really argue about: do first-generation college students work more paid hours than other students? The population could be undergraduates at Texas public universities. The dependent variable is paid work hours per week. The groups are first-generation students and everyone else.
+Try it on a question sociologists really argue about: do first-generation college students and other students differ in paid work hours per week? The population could be undergraduates at Texas public universities. The dependent variable is paid work hours per week. The groups are first-generation students and everyone else.
 
 - **Null:** Among undergraduates at Texas public universities, average paid work hours per week are the same for first-generation students and other students.
 - **Non-directional:** ...are different for first-generation students and other students.
-- **Directional:** ...are higher for first-generation students than for other students.
+- **Directional:** If earlier studies gave you a reason to expect more hours: ...are higher for first-generation students than for other students.
 
 **Step 5. What it tells you.** The null and a non-directional research hypothesis split the possibilities between them: the difference is zero, or it is not. That is why evidence against the null counts as evidence for the research hypothesis. The two must be about the same population, the same variable, and the same groups. If your null is about days in the shelter and your research hypothesis is about adoption fees, rejecting the null tells you nothing about fees.
 
@@ -160,8 +162,8 @@ The same pattern covers every test in this course. Only the thing that is "zero"
 | Is one average equal to a benchmark? | The population mean is 90 points (the gap from 90 is zero) | [Z test](11-z-test.qmd) |
 | Do two groups differ? | The two population means are equal | [t test](13-t-test.qmd) |
 | Do three or more groups differ? | All the population means are equal | [ANOVA](15-anova.qmd) |
-| Do two numbers move together? | The correlation in the population is 0 | [Correlation test](16-correlation-inference.qmd) |
-| Are two categories related? | The two variables are unrelated in the population | [Chi-square](19-chi-square.qmd) |
+| Do two numeric variables move together? | The correlation in the population is 0 | [Correlation test](16-correlation-inference.qmd) |
+| Are two categorical variables related? | The two variables are unrelated in the population | [Chi-square](19-chi-square.qmd) |
 
 ::: {.box .why}
 ### Why "fail to reject"? Can't we just say the null is true?
@@ -175,12 +177,16 @@ A study is a search. A small or noisy study is a ten-second search. When it find
 
 ::: {.callout-note}
 ## About the data
-**Who:** every dog adoption recorded by the Austin Animal Center from May 2025 to December 21, 2026, {{< var src.dogs.n >}} adoptions. One row is an adoption, not a person. It is a complete record of those months, not a random sample, and we treat those months as standing in for the shelter's longer run. **What:** whether the dog's primary coat color is exactly black (`BlackCoat`, Yes or No; mixes such as black brindle count as No) and the days from arrival to adoption (`DaysInShelter`), including time in foster care if the shelter counts it. **Source:** {{< var src.dogs.cite >}} [City data page]({{< var src.dogs.url >}}). [Download the file](../datasets/adopted-dogs.xlsx) or read its [codebook](../datasets.qmd#adopted-dogs).
+**Who:** every dog adoption recorded by the Austin Animal Center from May 2025 to December 21, 2026, {{< var src.dogs.n >}} adoptions. One row is an adoption, not a person. It is a complete record of those months, not a random sample, and we treat those months as standing in for the shelter's longer run. **What:** whether the dog's primary coat color is exactly black (`BlackCoat`, Yes or No; mixes such as black brindle count as No) and the days from arrival to adoption (`DaysInShelter`), including time in foster care if the shelter counts it. **Source:** {{< var src.dogs.cite >}} [Austin Animal Center Outcomes on the City of Austin Open Data Portal]({{< var src.dogs.url >}}). [Download adopted-dogs.xlsx](../datasets/adopted-dogs.xlsx) or read the [adopted dogs codebook](../datasets.qmd#adopted-dogs).
 :::
 
 Your housemate's claim can be checked against the shelter's own records. One limit comes first: the file holds only dogs that *were* adopted. It can tell you whether black dogs waited longer, not whether some were never taken.
 
+The file holds every adoption from these months, so why write a hypothesis? Because the claim is about the shelter in general, in other months too. These months are our sample of that longer run.
+
 **First, the hypotheses.** We write them before looking at any averages. Your housemate would write the directional version. We have no strong theory that rules out the other direction. Maybe black dogs are adopted a little faster. So we use the non-directional one.
+
+**Research question:** Among dogs adopted from the Austin Animal Center, does the average wait differ for black dogs and other dogs?
 
 - **H₀:** Among dogs adopted from the Austin Animal Center, average days from arrival to adoption are the same for black dogs and other dogs.
 - **H₁:** Among dogs adopted from the Austin Animal Center, average days from arrival to adoption are different for black dogs and other dogs.
@@ -192,9 +198,9 @@ Your housemate's claim can be checked against the shelter's own records. One lim
 | Black dogs | {{< var ch07.black.n >}} | {{< var ch07.black.mean >}} | {{< var ch07.black.median >}} | {{< var ch07.black.sd >}} |
 | Other dogs | {{< var ch07.other.n >}} | {{< var ch07.other.mean >}} | {{< var ch07.other.median >}} | {{< var ch07.other.sd >}} |
 
-Waits are strongly skewed: most are short and some are very long, so the means sit far above the medians. The next figure draws both groups, one above the other on the same scale. The bars show the percent of each group in each stretch of {{< var ch07.width >}} days, with every wait of {{< var ch07.cut >}} days or more gathered into one bar on the right. The black line marks the group's mean. Compare the two lines first. Then look at how much the two sets of bars overlap.
+Waits are strongly skewed: most are short and some are very long, so the means sit far above the medians. Figure 2 draws both groups, one above the other on the same scale. The bars show the percent of each group in each stretch of {{< var ch07.width >}} days, with every wait of {{< var ch07.cut >}} days or more gathered into one bar on the right. The vertical line labeled "mean" marks the group's mean. Compare the two lines first. Then look at how much the two sets of bars overlap.
 
-![Days from arrival to adoption. Waits of {{< var ch07.cut >}} days or more share the last bar.](../images/07-black-dogs.svg){fig-alt="Two histograms of days from arrival to adoption, in {{< var ch07.width >}}-day bins up to {{< var ch07.cut >}} days, plus one bar for longer waits, one above the other. Top: {{< var ch07.other.n >}} other dogs, mean {{< var ch07.other.mean >}} days. Bottom: {{< var ch07.black.n >}} black dogs, mean {{< var ch07.black.mean >}} days. Both are tallest at the shortest waits, and the two shapes are nearly the same."}
+![Figure 2. Days from arrival to adoption. Waits of {{< var ch07.cut >}} days or more share the last bar.](../images/07-black-dogs.svg){fig-alt="Two histograms of days from arrival to adoption, in {{< var ch07.width >}}-day bins up to {{< var ch07.cut >}} days, plus one bar for longer waits, one above the other. Top: {{< var ch07.other.n >}} other dogs, mean {{< var ch07.other.mean >}} days. Bottom: {{< var ch07.black.n >}} black dogs, mean {{< var ch07.black.mean >}} days. Both are tallest at the shortest waits, with nearly the same shape. The last bar, for {{< var ch07.cut >}} days or more, holds {{< var ch07.black.over >}} percent of black dogs and {{< var ch07.other.over >}} percent of other dogs."}
 
 In these records, black dogs waited {{< var ch07.diff_abs >}} days *less* on average, the opposite of what your housemate said. And the groups overlap a great deal. Both have a median of {{< var ch07.black.median >}} days, and {{< var ch07.black.within30 >}} percent of black dogs and {{< var ch07.other.within30 >}} percent of other dogs were adopted within 30 days.
 
@@ -211,7 +217,7 @@ The answer matters beyond one kitchen table. The shelter is a city service, and 
 
 ### Two more, written the same way
 
-**A question about cats and dogs.** Do cats and dogs wait different lengths of time? *Null:* Among animals adopted from the Austin Animal Center, average days from arrival to adoption are the same for cats and dogs. *Non-directional:* ...are different. A second file is a random sample of {{< var ch07.cat.n >}} cat adoptions and {{< var ch07.dog.n >}} dog adoptions from the same months ([download it](../datasets/pets-sample.xlsx), [codebook](../datasets.qmd#pets-sample), [city data page]({{< var src.pets.url >}})). In it, the dogs average {{< var ch07.dog.mean >}} days and the cats {{< var ch07.cat.mean >}}, a gap of {{< var ch07.pet_gap >}} days (computed before rounding). Real or chance? Chapter 10 will tell us.
+**A question about cats and dogs.** Do cats and dogs wait different lengths of time? *Null:* Among animals adopted from the Austin Animal Center, average days from arrival to adoption are the same for cats and dogs. *Non-directional:* ...are different. A second file is a random sample of {{< var ch07.cat.n >}} cat adoptions and {{< var ch07.dog.n >}} dog adoptions from the same months ([download pets-sample.xlsx](../datasets/pets-sample.xlsx), [pets sample codebook](../datasets.qmd#pets-sample), [Austin Animal Center Outcomes on the City of Austin Open Data Portal]({{< var src.pets.url >}})). It is a different, smaller file, so its dog average is not the one in the full records, where all {{< var src.dogs.n >}} dog adoptions average {{< var ch07.all_mean >}} days. In it, the dogs average {{< var ch07.dog.mean >}} days and the cats {{< var ch07.cat.mean >}}, a gap of {{< var ch07.pet_gap >}} days (computed before rounding). Real or chance? Chapter 10 will tell us.
 
 **A question about a city.** Suppose the city wants to know whether its pilot program of free bus fares for teenagers raised ridership. *Null:* Average weekly bus trips per Austin teenager are the same with and without free fares. *Directional:* ...are higher with free fares. A directional hypothesis is defensible here, because there is a clear reason in advance to expect that a lower price does not reduce ridership.
 
@@ -228,7 +234,7 @@ Excel cannot write a hypothesis for you. What it can do is give you the sample n
 | How many adoptions are of black dogs | <code>{{< var ch07.x.n1 >}}</code> |
 | How many are not | <code>{{< var ch07.x.n0 >}}</code> |
 
-`AVERAGEIF` has three parts: the column to check, the value to look for, and the column to average. Text such as `"Yes"` goes in quotation marks. The first two formulas return the means in Section 4, {{< var ch07.black.mean >}} and {{< var ch07.other.mean >}} when rounded. All four work in Google Sheets.
+`AVERAGEIF` has three parts: the column to check, the value to look for, and the column to average. Text such as `"Yes"` goes in quotation marks. The first two formulas return the means in Section 4, {{< var ch07.black.mean >}} and {{< var ch07.other.mean >}} when rounded. The last two return {{< var ch07.black.n >}} and {{< var ch07.other.n >}}. All four work in Google Sheets.
 
 **A habit worth starting now.** At the top of any sheet where you plan to run a test, type the null and the research hypothesis in full sentences, before the first formula. It takes one minute. It keeps you honest about which came first, and in a team report it tells your teammates what the numbers underneath are for.
 
@@ -244,7 +250,7 @@ Sort ten statements into the null hypothesis, the two kinds of research hypothes
 
 1. Before you choose, find the population in the sentence. If you cannot find one, what does that tell you?
 2. Look for the comparing word: "same" and "no different," or "differs," or "more," "less," and "longer."
-3. For each statement you call "not testable," say how you would repair it.
+3. For each statement you call "not testable," decide whether it can be repaired, and how.
 4. One null hypothesis names a number and no groups. Can you spot why it is still a null?
 
 <link rel="stylesheet" href="../widgets/07-hypothesis-sorter.css">
@@ -253,7 +259,7 @@ Sort ten statements into the null hypothesis, the two kinds of research hypothes
 
 *Keyboard: Tab moves between the buttons, and Enter or Space presses one.*
 
-**What you should have noticed.** One word usually gives it away: "same" for a null; "differs" for a non-directional hypothesis; and "more," "less," or "longer" for a directional one. The three that failed were a statement about a sample, an opinion about what people *should* do, and a question. All three can be turned into hypotheses with one or two changes. And a null can name a benchmark, because "the average is 90" is another way to say "the gap from 90 is zero."
+**What you should have noticed.** One word usually gives it away: "same" for a null; "differs" for a non-directional hypothesis; and "more," "less," or "longer" for a directional one. The three that failed were a statement about a sample, an opinion about what people *should* do, and a question. The question and the sample statement need only one or two changes. The opinion cannot be tested, though a related factual claim can: "UT students who foster a dog report less stress, on average, than students who do not." And a null can name a benchmark, because "the average is 90" is another way to say "the gap from 90 is zero."
 
 ## 7. Key ideas in review
 
@@ -267,13 +273,14 @@ Here is the chapter in one screen. If a line does not ring a bell, go back to th
 
 - A **hypothesis** is an educated, testable statement about a population. It is not a question, an opinion, or a description of the sample. (Section 2)
 - The **null hypothesis (H₀)** says there is no difference or no relationship in the population. It is the starting point, and it says exactly what to expect. (Sections 2 and 3)
+- A null can also name one value, a **benchmark**: "the average is 90" means the gap from 90 is zero. (Section 2)
 - The **research hypothesis (H₁)**, also called the alternative, says there is a difference or a relationship. (Section 2)
 - **Non-directional** means different, either way. **Directional** means more, or less. Use non-directional unless you have a good reason in advance. (Section 2)
 
 **Writing them**
 
 - Name the population, the dependent variable, the groups, and the claim. Both hypotheses share the first three. (Section 3)
-- Write them with μ, never x̄: hypotheses are about populations. (Section 3)
+- Write them with population symbols such as μ, never sample symbols such as x̄. (Section 3)
 - Write them **before** you look at the data. (Section 2)
 
 **What you may conclude**
@@ -293,7 +300,7 @@ A student surveys 60 members of a campus organization about commuting and writes
 <details>
 <summary>Show the mistake</summary>
 
-The hypothesis is about the sample. Nobody needs a hypothesis for that, because the student can compute both sample averages and look. A hypothesis is about the population: "Among all members of the organization (or all UT students), the average commute is the same for students who live in Riverside and students who live in North Campus." (Section 2)
+The hypothesis is about the sample. Nobody needs a hypothesis for that, because the student can compute both sample averages and look. A hypothesis is about the population: "Among all members of the organization, the average commute is the same for students who live in Riverside and students who live in North Campus." (Section 2)
 
 </details>
 :::
@@ -440,4 +447,5 @@ Continue with the [practice set for this chapter](../exercises/07-hypothesis.qmd
 ### Sources
 
 - The tea experiment, the 1 in 70, and the quotation: R. A. Fisher, "Mathematics of a Lady Tasting Tea," a [1956 reprint](https://web.ma.utexas.edu/users/mcudina/m358k-lady-tasting-tea-original.pdf) of the chapter from *The Design of Experiments* (1935).
-- Muriel Bristol, William Roach, and the reported result: [Wikipedia, Muriel Bristol](https://en.wikipedia.org/wiki/Muriel_Bristol) and [Lady tasting tea](https://en.wikipedia.org/wiki/Lady_tasting_tea); the date and setting: [Science History Institute](https://www.sciencehistory.org/stories/magazine/ronald-fisher-a-bad-cup-of-tea-and-the-birth-of-modern-statistics/).
+- Muriel Bristol, William Roach, and the reported result: [Wikipedia: Muriel Bristol](https://en.wikipedia.org/wiki/Muriel_Bristol) and [Wikipedia: Lady tasting tea](https://en.wikipedia.org/wiki/Lady_tasting_tea); the date and setting: [Science History Institute](https://www.sciencehistory.org/stories/magazine/ronald-fisher-a-bad-cup-of-tea-and-the-birth-of-modern-statistics/).
+- AVERAGEIF and COUNTIF: [Microsoft Support: AVERAGEIF function](https://support.microsoft.com/en-us/excel/functions/averageif-function), [Google Docs Editors Help: AVERAGEIF](https://support.google.com/docs/answer/3256529?hl=en), and [Google Docs Editors Help: COUNTIF](https://support.google.com/docs/answer/3093480?hl=en).

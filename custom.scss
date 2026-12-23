@@ -1,9 +1,9 @@
 /*-- scss:defaults --*/
 $body-bg: #ffffff;
 $body-color: #1f2933;          // about 14.8:1 on white
-$link-color: #8a3d00;          // about 7.6:1 on white
+$link-color: #7d3700;          // 8.7:1 on white, 7.6:1 or better on every box tint
 $link-decoration: underline;
-$primary: #8a3d00;
+$primary: #7d3700;
 $code-color: #8a1c4f;          // about 8.9:1 on white
 $navbar-bg: #1f2933;
 $navbar-fg: #ffffff;
@@ -18,14 +18,16 @@ $callout-color-note: #0b4f8a;
 /* Component colors are CSS custom properties. The values below are the LIGHT theme.
    custom-dark.scss (bundled only into the dark theme) overrides them in :root.
    Other stylesheets (print.css, filters/check-yourself.css, widgets/*.css) read them
-   with var(--name, light-fallback), so they also work if this file is not loaded. */
+   with var(--name, light-fallback), so they also work if this file is not loaded.
+   print.css repeats this block inside @media print (so a page printed from the dark theme is
+   readable): when you change a value here, change it there too. */
 :root {
   --c-bg: #ffffff;
   --c-text: #1f2933;
   --c-heading: #14202b;
   --c-muted: #4a5560;
-  --c-link: #8a3d00;
-  --c-accent: #8a3d00;
+  --c-link: #7d3700;
+  --c-accent: #7d3700;
   --c-info: #0b4f8a;
   --c-danger: #9a2a2a;
   --c-border: #7b8791;          /* structural borders, 3:1 or better */
@@ -41,10 +43,11 @@ $callout-color-note: #0b4f8a;
   --c-spot-open: #f4f6f8;
   --c-focus: #0b4f8a;
   --c-paper: #ffffff;           /* chart panel: stays white in both themes */
-  --c-btn-bg: #8a3d00;
+  --c-btn-bg: #7d3700;
   --c-btn-bg-hover: #6b2f00;
   --c-btn-fg: #ffffff;
-  --term-a: #8a3d00; --term-b: #0b4f8a; --term-c: #1b6e3a; --term-d: #6b2fa0; --term-e: #a3195b;
+  /* all five are 7:1 or better on the page, the formula, the quiz and every box tint */
+  --term-a: #7d3700; --term-b: #0b4f8a; --term-c: #14562c; --term-d: #6b2fa0; --term-e: #931452;
   --box-why-bg: #eaf3fb;      --box-why-bd: #0b4f8a;
   --box-history-bg: #f3eefa;  --box-history-bd: #6b2fa0;
   --box-funfact-bg: #ebf6ee;  --box-funfact-bd: #1b6e3a;

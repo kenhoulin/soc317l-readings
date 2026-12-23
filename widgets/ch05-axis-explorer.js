@@ -25,7 +25,7 @@
   }
   function money(v) { return "$" + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
   // "times as tall": two decimals near 1 (1.05), one decimal otherwise (4.0)
-  function fmt1(x) { return x < 1.5 ? x.toFixed(2) : (Math.round(x * 10) / 10).toFixed(1); }
+  function fmt1(x) { return Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x < 1.5 ? x.toFixed(2) : (Math.round(x * 10) / 10).toFixed(1); }
 
   // The arithmetic of the chart. start = the value at the bottom of the vertical axis.
   function compute(start) {
@@ -50,8 +50,12 @@
   }
 
   function init(root) {
+    while (root.firstChild) root.removeChild(root.firstChild);   // anything already in the div (a fallback message) goes
+    root.classList.add("is-ready");                               // turns off the "needs JavaScript" message in the css
     var uid = "ax" + Math.floor(Math.random() * 1e6);
     var W = 520, H = 352, L = 78, R = 500, T = 40, B = 262;
+    // True on a phone-width page: the chart is then drawn narrower, with larger text.
+    function narrow() { var w = root.clientWidth; return w > 0 && w < 480; }
     var start = FLYER;
 
     var controls = el("div", { "class": "ax-controls" });
@@ -60,7 +64,7 @@
     var slider = el("input", { type: "range", id: uid + "-slider", min: String(MIN), max: String(MAX), step: String(STEP), value: String(start) });
     f1.appendChild(slider);
     var f2 = el("div", { "class": "ax-field" });
-    f2.appendChild(el("label", { "for": uid + "-num" }, "Or type a number from " + MIN + " to " + MAX));
+    f2.appendChild(el("label", { "for": uid + "-num" }, "Or type a number from " + MIN + " to " + MAX + ", in steps of " + STEP));
     var num = el("input", { type: "number", id: uid + "-num", min: String(MIN), max: String(MAX), step: String(STEP), value: String(start), inputmode: "numeric" });
     f2.appendChild(num);
     var bZero = el("button", { type: "button", "class": "btn btn-outline-secondary" }, "Start the axis at $0");
@@ -94,6 +98,9 @@
 
     function draw(c) {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var slim = narrow(), fs = slim ? 15 : 13;
+      W = slim ? 360 : 520; R = W - 20; H = slim ? 372 : 352;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       function sy(v) { return B - (v - c.start) / (TOP - c.start) * (B - T); }
       svg.appendChild(svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" }));
       svg.appendChild(svgEl("text", { x: W / 2, y: 22, "text-anchor": "middle", "font-size": 15, "font-weight": 700, fill: "#1f2933" },
@@ -104,7 +111,7 @@
       for (var i = 0; i < ticks.length; i++) {
         var y = sy(ticks[i]);
         svg.appendChild(svgEl("line", { x1: L, x2: R, y1: y, y2: y, stroke: "#d5dbe1", "stroke-width": 1 }));
-        svg.appendChild(svgEl("text", { x: L - 8, y: y + 5, "text-anchor": "end", "font-size": 13,
+        svg.appendChild(svgEl("text", { x: L - 8, y: y + 5, "text-anchor": "end", "font-size": fs,
           "font-weight": i === 0 ? 700 : 400, fill: i === 0 && c.start > 0 ? "#8a1c4f" : "#1f2933" }, money(ticks[i])));
       }
       var band = (R - L) / 2, bw = band * 0.5;
@@ -112,19 +119,22 @@
       for (var j = 0; j < bars.length; j++) {
         var bx = L + j * band + (band - bw) / 2, by = sy(bars[j][1]);
         svg.appendChild(svgEl("rect", { x: bx, y: by, width: bw, height: B - by, fill: bars[j][2] }));
-        svg.appendChild(svgEl("text", { x: bx + bw / 2, y: by - 6, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#1f2933" }, money(bars[j][1])));
-        svg.appendChild(svgEl("text", { x: bx + bw / 2, y: B + 20, "text-anchor": "middle", "font-size": 13, fill: "#1f2933" }, bars[j][0]));
+        svg.appendChild(svgEl("text", { x: bx + bw / 2, y: by - 6, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: "#1f2933" }, money(bars[j][1])));
+        svg.appendChild(svgEl("text", { x: bx + bw / 2, y: B + 20, "text-anchor": "middle", "font-size": fs, fill: "#1f2933" }, bars[j][0]));
       }
       svg.appendChild(svgEl("line", { x1: L, x2: R, y1: B, y2: B, stroke: "#1f2933", "stroke-width": 2 }));
       svg.appendChild(svgEl("line", { x1: L, x2: L, y1: T - 6, y2: B, stroke: "#1f2933", "stroke-width": 1.5 }));
-      svg.appendChild(svgEl("text", { x: 16, y: (T + B) / 2, "text-anchor": "middle", "font-size": 13, fill: "#4a5560",
+      svg.appendChild(svgEl("text", { x: 16, y: (T + B) / 2, "text-anchor": "middle", "font-size": fs, fill: "#4a5560",
         transform: "rotate(-90 16 " + ((T + B) / 2) + ")" }, "Monthly rent"));
-      svg.appendChild(svgEl("text", { x: (L + R) / 2, y: B + 42, "text-anchor": "middle", "font-size": 13, fill: "#4a5560" },
+      svg.appendChild(svgEl("text", { x: (L + R) / 2, y: B + 42, "text-anchor": "middle", "font-size": fs, fill: "#4a5560" },
         "Lease year"));
-      svg.appendChild(svgEl("text", { x: (L + R) / 2, y: H - 30, "text-anchor": "middle", "font-size": 13, fill: "#4a5560" },
+      svg.appendChild(svgEl("text", { x: (L + R) / 2, y: H - (slim ? 48 : 30), "text-anchor": "middle", "font-size": fs, fill: "#4a5560" },
         c.start > 0 ? "The axis does not start at zero" : "The axis starts at zero"));
-      svg.appendChild(svgEl("text", { x: (L + R) / 2, y: H - 10, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#1f2933" },
-        "The second bar is drawn " + fmt1(c.looks) + " times as tall as the first"));
+      // One line on a wide chart, two on a narrow one.
+      (slim ? ["The second bar is drawn", fmt1(c.looks) + " times as tall as the first"]
+            : ["The second bar is drawn " + fmt1(c.looks) + " times as tall as the first"]).forEach(function (line, i, all) {
+        svg.appendChild(svgEl("text", { x: (L + R) / 2, y: H - 10 - (all.length - 1 - i) * 19, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: "#1f2933" }, line));
+      });
     }
 
     function describe(c) {
@@ -160,7 +170,7 @@
     slider.addEventListener("change", function () { set(parseFloat(slider.value), true); });
     num.addEventListener("input", function () {
       var v = parseFloat(num.value);
-      if (isNaN(v)) return;                 // empty or partly typed: wait
+      if (isNaN(v) || !num.validity.valid) return;   // empty, partly typed, out of range or off step: wait
       start = clamp(v); slider.value = String(start); update(false);
     });
     num.addEventListener("change", function () {
@@ -170,6 +180,11 @@
     bZero.addEventListener("click", function () { set(0, true); });
     bFlyer.addEventListener("click", function () { set(FLYER, true); });
 
+    var wasNarrow = narrow();
+    window.addEventListener("resize", function () {
+      var now = narrow();
+      if (now !== wasNarrow) { wasNarrow = now; update(false); }
+    });
     update(false);
   }
 

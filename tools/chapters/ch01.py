@@ -46,7 +46,7 @@ def building():
     assert st.mean(rest) == 1100 and max(rest) == 1250
     return {
         "n": str(n),
-        "list": ", ".join(money(r) for r in RENTS[:-1]) + " and " + money(RENTS[-1]),
+        "list": ", ".join(money(r) for r in RENTS[:-1]) + ", and " + money(RENTS[-1]),
         "total": money(total),
         "mean": money(mean),
         "median": money(med),
@@ -62,7 +62,8 @@ def building():
         "yours_minus_median": money(YOURS - med),
         "mean_minus_yours": money(mean - YOURS),
         "ad_n": str(len(ad)),
-        "ad_list": ", ".join(money(r) for r in ad[:-1]) + " and " + money(ad[-1]),
+        # $ written as an entity so Pandoc does not read it as TeX math.
+        "ad_list": ", ".join("&#36;" + money(r) for r in ad[:-1]) + ", and &#36;" + money(ad[-1]),
         "ad_mean": money(st.mean(ad)),
     }
 

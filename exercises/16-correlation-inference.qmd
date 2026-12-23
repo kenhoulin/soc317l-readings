@@ -1,0 +1,141 @@
+---
+title: "Testing a correlation: practice set"
+description: "Twelve practice questions on testing a correlation, on sample size and strength, and on what a significant r does not show."
+---
+
+## Before you start
+
+This practice set belongs to the [chapter on testing a correlation](../chapters/16-correlation-inference.qmd). It is for practice only and is not graded. Have a calculator ready, and a spreadsheet for question 12.
+
+Remember from the [first chapter on correlation](../chapters/06-correlation-describing.qmd): r runs from −1 to 1, its sign gives the direction, and its distance from 0 gives the strength. The new part is the question of luck: t = r ÷ SE, where SE = √((1 − r²) ÷ (n − 2)).
+
+Questions 1 to 6 follow one study. Suppose a sociologist asks 14 randomly chosen adults how many neighbors they know by name and how safe they feel at night, on a scale from 0 to 100. The correlation is r = 0.50. She made no prediction about the direction.
+
+## Questions
+
+::: {.check type="mc" answer="3"}
+**1.** Which pair of hypotheses is right?
+
+- H₀: r = 0 and H₁: r ≠ 0
+- H₀: ρ = 0.50 and H₁: ρ ≠ 0.50
+- H₀: ρ = 0 and H₁: ρ ≠ 0
+- H₀: ρ ≠ 0 and H₁: ρ = 0
+
+::: {.explain}
+Hypotheses are about the population, so they use ρ. The null says "no relationship." We already know that r is not 0.
+:::
+:::
+
+::: {.check type="num" answer="0.25" tolerance="0"}
+**2.** What is the standard error of r? Give the exact value.
+
+::: {.explain}
+1 − 0.50² = 0.75. 0.75 ÷ 12 = 0.0625, and √0.0625 = 0.25.
+:::
+:::
+
+::: {.check type="num" answer="2" tolerance="0"}
+**3.** What is t? Give the exact value.
+
+::: {.explain}
+0.50 ÷ 0.25 = 2.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**4.** `=T.DIST.2T(2,12)` returns 0.069. What is the decision at the 0.05 level?
+
+- Reject the null, because 0.50 is a moderate correlation.
+- Fail to reject the null. With 14 people, luck could produce an r of 0.50.
+- Reject the null, because half of 0.069 is below 0.05.
+- Accept the null. Knowing neighbors has nothing to do with feeling safe.
+
+::: {.explain}
+She made no prediction, so both tails count, and 0.069 is above 0.05. The sample is too small to say more. It does not show that there is no relationship.
+:::
+:::
+
+::: {.check type="num" answer="5" tolerance="0"}
+**5.** Suppose she had asked 77 adults and found the same r = 0.50. What would t be? Give the exact value.
+
+::: {.explain}
+SE = √(0.75 ÷ 75) = √0.01 = 0.1, and t = 0.50 ÷ 0.1 = 5. The same correlation is now overwhelming evidence.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+**6.** True or false: with 77 adults, the relationship would be *stronger* than with 14.
+
+::: {.explain}
+False. r is 0.50 in both cases, so the strength is the same. The *evidence* is stronger, because luck rarely makes an r that large with 77 people.
+:::
+:::
+
+Questions 7 to 12 use other studies.
+
+::: {.check type="mc" answer="1"}
+**7.** A file has 412 counties. The unemployment rate is known for all of them, and life expectancy for 390. What are n and the degrees of freedom for the correlation between the two?
+
+- n = 390 and df = 388
+- n = 412 and df = 410
+- n = 802 and df = 800
+- n = 390 and df = 389
+
+::: {.explain}
+Only complete pairs count. Two degrees of freedom are used up.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**8.** In question 7, r is negative and significant. Which conclusion is justified?
+
+- Unemployed people die younger.
+- Unemployment shortens lives.
+- Raising life expectancy would lower unemployment.
+- Counties with higher unemployment tend to have lower life expectancy.
+
+::: {.explain}
+The rows are counties, so the sentence has to be about counties. The first option slides from places to people (the ecological fallacy). The second and third claim causes.
+:::
+:::
+
+::: {.check type="num" answer="-2.92" tolerance="0.005"}
+**9.** For 102 people, the correlation between commute time and life satisfaction is r = −0.28. What is t? Round to two decimals. (Include the sign.)
+
+::: {.explain}
+1 − 0.0784 = 0.9216. 0.9216 ÷ 100 = 0.009216, and its square root is 0.096. t = −0.28 ÷ 0.096 = −2.92. The two-tailed p is 0.004.
+:::
+:::
+
+::: {.check type="num" answer="2.25" tolerance="0"}
+**10.** A researcher measures 10 variables and tests all 45 correlations among them at the 0.05 level. If none of the variables were really related, how many would come out significant, on average? Give the exact value.
+
+::: {.explain}
+0.05 × 45 = 2.25, so about two. If a paper reports two significant correlations and mentions that 45 were tested, be careful. If it does not mention the 45, be more careful.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**11.** You make a scatterplot, and one dot sits far away from the other 29. With it, r = 0.62, p < 0.001. Without it, r = 0.08, p = 0.68. What should you do?
+
+- Report only r = 0.62, because it is significant.
+- Delete the dot, because it is an outlier.
+- Find out what the case is, and report both results, with your reason if you leave it out.
+- Report the average of the two correlations.
+
+::: {.explain}
+The entire "relationship" is one case. Maybe it is a typing error, and maybe it is real and interesting. Readers need to know that the result depends on it.
+:::
+:::
+
+::: {.check type="num" answer="0.044" tolerance="0.0005"}
+**12.** Use a spreadsheet for this one. Take the r of question 9 with fewer people: r = −0.28 in B1 and n = 52 in B2. Type the formula for the two-tailed p-value. What is p? Round to three decimals.
+
+::: {.explain}
+Put `=B1/SQRT((1-B1^2)/(B2-2))` in B3, and `=T.DIST.2T(ABS(B3),B2-2)` in B4. It returns 0.044.
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on regression](../chapters/17-regression-1.qmd). A correlation says that two things go together. Regression says how much one changes when the other does.

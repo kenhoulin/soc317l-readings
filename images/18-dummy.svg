@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Regression with a 0/1 variable: the line passes through both group means</title>
+<rect width="720" height="340" fill="#ffffff"/>
+<line x1="90.0" y1="275.0" x2="660.0" y2="275.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="82.0" y="279.5" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">6</text>
+<line x1="90.0" y1="215.9" x2="660.0" y2="215.9" stroke="#d5dbe1" stroke-width="1"/>
+<text x="82.0" y="220.4" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">10</text>
+<line x1="90.0" y1="156.9" x2="660.0" y2="156.9" stroke="#d5dbe1" stroke-width="1"/>
+<text x="82.0" y="161.4" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">14</text>
+<line x1="90.0" y1="97.8" x2="660.0" y2="97.8" stroke="#d5dbe1" stroke-width="1"/>
+<text x="82.0" y="102.3" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">18</text>
+<line x1="90.0" y1="38.8" x2="660.0" y2="38.8" stroke="#d5dbe1" stroke-width="1"/>
+<text x="82.0" y="43.3" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">22</text>
+<line x1="90.0" y1="275.0" x2="660.0" y2="275.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="90.0" y1="24.0" x2="90.0" y2="275.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="225.0" y1="275.0" x2="225.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="225.0" y="294.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<line x1="525.0" y1="275.0" x2="525.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="525.0" y="294.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">1</text>
+<text x="375.0" y="315.0" font-size="15" text-anchor="middle" font-weight="400" fill="#1f2933">Weekend (0 = no, 1 = yes)</text>
+<text x="46.0" y="149.5" font-size="15" text-anchor="middle" font-weight="400" fill="#1f2933" transform="rotate(-90 46.0 149.5)">Average trip (minutes)</text>
+<line x1="135.0" y1="223.4" x2="615.0" y2="128.8" stroke="#1b6e3a" stroke-width="3.5"/>
+<circle cx="249.0" cy="235.1" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="201.0" cy="235.1" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="261.0" cy="235.1" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="225.0" cy="218.9" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="225.0" cy="236.6" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="189.0" cy="232.2" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="237.0" cy="233.7" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="237.0" cy="246.9" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="237.0" cy="142.1" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="225.0" cy="171.6" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="225.0" cy="146.5" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="213.0" cy="140.6" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="225.0" cy="186.4" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="225.0" cy="249.9" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="213.0" cy="226.3" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="213.0" cy="184.9" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="225.0" cy="202.7" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="213.0" cy="242.5" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="237.0" cy="186.4" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<circle cx="237.0" cy="159.8" r="6" fill="#1f6f8b" fill-opacity="0.7" stroke="none" stroke-width="1.5"/>
+<line x1="189.0" y1="205.7" x2="261.0" y2="205.7" stroke="#1f2933" stroke-width="4"/>
+<path d="M537.0 212.9L543.0 218.9L537.0 224.9L531.0 218.9Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M537.0 174.5L543.0 180.5L537.0 186.5L531.0 180.5Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M537.0 150.9L543.0 156.9L537.0 162.9L531.0 156.9Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M525.0 153.8L531.0 159.8L525.0 165.8L519.0 159.8Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M513.0 146.5L519.0 152.5L513.0 158.5L507.0 152.5Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M549.0 143.5L555.0 149.5L549.0 155.5L543.0 149.5Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M513.0 174.5L519.0 180.5L513.0 186.5L507.0 180.5Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M501.0 143.5L507.0 149.5L501.0 155.5L495.0 149.5Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M525.0 131.7L531.0 137.7L525.0 143.7L519.0 137.7Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M525.0 115.4L531.0 121.4L525.0 127.4L519.0 121.4Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M525.0 35.7L531.0 41.7L525.0 47.7L519.0 41.7Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M525.0 198.1L531.0 204.1L525.0 210.1L519.0 204.1Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M525.0 214.4L531.0 220.4L525.0 226.4L519.0 220.4Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M525.0 184.8L531.0 190.8L525.0 196.8L519.0 190.8Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M537.0 90.3L543.0 96.3L537.0 102.3L531.0 96.3Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M537.0 127.3L543.0 133.3L537.0 139.3L531.0 133.3Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M513.0 127.3L519.0 133.3L513.0 139.3L507.0 133.3Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M537.0 112.5L543.0 118.5L537.0 124.5L531.0 118.5Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M525.0 91.8L531.0 97.8L525.0 103.8L519.0 97.8Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<path d="M513.0 81.5L519.0 87.5L513.0 93.5L507.0 87.5Z" fill="#b45309" fill-opacity="0.7" stroke="none"/>
+<line x1="489.0" y1="146.5" x2="561.0" y2="146.5" stroke="#1f2933" stroke-width="4"/>
+<text x="276.0" y="224.8" font-size="14" text-anchor="start" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">intercept 10.7, the weekday mean</text>
+<text x="375.0" y="130.1" font-size="15" text-anchor="middle" font-weight="700" fill="#1b6e3a" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">slope: +4.0 minutes</text>
+<text x="625.0" y="186.5" font-size="14" text-anchor="middle" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">weekend mean, 14.7</text>
+</svg>

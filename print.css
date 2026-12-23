@@ -3,11 +3,56 @@
 @media print {
   @page { size: Letter; margin: 0.75in 0.8in 0.85in; }
 
+  /* Paper is always the light theme. tools/make_pdfs.py switches the page to light before it prints, but a
+     reader who prints from the browser may be in the dark theme (the default), where these variables hold
+     light-on-dark colors. This block is a copy of the :root block in custom.scss: keep the two the same. */
+  :root {
+    color-scheme: light;
+    --bs-body-color: #1f2933; --bs-body-bg: #ffffff; --bs-heading-color: #14202b; --bs-code-color: #8a1c4f;
+    --c-bg: #ffffff;
+    --c-text: #1f2933;
+    --c-heading: #14202b;
+    --c-muted: #4a5560;
+    --c-link: #7d3700;
+    --c-accent: #7d3700;
+    --c-info: #0b4f8a;
+    --c-danger: #9a2a2a;
+    --c-border: #7b8791;
+    --c-border-soft: #d5dbe1;
+    --c-surface: #f7f7f5;
+    --c-surface-2: #fafbfc;
+    --c-story-bg: #fbf6ef;
+    --c-stub-bg: #f1f3f4;
+    --c-th-bg: #eef1f4;
+    --c-zebra: #f7f8fa;
+    --c-nav-active-bg: #fbf1e8;
+    --c-spot-bg: #ffffff;
+    --c-spot-open: #f4f6f8;
+    --c-focus: #0b4f8a;
+    --c-paper: #ffffff;
+    --c-btn-bg: #7d3700;
+    --c-btn-bg-hover: #6b2f00;
+    --c-btn-fg: #ffffff;
+    --term-a: #7d3700; --term-b: #0b4f8a; --term-c: #14562c; --term-d: #6b2fa0; --term-e: #931452;
+    --box-why-bg: #eaf3fb;      --box-why-bd: #0b4f8a;
+    --box-history-bg: #f3eefa;  --box-history-bd: #6b2fa0;
+    --box-funfact-bg: #ebf6ee;  --box-funfact-bd: #1b6e3a;
+    --box-watchout-bg: #fdf1e6; --box-watchout-bd: #8a3d00;
+    --box-remember-bg: #e9f5f5; --box-remember-bd: #0a5c5c;
+    --cy-ok-fg: #0b5a27;  --cy-ok-bg: #e3f3e8;
+    --cy-bad-fg: #8a1c1c; --cy-bad-bg: #fbe9e9;
+  }
+  /* The dark theme's code chips and "About the data" title bar, back to their light values */
+  code, p code, li code, td code, p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) { background-color: #f8f9fa; color: #8a1c4f; }
+  pre, pre code, div.sourceCode, div.sourceCode pre, pre.sourceCode { background-color: transparent; color: #1f2933; }
+  div.callout-note.callout { border-left-color: #0b4f8a; }
+  div.callout-note.callout-style-default > .callout-header { background-color: #e6edf3; }
+
   /* No site chrome */
   #quarto-header, #quarto-sidebar, #quarto-sidebar-glass, #quarto-margin-sidebar, .sidebar,
   .nav-footer, .page-navigation, .quarto-search, #quarto-search, .pdf-download,
   .quarto-title-meta-contents .doc-actions, .toc-actions, .quarto-alternate-formats, .anchorjs-link,
-  .sidebar-toggle-btn, .reading-progress, .progress-mark-read, .progress-mark, .progress-clear-page, #progress-continue, #progress-reset, #quarto-back-to-top, .cy-button, .cy-feedback, .cy-explain, .cy-noscript, noscript { display: none !important; }
+  .sidebar-toggle-btn, .skip-link, .reading-progress, .progress-mark-read, .progress-mark, .progress-clear-page, #progress-continue, #progress-reset, #quarto-back-to-top, .cy-button, .cy-feedback, .cy-explain, .cy-noscript, noscript { display: none !important; }
 
   /* One readable column */
   html { font-size: 11pt; }
@@ -39,15 +84,20 @@
   .formula { margin: 1rem 0; padding: .7rem 1rem; }
   .formula math { font-size: 15pt; }
   .formula math[display="block"] { margin: .5rem 0 .9rem; }
-  .story { font-size: 11pt; }
+  .story { font-size: 11pt; margin-bottom: 1rem; }
+  /* A line that introduces a formula or a list stays with it */
+  p:has(+ .formula), p:has(+ .formula-steps), p:has(+ .check-yourself), p:has(> strong:only-child):has(+ ul), p:has(> strong:only-child):has(+ ol) { break-after: avoid-page; }
 
   /* Tables fit the page width */
   table { width: 100% !important; max-width: 100%; table-layout: auto; font-size: 9.5pt; border-collapse: collapse; }
   th, td { padding: .25rem .4rem !important; word-break: normal; overflow-wrap: anywhere; vertical-align: top; }
   thead { display: table-header-group; }
   code, pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 9.5pt; }
-  .table-responsive, div.cell-output-display, .quarto-figure { overflow: visible !important; }
+  .table-responsive, div.cell-output-display, .quarto-figure, .quarto-figure > figure > p, .table-scroll, .formula { overflow: visible !important; }
+  main.content p:has(> math) { overflow: visible !important; }
   img, svg { max-width: 100% !important; height: auto; }
+  .ch05-fig .ch05-svg { max-width: 100% !important; }
+  main.content img, main.content .ch05-svg { filter: none !important; } /* the dark theme softens figures on screen */
 
   /* Interactive widgets are replaced by a note (see tools/print-prepare.js for the page URL) */
   .outlier-explorer, .sampling-sim { display: none !important; }
@@ -57,6 +107,9 @@
   .check-yourself { background: #fff; border: 1.5px solid #5b6770; padding: .6rem 1rem; margin: 1rem 0; }
   .check-yourself .cy-option input { transform: none; }
   .check-yourself .cy-input { border: 0; border-bottom: 1px solid #1f2933; border-radius: 0; width: 8rem; }
+  /* tools/print-prepare.js replaces the radio buttons and the answer field with plain text */
+  .cy-print-mark { display: inline-block; width: 1.3em; }
+  .cy-print-line { display: inline-block; width: 8rem; border-bottom: 1px solid #1f2933; vertical-align: baseline; }
   .cy-print-num { font-weight: 700; color: #5b6770; font-size: 9pt; text-transform: uppercase; letter-spacing: .05em; margin-bottom: .2rem; }
   .cy-blank { margin-top: .5rem; min-height: 1.6rem; border-bottom: 1px solid #9aa5ad; font-size: 9pt; color: #5b6770; }
   #print-spot-answers { break-before: page; }

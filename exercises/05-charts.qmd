@@ -49,16 +49,16 @@ Chart for questions 3 to 5.
 :::
 ::::
 
-::: {.check type="num" answer="12" tolerance="0.01"}
-**3.** How many students chose tacos?
+::: {.check type="num" answer="12" tolerance="0"}
+**3.** How many students chose tacos? Give the exact value.
 
 ::: {.explain}
 Find the bar labeled Tacos and read its height against the vertical axis, or read the count printed above it: 12 students.
 :::
 :::
 
-::: {.check type="num" answer="35" tolerance="0.5"}
-**4.** What percent of the 40 students chose brisket?
+::: {.check type="num" answer="35" tolerance="0"}
+**4.** What percent of the 40 students chose brisket? Give the exact value as a percent (for example, 40, not 0.40).
 
 ::: {.explain}
 The brisket bar is 14 tall. 14 ÷ 40 = 0.35, which is 35 percent. A count only becomes a percent when you divide by the total, and the title tells you the total is 40.
@@ -88,8 +88,8 @@ Chart for questions 6 to 8.
 :::
 ::::
 
-::: {.check type="num" answer="7" tolerance="0.01"}
-**6.** How many of the 30 students listen for less than 60 minutes a day?
+::: {.check type="num" answer="7" tolerance="0"}
+**6.** How many of the 30 students listen for less than 60 minutes a day? Give the exact value.
 
 ::: {.explain}
 Add the bars to the left of 60: the bin 0 up to 30 has 2 students and the bin 30 up to 60 has 5. 2 + 5 = 7. A student at exactly 60 minutes would be in the next bin, which is why "less than 60" works out exactly.
@@ -122,16 +122,16 @@ The peak is at 60 up to 90 minutes. On the left the bars stop after two bins. On
 :::
 :::
 
-::: {.check type="num" answer="12" tolerance="0.01"}
-**9.** You want a histogram of ticket prices. The cheapest ticket was \$12 and the most expensive was \$96, and you want 7 bins. What bin width does the formula give, in dollars, before rounding to a neat number?
+::: {.check type="num" answer="12" tolerance="0"}
+**9.** You want a histogram of ticket prices. The cheapest ticket was \$12 and the most expensive was \$96, and you want 7 bins. What bin width does the formula give, in dollars, before rounding to a neat number? Give the exact value.
 
 ::: {.explain}
 The width is the range divided by the number of bins. The range is 96 − 12 = 84, and 84 ÷ 7 = 12 dollars. The nearest neat number is 10, so in practice you would use bins \$10 wide starting at \$10. That gives nine bins, from \$10 to \$100, and nine is still a reasonable number.
 :::
 :::
 
-::: {.check type="num" answer="2" tolerance="0.01"}
-**10.** A chart compares two campus food accounts with 400 and 420 followers. The vertical axis starts at 380. How many times as tall as the first bar is the second bar drawn?
+::: {.check type="num" answer="2" tolerance="0"}
+**10.** A chart compares two campus food accounts with 400 and 420 followers. The vertical axis starts at 380. How many times as tall as the first bar is the second bar drawn? Give the exact value.
 
 ::: {.explain}
 A bar shows only the part above the start of the axis. The first bar is 400 − 380 = 20 tall and the second is 420 − 380 = 40 tall, so the second is drawn 2 times as tall. The accounts differ by 20 followers, which is 5 percent of 400. With the axis at zero the bars would look nearly equal, as they should.

@@ -5,6 +5,7 @@ project:
   render:
     - index.qmd
     - datasets.qmd
+    - terms.qmd
     - chapters/*.qmd
     - exercises/*.qmd
     # author examples: kept in the repository, not published
@@ -28,6 +29,8 @@ website:
         href: chapters/01-why-statistics.qmd
       - text: "Data"
         href: datasets.qmd
+      - text: "Terms"
+        href: terms.qmd
       - text: "Practice sets"
         menu:
           - text: "1a. Why statistics"
@@ -54,6 +57,20 @@ website:
             href: exercises/11-z-test.qmd
           - text: "12a. Confidence intervals"
             href: exercises/12-confidence-intervals.qmd
+          - text: "13a. The two-sample t test"
+            href: exercises/13-t-test.qmd
+          - text: "14a. Effect size"
+            href: exercises/14-effect-size.qmd
+          - text: "15a. ANOVA"
+            href: exercises/15-anova.qmd
+          - text: "16a. Testing a correlation"
+            href: exercises/16-correlation-inference.qmd
+          - text: "17a. Regression I"
+            href: exercises/17-regression-1.qmd
+          - text: "18a. Regression II"
+            href: exercises/18-regression-2.qmd
+          - text: "19a. Chi-square tests"
+            href: exercises/19-chi-square.qmd
   sidebar:
     style: docked
     search: false
@@ -61,6 +78,8 @@ website:
       - index.qmd
       - text: "Data and codebooks"
         href: datasets.qmd
+      - text: "Symbols and terms"
+        href: terms.qmd
       - section: "Unit 1: Describing data"
         contents:
           - text: "1. Why statistics when AI exists"
@@ -117,18 +136,32 @@ website:
         contents:
           - text: "13. The two-sample t test"
             href: chapters/13-t-test.qmd
+          - text: "13a. The two-sample t test: practice set"
+            href: exercises/13-t-test.qmd
           - text: "14. Effect size and practical significance"
             href: chapters/14-effect-size.qmd
+          - text: "14a. Effect size: practice set"
+            href: exercises/14-effect-size.qmd
           - text: "15. ANOVA"
             href: chapters/15-anova.qmd
+          - text: "15a. ANOVA: practice set"
+            href: exercises/15-anova.qmd
           - text: "16. Correlation: testing a relationship"
             href: chapters/16-correlation-inference.qmd
+          - text: "16a. Testing a correlation: practice set"
+            href: exercises/16-correlation-inference.qmd
           - text: "17. Regression I"
             href: chapters/17-regression-1.qmd
+          - text: "17a. Regression I: practice set"
+            href: exercises/17-regression-1.qmd
           - text: "18. Regression II"
             href: chapters/18-regression-2.qmd
+          - text: "18a. Regression II: practice set"
+            href: exercises/18-regression-2.qmd
           - text: "19. Chi-square tests"
             href: chapters/19-chi-square.qmd
+          - text: "19a. Chi-square tests: practice set"
+            href: exercises/19-chi-square.qmd
   page-footer: "SOC 317L Introduction to Social Statistics. Course reading site. Public; contains no data from this class."
 
 lang: en
@@ -151,6 +184,11 @@ format:
     html-math-method: mathml
     css: print.css
     filters:
-      - filters/check.lua
       - filters/formula.lua
       - filters/pdf-link.lua
+      # after Quarto's own table handling, which would drop the header attributes
+      - at: post-quarto
+        path: filters/tables.lua
+      # after shortcodes are filled in: check.lua writes each question out as HTML
+      - at: post-quarto
+        path: filters/check.lua

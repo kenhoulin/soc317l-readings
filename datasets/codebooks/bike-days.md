@@ -4,7 +4,7 @@ Files: [`bike-days.xlsx`](../bike-days.xlsx), [`bike-days.csv`](../bike-days.csv
 
 **One row is:** one day.
 
-**Who or what:** 264 days, September 1, 2025 to May 23, 2026, built by adding up 298,781 trips.
+**Who or what:** 264 days, September 1, 2025 to May 24, 2026, built by adding up 298,781 trips.
 
 | Variable | Level | Meaning |
 |:---|:---|:---|
@@ -18,7 +18,7 @@ Files: [`bike-days.xlsx`](../bike-days.xlsx), [`bike-days.csv`](../bike-days.csv
 
 - The City's file already leaves out trips under 2 minutes and trips by staff.
 - Left out 589 trips longer than 120 minutes (0.2 percent), many of which look like bikes that were not docked properly.
-- September 1, 2025 to May 23, 2026, the last day before the service paused for the summer.
+- September 1, 2025 to the morning of May 24, 2026, when the service paused for the summer.
 
 **Source:** Austin Transportation and Public Works. (n.d.). Austin MetroBike Trips [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/tyfh-5r8s>
 

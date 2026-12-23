@@ -4,7 +4,7 @@ description: "Course readings, interactive simulations, and practice questions f
 toc: false
 ---
 
-These are the readings for **SOC 317L, Introduction to Social Statistics**. Each chapter takes about 15 to 20 minutes to read, works through an example with public data, mostly about Austin, and ends with questions that check your understanding right away. (History and Fun fact boxes are optional enrichment.)
+These are the readings for **SOC 317L, Introduction to Social Statistics**. Each chapter takes about 20 to 30 minutes to read, works through an example with public data, mostly about Austin, and ends with questions that check your understanding right away. (History and Fun fact boxes are optional enrichment.)
 
 <div id="progress-continue"></div>
 
@@ -16,7 +16,7 @@ You do not need to be good at math to use them. The course asks you to choose a 
 2. **Unit 2: Foundations of inference.** How a sample lets you say something about a population, and how sure you can be.
 3. **Unit 3: Comparing and explaining.** Comparing groups, measuring the size of an effect, and explaining one variable with another.
 
-Start with the first chapter in the sidebar. Chapters that are not yet published say so on their page, and more will appear as the semester goes on.
+Start with [chapter 1, Why statistics when AI exists](chapters/01-why-statistics.qmd).
 
 ## What is in each chapter
 
@@ -24,7 +24,7 @@ Every chapter follows the same ten numbered sections in order: a short story fro
 
 ## About the numbers
 
-Most examples use public data from the City of Austin. You can download every file, with a codebook, from [Data and codebooks](datasets.qmd). Unless a source is named, the data on this site are made up for teaching.
+Most examples use public data from the City of Austin. You can download every Austin file, with a codebook, from [Data and codebooks](datasets.qmd). Unless a source is named, the data on this site are made up for teaching.
 
 ## Privacy
 

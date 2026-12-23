@@ -1,5 +1,8 @@
-.claim-builder { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
-.claim-builder .cb-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .75rem 1.25rem; }
+.claim-builder { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+/* Shown until the script has built the widget: JavaScript is off, or the script did not load. */
+.claim-builder:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
+/* min(15rem, 100%): on a 320 px screen a group is as wide as the widget, not wider. */
+.claim-builder .cb-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .75rem 1.25rem; }
 .claim-builder .cb-group { border: 1px solid var(--c-border, #5b6770); border-radius: 6px; padding: .4rem .8rem .6rem; margin: 0; min-width: 0; }
 .claim-builder .cb-group legend { float: none; width: auto; font-size: 1rem; font-weight: 700; padding: 0 .35rem; margin: 0; color: var(--c-heading, #14202b); }
 .claim-builder .cb-option { display: flex; gap: .5rem; align-items: baseline; padding: .15rem 0; }
@@ -10,8 +13,9 @@
 .claim-builder .cb-claim { margin-top: 1rem; border-left: 6px solid var(--c-accent, #8a3d00); padding: .35rem 0 .35rem 1rem; }
 .claim-builder .cb-claim-label { font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--c-muted, #4a5560); }
 .claim-builder .cb-claim-text { font-size: 1.2rem; font-weight: 600; margin: 0; }
-.claim-builder .cb-table { width: 100%; margin-top: 1rem; font-size: .95rem; border-collapse: collapse; }
-.claim-builder .cb-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
+.claim-builder .cb-table-title { margin: 1rem 0 .25rem; font-size: .95rem; font-weight: 600; text-align: center; }
+.claim-builder .cb-table { width: 100%; margin-top: 0; font-size: .95rem; border-collapse: collapse; }
+.claim-builder .cb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .claim-builder .cb-table th, .claim-builder .cb-table td { text-align: left; vertical-align: top; padding: .4rem .75rem .4rem 0; border-top: 1px solid var(--c-border-soft, #d5dbe1); }
 .claim-builder .cb-table thead th { border-top: 0; font-weight: 700; }
 .claim-builder .cb-table tbody th { font-weight: 700; white-space: nowrap; }
@@ -21,4 +25,13 @@
 .claim-builder .cb-overall { margin: .9rem 0 0; font-weight: 700; }
 .claim-builder .cb-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .claim-builder input:focus-visible, .claim-builder button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .claim-builder { padding: .75rem .5rem; }
+  /* Each step is a block: step and verdict on one line, the reason under them. Nothing scrolls sideways. */
+  .claim-builder .cb-table, .claim-builder .cb-table tbody { display: block; }
+  .claim-builder .cb-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .claim-builder .cb-table tr { display: block; border-top: 1px solid var(--c-border-soft, #d5dbe1); padding: .4rem 0; }
+  .claim-builder .cb-table th, .claim-builder .cb-table td { display: inline-block; border-top: 0; padding: 0 .6rem 0 0; }
+  .claim-builder .cb-table td:last-child { display: block; padding: .25rem 0 0; }
+}
 @media print { .claim-builder { display: none !important; } }

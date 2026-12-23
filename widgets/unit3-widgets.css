@@ -1,0 +1,47 @@
+/* Unit 3 widgets (chapters 13 to 19). Colors come from the site's custom properties, with light fallbacks. */
+.u3-widget { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+.u3-widget [hidden] { display: none !important; }
+/* Shown until the script has built the widget: JavaScript is off, or a script did not load. */
+.u3-widget:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
+.u3-widget .u3-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
+.u3-widget .u3-field { min-width: 0; max-width: 100%; }
+.u3-widget .u3-field label { display: block; font-weight: 600; }
+.u3-widget .u3-check { display: flex; gap: .5rem; align-items: center; }
+.u3-widget .u3-check input { width: 1.1rem; height: 1.1rem; margin: 0; }
+.u3-widget .u3-row { display: flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: center; }
+.u3-widget .u3-field input[type=range] { width: 15rem; max-width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
+/* The number box beside a fine slider: type the exact value. */
+.u3-widget .u3-num { width: 5.5rem; padding: .2rem .3rem; font: inherit; background: var(--c-bg, #ffffff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.u3-widget select { max-width: 100%; padding: .25rem; background: var(--c-bg, #ffffff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.u3-widget .u3-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.u3-widget .u3-svg { display: block; width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.u3-widget .u3-key { margin: .5rem 0 0; font-size: .95rem; }
+.u3-widget .u3-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
+.u3-widget .u3-table th { text-align: left; font-weight: 400; padding-right: 1rem; }
+.u3-widget .u3-table td { font-weight: 700; overflow-wrap: break-word; }
+.u3-widget .u3-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
+.u3-widget .u3-two th, .u3-widget .u3-two td { border: 1px solid var(--c-border, #5b6770); padding: .3rem .4rem; vertical-align: top; color: var(--c-text, #1f2933); }
+.u3-widget .u3-two th { font-weight: 600; }
+.u3-widget .u3-two span { display: block; font-weight: 400; }
+.u3-widget .u3-two span b { font-weight: 700; }
+.u3-widget .u3-desc { margin: .75rem 0 0; }
+.u3-widget .u3-note { border-left: 6px solid var(--c-info, #0b4f8a); background: var(--c-bg, #ffffff); padding: .5rem .75rem; margin: .5rem 0 0; }
+/* Announcements for screen readers: the sentence, once the changes pause. Not shown. */
+.u3-widget .u3-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.u3-widget .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
+.u3-widget .btn-outline-secondary:hover { background: var(--c-text, #1f2933); color: var(--c-bg, #ffffff); }
+.u3-widget select:focus-visible, .u3-widget input:focus-visible, .u3-widget button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .u3-widget { padding: .75rem .5rem; }
+  .u3-widget .u3-two { font-size: .8rem; }
+  .u3-widget .u3-two th, .u3-widget .u3-two td { padding: .2rem .25rem; }
+}
+/* The 2 by 2 table fits a 320 px screen without scrolling sideways. */
+@media (max-width: 400px) {
+  .u3-widget .u3-two { font-size: .72rem; }
+  .u3-widget .u3-two th, .u3-widget .u3-two td { padding: .15rem .18rem; }
+}
+@media (max-width: 340px) { .u3-widget .u3-two { font-size: .68rem; } }
+
+/* PDF: tools/print-prepare.js puts a note with the page address before the widget. */
+@media print { .u3-widget { display: none !important; } }

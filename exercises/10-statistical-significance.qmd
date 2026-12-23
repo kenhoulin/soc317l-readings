@@ -88,16 +88,16 @@ True. More data shrink the standard error, so a real difference is easier to see
 
 Questions 7 to 12 are about other settings.
 
-::: {.check type="num" answer="0.03" tolerance="0.001"}
-**7.** A hypothesis is non-directional. The area in one tail beyond the result is 0.015. What is the two-tailed p-value?
+::: {.check type="num" answer="0.03" tolerance="0"}
+**7.** A hypothesis is non-directional. The area in one tail beyond the result is 0.015. What is the two-tailed p-value? Give the exact value.
 
 ::: {.explain}
 Double it: 2 × 0.015 = 0.03. A surprise of the same size on the other side would have counted too.
 :::
 :::
 
-::: {.check type="num" answer="2" tolerance="0.01"}
-**8.** A team tests 40 foods for a link with exam scores, each at the 0.05 level. Suppose that none of the foods has any effect. About how many "significant" results should the team expect?
+::: {.check type="num" answer="2" tolerance="0"}
+**8.** A team tests 40 foods for a link with exam scores, each at the 0.05 level. Suppose that none of the foods has any effect. How many "significant" results should the team expect? Give the exact value.
 
 ::: {.explain}
 0.05 × 40 = 2. If the headline is "Pickles raise exam scores," ask about the other 39 foods.
@@ -112,8 +112,8 @@ False. The study failed to find clear evidence. With only 20 students, it could 
 :::
 :::
 
-::: {.check type="num" answer="0.031" tolerance="0.002"}
-**10.** A friend claims to be able to tell, with eyes closed, which of two breakfast tacos came from the better truck. The friend is right 6 times out of 6. If the friend is only guessing, there are 64 equally likely results, and 1 of them is six right and 1 is six wrong. What is the two-tailed p-value?
+::: {.check type="num" answer="0.031" tolerance="0.0005"}
+**10.** A friend claims to be able to tell, with eyes closed, which of two breakfast tacos came from the better truck. The research hypothesis is non-directional: the friend's answers are not just guesses, one way or the other. The friend is right 6 times out of 6. If the friend is only guessing, there are 64 equally likely results, and 1 of them is six right and 1 is six wrong. What is the two-tailed p-value? Round to three decimals.
 
 ::: {.explain}
 2 ÷ 64 = 0.031. That is below 0.05 and not below 0.01. Being wrong all six times would be just as surprising, and it would suggest a friend with a real but unfortunate talent.
@@ -133,11 +133,11 @@ False. The study failed to find clear evidence. With only 20 students, it could 
 :::
 :::
 
-::: {.check type="num" answer="0.057" tolerance="0.001"}
-**12.** Use a spreadsheet for this one. A coin lands heads 60 times in 100 flips. The chance of 60 or more heads with a fair coin is `=1-BINOM.DIST(59,100,0.5,TRUE)`. What is the two-tailed p-value?
+::: {.check type="num" answer="0.057" tolerance="0.0005"}
+**12.** Use a spreadsheet for this one. A coin lands heads 60 times in 100 flips. The chance of 60 or more heads with a fair coin is `=1-BINOM.DIST(59,100,0.5,TRUE)`. What is the two-tailed p-value? Round to three decimals.
 
 ::: {.explain}
-One tail is 0.0284, so the two-tailed p-value is `=2*(1-BINOM.DIST(59,100,0.5,TRUE))`, or 0.057. At the 0.05 level you fail to reject: 60 heads is suspicious, but not quite enough. With one tail it would have looked significant, which is why you decide on tails before you flip.
+One tail is 0.028 (0.0284 before doubling), so the two-tailed p-value is `=2*(1-BINOM.DIST(59,100,0.5,TRUE))`, or 0.057. At the 0.05 level you fail to reject: 60 heads is suspicious, but not quite enough. With one tail it would have looked significant, which is why you decide on tails before you flip.
 :::
 :::
 

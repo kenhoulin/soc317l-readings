@@ -1,4 +1,6 @@
 .sample-picker { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
+/* Shown until the script has built the widget: JavaScript is off, or the script did not load. */
+.sample-picker:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
 .sample-picker .sp-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; margin-bottom: .75rem; }
 .sample-picker .sp-field { min-width: 0; max-width: 100%; border: 0; padding: 0; margin: 0; }
 .sample-picker .sp-field legend, .sample-picker .sp-field > label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: .25rem; float: none; width: auto; }
@@ -17,3 +19,4 @@
 .sample-picker .sp-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sample-picker .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
 .sample-picker input:focus-visible, .sample-picker button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+@media (max-width: 480px) { .sample-picker { padding: .75rem .5rem; } }

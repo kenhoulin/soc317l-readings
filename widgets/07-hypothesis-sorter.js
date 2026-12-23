@@ -27,9 +27,9 @@
       why: "This is an opinion about what ought to happen. No data could settle it." },
     { s: "First-generation students at Texas public universities work more paid hours per week, on average, than other students.", key: "dir",
       why: "It says which group is higher: first-generation students work more hours." },
-    { s: "Among Texas voters, turnout differs between renters and homeowners.", key: "nondir",
+    { s: "Among Texas adults, turnout differs between renters and homeowners.", key: "nondir",
       why: "It says turnout is not the same for the two groups, but not which group votes more." },
-    { s: "Restaurants in East Austin's 78702 average a score of 90.", key: "nul",
+    { s: "Over the long run, restaurants in East Austin's 78702 average an inspection score of 90.", key: "nul",
       why: "It sets the population mean equal to one value. A null hypothesis can name a benchmark value such as 90 points." },
     { s: "Does the average price of a taco on South Congress differ from the price on Riverside?", key: "not",
       why: "It is a question, not a statement. It could become: \u201cThe average price of a taco on South Congress differs from the average price on Riverside.\u201d" }
@@ -45,6 +45,8 @@
   }
 
   function init(root) {
+    while (root.firstChild) root.removeChild(root.firstChild);   // anything already in the div (a fallback message) goes
+    root.classList.add("is-ready");                               // turns off the "needs JavaScript" message in the css
     var uid = "hs" + (++count) + "-" + Math.floor(Math.random() * 1e6);
     var pos = 0, right = 0, done = 0;
 

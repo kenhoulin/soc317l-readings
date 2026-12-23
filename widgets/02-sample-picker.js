@@ -87,14 +87,19 @@
   var METHOD_LABEL = { random: "a random draw from the whole campus", tailgate: "a draw from the students at the tailgate only" };
 
   function init(root) {
+    while (root.firstChild) root.removeChild(root.firstChild);   // anything already in the div (a fallback message) goes
+    root.classList.add("is-ready");                               // turns off the "needs JavaScript" message in the css
     var uid = "sp" + Math.floor(Math.random() * 1e6);
+    // True on a phone-width page: the charts are then drawn narrower, with larger marks and text.
+    function narrow() { var w = root.clientWidth; return w > 0 && w < 480; }
     var fan = buildPopulation();
     var tailgate = buildTailgate(fan), everyone = [];
     for (var e = 0; e < POP; e++) everyone.push(e);
     var atTailgate = {};
     for (var g = 0; g < tailgate.length; g++) atTailgate[tailgate[g]] = true;
     var TRUE_PCT = pct(FANS, POP);
-    var state = { method: "random", n: 20, picked: null, x: 0, history: [] };
+    // total counts every sample drawn; history keeps the most recent MAX_HISTORY of them for the chart.
+    var state = { method: "random", n: 20, picked: null, x: 0, history: [], total: 0 };
 
     // Controls
     var controls = el("div", { "class": "sp-controls" });
@@ -113,7 +118,7 @@
     var rTail = radio("tailgate", "Tailgate: ask only students who are at the tailgate", false);
     var f2 = el("div", { "class": "sp-field" });
     var lab = el("label", { "for": uid + "-n" }, "Sample size (n): ");
-    var nOut = el("output", { "for": uid + "-n" }, String(state.n));
+    var nOut = el("span", { "class": "sp-val", "aria-hidden": "true" }, String(state.n));   // for the eye; the slider says its own value
     lab.appendChild(nOut);
     f2.appendChild(lab);
     var slider = el("input", { type: "range", id: uid + "-n", min: "10", max: "100", step: "10", value: String(state.n) });
@@ -123,7 +128,7 @@
     var buttons = el("div", { "class": "sp-buttons" });
     var b1 = el("button", { type: "button", "class": "btn btn-primary" }, "Draw 1 sample");
     var b50 = el("button", { type: "button", "class": "btn btn-primary" }, "Draw 50 samples");
-    var bClear = el("button", { type: "button", "class": "btn btn-outline-secondary" }, "Clear");
+    var bClear = el("button", { type: "button", "class": "btn btn-outline-secondary" }, "Clear samples");
     buttons.appendChild(b1); buttons.appendChild(b50); buttons.appendChild(bClear);
 
     // Chart 1: the campus
@@ -133,7 +138,8 @@
       '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#8a3d00"/></svg> cares a lot about football &nbsp; ' +
       '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="#ffffff" stroke="#5b6770" stroke-width="2"/></svg> does not &nbsp; ' +
       '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="#1f2933" stroke-width="2"/></svg> in the sample &nbsp; ' +
-      '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="0" y="0" width="16" height="16" fill="#ffe2c6"/></svg> at the tailgate (shown when you choose Tailgate)';
+      '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="#8a3d00" opacity="0.3"/></svg> faded: not in this sample &nbsp; ' +
+      '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="0.75" y="0.75" width="14.5" height="14.5" fill="#ffe2c6" stroke="#8a3d00" stroke-width="1.5"/></svg> at the tailgate: shaded, with a thin outline (shown when you choose Tailgate)';
     var GW = 520, GH = 340, STEP = 20, GX = 20, GY = 20;
     var grid = svgEl("svg", { viewBox: "0 0 " + GW + " " + GH, role: "img", "class": "sp-svg" });
 
@@ -171,12 +177,17 @@
 
     function drawGrid() {
       while (grid.firstChild) grid.removeChild(grid.firstChild);
+      // 25 students to a row on a wide page, 16 on a phone, so the circles stay large enough to tell apart.
+      var cols = narrow() ? 16 : COLS;
+      GW = cols * STEP + 20; GH = (POP / cols) * STEP + 20;
+      grid.setAttribute("viewBox", "0 0 " + GW + " " + GH);
       var inSample = {};
       if (state.picked) for (var p = 0; p < state.picked.length; p++) inSample[state.picked[p]] = true;
       for (var i = 0; i < POP; i++) {
-        var cx = GX + (i % COLS) * STEP, cy = GY + Math.floor(i / COLS) * STEP;
+        var cx = GX + (i % cols) * STEP, cy = GY + Math.floor(i / cols) * STEP;
         var dim = state.picked && !inSample[i];
-        if (state.method === "tailgate" && atTailgate[i]) grid.appendChild(svgEl("rect", { x: cx - 10, y: cy - 10, width: 20, height: 20, fill: "#ffe2c6" }));
+        // The tint alone is too pale to see for some readers, so each tailgate cell also has an outline.
+        if (state.method === "tailgate" && atTailgate[i]) grid.appendChild(svgEl("rect", { x: cx - 9.5, y: cy - 9.5, width: 19, height: 19, fill: "#ffe2c6", stroke: "#8a3d00", "stroke-width": 1, "class": "sp-tail" }));
         if (fan[i]) grid.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 6, fill: "#8a3d00", opacity: dim ? 0.3 : 1 }));
         else grid.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 5, fill: "#ffffff", stroke: "#5b6770", "stroke-width": 2, opacity: dim ? 0.3 : 1 }));
         if (inSample[i]) grid.appendChild(svgEl("rect", { x: cx - 9, y: cy - 9, width: 18, height: 18, fill: "none", stroke: "#1f2933", "stroke-width": 2 }));
@@ -185,22 +196,26 @@
 
     function drawStrip() {
       while (strip.firstChild) strip.removeChild(strip.firstChild);
+      var slim = narrow(), fs = slim ? 15 : 13;
+      SW = slim ? 360 : 520; SX1 = SW - 30; SH = slim ? 178 : 170;
+      strip.setAttribute("viewBox", "0 0 " + SW + " " + SH);
       strip.appendChild(svgEl("line", { x1: SX0, x2: SX1, y1: AXIS, y2: AXIS, stroke: "#1f2933", "stroke-width": 2 }));
       for (var t = 0; t <= 100; t += 10) {
         strip.appendChild(svgEl("line", { x1: sx(t), x2: sx(t), y1: AXIS, y2: AXIS + 6, stroke: "#1f2933", "stroke-width": 1 }));
-        strip.appendChild(svgEl("text", { x: sx(t), y: AXIS + 20, "text-anchor": "middle", "font-size": 13, fill: "#1f2933" }, t + "%"));
+        if (slim && t % 20) continue;                 // on a narrow chart, a label at every other mark
+        strip.appendChild(svgEl("text", { x: sx(t), y: AXIS + 20, "text-anchor": "middle", "font-size": fs, fill: "#1f2933" }, t + "%"));
       }
-      strip.appendChild(svgEl("text", { x: (SX0 + SX1) / 2, y: SH - 4, "text-anchor": "middle", "font-size": 13, fill: "#1f2933" },
+      strip.appendChild(svgEl("text", { x: (SX0 + SX1) / 2, y: SH - 4, "text-anchor": "middle", "font-size": fs, fill: "#1f2933" },
         "Percent of the sample who care a lot"));
       // true value
       var tx = sx(TRUE_PCT);
       strip.appendChild(svgEl("line", { x1: tx, x2: tx, y1: 24, y2: AXIS, stroke: "#1f2933", "stroke-width": 2, "stroke-dasharray": "5 3" }));
-      strip.appendChild(svgEl("text", { x: tx, y: 16, "text-anchor": "middle", "font-size": 13, "font-weight": 700, fill: "#1f2933" },
+      strip.appendChild(svgEl("text", { x: tx, y: 16, "text-anchor": "middle", "font-size": fs, "font-weight": 700, fill: "#1f2933" },
         "Whole campus " + TRUE_PCT + "%"));
-      // dots, stacked in bins 2 points wide
+      // dots at their exact percent, stacked when equal
       var bins = {}, maxc = 0, i, b;
       for (i = 0; i < state.history.length; i++) {
-        b = Math.round(state.history[i] / 2);
+        b = state.history[i];
         bins[b] = (bins[b] || 0) + 1;
         if (bins[b] > maxc) maxc = bins[b];
       }
@@ -208,10 +223,10 @@
       var r = Math.max(1.5, Math.min(3.5, dy / 2));
       var seen = {};
       for (i = 0; i < state.history.length; i++) {
-        b = Math.round(state.history[i] / 2);
+        b = state.history[i];
         var k = seen[b] || 0; seen[b] = k + 1;
         var last = (i === state.history.length - 1);
-        strip.appendChild(svgEl("circle", { cx: sx(b * 2), cy: AXIS - 5 - k * dy, r: last ? r + 1.5 : r,
+        strip.appendChild(svgEl("circle", { cx: sx(b), cy: AXIS - 5 - k * dy, r: last ? r + 1.5 : r,
           fill: last ? "#8a1c4f" : "#1f6f8b", stroke: "#ffffff", "stroke-width": 0.75 }));
       }
     }
@@ -229,7 +244,8 @@
       cells.stat.textContent = state.picked
         ? state.x + " of " + state.n + " care a lot: " + pctText(pct(state.x, state.n))
         : "none yet";
-      cells.k.textContent = String(hs.k);
+      var capped = state.total > hs.k;                // more samples drawn than the chart keeps
+      cells.k.textContent = capped ? state.total + " (the chart and the two rows below use the most recent " + hs.k + ")" : String(state.total);
       cells.avg.textContent = hs.k ? pctText(hs.avg) : "none yet";
       cells.lohi.textContent = hs.k ? pctText(hs.lo) + " and " + pctText(hs.hi) : "none yet";
       var text;
@@ -239,16 +255,16 @@
       } else {
         text = "The most recent sample is " + state.n + " students chosen by " + METHOD_LABEL[state.method] + ". " +
           state.x + " of them care a lot, which is " + pctText(pct(state.x, state.n)) + ". The whole campus is " + pctText(TRUE_PCT) + ". " +
-          hs.k + " sample" + (hs.k === 1 ? "" : "s") + " so far, averaging " + pctText(hs.avg) +
-          ", from " + pctText(hs.lo) + " to " + pctText(hs.hi) + ".";
+          state.total + " sample" + (state.total === 1 ? "" : "s") + " so far" + (capped ? "; the most recent " + hs.k + " average " : ", averaging ") +
+          pctText(hs.avg) + ", from " + pctText(hs.lo) + " to " + pctText(hs.hi) + ".";
       }
       desc.textContent = text;
       grid.setAttribute("aria-label", "Grid of 400 circles for 400 students. " + FANS +
         " filled circles care a lot about football and " + (POP - FANS) + " hollow circles do not. " +
-        (state.method === "tailgate" ? "The " + tailgate.length + " students at the tailgate have a shaded background: " + TG_FANS + " filled and " + TG_OTHERS + " hollow. " : "") +
+        (state.method === "tailgate" ? "The " + tailgate.length + " students at the tailgate have a shaded, outlined background: " + TG_FANS + " filled and " + TG_OTHERS + " hollow. " : "") +
         (state.picked ? state.n + " students are boxed as the sample, and " + state.x + " of those are filled." : "No sample is marked yet."));
       strip.setAttribute("aria-label", "Number line from 0 to 100 percent with a dashed line at the campus value, " + TRUE_PCT + " percent. " +
-        (hs.k ? hs.k + " dots, one per sample, average " + pctText(hs.avg) + ", lowest " + pctText(hs.lo) + ", highest " + pctText(hs.hi) + "."
+        (hs.k ? hs.k + " dots, one per sample" + (capped ? " (the most recent " + hs.k + " of " + state.total + ")" : "") + ", average " + pctText(hs.avg) + ", lowest " + pctText(hs.lo) + ", highest " + pctText(hs.hi) + "."
               : "No samples yet."));
       status.textContent = message || "";
     }
@@ -258,11 +274,12 @@
         state.picked = drawSample(state.method === "tailgate" ? tailgate : everyone, state.n, Math.random);
         state.x = countFans(fan, state.picked);
         state.history.push(pct(state.x, state.n));
+        state.total++;
         if (state.history.length > MAX_HISTORY) state.history.shift();
       }
     }
 
-    function clear() { state.picked = null; state.x = 0; state.history = []; }
+    function clear() { state.picked = null; state.x = 0; state.history = []; state.total = 0; }
 
     function setMethod(m) {
       state.method = m; clear();
@@ -283,6 +300,11 @@
     b50.addEventListener("click", function () { draw(50); render(""); status.textContent = "Drew 50 samples. " + desc.textContent; });
     bClear.addEventListener("click", function () { clear(); render("Samples cleared."); });
 
+    var wasNarrow = narrow();
+    window.addEventListener("resize", function () {
+      var now = narrow();
+      if (now !== wasNarrow) { wasNarrow = now; render(status.textContent); }
+    });
     render("");
   }
 

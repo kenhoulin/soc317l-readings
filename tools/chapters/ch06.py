@@ -149,6 +149,12 @@ def teaching_checks():
     assert strength(0.30) == "weak or none" and strength(0.791) == "strong" and strength(-0.92) == "strong"
     assert strength(0.85) == "strong" and strength(0.45) == "moderate"
 
+    # where the sixth friend turns r negative (the slider grid): only 0, 1 or 7 nights
+    grid = {(x, y): pearson(FRIENDS_X + [x], FRIENDS_Y + [y]) for x in range(8) for y in range(0, 401, 10)}
+    neg = [(x, y) for (x, y), r in grid.items() if round(r, 2) < 0]
+    assert all((x == 0 and y >= 220) or (x == 1 and y >= 360) or (x == 7 and y <= 10) for x, y in neg)
+    out["r_min"] = r2(min(grid.values()))
+
     # the curve: a perfect pattern with r exactly 0
     pc2 = parts(CURVE_X, CURVE_Y)
     assert pc2["mx"] == 2 and pc2["my"] == 4 and pc2["sp"] == 0
@@ -287,9 +293,15 @@ def real_numbers(data):
         "count": f"=COUNT({bx})",
         "sd_x": f"=STDEV.S({bx})",
         "sd_y": f"=STDEV.S({cy})",
-        "both": f"{lx}1:{lx}{last}, then hold Ctrl and select {ly}1:{ly}{last}",
+        "range_x": f"{lx}1:{lx}{last}",
+        "range_y": f"{ly}1:{ly}{last}",
     }
     out["last_row"] = str(last)
+    # Section 5: STDEV.S of temperature over every neighborhood, not only those with an income.
+    temps = [float(r[MAIN_Y]) for r in hoods if r[MAIN_Y].strip() != ""]
+    sd_all = f"{parts(temps, temps)['sx']:.2f}"
+    assert len(temps) == len(hoods) and sd_all != main["sd_y"]
+    out["sd_y_all"] = sd_all
     out["formula_html"] = {k: v.replace("$", "&#36;") for k, v in f.items()}
     return out
 
@@ -470,14 +482,14 @@ def fig_traps():
     xs, ys, (ox, oy) = trap_data()
     r_with = pearson(xs + [ox], ys + [oy])
     q = Panel(384, 0, 372, 340, (0, 10), (0, 15), left=62, bottom=58, top=40)
-    q.frame("Home games attended", "Burnt-orange shirts owned", "One far-out point: r = " + r2(r_with),
+    q.frame("Home games attended", "Burnt-orange shirts owned", "One outlier: r = " + r2(r_with),
             xticks=[0, 2, 4, 6, 8, 10], yticks=[0, 5, 10, 15])
     q.dots(xs, ys, r=6)
     q.diamond(ox, oy)
     q.out.append(text(q.sx(ox) - 14, q.sy(oy) + 5, "one superfan", 13, "end", 700, ACCENT))
     body.append(q.svg())
     return svg_doc(760, 340, "\n".join(body),
-                   "Two scatterplots: a curved pattern with r of zero, and a cloud with one far-out point")
+                   "Two scatterplots: a curved pattern with r of zero, and a cloud with one outlier")
 
 
 def k_fmt(t):
@@ -500,16 +512,16 @@ def real_figures(data):
     main = pairs(hoods, MAIN_X, MAIN_Y)
     pm = parts(*main)
     p = real_panel(0, 0, 640, 380, main, (0, 260000), (107, 127), [0, 50000, 100000, 150000, 200000, 250000],
-                   [110, 115, 120, 125], "Median household income of the census tract",
+                   [110, 115, 120, 125], "Median household income of the neighborhood",
                    "Summer surface temperature (°F)",
-                   f"Income and ground temperature, {pm['n']} census tracts: r = {r2(pm['r'])}", xfmt=k_fmt, dot=4.5,
+                   f"Income and surface temperature, {pm['n']} neighborhoods: r = {r2(pm['r'])}", xfmt=k_fmt, dot=4.5,
                    left=62, bottom=58)
     o = p.out
     o.append(f'<line x1="{p.sx(pm["mx"]):.1f}" y1="{p.y0:.1f}" x2="{p.sx(pm["mx"]):.1f}" y2="{p.y1:.1f}" stroke="{ACCENT}" stroke-width="2" stroke-dasharray="6 4"/>')
     o.append(f'<line x1="{p.x0:.1f}" y1="{p.sy(pm["my"]):.1f}" x2="{p.x1:.1f}" y2="{p.sy(pm["my"]):.1f}" stroke="{ACCENT}" stroke-width="2" stroke-dasharray="6 4"/>')
     o.append(text(p.sx(pm["mx"]) + 6, p.y1 + 14, f"mean income ${pm['mx']:,.0f}", 13, "start", 700, ACCENT))
     o.append(text(p.x1 - 4, p.sy(pm["my"]) - 7, f"mean {pm['my']:.1f} °F", 13, "end", 700, ACCENT))
-    figs["06-main-scatter.svg"] = svg_doc(640, 380, p.svg(), f"Scatterplot of median household income and summer surface temperature for {pm['n']} census tracts")
+    figs["06-main-scatter.svg"] = svg_doc(640, 380, p.svg(), f"Scatterplot of median household income and summer surface temperature for {pm['n']} neighborhoods")
 
     def one(a, b, rows=hoods):
         xs, ys = pairs(rows, a, b)
@@ -532,7 +544,7 @@ def real_figures(data):
     body = []
     for i, (rows, a, b, xl, yl, xr, yr, xt, yt, xf) in enumerate(specs):
         xy, r, n = one(a, b, rows)
-        title = f"r = {r2(r)}" + ("" if rows is hoods else " (survey)")
+        title = f"r = {r2(r)}" +("" if rows is hoods else " (survey)")
         body.append(real_panel(i * 250 + 4, 0, 250, 270, xy, xr, yr, xt, yt, xl, yl, title, xf).svg())
     figs["06-pairs.svg"] = svg_doc(760, 270, "\n".join(body), "Three scatterplots of real pairs: income and uninsured, young residents and poverty, music hours and anxiety")
     return figs

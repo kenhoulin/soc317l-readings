@@ -1,10 +1,497 @@
 ---
 title: "ANOVA"
-description: "Use ANOVA to compare several group means and read the output."
+description: "Compare three or more group means with a single test, by weighing the differences between groups against the differences inside them."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Use ANOVA to compare several group means and read the output.
+## 1. The fine print about the dog
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+You found the apartment. It is on the bus line, you can afford it, and the oven works. You are in the leasing office signing pages without reading them, as everybody does, when the manager slides one more across the desk. PET ADDENDUM.
+
+Your roommate stops writing. For two weeks she has been visiting a dog at the shelter. He has one ear that stands up and one that gave up. His card says "American Pit Bull Terrier," and the first line under *Restricted breeds* says the same thing, near enough. "It's just the label," she says. "Somebody at the shelter looked at him and guessed."
+
+On the bus home you both have the same thought. This lease is not the only one with that page. If dogs with certain labels are turned away from many apartments, do they sit in the shelter longer? You have the City's records, and you know how to compare two groups. But the shelter does not have two kinds of dogs. You pick the four most common labels, and now you have four averages and one question.
 :::
+
+![Page 11 of the lease.](../images/15-lease.svg){fig-alt="Drawing of a paper titled Pet Addendum. It allows two pets of up to 50 pounds each, and lists restricted breeds, including any mix: pit bull terrier, German shepherd, Rottweiler, and Doberman pinscher. Somebody has circled pit bull terrier in orange and written: but look at him?? Below: Breed is decided by the property manager."}
+
+## 2. The idea
+
+### Three groups or more
+
+The [t test](13-t-test.qmd) compares two means. Life often comes in more than two. Do first-years, juniors, and seniors work different hours? Does life expectancy differ among the city's ten council districts? Do four kinds of dogs wait different lengths of time?
+
+The variables have the same shape as before: a nominal variable that sorts cases into groups, and a number you can average. There are just more groups. The test for this is the **analysis of variance**, or **ANOVA** (say "uh-NO-vuh").
+
+### Why not a t test for every pair?
+
+With four breeds you could run a t test on each pair: pit bulls and Chihuahuas, pit bulls and Labradors, and so on. There are six pairs. What is wrong with six t tests?
+
+Each test at α = 0.05 has a 5 percent chance of a false alarm when nothing is going on. That is the [Type I error](10-statistical-significance.qmd) you agreed to. Run six and you have six chances to be fooled. If the tests were independent, the chance of at least one false alarm would be 1 − 0.95⁶, which is 26 percent.
+
+| Groups | Pairs to test | Chance of at least one false alarm (up to about) |
+|---:|---:|---:|
+| 3 | 3 | 14% |
+| 4 | 6 | 26% |
+| 5 | 10 | 40% |
+
+You would still be writing "p < .05" as though the risk were 5 percent. ANOVA asks one question about all the groups at once, so there is one test and one 5 percent.
+
+### Two kinds of differences
+
+Here is how it works, and it is cleverer than you might expect. In any set of groups there are two kinds of differences.
+
+- **Between groups:** the group means differ from one another.
+- **Within groups:** cases in the *same* group differ from one another.
+
+The second kind is noise. Two dogs with the same label can wait 3 days and 300. That tells you how much things vary for reasons that have nothing to do with the label. So it gives you a ruler. If the group means differ by much more than the ordinary noise would produce, the label probably matters.
+
+Look at the two panels in Figure 1. Both show three students each from three classes, and how many hours a week they work for pay. In both panels the averages are the same: 4, 8, and 12 hours. In which one would you bet that class year really matters?
+
+![Figure 1. The same three averages, with little noise and with a lot.](../images/15-between.svg){fig-alt="Two dot plots of hours of paid work for first-years, juniors, and seniors, three students in each. The group means are 4, 8, and 12 in both. On the left, students in the same class are within 4 hours of one another, and F is 12. On the right, they are spread over 8 hours and the classes overlap, and F is 3."}
+
+On the left, everybody in a class works about the same number of hours, and the classes barely touch. On the right, the students in each class are all over the place, and averages of 4, 8, and 12 could easily be the luck of which three students you happened to ask.
+
+ANOVA turns that judgment into a number, called **F**:
+
+**F = differences between groups ÷ differences within groups**
+
+If the groups are really all the same, the top is only noise, just like the bottom, and F comes out near 1. The bigger F is, the harder it is to blame on chance.
+
+### The hypotheses
+
+- **H₀:** All the population means are equal (μ₁ = μ₂ = μ₃ = μ₄).
+- **H₁:** At least one of them is different.
+
+Read H₁ again. It does *not* say that all of the means are different from one another. One odd group is enough. ANOVA tells you *that* there is a difference somewhere. It does not tell you where.
+
+::: {.box .remember}
+### Remember: signal over noise
+
+Every test so far has divided what you found by what chance usually does. z and t divided a gap by a standard error. F divides the variation *between* groups by the variation *inside* them. The top is the signal, and the bottom is the noise.
+:::
+
+::: {.box .why}
+### Why is a test about means called an analysis of *variance*?
+
+Because with three or more groups, there is no single "gap" to put on top. You could subtract the second mean from the first, but what do you do with the third? You need one number that says how spread out *several* means are. You already own one: the **variance** from [Chapter 4](04-center-spread.qmd). Four group means that are close together have a small variance, and four that are far apart have a large one.
+
+So ANOVA treats the group means as if they were data points and asks how much they vary. It splits all the variation in the data into a part between groups and a part within groups, and compares the two. The question is about means. The tool is variance.
+:::
+
+::: {.box .history}
+### History: the man in the potato field
+
+In 1919 Ronald Fisher, a brilliant and quarrelsome young mathematician, took a job at Rothamsted, an agricultural station north of London. It had been running experiments on wheat since the 1840s and had decades of records that nobody had fully analyzed. Fisher was hired to see what could be squeezed out of them.
+
+His problem was yours, in mud. A field of wheat has a different yield every year because of the manure, the rain, the weeds, and the soil, all at the same time. How do you tell which part of the variation comes from what? In a paper in 1921 he split the total variation into pieces, one for each cause and one for what was left over. Two years later he and his colleague Winifred Mackenzie did it for varieties of potato grown with different kinds of manure.
+
+You will use the same table that came out of that work, although yours is about dogs. The American statistician George Snedecor named the ratio **F**, for Fisher, in 1934. It was meant as a compliment. Fisher, it is said, did not care for it.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** Measure how much the group means vary, measure how much cases vary inside the groups, and divide the first by the second.
+
+**Step 2. In color.** When all the groups are the same size, the formula is short.
+
+::: {.formula}
+$$\term{a}{F} = \frac{\term{b}{MS_{between}}}{\term{c}{MS_{within}}}$$
+
+$$\term{b}{MS_{between}} = \term{d}{n} \times \term{e}{s_{\bar{x}}^2}$$
+
+$$\term{c}{MS_{within}} = \text{average of the } s^2$$
+
+- [F]{.term .term-a} is the **test statistic**: how many times larger the variation between groups is than the noise.
+- [MS~between~]{.term .term-b} ("mean square between") is the variation **between** groups.
+- [MS~within~]{.term .term-c} ("mean square within") is the variation **within** groups, the average of their variances, s². "Mean square" is an old name for a variance.
+- [n]{.term .term-d} is the number of cases **in each group**.
+- [s²~x̄~]{.term .term-e} is the variance **of the group means**, as if they were a small set of data.
+:::
+
+**Step 3. How the pieces work together.** The bottom is easy: take each group's variance, s², and average them. You did the same for two groups when you built the pooled standard deviation in the [last chapter](14-effect-size.qmd).
+
+The top needs one extra piece, the n. Remember that averages wobble less than individuals: the variance of a mean is the variance of individuals divided by n. To compare the spread of *means* with the spread of *individuals* fairly, you multiply it back by n. Then, if the groups are really the same, the top and the bottom both estimate the same thing, and F is about 1.
+
+Now the tight panel in Figure 1. The hours are 2, 4, 6 for first-years; 6, 8, 10 for juniors; and 10, 12, 14 for seniors.
+
+1. **Between.** The three means are 4, 8, and 12. They sit −4, 0, and 4 from their own mean of 8, so their variance is (16 + 0 + 16) ÷ (3 − 1) = 16. There are n = 3 students per group, so MS~between~ = 3 × 16 = 48.
+2. **Within.** Each group's variance is 4 (for 2, 4, and 6, that is (4 + 0 + 4) ÷ 2), so their average is 4. MS~within~ = 4.
+3. **Divide.** F = 48 ÷ 4 = 12.
+
+In the spread-out panel, the means are the same, so the top is still 48. But each group's variance is 16, and F = 48 ÷ 16 = 3. The same averages with more noise make a smaller F.
+
+- **Means farther apart make F bigger.**
+- **More cases per group make F bigger.**
+- **More variety inside the groups makes F smaller.**
+
+It is the same list as for t. That is not a coincidence. With exactly two groups, F is t squared. For trip length in Chapter 13 (weekdays against weekend days), the equal-variances t was {{< var ch15.tf.t >}}, and an ANOVA on the same 40 days gives F = {{< var ch15.tf.F >}}, which is t squared with all its decimals, and exactly the same p-value.
+
+### Two degrees of freedom
+
+F has two of them, one for the top and one for the bottom.
+
+- **Between:** the number of groups minus 1. With 3 groups, 2.
+- **Within:** the number of cases minus the number of groups. With 9 students in 3 groups, 6.
+
+Together they pick the curve that turns F into p. In Excel, `=F.DIST.RT(F, df between, df within)` gives p. For the tight panel, `=F.DIST.RT(12,2,6)` returns 0.008, so we reject the null. For the spread-out panel, `=F.DIST.RT(3,2,6)` returns 0.125, and we fail to reject.
+
+The letters RT stand for "right tail," and that is the only tail that counts. F is built from squares, so it can never be negative, and groups that differ in *any* direction push F up. A small F is never evidence of a difference. **So you never double the p-value from an F test.**
+
+**Step 4. Put in the numbers.** Four random samples of 50 dogs, one for each label:
+
+| Label on the card | Mean days | s | s² |
+|---|---|---|---|
+| American Pit Bull Terrier | {{< var ch15.pitbull.mean >}} | {{< var ch15.pitbull.s >}} | {{< var ch15.pitbull.var >}} |
+| Chihuahua - Smooth | {{< var ch15.chihuahua.mean >}} | {{< var ch15.chihuahua.s >}} | {{< var ch15.chihuahua.var >}} |
+| German Shepherd | {{< var ch15.germanshepherd.mean >}} | {{< var ch15.germanshepherd.s >}} | {{< var ch15.germanshepherd.var >}} |
+| Labrador Retriever | {{< var ch15.labrador.mean >}} | {{< var ch15.labrador.s >}} | {{< var ch15.labrador.var >}} |
+
+s² is computed before s is rounded.
+
+::: {.formula-steps}
+1. [s²~x̄~]{.term .term-e}, the variance of the four means, computed before rounding them, is {{< var ch15.f.vm >}}.
+2. [MS~between~]{.term .term-b} = [n]{.term .term-d} × [s²~x̄~]{.term .term-e} = 50 × {{< var ch15.f.vm >}} = {{< var ch15.f.msb >}} (using all the decimals), with 4 − 1 = {{< var ch15.f.df1 >}} degrees of freedom.
+3. [MS~within~]{.term .term-c} = the average of {{< var ch15.pitbull.var >}}, {{< var ch15.chihuahua.var >}}, {{< var ch15.germanshepherd.var >}}, and {{< var ch15.labrador.var >}} = {{< var ch15.f.msw >}}, with 200 − 4 = {{< var ch15.f.df2 >}} degrees of freedom.
+4. [F]{.term .term-a} = {{< var ch15.f.msb >}} ÷ {{< var ch15.f.msw >}} = {{< var ch15.f.F >}}.
+5. The area to the right of F is {{< var ch15.f.p >}}.
+:::
+
+**Step 5. What it tells you.** The labels' averages vary about {{< var ch15.f.F >}} times as much as noise alone would make them. Figure 2 shows how unusual that is. If all four population means were equal, F would be under {{< var ch15.f.crit >}} in 19 samples out of 20.
+
+![Figure 2. What F looks like when all the population means are equal.](../images/15-f.svg){fig-alt="The F curve with 3 and 196 degrees of freedom. It rises steeply to a peak below 1 and falls off to the right. A small shaded tail holds 5 percent of the area beyond {{< var ch15.f.crit >}}. Our F of {{< var ch15.f.F >}} is marked far out to the right, where the curve is flat on the axis."}
+
+::: {.box .watchout}
+### Watch out: after a significant F, the job is half done
+
+"At least one mean is different" is a frustrating answer. Which one? Always go back to the group means and look. If you need to test particular pairs, use t tests with a stricter line, because you are back to testing many things at once. A simple rule, named after the Italian mathematician Carlo Bonferroni, is to **divide α by the number of tests**. For six pairs, that is 0.05 ÷ 6 = 0.0083. Section 4 does this for the dogs.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+**Who:** 200 dogs adopted from the Austin Animal Center between May 2025 and December 21, 2026, in four random samples of 50, one for each of the four most common breed labels. The rows are dogs, not people. **What:** days from arrival to adoption. The breed is what the shelter wrote on the card, and it is usually judged by eye. **Source:** {{< var src.breeds.cite >}} [Austin Animal Center Outcomes on the City's data portal]({{< var src.breeds.url >}}). [Download dog-breeds.xlsx](../datasets/dog-breeds.xlsx) or read the [dog breeds codebook](../datasets.qmd#dog-breeds). This section also uses all the dog adoptions, in [adopted-dogs.xlsx](../datasets/adopted-dogs.xlsx) ([adopted dogs codebook](../datasets.qmd#adopted-dogs)), and the MetroBike trips by day, in [bike-days.xlsx](../datasets/bike-days.xlsx) ([bike days codebook](../datasets.qmd#bike-days)).
+:::
+
+1. **Research question.** Do dogs with different breed labels wait different lengths of time to be adopted?
+2. **Hypotheses.** H₀: the four population means are equal. H₁: at least one is different.
+3. **Significance level.** α = 0.05.
+4. **Data.** Four groups of 50, with means of {{< var ch15.pitbull.mean >}} (pit bull), {{< var ch15.chihuahua.mean >}} (Chihuahua), {{< var ch15.germanshepherd.mean >}} (German shepherd), and {{< var ch15.labrador.mean >}} days (Labrador).
+5. **Test.** F({{< var ch15.f.df1 >}}, {{< var ch15.f.df2 >}}) = {{< var ch15.f.F >}}, p {{< var ch15.f.p >}}.
+6. **Decision and plain-English conclusion.** Reject the null. "Average time in the shelter differed by breed label, F({{< var ch15.f.df1 >}}, {{< var ch15.f.df2 >}}) = {{< var ch15.f.F >}}, p < .001. Dogs labeled pit bull waited longest, {{< var ch15.pitbull.mean >}} days on average, and Chihuahuas left soonest, after {{< var ch15.chihuahua.mean >}}."
+
+Each dot in Figure 3 is one dog. The thick line is the mean of its group.
+
+![Figure 3. Two hundred dogs, by the label on the card.](../images/15-breeds.svg){fig-alt="Four rows of dots, one dot per dog, on a scale from 0 to 640 days. Pit bulls are spread from 1 to {{< var ch15.pitbull.max >}} days with a mean of {{< var ch15.pitbull.mean >}}. Chihuahuas bunch near 0 with a mean of {{< var ch15.chihuahua.mean >}}. German shepherds and Labradors bunch below 50 days with a few very long stays, and means of {{< var ch15.germanshepherd.mean >}} and {{< var ch15.labrador.mean >}}."}
+
+### Which labels differ?
+
+The F test says that something differs. To see what, here are the six pairs, each with a two-sample t test and the stricter line of 0.0083.
+
+| Pair | Gap (days) | p | Below 0.0083? |
+|----------------------|--------:|:----------|:----------|
+| Pit bull and Chihuahua | {{< var ch15.pairs.psg >}} | {{< var ch15.pairs.ps >}} | Yes |
+| Pit bull and Labrador | {{< var ch15.pairs.plg >}} | {{< var ch15.pairs.pl >}} | Yes |
+| Pit bull and German shepherd | {{< var ch15.pairs.pgg >}} | {{< var ch15.pairs.pg >}} | Yes |
+| German shepherd and Chihuahua | {{< var ch15.pairs.cgg >}} | {{< var ch15.pairs.cg >}} | Yes |
+| Labrador and Chihuahua | {{< var ch15.pairs.clg >}} | {{< var ch15.pairs.cl >}} | Yes |
+| German shepherd and Labrador | {{< var ch15.pairs.glg >}} | {{< var ch15.pairs.gl >}} | No |
+
+One of the five changes sides with a different test. For German shepherds and Chihuahuas, Excel's type 3 test, which does not assume equal variances, gives p = {{< var ch15.pairs.cgw >}}, just over the line.
+
+So dogs labeled pit bull wait longest. Chihuahuas probably leave soonest, though two of their comparisons are close to the line. (The figures from *all* the adoptions of these breeds, not only our samples, show the same order at the top and bottom: {{< var ch15.pitbull.full >}} days for pit bulls and {{< var ch15.chihuahua.full >}} for Chihuahuas.)
+
+### How big, and what does it mean?
+
+F has its own effect size, called **eta squared**. It is the share of all the variation that lies between the groups (Section 5 shows where to find it in Excel's table). In these samples, the label goes with about {{< var ch15.f.eta >}} percent of the variation. Across all the adoptions of these four labels, it is about {{< var ch15.full.eta >}} percent. Eta squared from a sample is a rough estimate. Either way, most of the variation comes from other things: age, health, charm, luck, one floppy ear.
+
+What ANOVA cannot tell you is *why*. Apartment rules are one possible reason. A 2021 study sponsored by two pet advocacy organizations found that 92 percent of rentals that allow pets restrict them by type, number, breed, or weight. But bigger dogs may wait longer for other reasons, and Chihuahuas are small. Our data have no column for "the lease said no." To separate size from label, you would need to compare dogs of the same size with different labels, and [Chapter 18](18-regression-2.qmd) shows how to do that kind of thing. And only adopted dogs are in the file. Dogs that were transferred to rescues, or are still waiting, are not counted.
+
+Two features of these data deserve a note. Waiting times are skewed, with a few very long stays, and the groups are not equally spread out: the standard deviation is {{< var ch15.chihuahua.s >}} for Chihuahuas and {{< var ch15.pitbull.s >}} for pit bulls. ANOVA assumes that the values in each group are roughly normal, or that the groups are large (about 30 or more). It assumes roughly equal spreads: as a rule of thumb, the largest standard deviation should be no more than about twice the smallest. Here it is about four times. It also assumes that the cases are independent: one dog's wait tells you nothing about another's. It is forgiving when the groups are large and equal in size, as here, and the result is so clear that no reasonable change to the method would undo it. With small or lopsided groups, be careful.
+
+### When nothing is going on
+
+It helps to see what a null result looks like. The bike-share records cover 189 weekdays. Do Mondays, Tuesdays, Wednesdays, Thursdays, and Fridays differ?
+
+| Mean for | Mon | Tue | Wed | Thu | Fri | F(4, 184) | p |
+|---|---|---|---|---|---|---|---|
+| Trips per day | {{< var ch15.trips.mon >}} | {{< var ch15.trips.tue >}} | {{< var ch15.trips.wed >}} | {{< var ch15.trips.thu >}} | {{< var ch15.trips.fri >}} | {{< var ch15.trips.F >}} | {{< var ch15.trips.p >}} |
+| Trip length (minutes) | {{< var ch15.mins.mon >}} | {{< var ch15.mins.tue >}} | {{< var ch15.mins.wed >}} | {{< var ch15.mins.thu >}} | {{< var ch15.mins.fri >}} | {{< var ch15.mins.F >}} | {{< var ch15.mins.p >}} |
+
+The number of trips differs from day to day by dozens, and F is {{< var ch15.trips.F >}}. That is even less variation than noise usually produces. Fail to reject. The *length* of trips is another matter: F = {{< var ch15.mins.F >}} is significant at 0.05, and the means suggest why. Trips get longer toward Friday, as if the weekend were leaking backward.
+
+::: {.box .funfact}
+### Fun fact: what kind of dog is that?
+
+Your roommate's defense of the dog was that somebody had guessed. She has science on her side.
+
+Researchers at the University of Florida and their colleagues asked 16 staff members at four shelters, including four veterinarians, to say what breeds they saw in 120 dogs. Then they tested the dogs' DNA. By that measure, 25 of the 120 had ancestry from pit bull-type breeds. Together, the staff had labeled 62 of the 120 as pit bull types, more than twice as many. They made the opposite mistake as well. Depending on the person, staff picked out between 33 and 75 percent of the dogs that really did have that ancestry.
+
+Think about what that means for our ANOVA. The variable is not *breed*. It is *what somebody wrote on a card*. In the language of [Chapter 3](03-variables-measurement.qmd), it is a measure with a validity problem. And yet the card may be exactly what matters, because the card is what the family reads, and so does the property manager. A label does not have to be true to have consequences. Sociologists have been saying that about people for a very long time.
+:::
+
+## 5. How to do it in Excel
+
+Excel does ANOVA with an add-in called the **Analysis ToolPak**. It comes with Excel but is switched off until you ask for it. You will need it again in Chapter 18.
+
+**Turn it on (once).** On Windows, go to File, then Options, then Add-ins. At the bottom, next to Manage, choose Excel Add-ins and click Go. Check Analysis ToolPak and click OK. On a Mac, go to Tools, then Excel Add-ins, and check Analysis ToolPak. A Data Analysis button appears on the Data tab.
+
+**Run it.** [Download dog-breeds.xlsx](../datasets/dog-breeds.xlsx), open it, and click Enable Editing if you see Protected View.
+
+1. On the Data tab, click **Data Analysis**, choose **Anova: Single Factor**, and click OK.
+2. **Input Range:** select <code>{{< var ch15.x.all >}}</code>, all four columns with their headings.
+3. **Grouped By:** Columns.
+4. Check **Labels in First Row**, because row 1 holds names and not numbers.
+5. **Alpha:** leave 0.05.
+6. **Output Range:** click the circle, then the box, then cell F1. Click OK.
+
+Notice how the file is laid out: **one column per group**. The tool insists on it. If your data have one column of breeds and one of days, you must first copy each breed's days into its own column. The rows mean nothing here. The dogs in row 2 have never met.
+
+Excel prints two tables. The first lists each group's count, sum, average, and variance. The second is the ANOVA table:
+
+| Source of Variation | SS | df | MS | F | P-value | F crit |
+|---|---:|---:|---:|---:|---:|---:|
+| Between Groups | {{< var ch15.f.ssb >}} | {{< var ch15.f.df1 >}} | {{< var ch15.f.msb >}} | {{< var ch15.f.F >}} | {{< var ch15.f.pexcel >}} | {{< var ch15.f.crit >}} |
+| Within Groups | {{< var ch15.f.ssw >}} | {{< var ch15.f.df2 >}} | {{< var ch15.f.msw >}} | | | |
+| Total | {{< var ch15.f.sst >}} | {{< var ch15.f.dft >}} | | | | |
+
+Read it from right to left.
+
+- **P-value** is the answer. Compare it with 0.05. Do not double it. Excel prints very small numbers in scientific notation: {{< var ch15.f.pexcel >}} is {{< var ch15.f.pplain >}}.
+- **F crit** is the F you would have needed at α = 0.05. Ours is far past it.
+- **F** is the first MS divided by the second.
+- **MS** is SS divided by df.
+- **SS**, the "sum of squares," adds up squared distances. Within: each dog's distance from its own group's mean. Between: each group mean's distance from the overall mean, counted once for every dog in the group. Between + Within = Total. Between divided by Total, {{< var ch15.f.ssb >}} ÷ {{< var ch15.f.sst >}}, is eta squared, {{< var ch15.f.eta2 >}}.
+
+<details>
+<summary>Without the ToolPak, or in Google Sheets</summary>
+
+Google Sheets has no built-in ToolPak, but when the groups are the same size you can build F from the formula in Section 3. In a fresh copy of the file, put these in columns F and G, with labels in column E.
+
+| Cell | What | Type this |
+|---|---|---|
+| F1 to F4 | the four means | <code>{{< var ch15.x.mean >}}</code>, and the same for columns B, C, and D |
+| G1 to G4 | the four variances | <code>{{< var ch15.x.var >}}</code>, and the same for columns B, C, and D |
+| F6 | MS between | `=50*VAR.S(F1:F4)` |
+| F7 | MS within | `=AVERAGE(G1:G4)` |
+| F8 | F | `=F6/F7` |
+| F9 | p | `=F.DIST.RT(F8,3,196)` |
+
+It gives the same F and the same p. It is also a good way to check that you understand where the ToolPak's numbers come from.
+
+</details>
+
+## 6. Try it yourself: interactive
+
+Pull three groups apart, or bury them in noise, and watch F.
+
+**What this shows.** Each dot is a dog in one of three groups, each thick bar is a group mean, and the dashed line is the mean of all the dogs. You set how far apart the *true* means are, how much dogs vary inside each group, and how many dogs there are. The table gives both mean squares, F, and p. Until you press a Draw button, the sample means equal the true means. Reset brings that sample back.
+
+**What to try.**
+
+1. At the start, neighboring true means are 10 days apart (20, 30, and 40) and the standard deviation inside each group is 15. What is F, and is it significant?
+2. Raise the standard deviation to 20. Which mean square changed, and which did not?
+3. Go back to 15 and move the true means only 5 days apart. Then raise the number of dogs per group to 50.
+4. Set the distance between the true means to 0, so that the null is true. Press **Draw 100 samples** and read the count of "significant" results. How many false alarms do you get? How many did you expect?
+
+<link rel="stylesheet" href="../widgets/unit3-widgets.css">
+<div class="u3-widget anova-explorer"></div>
+<script src="../widgets/unit3-common.js" defer></script>
+<script src="../widgets/15-anova-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, the arrow keys change a slider, and Enter presses a button.*
+
+**What you should have noticed.** F starts at 4.44 and is significant. With more noise, only the mean square *within* grows, and F falls to 2.50, which is not. A 5-day distance is invisible with 10 dogs per group and clear with 50. And with no true difference at all, about 5 draws in 100 are still "significant." That is your 5 percent, and one test is all you should spend it on.
+
+## 7. Key ideas in review
+
+**When to use it**
+
+- Three or more groups and a number you can average: **ANOVA**. (Section 2)
+- Do not run a t test on every pair instead. Many tests mean many chances of a false alarm: up to about 26 percent with four groups. (Section 2)
+
+**The formula**
+
+- **F = variation between groups ÷ variation within groups**, or MS~between~ ÷ MS~within~. When the null is true, F is near 1. (Sections 2 and 3)
+- df: groups − 1 on top, and cases − groups on the bottom. (Section 3)
+- F is never negative, and it uses only the right tail. Never double its p-value. (Section 3)
+- With two groups, F = t². (Section 3)
+
+**Reading the result**
+
+- A significant F says that **at least one** mean is different. Look at the means to see which. To test pairs, divide α by the number of pairs. (Sections 3 and 4)
+- Eta squared, SS between ÷ SS total, is the share of the variation that goes with the groups. (Sections 4 and 5)
+- ANOVA assumes independent cases, roughly normal values in each group (or groups of about 30 or more), and a largest standard deviation no more than about twice the smallest. It is forgiving when the groups are large and equal in size. (Section 4)
+- The hand formula works only for equal group sizes. (Section 3)
+
+**In Excel**
+
+- Data, Data Analysis, Anova: Single Factor. One column per group, with labels in the first row. (Section 5)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. All different**
+
+An ANOVA on average rent in five neighborhoods gives p = 0.01. A student writes: "The five neighborhoods all have different average rents." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+A significant F says that *at least one* population mean is different. Four neighborhoods could have the same average and one could stand out. Look at the means, and test pairs with a stricter α if you need to know. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. Ten little t tests**
+
+A student compares the sleep of students in five majors by running a t test on each of the ten pairs. One of them, history and chemistry, has p = 0.04. The student writes: "History majors sleep significantly more than chemistry majors." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+With ten tests, the chance of at least one false alarm is up to about 40 percent, so one p of 0.04 is close to what you would expect from nothing. Start with one ANOVA. If it is significant, compare pairs at 0.05 ÷ 10 = 0.005. (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Two tails**
+
+The ToolPak shows P-value = 0.03. H₁ says that the means are "different," so a student doubles it to 0.06 and fails to reject. **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+F has only one tail that counts, the right one. Differences in any direction make F larger, so the p-value already covers all of them. p = 0.03: reject the null at 0.05. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. Twelve times longer**
+
+F = {{< var ch15.f.F >}} for the dogs. A student writes: "Pit bulls waited 12 times longer than other dogs." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+F compares two kinds of *variation*. It is not a ratio of two averages. The means are {{< var ch15.pitbull.mean >}} days for pit bulls and {{< var ch15.germanshepherd.mean >}} for German shepherds, the next-longest group, about twice as long. To say how much longer, use the means. (Sections 3 and 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. The strange output**
+
+A student has one column of ZIP codes and one column of inspection scores. They select both, run Anova: Single Factor, and get an astronomical F. "Hugely significant!" **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The tool took the two columns as two groups and compared the average ZIP code, about 78,700, with the average score, about 90. Those are indeed different. Each ZIP code's *scores* need a column of their own. (Section 5)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="mc" answer="3"}
+You want to know whether average commute time differs among bus riders, drivers, cyclists, and people who walk. Which test fits?
+
+- A one-sample Z test
+- One paired t test
+- ANOVA
+- Six t tests at the 0.05 level
+
+::: {.explain}
+Four groups and a number to average. ANOVA asks one question about all four and keeps the false alarm risk at 5 percent.
+:::
+:::
+
+::: {.check type="num" answer="4" tolerance="0"}
+MS between is 200 and MS within is 50. What is F? Give the exact value.
+
+::: {.explain}
+200 ÷ 50 = 4. The means vary four times as much as noise alone would make them.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+If the null hypothesis is true, about how large should F be?
+
+- 0
+- About 1
+- About 5
+- As large as the number of groups
+
+::: {.explain}
+When the groups are really the same, both mean squares measure the same noise, so their ratio is near 1.
+:::
+:::
+
+::: {.check type="num" answer="57" tolerance="0"}
+Three groups of 20 people each. What are the *within* degrees of freedom? Give the exact value.
+
+::: {.explain}
+60 cases − 3 groups = 57. (Between: 3 − 1 = 2.)
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: an F of 0.4 means that the groups differ in the negative direction.
+
+::: {.explain}
+False. F has no direction. An F below 1 means that the group means vary even less than noise usually makes them, so there is no evidence of a difference.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+Which change would make F *larger*, if everything else stays the same?
+
+- More variety inside each group
+- Fewer cases in each group
+- Group means that are closer together
+- Group means that are farther apart
+
+::: {.explain}
+Means that are farther apart raise the top of the ratio. The other three all make F smaller.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+An ANOVA of four groups gives p = 0.62. What should you do next?
+
+- Report that the test found no significant differences, and stop.
+- Run all six t tests to find the difference that ANOVA missed.
+- Conclude that the four means are exactly equal.
+- Double p to 1.24.
+
+::: {.explain}
+With no significant F, there is nothing to follow up. Hunting through pairs brings back the false alarms that ANOVA was meant to prevent. And a p-value can never be above 1.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: running an ANOVA on two groups gives the same p-value as a two-sample t test with equal variances.
+
+::: {.explain}
+True. With two groups, F = t², and the p-values match. The t test is ANOVA's simplest case.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/15-anova.qmd).
+
+### Sources
+
+- Opening image: a drawing made for these readings.
+- Fisher at Rothamsted: [Wikipedia: Ronald Fisher](https://en.wikipedia.org/wiki/Ronald_Fisher) and [Wikipedia: Winifred Mackenzie](https://en.wikipedia.org/wiki/Winifred_Mackenzie). The letter F: Dave Giles, ["Whose F-distribution was it?"](https://davegiles.blogspot.com/2012/08/whose-f-distribution-was-it.html).
+- Breed identification: Olson et al. (2015), "Inconsistent identification of pit bull-type dogs by shelter staff," *The Veterinary Journal* 206, 197–202, [abstract of the article](https://europepmc.org/article/MED/26403955); the four veterinarians are mentioned in this [ScienceDaily summary](https://www.sciencedaily.com/releases/2016/02/160217140622.htm).
+- Pets and rentals: [Human Animal Bond Research Institute and Michelson Found Animals (2021)](https://habri.org/pressroom/20210719).
+- Excel: [Load the Analysis ToolPak](https://support.microsoft.com/en-us/excel/load-the-analysis-toolpak-in-excel) and [F.DIST.RT](https://support.microsoft.com/en-us/office/f-dist-rt-function-d74cbb00-6017-4ac9-b7d7-6049badc0520). Google Sheets: [F.DIST.RT in Google Sheets](https://support.google.com/docs/answer/6055799).

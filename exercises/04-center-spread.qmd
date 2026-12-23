@@ -13,32 +13,32 @@ Questions 1 to 4 use one list. A student bought tickets to five live shows this 
 
 ## Questions
 
-::: {.check type="num" answer="40" tolerance="0.01"}
-**1.** What is the mean ticket price, in dollars?
+::: {.check type="num" answer="40" tolerance="0"}
+**1.** What is the mean ticket price, in dollars? Give the exact value.
 
 ::: {.explain}
 Add the prices: 20 + 35 + 35 + 50 + 60 = 200. Divide by 5 to get 40. Excel: `=AVERAGE(20,35,35,50,60)`.
 :::
 :::
 
-::: {.check type="num" answer="35" tolerance="0.01"}
-**2.** What is the median ticket price?
+::: {.check type="num" answer="35" tolerance="0"}
+**2.** What is the median ticket price? Give the exact value.
 
 ::: {.explain}
 The list is sorted and has five values, so the median is the third one: 35. The middle position is (5 + 1) ÷ 2 = 3.
 :::
 :::
 
-::: {.check type="num" answer="35" tolerance="0.01"}
-**3.** What is the mode of the ticket prices?
+::: {.check type="num" answer="35" tolerance="0"}
+**3.** What is the mode of the ticket prices? Give the exact value.
 
 ::: {.explain}
 The price 35 appears twice and every other price appears once, so the mode is 35.
 :::
 :::
 
-::: {.check type="num" answer="40" tolerance="0.01"}
-**4.** What is the range of the ticket prices?
+::: {.check type="num" answer="40" tolerance="0"}
+**4.** What is the range of the ticket prices? Give the exact value.
 
 ::: {.explain}
 Largest minus smallest: 60 − 20 = 40. Excel: `=MAX(20,35,35,50,60)-MIN(20,35,35,50,60)`.
@@ -58,8 +58,8 @@ Genre is nominal. The categories have no order, so there is no middle category a
 :::
 :::
 
-::: {.check type="num" answer="4" tolerance="0.01"}
-**6.** Six friends went to 0, 2, 3, 5, 9, and 30 live shows since August. What is the median?
+::: {.check type="num" answer="4" tolerance="0"}
+**6.** Six friends went to 0, 2, 3, 5, 9, and 30 live shows since August. What is the median? Give the exact value.
 
 ::: {.explain}
 Six values is an even count, so the median is the midpoint of the middle two: (3 + 5) ÷ 2 = 4.
@@ -74,19 +74,19 @@ True. The middle two values are still 3 and 5, so the median is still 4. The mea
 :::
 :::
 
-::: {.check type="num" answer="2.58" tolerance="0.01"}
-**8.** Four students went to 3, 5, 7, and 9 shows. What is the sample standard deviation?
+::: {.check type="num" answer="2.58" tolerance="0.005"}
+**8.** Four students went to 3, 5, 7, and 9 shows. What is the sample standard deviation? Round to two decimals.
 
 ::: {.explain}
 The mean is 24 ÷ 4 = 6. The distances are −3, −1, 1, and 3, and their squares are 9, 1, 1, and 9. They add to 20. Divide by n − 1 = 3 to get 6.67, then take the square root: about 2.58. Excel: `=STDEV.S(3,5,7,9)`.
 :::
 :::
 
-::: {.check type="num" answer="6.67" tolerance="0.01"}
-**9.** What is the variance of the list in question 8? It is in shows squared.
+::: {.check type="num" answer="6.67" tolerance="0.005"}
+**9.** What is the variance of the list in question 8? It is in shows squared. Round to two decimals.
 
 ::: {.explain}
-The variance is the sum of squared distances divided by n − 1: 20 ÷ 3 = 6.67 shows squared. It is the square of the standard deviation: 2.58 × 2.58 is about 6.67 (6.66 with the rounded 2.58). Excel: `=VAR.S(3,5,7,9)`.
+The variance is the sum of squared distances divided by n − 1: 20 ÷ 3 = 6.67 shows squared. It is the square of the standard deviation: 2.58 × 2.58 = 6.66, or 6.67 before rounding. Excel: `=VAR.S(3,5,7,9)`.
 :::
 :::
 
@@ -103,8 +103,8 @@ Every price moves up by 5, so the center moves up by 5: the mean goes from 40 to
 :::
 :::
 
-::: {.check type="num" answer="2.24" tolerance="0.01"}
-**11.** Suppose the four students in question 8 (3, 5, 7, and 9 shows) are the whole group you care about, such as every member of a small club. What is the population standard deviation?
+::: {.check type="num" answer="2.24" tolerance="0.005"}
+**11.** Suppose the four students in question 8 (3, 5, 7, and 9 shows) are the whole group you care about, such as every member of a small club. What is the population standard deviation? Round to two decimals.
 
 ::: {.explain}
 The sum of squared distances is still 20. For a population, divide by N = 4 instead of n − 1 = 3: 20 ÷ 4 = 5, and the square root of 5 is about 2.24. This is smaller than the sample answer of 2.58. Excel: `=STDEV.P(3,5,7,9)`.
@@ -113,4 +113,4 @@ The sum of squared distances is still 20. For a population, divide by N = 4 inst
 
 ## Next
 
-When you finish, do these calculations in Excel on the adopted dogs file (`adopted-dogs.xlsx`, linked in section 5 of the chapter). Then go on to lab 3.
+When you finish, open `adopted-dogs.xlsx` (linked in section 5 of the chapter) and find the count, mean, median, and sample standard deviation of `AgeYears` (column F) in Excel. Compare the count with the {{< var src.dogs.n >}} rows to see how many ages are blank. Then go on to lab 3, and read [chapter 5](../chapters/05-charts.qmd), on reading and making charts.

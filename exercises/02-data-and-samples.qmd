@@ -1,11 +1,11 @@
 ---
-title: "Data, unit of analysis, population and sample: practice set"
+title: "Data, unit of analysis, population, and sample: practice set"
 description: "Twelve practice questions on the unit of analysis, population and sample, statistic and parameter, and the sample proportion, set around Austin shows and Longhorn sports."
 ---
 
 ## Before you start
 
-This practice set belongs to the [Data, unit of analysis, population and sample chapter](../chapters/02-data-and-samples.qmd). It is for practice only and is not graded. You need paper, or a calculator for three of the questions.
+This practice set belongs to the [Data, unit of analysis, population, and sample chapter](../chapters/02-data-and-samples.qmd). It is for practice only and is not graded. You need paper, or a calculator for three of the questions.
 
 Remember from [chapter 1](../chapters/01-why-statistics.qmd): a statistical claim has to be checked by a person. Every question here is a version of the first check, which is to ask who was counted and who the claim is about.
 
@@ -39,8 +39,8 @@ The population is who the question is about. The organization asked about UT und
 :::
 :::
 
-::: {.check type="num" answer="0.75" tolerance="0.005"}
-**3.** What is the sample proportion who have been to a live show this semester? Give a decimal.
+::: {.check type="num" answer="0.75" tolerance="0"}
+**3.** What is the sample proportion who have been to a live show this semester? Give the exact value as a decimal.
 
 ::: {.explain}
 The count is 60 and the sample size is 80. 60 ÷ 80 = 0.75, or 75 percent. The bottom is everyone asked, not the 20 who said no.
@@ -114,16 +114,16 @@ Her question is about this season's home matches, and she has all 14. That is po
 :::
 :::
 
-::: {.check type="num" answer="0.3" tolerance="0.005"}
-**9.** In a lab section of 30 students, 9 live in West Campus. What proportion of the section lives in West Campus? Give a decimal.
+::: {.check type="num" answer="0.3" tolerance="0"}
+**9.** In a lab section of 30 students, 9 live in West Campus. What proportion of the section lives in West Campus? Give the exact value as a decimal.
 
 ::: {.explain}
 9 ÷ 30 = 0.30, or 30 percent.
 :::
 :::
 
-::: {.check type="num" answer="30" tolerance="0.5"}
-**10.** In a sample of 120 students, the proportion who went to at least one home football game is 0.25. How many students in the sample went to at least one?
+::: {.check type="num" answer="30" tolerance="0"}
+**10.** In a sample of 120 students, the proportion who went to at least one home football game is 0.25. How many students in the sample went to at least one? Give the exact value.
 
 ::: {.explain}
 The proportion is the count divided by the sample size, so the count is the proportion times the sample size: 0.25 × 120 = 30 students.
@@ -147,7 +147,7 @@ Inference goes from a sample to a population. Only the second sentence makes a c
 **12.** True or false: a convenience sample of 5,000 people is always a better guide to a population than a random sample of 500.
 
 ::: {.explain}
-False. A random sample of 500 misses only by the luck of the draw. A convenience sample can lean toward one answer, and more people do not remove the lean. The chapter's interactive shows this: bigger tailgate samples pile up more tightly around the wrong answer.
+False. If most of the people drawn answer, a random sample of 500 misses mainly by the luck of the draw. A convenience sample can lean toward one answer, and more people do not remove the lean. The chapter's interactive shows this: bigger tailgate samples pile up more tightly around the wrong answer.
 :::
 :::
 

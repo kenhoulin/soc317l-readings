@@ -1,13 +1,20 @@
 """Scan the rendered site (_site) for common problems. Exit 1 if any are found.
 
 Checks: images without alt, pages without lang, broken internal links (files
-and #anchors), unresolved {{< var shortcodes, and "TODO" / "coming soon"
+and #anchors), unresolved {{< var shortcodes, empty Shortcode spans and ?var: placeholders, and "TODO" / "coming soon"
 outside stub chapters (pages containing a .stub-note element), and data files:
 the site must not contain any .csv/.tsv/.xls/.xlsx file except those listed in
 ALLOWED_DATA_FILES (privacy: no row-level data from any dataset on the public site).
 PDFs: every page in chapters/ and exercises/ must carry its "Download PDF" link
 (a.pdf-download) and the light/dark switch and the hide/show menu button, and when PDFs were built (any .pdf under chapters/ or exercises/, or the
 CI environment variable is set) every such page must have a PDF of at least 10 KB and one page.
+No PDF there may link to a file on the computer that built it (/URI (file:).
+Accessibility, checked in the static HTML (what site-ui-body.html repairs in the browser, such as
+Quarto's role="navigation" on links, is not checked): duplicate ids; in <main>, an image with empty
+alt, alt over 400 characters or equal to the figure caption, a header row whose first cell is empty,
+vague link text ("here", "codebook", ...) and one link text used for two targets; a table inside a
+<legend>; a check-yourself form control without a label; a numeric check-yourself question whose key
+is not a whole number, has a tolerance of 0.01 or less and does not say how to round (or "Give the exact value.").
 Standard library only. Usage: python tools/check_site.py [site_dir]
 """
 import os
@@ -25,6 +32,15 @@ SITE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_site"
 ALLOWED_DATA_FILES = {p.relative_to(ROOT).as_posix() for p in (ROOT / "datasets").glob("*.xlsx")}
 DATA_SUFFIXES = {".csv", ".tsv", ".xls", ".xlsx"}
 
+MAX_ALT = 400
+VAGUE_LINK_TEXT = {"here", "this", "link", "click here", "download the file", "codebook"}
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta",
+             "source", "track", "wbr"}
+
+
+def squash(parts):
+    return " ".join("".join(parts).split())
+
 
 class Page(HTMLParser):
     def __init__(self):
@@ -40,6 +56,120 @@ class Page(HTMLParser):
         self.color_toggle = False
         self.sidebar_btn = False
         self._skip = 0
+        # accessibility checks
+        self.open = []       # open elements, innermost last: (tag, record or None)
+        self.id_seen = set()
+        self.dup_ids = []
+        self.empty_alt = []
+        self.alts = []       # (src, alt) of images in <main>
+        self.links_text = [] # (visible text, href) of links in <main>
+        self.tables_in_legend = 0
+        self.empty_headers = 0
+        self.caption_alts = []  # src of images whose alt repeats the caption
+        self.controls = []   # (attrs, wrapped in <label>) inside check-yourself blocks
+        self.label_for = set()
+        self.checks = []     # numeric check-yourself blocks
+
+    def inside(self, tag):
+        return any(t == tag for t, _ in self.open)
+
+    def records(self, kind):
+        return [r for _, r in self.open if r and r["kind"] == kind]
+
+    def a11y_start(self, tag, a, cls):
+        record = None
+        # Quarto writes each light/dark stylesheet <link> twice over with one id: not ours to change.
+        if "id" in a and not (tag == "link" and "quarto-color-scheme" in cls):
+            if a["id"] in self.id_seen:
+                self.dup_ids.append(a["id"])
+            self.id_seen.add(a["id"])
+        in_main = tag == "main" or self.inside("main")
+        if tag == "img" and in_main:
+            alt = a.get("alt")
+            src = a.get("src", "?")
+            if src.startswith("data:"):
+                src = src[:40] + "..."
+            if alt is not None:
+                if not alt.strip():
+                    self.empty_alt.append(src)
+                self.alts.append((src, alt))
+                for figure in self.records("figure"):
+                    figure["imgs"].append((src, alt))
+        if (tag == "a" and a.get("href") and in_main and not self.inside("nav")
+                and "footnote-back" not in cls):
+            record = {"kind": "a", "href": a["href"], "text": []}
+        elif tag == "figure" and in_main:
+            record = {"kind": "figure", "imgs": [], "caption": []}
+        elif tag == "figcaption":
+            record = {"kind": "figcaption"}
+        elif tag == "table":
+            if self.inside("legend"):
+                self.tables_in_legend += 1
+        elif tag == "tr" and in_main and self.inside("thead"):
+            record = {"kind": "tr", "cells": 0, "first": [], "open": False}
+        elif tag in ("th", "td") and self.records("tr"):
+            self.records("tr")[-1]["cells"] += 1
+            record = {"kind": "cell"}
+        elif "check-yourself" in cls:
+            record = {"kind": "check", "type": a.get("data-type"), "answer": a.get("data-answer"),
+                      "tolerance": a.get("data-tolerance"), "id": a.get("id", "?"), "question": []}
+            if record["type"] == "num":
+                self.checks.append(record)
+        elif "cy-more" in cls:
+            record = {"kind": "question"}
+        elif tag == "legend":
+            record = {"kind": "question"}
+        if tag == "label" and a.get("for"):
+            self.label_for.add(a["for"])
+        if (tag in ("input", "select", "textarea") and self.records("check")
+                and a.get("type") not in ("hidden", "button", "submit", "reset")):
+            self.controls.append((a, self.inside("label")))
+        # an image or a named element also counts as content of a header cell
+        if tag in ("img", "math", "svg"):
+            self.cell_content(a.get("alt") or (tag if tag != "img" else ""))
+        if tag not in VOID_TAGS:
+            self.open.append((tag, record))
+
+    def a11y_end(self, tag):
+        for i in range(len(self.open) - 1, -1, -1):
+            if self.open[i][0] == tag:
+                closed = self.open[i:]
+                del self.open[i:]
+                for _, r in reversed(closed):
+                    if r:
+                        self.a11y_close(r)
+                return
+
+    def a11y_close(self, r):
+        if r["kind"] == "a":
+            self.links_text.append((squash(r["text"]), r["href"]))
+        elif r["kind"] == "tr":
+            if r["cells"] and not squash(r["first"]):
+                self.empty_headers += 1
+        elif r["kind"] == "figure":
+            # captions start "Figure 3. ": compare the text after the number
+            caption = re.sub(r"^Figure \d+\w*\.\s*", "", squash(r["caption"])).rstrip(".").casefold()
+            for src, alt in r["imgs"]:
+                if caption and " ".join(alt.split()).rstrip(".").casefold() == caption:
+                    self.caption_alts.append(src)
+
+    def cell_content(self, data):
+        rows = self.records("tr")
+        if rows and rows[-1]["cells"] == 1 and self.records("cell"):
+            rows[-1]["first"].append(data)
+
+    def a11y_data(self, data):
+        if self.inside("annotation"):   # TeX source inside MathML, never shown
+            return
+        for link in self.records("a"):
+            link["text"].append(data)
+        if self.records("figcaption"):
+            for figure in self.records("figure")[-1:]:
+                figure["caption"].append(data)
+        self.cell_content(data)
+        if self.records("question"):
+            for check in self.records("check"):
+                check["question"].append(data)
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -67,14 +197,17 @@ class Page(HTMLParser):
                 self.links.append((tag, a[attr]))
         if tag in ("script", "style"):
             self._skip += 1
+        self.a11y_start(tag, a, cls)
 
     def handle_endtag(self, tag):
         if tag in ("script", "style") and self._skip:
             self._skip -= 1
+        self.a11y_end(tag)
 
     def handle_data(self, data):
         if not self._skip:
             self.text.append(data)
+            self.a11y_data(data)
 
 
 def parse(path):
@@ -89,7 +222,76 @@ def pdf_pages(path):
     return len(re.findall(rb"/Type\s*/Page[^s]", path.read_bytes()))
 
 
+def link_target(page, url):
+    """Where a link goes, so that two spellings of one address compare equal."""
+    parts = urlsplit(url)
+    if parts.scheme or parts.netloc:
+        return url
+    path = unquote(parts.path)
+    if not path:
+        target = page
+    else:
+        target = (SITE / path.lstrip("/")) if path.startswith("/") else (page.parent / path)
+        target = target.resolve()
+        if target.is_dir():
+            target = target / "index.html"
+    return f"{target}?{parts.query}#{unquote(parts.fragment)}"
+
+
+def number(value):
+    try:
+        return float((value or "").strip())
+    except ValueError:
+        return None
+
+
+def accessibility_problems(f, rel, p):
+    found = []
+    for i in sorted(set(p.dup_ids)):
+        found.append(f"{rel}: duplicate id: {i}")
+    for src in p.empty_alt:
+        found.append(f"{rel}: image with empty alt text: {src}")
+    for src, alt in p.alts:
+        if len(alt) > MAX_ALT:
+            found.append(f"{rel}: alt text is {len(alt)} characters (limit {MAX_ALT}): {src}")
+    for src in p.caption_alts:
+        found.append(f"{rel}: alt text repeats the figure caption: {src}")
+    for _ in range(p.tables_in_legend):
+        found.append(f"{rel}: table inside a <legend>")
+    for _ in range(p.empty_headers):
+        found.append(f"{rel}: table header row with an empty first cell")
+
+    for a, wrapped in p.controls:
+        if not (wrapped or a.get("aria-label") or a.get("aria-labelledby") or a.get("id") in p.label_for):
+            found.append(f"{rel}: check-yourself form control without a label: "
+                         f"{a.get('id') or a.get('name') or '?'}")
+
+    targets = {}
+    for text, href in p.links_text:
+        key = text.casefold()
+        if key in VAGUE_LINK_TEXT:
+            found.append(f"{rel}: vague link text '{text}' -> {href}")
+        elif text and not re.match(r"(https?://|www\.)\S+$", text, re.I):
+            targets.setdefault(key, (text, {}))[1].setdefault(link_target(f, href), href)
+    for text, urls in targets.values():
+        if len(urls) > 1:
+            found.append(f"{rel}: link text '{text}' goes to different places: {', '.join(urls.values())}")
+
+    for c in p.checks:
+        key, tolerance = number(c["answer"]), number(c["tolerance"])
+        if key is None:
+            found.append(f"{rel}: numeric check {c['id']}: key is not a number: {c['answer']!r}")
+        elif (not key.is_integer() and tolerance is not None and tolerance <= 0.01
+              # word starts only, so that "around" does not count as rounding advice
+              and not re.search(r"\b(round|decimal|exact)", squash(c["question"]), re.I)):
+            found.append(f"{rel}: numeric check {c['id']}: key {c['answer']} with tolerance {c['tolerance']} "
+                         f"and no rounding instruction: {squash(c['question'])}")
+    return found
+
+
 def main():
+    # messages quote page text, which the Windows console encoding cannot always show
+    sys.stdout.reconfigure(errors="replace")
     if not SITE.is_dir():
         print(f"ERROR: {SITE} not found. Run quarto render first.")
         return 1
@@ -104,6 +306,10 @@ def main():
                 problems.append(f"{rel}: data file in the built site (not in ALLOWED_DATA_FILES)")
 
     pdf_sections = ("chapters", "exercises")
+    for sec in pdf_sections:
+        for f in sorted(SITE.joinpath(sec).rglob("*.pdf")):
+            if re.search(rb"/URI\s*\(file:", f.read_bytes()):
+                problems.append(f"{f.relative_to(SITE).as_posix()}: PDF links to a local file (/URI (file:...))")
     pdfs_built = bool(os.environ.get("CI")) or any(
         SITE.joinpath(sec).glob("*.pdf") for sec in pdf_sections if SITE.joinpath(sec).is_dir())
     pdf_pages_seen = [f for f in files if f.parent.name in pdf_sections and f.parent.parent == SITE
@@ -135,10 +341,15 @@ def main():
             problems.append(f"{rel}: <html> has no lang attribute")
         for src in p.imgs_no_alt:
             problems.append(f"{rel}: image without alt text: {src}")
+        problems.extend(accessibility_problems(f, rel, p))
 
         text = " ".join(p.text)
         if re.search(r"\{\{(<|&lt;|%)", p.raw):
             problems.append(f"{rel}: unresolved shortcode ({{{{< ... >}}}}) in text")
+        if re.search(r"""data-__quarto_custom_type=["']Shortcode""", p.raw):
+            problems.append(f"{rel}: shortcode left unfilled (empty Shortcode span): a value is missing from the text")
+        if "?var:" in p.raw:
+            problems.append(f"{rel}: value not found by Quarto (?var:...): " + re.search(r"\?var:[\w.]*", p.raw).group(0))
         if not p.stub:
             if re.search(r"\bTODO\b", text):
                 problems.append(f"{rel}: contains TODO")

@@ -1,0 +1,140 @@
+---
+title: "Regression I: practice set"
+description: "Twelve practice questions on slopes, intercepts, predictions, residuals, and R squared."
+---
+
+## Before you start
+
+This practice set belongs to the [first chapter on regression](../chapters/17-regression-1.qmd). It is for practice only and is not graded. Have a calculator ready, and a spreadsheet for question 12.
+
+The line is Ŷ = a + bX, with b = r × s~y~ ÷ s~x~ and a = ȳ − b x̄. A residual is what happened minus what the line predicted.
+
+Questions 1 to 8 follow one study. Suppose you ask 30 students with campus jobs how many hours they worked last month (X) and how many dollars they put into savings (Y). The summary is:
+
+- mean hours x̄ = 40, with standard deviation s~x~ = 20
+- mean savings ȳ = \$100, with standard deviation s~y~ = \$37.50
+- correlation r = 0.80
+
+## Questions
+
+::: {.check type="num" answer="1.5" tolerance="0"}
+**1.** What is the slope, b? Give the exact value.
+
+::: {.explain}
+b = r × s~y~ ÷ s~x~ = 0.80 × 37.50 ÷ 20 = 1.5.
+:::
+:::
+
+::: {.check type="num" answer="40" tolerance="0"}
+**2.** What is the intercept, a? Give the exact value.
+
+::: {.explain}
+a = ȳ − b x̄ = 100 − 1.5 × 40 = 40.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**3.** What does the slope mean?
+
+- Each additional hour of work goes with \$1.50 more in savings, on average.
+- Students save \$1.50 a month.
+- Working one more hour makes a student save \$1.50 more.
+- Savings rise by 1.5 percent for each hour.
+
+::: {.explain}
+Units of Y per unit of X: dollars per hour. The third option claims cause, and nobody ran an experiment.
+:::
+:::
+
+::: {.check type="num" answer="130" tolerance="0"}
+**4.** What does the line predict for a student who worked 60 hours? Give the exact value.
+
+::: {.explain}
+40 + 1.5 × 60 = 40 + 90 = \$130.
+:::
+:::
+
+::: {.check type="num" answer="12" tolerance="0"}
+**5.** That student really saved \$142. What is the residual? Give the exact value.
+
+::: {.explain}
+142 − 130 = \$12. The student saved \$12 more than the line expected.
+:::
+:::
+
+::: {.check type="num" answer="0.64" tolerance="0"}
+**6.** What is R²? Give the exact value.
+
+::: {.explain}
+With one X, R² = r² = 0.80² = 0.64. Hours worked account for 64 percent of the variation in savings.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**7.** The hours in the sample ranged from 10 to 85. For which student is a prediction from this line *least* trustworthy?
+
+- 20 hours
+- 60 hours
+- 200 hours
+- 80 hours
+
+::: {.explain}
+200 hours is far outside the data. The line would say \$340, but it knows nothing about somebody who works that much. That is extrapolation.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+**8.** True or false: the line passes through the point (40, 100).
+
+::: {.explain}
+True. 40 + 1.5 × 40 = 100. A least-squares line always passes through the two means.
+:::
+:::
+
+Questions 9 to 12 use other data.
+
+::: {.check type="num" answer="3" tolerance="0"}
+**9.** In another study of 30 people, the slope is 0.90 and its standard error is 0.30. What is t? Give the exact value.
+
+::: {.explain}
+t = b ÷ SE = 0.90 ÷ 0.30 = 3. With df = 28, p = 0.006.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**10.** The correlation between X and Y in a study has p = 0.02. You now test the slope of the regression of Y on X in the same data. What p do you get?
+
+- 0.01
+- 0.02
+- 0.04
+- You cannot know without the standard error.
+
+::: {.explain}
+With one X, the test of the slope and the test of r are the same test, with the same t and the same p.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+**11.** The ten students with the lowest scores on the first quiz are sent to a workshop. On the second quiz, their average is higher. What should you check first?
+
+- Whether the p-value is one-tailed
+- Whether the line has a negative slope
+- Whether R² is above 0.50
+- Whether low scorers who did *not* go to the workshop also improved
+
+::: {.explain}
+They were chosen for being extreme, so some improvement is expected anyway. That is regression to the mean. A comparison group shows how much.
+:::
+:::
+
+::: {.check type="num" answer="5.2" tolerance="0"}
+**12.** Use a spreadsheet for this one. Type X = 1, 2, 3, 4 into A2 to A5 and Y = 10, 14, 21, 25 into B2 to B5. What is the slope? Give the exact value.
+
+::: {.explain}
+`=SLOPE(B2:B5,A2:A5)` returns 5.2, and `=INTERCEPT(B2:B5,A2:A5)` returns 4.5. If you got 0.19, you typed the X values first.
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, the second one on regression](../chapters/18-regression-2.qmd). It adds more predictors, so that you can compare like with like.

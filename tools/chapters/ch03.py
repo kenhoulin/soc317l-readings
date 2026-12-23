@@ -18,6 +18,7 @@ SORTED_VARS = [
     ("music", "Housing", "nominal"), ("music", "RentStruggle", "nominal"),
     ("mxmh", "Fav genre", "nominal"), ("mxmh", "Primary streaming service", "nominal"),
     ("music", "StayInAustin", "ordinal"), ("music", "YearsExperience", "ordinal"),
+    ("music", "AgeGroup", "ordinal"),
     ("mxmh", "Anxiety", "ordinal"), ("mxmh", "Frequency [Rock]", "ordinal"),
     ("music", "DistanceMiles", "ratio"), ("mxmh", "Hours per day", "ratio"),
     ("mxmh", "BPM", "ratio"),
@@ -26,6 +27,7 @@ SORTED_VARS = [
 # Answer choices in their natural order.
 HOUSING = ["Homeowner", "Renter", "Other"]
 STAY = ["Definitely No", "Maybe No", "Unsure", "Maybe Yes", "Definitely Yes"]
+AGE = ["18 to 24", "25 to 39", "40 to 54", "55 to 64", "65 or more"]
 STREAM = ["Spotify", "YouTube Music", "Apple Music", "Pandora", "Other streaming service",
           "I do not use a streaming service."]           # the order used for "code in listed order"
 
@@ -33,6 +35,12 @@ STREAM = ["Spotify", "YouTube Music", "Apple Music", "Pandora", "Other streaming
 def plain(x, d=2):
     """Integers without a decimal point, otherwise d decimals."""
     return str(int(round(x))) if abs(x - round(x)) < 1e-9 else f"{x:.{d}f}"
+
+
+def bare(x, d=2):
+    """Like plain, but an exact value is not padded (2.4, not 2.40)."""
+    s = plain(x, d)
+    return s.rstrip("0").rstrip(".") if "." in s else s
 
 
 def pct(k, n):
@@ -58,6 +66,7 @@ def levels_summary(data):
         assert col in data[ds][0], ("ch03.py: column missing from the data", ds, col)
     count = {lv: sum(1 for _d, _c, l in SORTED_VARS if l == lv) for lv in ("nominal", "ordinal", "interval", "ratio")}
     assert sum(count.values()) == len(SORTED_VARS)
+    assert count["interval"] == 0, "prose: none of the sorted variables is interval"
     return {
         "n_sorted": str(len(SORTED_VARS)),
         "n_nominal": str(count["nominal"]), "n_ordinal": str(count["ordinal"]),
@@ -110,21 +119,22 @@ def stream_codes(rows):
     return out
 
 
-def stay(rows):
-    vals = answered(rows, "StayInAustin")
-    assert set(vals) == set(STAY), set(vals)
+def age_groups(rows):
+    vals = answered(rows, "AgeGroup")
+    assert set(vals) == set(AGE), set(vals)
     n = len(vals)
-    c = [vals.count(a) for a in STAY]
-    top = max(range(len(STAY)), key=lambda i: c[i])
-    out = {"n": f"{n:,}", "median": ordinal_median(vals, STAY),
-           "mode": STAY[top], "mode_n": str(c[top]),
-           "mid_pos": f"position {(n + 1) // 2}" if n % 2 else f"positions {n // 2} and {n // 2 + 1}"}
+    c = [vals.count(a) for a in AGE]
+    top = max(range(len(AGE)), key=lambda i: c[i])
+    assert n % 2 == 0, "prose: two middle positions, with the same number of people on each side"
+    out = {"n": f"{n:,}", "median": ordinal_median(vals, AGE),
+           "mode": AGE[top], "mode_n": str(c[top]),
+           "mid_pos": f"positions {n // 2:,} and {n // 2 + 1:,}", "mid_before": f"{n // 2 - 1:,}"}
     run = 0
     for i, k in enumerate(c, start=1):
         run += k
         out[f"c{i}"] = str(k)
         out[f"cum{i}"] = f"{run:,}"
-    assert out["median"] == "Maybe Yes" and out["mode"] == "Definitely Yes", "prose: median and mode differ"
+    assert out["median"] == "40 to 54" and out["mode"] == "25 to 39", "prose: median and mode differ"
     return out
 
 
@@ -156,7 +166,8 @@ def distance_ladder(rows):
     binned = []
     for label, k in zip(order, b):
         binned += [label] * k
-    yes = sum(1 for v in vals if v > 10)
+    yes = sum(1 for v in vals if v >= 10)          # "10 miles or more": the same cut as the bins
+    assert yes == b[2] + b[3], "prose: the yes/no row can be worked out from the binned row"
     return {
         "n": f"{n:,}", "mean": f"{st.mean(vals):.2f}", "median": plain(st.median(vals), 1),
         "bin0": str(b[0]), "bin1": str(b[1]), "bin2": str(b[2]), "bin3": str(b[3]),
@@ -205,7 +216,7 @@ def mini_sheet():
         out[f"r{i + 2}"] = {"house": house[i], "plan": plan[i], "anx": str(anx[i]), "miles": str(miles[i])}
     renter = house.count("Renter")
     out["renter"] = str(renter)
-    out["renter_share"] = plain(renter / n)
+    out["renter_share"] = bare(renter / n)
     out["renter_pct"] = pct(renter, n)
     out["owner"] = str(house.count("Homeowner"))
     out["other"] = str(house.count("Other"))
@@ -221,11 +232,11 @@ def mini_sheet():
 
 
 def census_column(rows, columns):
-    """Where Housing sits in the downloaded file, for the Excel section."""
-    col = col_letter(columns.index("Housing"))
+    """Where HealthInsurance sits in the downloaded file, for the Excel section."""
+    col = col_letter(columns.index("HealthInsurance"))
     last = len(rows) + 1
-    return {"col": col, "last_row": str(last), "formula": f'=COUNTIF({col}2:{col}{last},&quot;Renter&quot;)',
-            "renter": str(answered(rows, "Housing").count("Renter")),
+    return {"col": col, "last_row": str(last), "formula": f'=COUNTIF({col}2:{col}{last},&quot;Yes&quot;)',
+            "yes": f'{answered(rows, "HealthInsurance").count("Yes"):,}',
             "stay_col": col_letter(columns.index("StayInAustin"))}
 
 
@@ -236,12 +247,13 @@ def small_checks():
     stretched = [{5: 10}.get(v, v) for v in answers]
     assert st.median(answers) == 4 and st.median(stretched) == 4
     out = {
-        "ord_mean_a": f"{st.mean(answers):.2f}", "ord_mean_b": f"{st.mean(stretched):.2f}",
+        "ord_mean_a": bare(st.mean(answers)), "ord_mean_b": bare(st.mean(stretched)),
+        "ord_sum_a": str(sum(answers)), "ord_sum_b": str(sum(stretched)),
         "ord_median": STAY[4 - 1],           # code 4 = Maybe Yes
     }
     # Spot the mistake: five made-up answers to "which app", coded 1 = TikTok, 2 = Instagram,
     # 3 = YouTube, 4 = Snapchat: codes 1, 1, 2, 4, 4.
-    out["app_mean"] = plain(st.mean([1, 1, 2, 4, 4]))
+    out["app_mean"] = bare(st.mean([1, 1, 2, 4, 4]))
     # Check yourself / practice: jersey numbers 3, 7, 11 and a ten-answer travel list.
     out["jersey_mean"] = plain(st.mean([3, 7, 11]))
     travel = ["Walk"] * 5 + ["Bus"] * 3 + ["Bike or scooter"] * 1 + ["Car"] * 1
@@ -253,7 +265,7 @@ def small_checks():
     out["nights_bins"] = "{}, {}, {}".format(sum(1 for v in nights if v == 0),
                                              sum(1 for v in nights if 1 <= v <= 2),
                                              sum(1 for v in nights if v >= 3))
-    assert out["app_mean"] == "2.40" and out["jersey_mean"] == "7" and out["travel_walk_pct"] == "50"
+    assert out["app_mean"] == "2.4" and out["jersey_mean"] == "7" and out["travel_walk_pct"] == "50"
     assert out["nights_mean"] == "2" and out["nights_bins"] == "1, 3, 2"
     assert out["ord_median"] == "Maybe Yes"
     return out
@@ -413,7 +425,7 @@ def fig_coding(chk):
         ya = y0 + 120
         vals = [code[a] for a in answers]
         mean, med = st.mean(vals), st.median(vals)
-        means.append(f"{mean:.2f}")
+        means.append(bare(mean))
         assert med == 4 and STAY[int(med) - 1] == chk["ord_median"]
         if i:
             b.append(_l(14, y0, 666, y0, GRID, 1))
@@ -439,7 +451,7 @@ def fig_coding(chk):
         b.append(f'<line x1="{sx(mean):.1f}" y1="{ytop}" x2="{sx(mean):.1f}" y2="{ya}" stroke="{ACCENT}" '
                  f'stroke-width="2.5" stroke-dasharray="6 4"/>')
         dx = -6 if anchor == "end" else 6
-        b.append(_t(sx(mean) + dx, ytop - 6, f"mean {mean:.2f}", 13, anchor, 700, ACCENT))
+        b.append(_t(sx(mean) + dx, ytop - 6, f"mean {bare(mean)}", 13, anchor, 700, ACCENT))
     assert means == [chk["ord_mean_a"], chk["ord_mean_b"]]
     W, H = 680, PH * 2
     title = (f"Two number lines with the same seven answers. Definitely Yes coded as 5: mean {means[0]}, middle answer "
@@ -459,15 +471,15 @@ def write_figures(figs):
 
 def variables(data):
     music, mxmh = data["music"], data["mxmh"]
-    house, plan, miles = housing(music), stay(music), distance_ladder(music)
+    house, miles = housing(music), distance_ladder(music)
     sheet_svg, sheet_info = fig_sheet(music, data["music_columns"])
     chk = small_checks()
     write_figures({"03-sheet.svg": sheet_svg, "03-coding.svg": fig_coding(chk)})
     return {
         "survey": levels_summary(data),
         "house": house,
+        "age": age_groups(music),
         "stream": stream_codes(mxmh),
-        "stay": plan,
         "anx": anxiety(mxmh),
         "miles": miles,
         "temp": temperature(),

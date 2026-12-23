@@ -1,0 +1,141 @@
+---
+title: "ANOVA: practice set"
+description: "Twelve practice questions on comparing three or more groups: mean squares, F, degrees of freedom, and reading Excel's table."
+---
+
+## Before you start
+
+This practice set belongs to the [chapter on ANOVA](../chapters/15-anova.qmd). It is for practice only and is not graded. Have a calculator ready, and a spreadsheet for question 12.
+
+Remember from the [chapter on the t test](../chapters/13-t-test.qmd): more noise inside the groups makes a gap harder to see. ANOVA uses the same idea for three groups or more. F is the variation *between* the groups divided by the variation *within* them.
+
+Questions 1 to 7 follow one study. Suppose a tenants' organization asks 25 randomly chosen renters in each of four neighborhoods what percent of their income goes to rent. The four means are 24, 28, 30, and 34 percent. The standard deviation is 10 in every neighborhood.
+
+## Questions
+
+::: {.check type="mc" answer="4"}
+**1.** Which pair of hypotheses is right?
+
+- H₀: all four sample means are equal. H₁: they are not.
+- H₀: all four population means are different. H₁: they are equal.
+- H₀: all four population means are equal. H₁: all four are different from one another.
+- H₀: all four population means are equal. H₁: at least one is different.
+
+::: {.explain}
+The null is about populations, and it says "no differences." The research hypothesis needs only one mean to be out of line.
+:::
+:::
+
+::: {.check type="num" answer="433.3" tolerance="0.05"}
+**2.** The variance of the four means is 17.33. What is MS between? Round to one decimal.
+
+::: {.explain}
+Multiply by the number of people in each group: 25 × 17.33 = 433.25, or about 433.3.
+:::
+:::
+
+::: {.check type="num" answer="100" tolerance="0"}
+**3.** What is MS within? Give the exact value.
+
+::: {.explain}
+It is the average of the group variances. Every group has a standard deviation of 10, so every variance is 100, and so is their average.
+:::
+:::
+
+::: {.check type="num" answer="4.33" tolerance="0.005"}
+**4.** What is F? Round to two decimals.
+
+::: {.explain}
+433.3 ÷ 100 = 4.33. The neighborhood averages vary more than four times as much as they would by chance alone.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**5.** What are the degrees of freedom, between and within?
+
+- 4 and 100
+- 3 and 96
+- 3 and 99
+- 24 and 96
+
+::: {.explain}
+Between: 4 groups − 1 = 3. Within: 100 people − 4 groups = 96.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+**6.** `=F.DIST.RT(4.33,3,96)` returns 0.007. What is the decision at the 0.05 level?
+
+- Reject the null. At least one neighborhood's average is different.
+- Reject the null. All four neighborhoods are different.
+- Double p to 0.014, then reject.
+- Fail to reject, because the largest gap is only 10 points.
+
+::: {.explain}
+F uses one tail and is never doubled. The test does not say which neighborhood differs. The means suggest where to look: the lowest, 24, and the highest, 34.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+**7.** True or false: if the standard deviation had been 20 in every neighborhood, F would have been only about 1.1.
+
+::: {.explain}
+True. MS within would be 20² = 400, and 433.3 ÷ 400 = 1.08. The means are the same, but with so much variety inside each neighborhood, they could easily differ this much by chance.
+:::
+:::
+
+Questions 8 to 12 are about using the test well.
+
+::: {.check type="num" answer="15" tolerance="0"}
+**8.** A researcher has six groups and wants to run a t test on every pair. How many tests is that? Give the exact value.
+
+::: {.explain}
+Each of the 6 groups pairs with 5 others, and each pair is counted twice: 6 × 5 ÷ 2 = 15. At 0.05 each, the chance of at least one false alarm is up to about 54 percent.
+:::
+:::
+
+::: {.check type="num" answer="3" tolerance="0"}
+**9.** An ANOVA table has lost some of its cells. Between groups: SS = 60, df = 2. Within groups: SS = 270, df = 27. What is F? Give the exact value.
+
+::: {.explain}
+MS is SS ÷ df. Between: 60 ÷ 2 = 30. Within: 270 ÷ 27 = 10. F = 30 ÷ 10 = 3.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+**10.** In question 9, how many groups and how many cases were there?
+
+- 2 groups and 27 cases
+- 2 groups and 29 cases
+- 3 groups and 30 cases
+- 3 groups and 27 cases
+
+::: {.explain}
+Between df is groups − 1, so there were 3 groups. Within df is cases − groups, so 27 + 3 = 30 cases.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+**11.** Your data have one row per person: column A is the person's neighborhood, and column B is the rent. What do you need to do before you run Anova: Single Factor?
+
+- Nothing. Select columns A and B.
+- Copy each neighborhood's rents into its own column.
+- Replace the neighborhoods with 1, 2, 3, and 4, and select both columns.
+- Sort the rents from low to high.
+
+::: {.explain}
+The tool treats each column as one group. If you select A and B as they are, Excel stops with an error because of the text, or, if the neighborhoods are numbers, compares the average code with the average rent.
+:::
+:::
+
+::: {.check type="num" answer="0.008" tolerance="0.0005"}
+**12.** Use a spreadsheet for this one. Three groups of 20 people each give F = 5.2. What is the p-value? Round to three decimals.
+
+::: {.explain}
+df = 2 and 57, and `=F.DIST.RT(5.2,2,57)` returns 0.008. If you got 0.992, you used `F.DIST`, which gives the area on the left.
+:::
+:::
+
+## Next
+
+When you finish, go on to the [next chapter, on testing a correlation](../chapters/16-correlation-inference.qmd). It moves from comparing groups to asking how two numbers go together.

@@ -1,10 +1,484 @@
 ---
 title: "Effect size and practical significance"
-description: "Tell a statistically significant result from an important one."
+description: "Measure how big a difference is with Cohen's d, and tell a significant result from an important one."
 ---
 
-::: {.stub-note}
-**What you will be able to do:** Tell a statistically significant result from an important one.
+## 1. An ad in the laundry room
 
-**Coming soon.** This chapter has not been published yet.
+::: {.story}
+It is almost midnight in the laundry room of your building off Riverside. The dryer has 31 minutes left, which it has been saying for a while. You are on the floor with your back against a warm machine, scrolling, with an exam in two days.
+
+An ad stops you. A cartoon fox. "STATISTICALLY PROVEN to raise your exam scores." And under it, as if somebody had been reading your syllabus: *p < 0.001*. It costs \$14.99 a month.
+
+A few weeks ago that would have meant nothing to you. Now you know what it says: if the app did nothing, a result like this would come up less than once in a thousand studies. That is strong evidence. You have your thumb over the button. Then you read the gray print. Twenty thousand students took part. Those with the app averaged 80.6 on the exam. Those without it averaged 80.0.
+
+Six-tenths of a point. The fox did not lie. So why do you feel cheated?
 :::
+
+![A very convincing fox.](../images/14-ad.svg){style="width: 100%;" fig-alt="Drawing of a phone showing an ad for an app called FocusFox, with a fox logo. It says: Statistically proven to raise your exam scores, p less than 0.001. Start for 14.99 dollars a month. In small gray print: 20,000 students. Average score with the app 80.6, without 80.0. Standard deviation 12."}
+
+## 2. The idea
+
+### "Significant" answers one question
+
+A significance test asks: *is there a difference at all, or could this be chance?* It is a good question. It is not the one you were asking in the laundry room. You wanted to know: *how much would it help me?*
+
+In everyday English, "significant" means important. In statistics it means only "hard to explain by chance." The ad works by letting you hear the first while it says the second.
+
+### Why a tiny gap can have a tiny p
+
+Think about how the t test from the [last chapter](13-t-test.qmd) works. It divides the gap by the standard error, and the standard error shrinks as the groups grow. So t mixes two things: how big the gap is, and how many people were studied. Watch what happens to the fox's 0.6 points as the study gets larger. The standard deviation of exam scores is 12 points in every row.
+
+| Students in each group | Gap | Standard error | t | p |
+|---:|---|---|---|---|
+| 50 | 0.6 points | 2.40 | 0.25 | 0.803 |
+| 500 | 0.6 points | 0.76 | 0.79 | 0.429 |
+| 10,000 | 0.6 points | 0.17 | 3.54 | less than 0.001 |
+
+t is computed before rounding.
+
+The app never got any better. Only the study got bigger. With enough people, a test can detect a gap that no human being would ever notice.
+
+It works the other way too. In a small study, a large and important gap can come out "not significant," because the standard error is so wide. You saw one in the last chapter: 20 weekdays and 20 weekend days could not confirm a difference of {{< var ch14.tr.gapabs >}} bike trips a day.
+
+So a p-value alone can mislead you in both directions. What is missing is the **effect size**: a measure of how big the difference is, which does not depend on how many people you studied.
+
+### First choice: the units you already have
+
+The simplest effect size is the gap itself, in its own units. Six-tenths of a point. Four minutes. Twenty-two days. If your reader knows what the units mean, stop there. Nobody needs a formula to judge "the average patient waited 40 minutes longer."
+
+### Second choice: how many standard deviations?
+
+Sometimes the units do not help. Suppose a program raises scores on a "sense of belonging" scale by 3 points. Is that a lot? You cannot say, because you do not know whether people usually differ on that scale by 1 point or by 50.
+
+You have solved this problem before. In [Chapter 8](08-normal-distribution.qmd), a z-score made one person's value meaningful by asking how many standard deviations it was from the mean. Do the same with a gap. **Cohen's d is the gap between two means, counted in standard deviations.**
+
+Figure 1 shows what d looks like. Each panel has two groups of people. In the panel labeled d = 0.2, their means are 0.2 standard deviations apart. In the one labeled d = 0.8, they are 0.8 apart.
+
+![Figure 1. What a small, a medium, and a large difference look like.](../images/14-overlap.svg){fig-alt="Three pairs of bell curves, one solid and one dashed. With d equal to 0.2, labeled small, the curves almost coincide and overlap by 92 percent. With d equal to 0.5, medium, they overlap by 80 percent. With d equal to 0.8, large, they overlap by 69 percent."}
+
+Even in the "large" panel of Figure 1, the two groups overlap a great deal. That is worth remembering whenever you read that one group of people "is" more anxious, more generous, or better at math than another. A difference between averages is not a wall between groups.
+
+### Four kinds of results
+
+Significance and size are separate, so a result can be any of four things.
+
+| Result | Small effect | Large effect |
+|---|---|---|
+| **Significant** | Probably not just chance, but it may not matter. *The fox.* | Probably not just chance, and worth attention. |
+| **Not significant** | No evidence of anything much. | Could be important, could be luck. The study was too small to say. |
+
+Only the box for a significant, large effect says "worth attention," and even there you need to ask: important to whom?
+
+::: {.box .remember}
+### Remember: significant is about chance
+
+From [Chapter 10](10-statistical-significance.qmd): p is the probability of a result at least this extreme if the null were true. It is not the size of the effect, and it is not the probability that the null is true.
+:::
+
+::: {.box .why}
+### Why divide by the standard deviation and not the standard error?
+
+Both have appeared in this course under a gap, so it is easy to mix them up. The *standard error* measures how much averages wobble, and it shrinks when you add people. Divide by it and you get t, which grows with the sample.
+
+The *standard deviation* measures how much people differ from one another. Studying more people does not make them more alike, so it stays about the same. Divide by it and you get d, which stays about the same too. Use the first to ask "is it real?" and the second to ask "is it big?"
+:::
+
+::: {.box .funfact}
+### Fun fact: the experiment on 689,003 people who did not know
+
+For one week in January 2012, Facebook changed what 689,003 of its users saw. For some, posts containing happy words were sometimes left out of the News Feed. For others, it was posts with sad words. Then the researchers counted the words that those people wrote in their own posts. The question was whether moods are contagious, even through a screen.
+
+The answer, published in a leading scientific journal in 2014, was yes. People who saw fewer happy posts wrote slightly fewer happy words. The result was statistically significant. The effect sizes ran from d = 0.001 to d = 0.02. Look again at the panel for d = 0.2 in Figure 1, and imagine the curves at least ten times closer together.
+
+The public was not upset about the effect size. People were angry that they had been in an experiment that nobody had told them about, and the journal later published a formal note of concern about consent. The authors had their own defense of the tiny number: on a network with so many users, even small effects can add up. Is that a good argument? By the end of this chapter you should have an opinion.
+:::
+
+## 3. The formula, piece by piece
+
+**Step 1. In words.** Take the gap between the two means and divide it by the typical standard deviation of the two groups.
+
+**Step 2. In color.** For two groups of the same size:
+
+::: {.formula}
+$$\term{a}{d} = \frac{\term{b}{\bar{x}_1 - \bar{x}_2}}{\term{c}{s_p}}$$
+
+$$\term{c}{s_p} = \sqrt{\frac{\term{d}{s_1^2} + \term{d}{s_2^2}}{2}}$$
+
+- [d]{.term .term-a} is **Cohen's d**, the number of standard deviations between the two means.
+- [x̄₁ − x̄₂]{.term .term-b} is the **gap** between the two means, the same top as in the t test.
+- [s~p~]{.term .term-c} is the **pooled standard deviation**, one number that stands for the spread inside both groups.
+- [s₁² and s₂²]{.term .term-d} are the two variances.
+:::
+
+**Step 3. How the pieces work together.** The bottom is an average of the two standard deviations, taken in a slightly roundabout way: average the *variances*, then take the square root. If the two standard deviations are equal, their average is simply that number.
+
+So for the fox: both groups have a standard deviation of 12, and d = 0.6 ÷ 12 = 0.05. The average app user scored one-twentieth of a standard deviation higher.
+
+Now change one piece at a time. Suppose a tutoring program raises the average from 78 to 84, again with a standard deviation of 12.
+
+- d = 6 ÷ 12 = 0.5. The gap is ten times the fox's, and so is d.
+- **Less variety makes d bigger.** If the standard deviation were 6, then d = 6 ÷ 6 = 1. When everybody scores about the same, 6 points sets you apart from the crowd.
+- **More people do nothing.** Adding people does not push d up or down. That is the point.
+
+<details>
+<summary>When the two groups differ in size</summary>
+
+The formula above is for groups of equal size, or close to it. Otherwise the larger group should count for more, as in the type 2 t test:
+
+$$s_p = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}$$
+
+Here the n's only decide how much each group counts. With equal groups, this turns into the simple average in Step 2.
+
+</details>
+
+<details>
+<summary>Cohen's d when there is one group, or pairs</summary>
+
+For a one-sample test, divide the gap from the benchmark by the sample's standard deviation: d = (x̄ − μ₀) ÷ s. For a paired test, divide the mean change by the standard deviation of the changes. That version measures the change against how much the changes vary, so compare it with the other kinds of d with care. The idea is the same each time: the gap, counted in standard deviations.
+
+</details>
+
+### Reading d
+
+Jacob Cohen, the psychologist who gave us d, also gave us words for it. This table adds two more ways to picture each size. The last column answers a concrete question: if you pick one person at random from each group, how often does the one from the higher group come out ahead? With no difference at all, it would be 50 percent. The overlap column is the share of the area under the two curves that they have in common.
+
+| d (ignore the sign) | Cohen's word | Overlap of the groups | The higher group's member wins |
+|---|---|---|---|
+| 0.2 | small | 92% | 56% of the time |
+| 0.5 | medium | 80% | 64% of the time |
+| 0.8 | large | 69% | 71% of the time |
+
+For the fox, d = 0.05 and the last column would say 51 percent. That is what \$14.99 a month buys.
+
+These percentages are for bell-shaped groups with similar spread. For lopsided data, such as days in a shelter, they are rough.
+
+Cohen explained his words with the heights of American girls. A small difference is the one between 15- and 16-year-olds: real, and you would never spot it in a hallway. A medium difference is 14 against 18. A large one is 13 against 18, which anybody can see.
+
+He also warned that using the words was "an operation fraught with many dangers," and meant them for cases where nothing better is available. Use them as a first impression, not as a verdict.
+
+### Putting in the numbers
+
+**Step 4. Put in the numbers.** In [Chapter 10](10-statistical-significance.qmd) you found that adopted dogs had waited longer in Austin's shelter than adopted cats. How big is that gap? For random samples of 500 dogs and 500 cats:
+
+::: {.formula-steps}
+1. [s₁²]{.term .term-d} = {{< var ch14.dc.s1 >}}² = {{< var ch14.dc.v1 >}}, and [s₂²]{.term .term-d} = {{< var ch14.dc.s2 >}}² = {{< var ch14.dc.v2 >}}.
+2. [s~p~]{.term .term-c} = the square root of ({{< var ch14.dc.v1 >}} + {{< var ch14.dc.v2 >}}) ÷ 2 = {{< var ch14.dc.sp1 >}} days.
+3. [x̄₁ − x̄₂]{.term .term-b} = {{< var ch14.dc.m1 >}} − {{< var ch14.dc.m2 >}} = {{< var ch14.dc.gap >}} days (using all the decimals).
+4. [d]{.term .term-a} = {{< var ch14.dc.gap >}} ÷ {{< var ch14.dc.sp1 >}} = {{< var ch14.dc.d >}}.
+:::
+
+**Step 5. What it tells you.** The averages are about a third of a standard deviation apart. By Cohen's words it is between small and medium, and nearer to small. It is small because waits vary so enormously: some dogs leave in two days, and some stay for a year.
+
+### Size and sample, put back together
+
+Here is a formula that ties the last two chapters together. For two groups of n cases each:
+
+**t = d × √(n ÷ 2)**
+
+Read it from left to right: *the strength of the evidence grows with the size of the effect and with the square root of the size of the study.* With d = 0.2 and 50 people per group, t = 0.2 × √25 = 1, which is not significant. With the same d and 800 per group, t = 0.2 × √400 = 4, which is. Whenever you see a p-value, you are looking at both ingredients mixed together. When you report d and n next to it, you separate them again.
+
+::: {.box .watchout}
+### Watch out: a smaller p is not a bigger effect
+
+Study A finds p = 0.04 and Study B finds p < 0.001. It is tempting to say that B found the stronger effect. Maybe B simply had more people. You cannot compare effects by comparing p-values. Compare the gaps, or compare the d's.
+:::
+
+## 4. Worked example on real data
+
+::: {.callout-note}
+## About the data
+Data from earlier chapters, now measured for size. The rows are animals, days, and kitchens, not people.
+
+- **Adopted animals:** days in the shelter for {{< var src.pets.n >}} adoptions from the Austin Animal Center, 500 dogs and 500 cats drawn at random. {{< var src.pets.cite >}} [Austin Animal Center Outcomes on the City's data portal]({{< var src.pets.url >}}). [Download pets-sample.xlsx](../datasets/pets-sample.xlsx) or read the [pets sample codebook](../datasets.qmd#pets-sample).
+- **Bike days:** average trip length and number of MetroBike trips on {{< var src.daysample.n >}} days drawn at random. See [Chapter 13, the t test](13-t-test.qmd). {{< var src.daysample.cite >}} [Austin MetroBike Trips on the City's data portal]({{< var src.daysample.url >}}). [Download bike-day-sample.xlsx](../datasets/bike-day-sample.xlsx) or read the [bike day sample codebook](../datasets.qmd#bike-day-sample).
+- **South Austin inspections:** the latest routine inspection score of {{< var ch14.so.n >}} places that serve food in ZIP code 78704. See [Chapter 11, the Z test](11-z-test.qmd). {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurants codebook](../datasets.qmd#restaurants).
+- **Latest and previous scores:** the two latest routine inspection scores of {{< var src.pairs.n >}} places that serve food in the Austin area. {{< var src.pairs.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.pairs.url >}}). [Download inspection-pairs.xlsx](../datasets/inspection-pairs.xlsx) or read the [inspection pairs codebook](../datasets.qmd#inspection-pairs).
+:::
+
+Here are five differences. You met the first four in earlier chapters, with a decision for each. The fifth uses the restaurant file from [Chapter 13](13-t-test.qmd), but all of it instead of one ZIP code. The column for size is new.
+
+| Comparison | Gap | n | p | d | Size |
+|--------------------------|----------|----------|--------------|-----|-----------|
+| Bike trip length, weekends and weekdays | {{< var ch14.mi.gapabs >}} minutes | 20 and 20 | {{< var ch14.mi.p >}} | {{< var ch14.mi.absd >}} | Large |
+| Bike trips per day, weekdays and weekends | {{< var ch14.tr.gapabs >}} trips | 20 and 20 | {{< var ch14.tr.p >}} | {{< var ch14.tr.absd >}} | Medium |
+| Days in the shelter, dogs and cats | {{< var ch14.dc.gap >}} days | 500 and 500 | {{< var ch14.dc.p >}} | {{< var ch14.dc.d >}} | Small |
+| South Austin (78704) inspection scores and 90 | {{< var ch14.so.mabs2 >}} points | {{< var ch14.so.n >}} | {{< var ch14.so.p >}} | {{< var ch14.so.absd >}} | Under "small" |
+| All restaurants, latest and previous score | {{< var ch14.al.mabs >}} points | {{< var ch14.al.n >}} pairs | {{< var ch14.al.p >}} | {{< var ch14.al.absd >}} | Almost nothing |
+
+Figure 2 draws the five effect sizes against Cohen's rules of thumb, 0.2, 0.5, and 0.8.
+
+![Figure 2. Five results, by size. The filled bars are statistically significant.](../images/14-results.svg){fig-alt="Horizontal bar chart of Cohen's d for five results, with dashed lines at 0.2, 0.5, and 0.8. Bike trip length {{< var ch14.mi.absd >}}; bike trips per day {{< var ch14.tr.absd >}}, an empty dashed bar because it is not significant; dogs and cats {{< var ch14.dc.d >}}; South Austin (78704) and 90, {{< var ch14.so.absd >}}; latest and previous scores {{< var ch14.al.absd >}}."}
+
+The p-value for South Austin comes from a t test. The Z test in [Chapter 11](11-z-test.qmd) gave 0.009.
+
+Compare the second row with the last one. (The fourth d is the one-sample kind and the last is the paired kind, both from Section 3. Measured against the spread of the scores themselves, the last would be {{< var ch14.al.absdsc >}}, still almost nothing.)
+
+- **The second row is not significant, and its effect is medium.** Weekdays may well have many more trips. The study had only 20 days a side. (All 264 days confirmed that they do.)
+- **The last row is highly significant, and its effect is next to nothing.** Across {{< var ch14.al.n >}} places, the average score slipped from {{< var ch14.al.before >}} to {{< var ch14.al.after >}}, about a quarter of a point. {{< var ch14.al.down >}} places went down, and {{< var ch14.al.up >}} went up. With so many pairs, even that is more than chance. It would be silly to write a headline about it.
+
+If all you had was the column of p-values, you would have ranked these two exactly the wrong way around.
+
+### Does it matter? Practical significance
+
+An effect has **practical significance** when it is big enough to make a difference to somebody. No formula can tell you that. It takes knowledge of the subject and an argument. Four questions help.
+
+1. **What is it in real units?** Always go back to days, dollars, and points.
+2. **For how many people, or how often?** A small effect repeated many times can be large.
+3. **What does it cost, and what does it cost to be wrong?**
+4. **Compared with what?** Is there something else that does more for the same money?
+
+Try it on the dogs. By Cohen's words, d = {{< var ch14.dc.d >}} is small. But go back to the units: dogs stayed about 22 days longer than cats. For every 100 dogs, that is about {{< var ch14.dc.per100 >}} extra days in a kennel, and a kennel with a dog in it is not available to the next dog. For a crowded shelter, "small" is a staffing problem, a food bill, and a waiting list.
+
+Now try it on the bikes. The effect on trip length is the largest in the table, with d = {{< var ch14.mi.absd >}}. In real units, it is {{< var ch14.mi.gapabs >}} minutes. That matters to the crew that stocks the racks, and probably to nobody else.
+
+So the words "small" and "large" describe where an effect stands among the ordinary differences between cases. They do not say whether to care.
+
+This is not only about bikes and dogs. Suppose a job-training program raises its graduates' earnings by \$400 a year, on average, in a study of 30,000 people, with p less than 0.001. Is that a success? It depends on what the program costs, on what else could be done with the money, and on what \$400 means to somebody who earns \$18,000. People who quote only the p-value have skipped the hard part.
+
+**How to report it.** Put the evidence and the size in the same breath. "Dogs waited about 22 days longer than cats before they were adopted ({{< var ch14.dc.m1 >}} against {{< var ch14.dc.m2 >}} days), a statistically significant but small difference, t({{< var ch14.dc.df >}}) = {{< var ch14.dc.t >}}, p < .001, d = {{< var ch14.dc.d >}}."
+
+::: {.box .history}
+### History: a tiny effect that people took seriously
+
+In the 1980s, 22,071 American doctors became the patients. Half of them took an aspirin every other day. The other half took a pill that looked the same and did nothing. Nobody knew who had which. Would aspirin prevent heart attacks?
+
+The aspirin part of the study was stopped early, because the answer had become clear. In the first published count, 189 doctors in the group without aspirin had had a heart attack, and 104 in the group with it.
+
+Then a psychologist named Robert Rosenthal worked out the effect size. He wrote the link between taking aspirin and having a heart attack as a correlation, the r from [Chapter 6](06-correlation-describing.qmd): r = 0.034. If you squared that, as researchers like to do, you would say that aspirin accounted for about one-tenth of 1 percent of the differences in who had a heart attack. By any rule of thumb, it is laughable. By the same count, 85 fewer doctors had heart attacks.
+
+Rosenthal's point was not that aspirin is a miracle. (Medical advice about aspirin has changed since then, so this is not a recommendation.) It was that a small number on a statistical scale can stand for something you would very much like to avoid. Always turn the effect back into people before you decide that it is small.
+:::
+
+## 5. How to do it in Excel
+
+Excel has no function for Cohen's d, so you build it. [Download pets-sample.xlsx](../datasets/pets-sample.xlsx), open it, and click Enable Editing if you see Protected View. On the Pets sheet, `DaysInShelter` is in column {{< var ch14.col >}}. The file is sorted by species: cats are in rows 2 to 501, and dogs are in rows 502 to 1001. Put the results in column M, with labels in column L.
+
+| Cell | Label | Type this | You get |
+|----|---------|----------------|-------|
+| M1 | Mean, dogs | <code>{{< var ch14.x.m1 >}}</code> | {{< var ch14.dc.m1 >}} |
+| M2 | Mean, cats | <code>{{< var ch14.x.m2 >}}</code> | {{< var ch14.dc.m2 >}} |
+| M3 | SD, dogs | <code>{{< var ch14.x.s1 >}}</code> | {{< var ch14.dc.s1 >}} |
+| M4 | SD, cats | <code>{{< var ch14.x.s2 >}}</code> | {{< var ch14.dc.s2 >}} |
+| M5 | Gap | `=M1-M2` | {{< var ch14.dc.gap >}} |
+| M6 | Pooled SD | `=SQRT((M3^2+M4^2)/2)` | {{< var ch14.dc.sp1 >}} |
+| M7 | Cohen's d | `=M5/M6` | {{< var ch14.dc.d >}} |
+| M8 | p | <code>{{< var ch14.x.t >}}</code> | 9.19E-07 |
+
+The last line is Excel's way of writing 0.000000919. Report it as "p < .001."
+
+The parentheses in M6 matter. Square both, add, divide by 2, and only then take the square root. Without the inner parentheses, Excel would divide only the cats' variance by 2.
+
+The same formulas work in Google Sheets.
+
+## 6. Try it yourself: interactive
+
+Set the size of an effect and the size of a study separately, and see which of them the p-value listens to.
+
+**What this shows.** The two curves are two groups of people whose means are d standard deviations apart, and the hatched part is where they overlap. The table gives Cohen's word for the effect, the overlap, and the p-value you would get with that many people in each group.
+
+**What to try.**
+
+1. Leave d at 0.10 and raise the number of people per group, step by step, up to 10,000. When does the result become significant? What happens to the picture?
+2. Set d to 0.80, a large effect, with 10 people per group. What is the decision?
+3. With d = 0.80, find the smallest study in the list that detects it.
+4. Move d to 2.00, the largest value here. Do the two groups still overlap?
+
+<link rel="stylesheet" href="../widgets/unit3-widgets.css">
+<div class="u3-widget effect-explorer"></div>
+<script src="../widgets/unit3-common.js" defer></script>
+<script src="../widgets/14-effect-explorer.js" defer></script>
+
+*Keyboard: Tab moves between the controls, the arrow keys change a slider, and Enter presses a button.*
+
+**What you should have noticed.** With d = 0.10, the result is not significant with 500 people per group and is with 1,000. The picture never changes. A large effect with only 10 people per group is not significant (p = 0.090), and 25 per group is enough to detect it. And even at d = 2.00, about a third of the two groups overlaps.
+
+## 7. Key ideas in review
+
+**Two questions, two numbers**
+
+- **p** answers "could this be chance?" **Effect size** answers "how big is it?" You need both. (Section 2)
+- p mixes the size of the effect with the size of the study: for two groups of the same size n, t = d × √(n ÷ 2). A huge study can make a trivial gap significant. A small study can miss a large one. (Sections 2 and 3)
+
+**Measuring size**
+
+- Use the original units when readers understand them. (Section 2)
+- **Cohen's d** = gap ÷ pooled standard deviation. It counts the gap in standard deviations, and adding people does not push it up or down. (Section 3)
+- Rules of thumb, ignoring the sign: 0.2 small, 0.5 medium, 0.8 large. They are a first impression, not a verdict. (Section 3)
+
+**Deciding whether it matters**
+
+- **Practical significance** is a judgment: the real units, how many people, what it costs, and compared with what. (Section 4)
+- Report the gap, the test, and the effect size together. (Section 4)
+
+**Careful**
+
+- Never compare effects by comparing p-values. (Section 3)
+- Even "large" differences between groups leave most people overlapping. (Section 2)
+
+## 8. Spot the mistake
+
+Each answer below contains a mistake that is easy to make in this chapter. Decide what went wrong before you look. Then select "Show the mistake" to check.
+
+::: {.spot}
+**Mistake 1. Highly significant**
+
+Suppose a survey of 40,000 adults finds that people who own a dog report 6.02 close friends and people who do not report 5.95. p is less than 0.001. A student writes: "Dog owners have a lot more friends. The result is highly significant." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+"Highly significant" describes the evidence, not the size. The gap is 0.07 of a friend. With 40,000 people, almost any gap is significant. A better sentence: "Dog owners reported slightly more close friends (6.02 against 5.95). The difference is statistically significant and very small." (Section 2)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 2. The wrong thing on the bottom**
+
+Two groups of 100 have means of 54 and 50, a standard deviation of 10 each, and a standard error of 1.41 for the gap. A student writes: "d = 4 ÷ 1.41 = 2.83, a huge effect." (2.83 uses the standard error before rounding.) **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The student divided by the standard error, and that gives t. Cohen's d divides by the standard deviation: 4 ÷ 10 = 0.4, a small-to-medium effect. (Sections 2 and 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 3. Nothing to see here**
+
+For the bike trips per day, p = {{< var ch14.tr.p >}}. A student writes: "Not significant, so the effect size is zero." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The effect in the sample is d = {{< var ch14.tr.absd >}}, a medium one. "Not significant" says that a study with 20 days a side cannot rule out chance. It does not say that the effect is zero or small. (Sections 2 and 4)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 4. A winner by p-value**
+
+Reading program A: p = 0.03. Reading program B: p < 0.001. A student on a school board writes: "Program B works better. Let's buy B." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+The p-values may differ only because B was tested on more children. Ask how many points each program added, or for each one's d, and then what each one costs. (Section 3)
+
+</details>
+:::
+
+::: {.spot}
+**Mistake 5. Thirty-one percent**
+
+A student reads d = {{< var ch14.dc.d >}} for dogs and cats and writes: "Dogs waited 31 percent longer than cats." **Can you spot the mistake?**
+
+<details>
+<summary>Show the mistake</summary>
+
+d is not a percent. It is a number of standard deviations: the two averages are {{< var ch14.dc.d >}} standard deviations apart. In days, dogs waited {{< var ch14.dc.m1 >}} and cats {{< var ch14.dc.m2 >}}. (Section 3)
+
+</details>
+:::
+
+## 9. Check yourself
+
+::: {.check type="num" answer="0.5" tolerance="0"}
+Two groups have means of 72 and 68, and both have a standard deviation of 8. What is Cohen's d? Give the exact value.
+
+::: {.explain}
+d = (72 − 68) ÷ 8 = 0.5, a medium effect.
+:::
+:::
+
+::: {.check type="tf" answer="true"}
+True or false: a study finds a gap between two means. If it is repeated with ten times as many people, and the means and standard deviations stay the same, d does not change and p gets smaller.
+
+::: {.explain}
+True. Adding people does not push d up or down. The standard error shrinks, so t grows and p falls.
+:::
+:::
+
+::: {.check type="mc" answer="3"}
+A study finds d = 0.75 and p = 0.12. What is the best reading?
+
+- There is no effect.
+- The effect is large and proven.
+- The effect in this sample is fairly large, but the study is too small to rule out chance.
+- The researchers made a mistake, because a large d must be significant.
+
+::: {.explain}
+Size and significance are separate. With few people, even a sizable d comes with a wide standard error. The next step is a larger study.
+:::
+:::
+
+::: {.check type="mc" answer="2"}
+Which of these tells you how *big* a difference is?
+
+- The p-value
+- The gap between the means
+- The significance level
+- The sample size
+
+::: {.explain}
+The gap, in its own units, is the simplest effect size. Cohen's d is the same gap counted in standard deviations.
+:::
+:::
+
+::: {.check type="mc" answer="4"}
+An effect of d = 0.05 on whether people vote is found in a study of a million people. A campaign manager says that it is worth paying for. Is that possible? Which answer gives the best reason?
+
+- No, because d is below 0.2.
+- No, because the sample was too large.
+- Yes, because the result must be significant.
+- Yes, because a tiny effect across millions of voters could change a close election, if the cost is low enough.
+
+::: {.explain}
+Practical significance depends on how many people are affected, what it costs, and what is at stake. That is a better reason than significance alone.
+:::
+:::
+
+::: {.check type="num" answer="3" tolerance="0"}
+Two groups of 450 people each differ by d = 0.2. Use t = d × √(n ÷ 2). What is t? Give the exact value.
+
+::: {.explain}
+√(450 ÷ 2) = √225 = 15, and 0.2 × 15 = 3. A small effect, clearly significant.
+:::
+:::
+
+::: {.check type="mc" answer="1"}
+With d = 0.8, about 69 percent of the two groups overlaps. What follows?
+
+- You cannot tell which group a person belongs to with much confidence from their score alone.
+- 69 percent of the results are due to chance.
+- The difference is not significant.
+- Everyone in the higher group scores above everyone in the lower group.
+
+::: {.explain}
+Even with a "large" difference in averages, most values could come from either group.
+:::
+:::
+
+::: {.check type="tf" answer="false"}
+True or false: an effect that is "small" by Cohen's rule of thumb is never worth acting on.
+
+::: {.explain}
+False. Dogs' longer stays are a "small" effect, and they fill thousands of kennel-days. Go back to the units and the number of cases.
+:::
+:::
+
+## 10. Practice set
+
+Continue with the [practice set for this chapter](../exercises/14-effect-size.qmd).
+
+### Sources
+
+- Opening image: a drawing made for these readings. The app does not exist.
+- Cohen's rules of thumb and warning: Jacob Cohen (1988), *Statistical Power Analysis for the Behavioral Sciences*, 2nd ed., as quoted in this [memo from Georgia State University](https://bpb-us-w2.wpmucdn.com/sites.gsu.edu/dist/2/9558/files/2023/03/Cohen-on-small-medium-and-large-effect-sizes.pdf); the examples of girls' heights are also described at [PhysPort](https://www.physport.org/recommendations/Entry.cfm?ID=93385).
+- Facebook: Kramer, Guillory, and Hancock (2014), *PNAS* 111, 8788–8790, [full text of the article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4066473), and the journal's [Editorial Expression of Concern](https://pmc.ncbi.nlm.nih.gov/articles/PMC4115552).
+- Aspirin: the [Physicians' Health Study](https://phs.bwh.harvard.edu/phs1.htm) and Rosenthal (1990), "How Are We Doing in Soft Psychology?" *American Psychologist* 45, 775–777, [text of Rosenthal's article](https://www.gwern.net/doc/statistics/decision/1990-rosenthal.pdf).
+- Excel: [T.TEST](https://support.microsoft.com/en-us/office/t-test-function-d4e08ec3-c545-485f-962e-276f7cbed055). Google Sheets: [T.TEST in Google Sheets](https://support.google.com/docs/answer/6055837) and the [Google Sheets function list](https://support.google.com/docs/table/25273?hl=en).

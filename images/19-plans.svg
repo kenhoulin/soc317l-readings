@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Plans to stay in Austin, by housing</title>
+<rect width="720" height="270" fill="#ffffff"/>
+<text x="118.0" y="84.0" font-size="16" text-anchor="end" font-weight="700" fill="#1f2933">Homeowners</text>
+<text x="118.0" y="103.0" font-size="13" text-anchor="end" font-weight="400" fill="#4a5560">757 people</text>
+<rect x="130.0" y="58.0" width="423.1" height="56.0" fill="#1f6f8b" fill-opacity="1" stroke="#ffffff"/>
+<text x="341.6" y="92.0" font-size="17" text-anchor="middle" font-weight="700" fill="#ffffff">76%</text>
+<rect x="553.1" y="58.0" width="105.0" height="56.0" fill="#d5dbe1" fill-opacity="1" stroke="#7b8791"/>
+<text x="605.7" y="92.0" font-size="17" text-anchor="middle" font-weight="700" fill="#1f2933">19%</text>
+<rect x="658.2" y="58.0" width="31.8" height="56.0" fill="#8a3d00" fill-opacity="1" stroke="#ffffff"/>
+<text x="690.0" y="52.0" font-size="17" text-anchor="end" font-weight="700" fill="#1f2933">6%</text>
+<text x="118.0" y="166.0" font-size="16" text-anchor="end" font-weight="700" fill="#1f2933">Renters</text>
+<text x="118.0" y="185.0" font-size="13" text-anchor="end" font-weight="400" fill="#4a5560">688 people</text>
+<rect x="130.0" y="140.0" width="293.0" height="56.0" fill="#1f6f8b" fill-opacity="1" stroke="#ffffff"/>
+<text x="276.5" y="174.0" font-size="17" text-anchor="middle" font-weight="700" fill="#ffffff">52%</text>
+<rect x="423.0" y="140.0" width="188.0" height="56.0" fill="#d5dbe1" fill-opacity="1" stroke="#7b8791"/>
+<text x="517.0" y="174.0" font-size="17" text-anchor="middle" font-weight="700" fill="#1f2933">34%</text>
+<rect x="611.0" y="140.0" width="79.0" height="56.0" fill="#8a3d00" fill-opacity="1" stroke="#ffffff"/>
+<text x="650.5" y="174.0" font-size="17" text-anchor="middle" font-weight="700" fill="#ffffff">14%</text>
+<rect x="200.0" y="22.0" width="16.0" height="16.0" fill="#1f6f8b" fill-opacity="1" stroke="#1f2933"/>
+<text x="223.0" y="35.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Plans to stay in Austin</text>
+<rect x="444.0" y="22.0" width="16.0" height="16.0" fill="#d5dbe1" fill-opacity="1" stroke="#1f2933"/>
+<text x="467.0" y="35.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Unsure</text>
+<rect x="552.0" y="22.0" width="16.0" height="16.0" fill="#8a3d00" fill-opacity="1" stroke="#1f2933"/>
+<text x="575.0" y="35.0" font-size="14" text-anchor="start" font-weight="400" fill="#1f2933">Plans to leave</text>
+<text x="410.0" y="246.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Percent of each group</text>
+</svg>

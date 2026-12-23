@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Squared misses of two lines through the five friends</title>
+<rect width="720" height="360" fill="#ffffff"/>
+<line x1="66.0" y1="290.0" x2="346.0" y2="290.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="58.0" y="294.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$0</text>
+<line x1="66.0" y1="230.0" x2="346.0" y2="230.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="58.0" y="234.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$40</text>
+<line x1="66.0" y1="170.0" x2="346.0" y2="170.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="58.0" y="174.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$80</text>
+<line x1="66.0" y1="110.0" x2="346.0" y2="110.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="58.0" y="114.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$120</text>
+<line x1="66.0" y1="50.0" x2="346.0" y2="50.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="58.0" y="54.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$160</text>
+<line x1="66.0" y1="290.0" x2="346.0" y2="290.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="66.0" y1="50.0" x2="66.0" y2="290.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="96.0" y1="290.0" x2="96.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="96.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<line x1="146.0" y1="290.0" x2="146.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="146.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">1</text>
+<line x1="196.0" y1="290.0" x2="196.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="196.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">2</text>
+<line x1="246.0" y1="290.0" x2="246.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="246.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">3</text>
+<line x1="296.0" y1="290.0" x2="296.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="296.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">4</text>
+<line x1="346.0" y1="290.0" x2="346.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="346.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">5</text>
+<text x="206.0" y="330.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Nights out last week</text>
+<text x="22.0" y="170.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933" transform="rotate(-90 22.0 170.0)">Dollars spent</text>
+<rect x="96.0" y="185.0" width="60.0" height="60.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<rect x="146.0" y="185.0" width="45.0" height="45.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<rect x="196.0" y="170.0" width="15.0" height="15.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<rect x="246.0" y="185.0" width="15.0" height="15.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<rect x="191.0" y="80.0" width="105.0" height="105.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<line x1="76.0" y1="185.0" x2="341.0" y2="185.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="96.0" cy="245.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="146.0" cy="230.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="196.0" cy="170.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="246.0" cy="200.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="296.0" cy="80.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<text x="206.0" y="32.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">A flat line at the mean: 7,600</text>
+<line x1="416.0" y1="290.0" x2="696.0" y2="290.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="408.0" y="294.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$0</text>
+<line x1="416.0" y1="230.0" x2="696.0" y2="230.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="408.0" y="234.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$40</text>
+<line x1="416.0" y1="170.0" x2="696.0" y2="170.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="408.0" y="174.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$80</text>
+<line x1="416.0" y1="110.0" x2="696.0" y2="110.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="408.0" y="114.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$120</text>
+<line x1="416.0" y1="50.0" x2="696.0" y2="50.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="408.0" y="54.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$160</text>
+<line x1="416.0" y1="290.0" x2="696.0" y2="290.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="416.0" y1="50.0" x2="416.0" y2="290.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="446.0" y1="290.0" x2="446.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="446.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">0</text>
+<line x1="496.0" y1="290.0" x2="496.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="496.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">1</text>
+<line x1="546.0" y1="290.0" x2="546.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="546.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">2</text>
+<line x1="596.0" y1="290.0" x2="596.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="596.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">3</text>
+<line x1="646.0" y1="290.0" x2="646.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="646.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">4</text>
+<line x1="696.0" y1="290.0" x2="696.0" y2="295.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="696.0" y="309.0" font-size="13" text-anchor="middle" font-weight="400" fill="#1f2933">5</text>
+<text x="556.0" y="330.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Nights out last week</text>
+<rect x="446.0" y="245.0" width="12.0" height="12.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<rect x="496.0" y="221.0" width="9.0" height="9.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<rect x="546.0" y="170.0" width="15.0" height="15.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<rect x="596.0" y="149.0" width="51.0" height="51.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<rect x="613.0" y="80.0" width="33.0" height="33.0" fill="#b45309" fill-opacity="0.22" stroke="#b45309"/>
+<line x1="426.0" y1="271.4" x2="691.0" y2="80.6" stroke="#1b6e3a" stroke-width="3"/>
+<circle cx="446.0" cy="245.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="496.0" cy="230.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="546.0" cy="170.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="596.0" cy="200.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<circle cx="646.0" cy="80.0" r="6" fill="#1f6f8b" fill-opacity="1" stroke="none" stroke-width="1.5"/>
+<text x="556.0" y="32.0" font-size="16" text-anchor="middle" font-weight="700" fill="#1f2933">The best line: 1,840</text>
+</svg>

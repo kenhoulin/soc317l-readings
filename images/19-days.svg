@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Trips by day of the week in a random sample of 500</title>
+<rect width="720" height="330" fill="#ffffff"/>
+<line x1="70.0" y1="270.0" x2="690.0" y2="270.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="274.5" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">0</text>
+<line x1="70.0" y1="220.8" x2="690.0" y2="220.8" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="225.3" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">20</text>
+<line x1="70.0" y1="171.6" x2="690.0" y2="171.6" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="176.1" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">40</text>
+<line x1="70.0" y1="122.4" x2="690.0" y2="122.4" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="126.9" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">60</text>
+<line x1="70.0" y1="73.2" x2="690.0" y2="73.2" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="77.7" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">80</text>
+<line x1="70.0" y1="24.0" x2="690.0" y2="24.0" stroke="#d5dbe1" stroke-width="1"/>
+<text x="62.0" y="28.5" font-size="14" text-anchor="end" font-weight="400" fill="#1f2933">100</text>
+<line x1="70.0" y1="270.0" x2="690.0" y2="270.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="70.0" y1="24.0" x2="70.0" y2="270.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="121.7" y1="270.0" x2="121.7" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="121.7" y="289.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Monday</text>
+<line x1="207.8" y1="270.0" x2="207.8" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="207.8" y="289.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Tuesday</text>
+<line x1="293.9" y1="270.0" x2="293.9" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="293.9" y="289.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Wednesday</text>
+<line x1="380.0" y1="270.0" x2="380.0" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="380.0" y="289.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Thursday</text>
+<line x1="466.1" y1="270.0" x2="466.1" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="466.1" y="289.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Friday</text>
+<line x1="552.2" y1="270.0" x2="552.2" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="552.2" y="289.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Saturday</text>
+<line x1="638.3" y1="270.0" x2="638.3" y2="275.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="638.3" y="289.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Sunday</text>
+<text x="26.0" y="147.0" font-size="15" text-anchor="middle" font-weight="400" fill="#1f2933" transform="rotate(-90 26.0 147.0)">Trips in the sample</text>
+<rect x="91.7" y="85.5" width="60.0" height="184.5" fill="#1f6f8b" fill-opacity="0.8" stroke="none"/>
+<text x="121.7" y="76.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">75</text>
+<rect x="177.8" y="92.9" width="60.0" height="177.1" fill="#1f6f8b" fill-opacity="0.8" stroke="none"/>
+<text x="207.8" y="83.9" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">72</text>
+<rect x="263.9" y="65.8" width="60.0" height="204.2" fill="#1f6f8b" fill-opacity="0.8" stroke="none"/>
+<text x="293.9" y="56.8" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">83</text>
+<rect x="350.0" y="70.7" width="60.0" height="199.3" fill="#1f6f8b" fill-opacity="0.8" stroke="none"/>
+<text x="380.0" y="61.7" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">81</text>
+<rect x="436.1" y="105.2" width="60.0" height="164.8" fill="#1f6f8b" fill-opacity="0.8" stroke="none"/>
+<text x="466.1" y="85.3" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">67</text>
+<rect x="522.2" y="134.7" width="60.0" height="135.3" fill="#1f6f8b" fill-opacity="0.8" stroke="none"/>
+<text x="552.2" y="85.3" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">55</text>
+<rect x="608.3" y="105.2" width="60.0" height="164.8" fill="#1f6f8b" fill-opacity="0.8" stroke="none"/>
+<text x="638.3" y="85.3" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933" stroke="#ffffff" stroke-width="4" paint-order="stroke" stroke-linejoin="round">67</text>
+<line x1="70.0" y1="94.3" x2="690.0" y2="94.3" stroke="#1f2933" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="690.0" y="312.0" font-size="14" text-anchor="end" font-weight="600" fill="#1f2933">Dashed line: the 71.4 trips expected each day if all days were equal</text>
+</svg>

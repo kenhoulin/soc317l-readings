@@ -63,8 +63,12 @@
   }
 
   function init(root) {
+    while (root.firstChild) root.removeChild(root.firstChild);   // anything already in the div (a fallback message) goes
+    root.classList.add("is-ready");                               // turns off the "needs JavaScript" message in the css
     var uid = "cx" + Math.floor(Math.random() * 1e6);
-    var W = 560, H = 380, X0 = 64, X1 = 540, Y0 = 322, Y1 = 22;
+    // True on a phone-width page: the chart is then drawn narrower, with larger text.
+    function narrow() { var w = root.clientWidth; return w > 0 && w < 480; }
+    var W = 560, H = 380, X0 = 64, X1 = 540, Y0 = 322, Y1 = 56;   // the strip above Y1 holds r
     // The plotted range is a little wider than the allowed values, so no dot sits on an axis.
     var PX0 = XMIN - 0.4, PX1 = XMAX + 0.4, PY0 = YMIN - 20, PY1 = YMAX + 20;
     function sx(v) { return X0 + ((v - PX0) / (PX1 - PX0)) * (X1 - X0); }
@@ -96,14 +100,16 @@
     var controls = el("div", { "class": "cx-controls" });
     function slider(label, id, min, max, step, value) {
       var f = el("div", { "class": "cx-field" });
-      f.appendChild(el("label", { "for": id }, label));
+      var lab = f.appendChild(el("label", { "for": id }, label + ": "));
       var s = el("input", { type: "range", id: id, min: String(min), max: String(max), step: String(step), value: String(value) });
+      // The value beside the label, for the eye only: screen readers get it from aria-valuetext.
+      s.readout = lab.appendChild(el("span", { "class": "cx-val", "aria-hidden": "true" }));
       f.appendChild(s);
       controls.appendChild(f);
       return s;
     }
-    var sNights = slider("Sixth friend: nights out last week", uid + "-x", XMIN, XMAX, XSTEP, pos[0]);
-    var sMoney = slider("Sixth friend: dollars spent over the weekend", uid + "-y", YMIN, YMAX, YSTEP, pos[1]);
+    var sNights = slider("Sixth friend, nights out last week", uid + "-x", XMIN, XMAX, XSTEP, pos[0]);
+    var sMoney = slider("Sixth friend, dollars spent over the weekend", uid + "-y", YMIN, YMAX, YSTEP, pos[1]);
 
     var buttons = el("div", { "class": "cx-buttons" });
     var bTrend = el("button", { type: "button", "class": "btn btn-outline-secondary" }, "On the pattern: 5 nights, $150");
@@ -137,7 +143,7 @@
     addRow("sixth", "The sixth friend");
     addRow("r5", "r for the five friends alone");
     addRow("r6", "r with the sixth friend counted");
-    addRow("read", "In words");
+    addRow("read", "In words (the r shown on the chart)");
 
     var desc = el("p", { "class": "cx-desc" });
     var status = el("div", { "class": "cx-status", role: "status", "aria-live": "polite" });
@@ -155,32 +161,35 @@
 
     function draw(res) {
       while (svg.firstChild) svg.removeChild(svg.firstChild);
-      var t, i;
+      var t, i, slim = narrow(), fs = slim ? 15 : 13, fsTitle = slim ? 15 : 14, fsNote = slim ? 14 : 12;
+      W = slim ? 360 : 560; X1 = W - 20;
+      X0 = slim ? 72 : 64;                                    // room for the y title beside larger labels
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
       svg.appendChild(svgEl("rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" }));
       // axes
       svg.appendChild(svgEl("line", { x1: X0, x2: X1, y1: Y0, y2: Y0, stroke: "#1f2933", "stroke-width": 2 }));
       svg.appendChild(svgEl("line", { x1: X0, x2: X0, y1: Y0, y2: Y1, stroke: "#1f2933", "stroke-width": 2 }));
       for (t = XMIN; t <= XMAX; t += 1) {
         svg.appendChild(svgEl("line", { x1: sx(t), x2: sx(t), y1: Y0, y2: Y0 + 6, stroke: "#1f2933" }));
-        svg.appendChild(svgEl("text", { x: sx(t), y: Y0 + 21, "text-anchor": "middle", "font-size": 13, fill: "#1f2933" }, String(t)));
+        svg.appendChild(svgEl("text", { x: sx(t), y: Y0 + 21, "text-anchor": "middle", "font-size": fs, fill: "#1f2933" }, String(t)));
       }
       for (t = YMIN; t <= YMAX; t += 100) {
         svg.appendChild(svgEl("line", { x1: X0 - 6, x2: X0, y1: sy(t), y2: sy(t), stroke: "#1f2933" }));
-        svg.appendChild(svgEl("text", { x: X0 - 9, y: sy(t) + 4.5, "text-anchor": "end", "font-size": 13, fill: "#1f2933" }, "$" + t));
+        svg.appendChild(svgEl("text", { x: X0 - 9, y: sy(t) + 4.5, "text-anchor": "end", "font-size": fs, fill: "#1f2933" }, "$" + t));
       }
-      svg.appendChild(svgEl("text", { x: (X0 + X1) / 2, y: H - 14, "text-anchor": "middle", "font-size": 14, fill: "#1f2933" }, "Nights out last week"));
-      var yl = svgEl("text", { x: 16, y: (Y0 + Y1) / 2, "text-anchor": "middle", "font-size": 14, fill: "#1f2933",
+      svg.appendChild(svgEl("text", { x: (X0 + X1) / 2, y: H - 14, "text-anchor": "middle", "font-size": fsTitle, fill: "#1f2933" }, "Nights out last week"));
+      var yl = svgEl("text", { x: 16, y: (Y0 + Y1) / 2, "text-anchor": "middle", "font-size": fsTitle, fill: "#1f2933",
                                transform: "rotate(-90 16 " + ((Y0 + Y1) / 2) + ")" }, "Dollars spent over the weekend");
       svg.appendChild(yl);
 
       // the two means of the points that are counted (dashed lines)
       svg.appendChild(svgEl("line", { x1: sx(res.mx), x2: sx(res.mx), y1: Y0, y2: Y1, stroke: "#5b6770", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
       svg.appendChild(svgEl("line", { x1: X0, x2: X1, y1: sy(res.my), y2: sy(res.my), stroke: "#5b6770", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
-      svg.appendChild(svgEl("text", { x: X1 - 2, y: sy(res.my) - 5, "text-anchor": "end", "font-size": 12, fill: "#414b54" }, "mean spending"));
-      svg.appendChild(svgEl("text", { x: sx(res.mx) + 5, y: Y1 + 10, "text-anchor": "start", "font-size": 12, fill: "#414b54" }, "mean nights"));
+      svg.appendChild(svgEl("text", { x: X1 - 2, y: sy(res.my) - 5, "text-anchor": "end", "font-size": fsNote, fill: "#414b54" }, "mean spending"));
+      svg.appendChild(svgEl("text", { x: sx(res.mx) + 5, y: Y1 + 10, "text-anchor": "start", "font-size": fsNote, fill: "#414b54" }, "mean nights"));
 
-      // r, large, in the lower right corner (drawn first, so no dot is hidden behind it)
-      var rl = svgEl("text", { x: X1 - 6, y: Y0 - 12, "text-anchor": "end", "font-size": 20, "font-weight": 700, fill: "#1f2933" },
+      // r, large, above the plot at the right, where no dot can cover it
+      var rl = svgEl("text", { x: X1 - 6, y: 28, "text-anchor": "end", "font-size": 20, "font-weight": 700, fill: "#1f2933" },
                      "r = " + fmt(res.r));
       svg.appendChild(rl);
       // five fixed friends
@@ -189,10 +198,12 @@
       }
       // the sixth friend: a diamond you can drag (hollow when not counted)
       var cx = sx(pos[0]), cy = sy(pos[1]), s = 11;
+      // An unseen disc around the diamond, so there is more to take hold of than the diamond itself.
+      svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 24, fill: "transparent", "class": "cx-grab" }));
       diamond = svgEl("polygon", {
         points: cx + "," + (cy - s) + " " + (cx + s) + "," + cy + " " + cx + "," + (cy + s) + " " + (cx - s) + "," + cy,
         fill: counted ? "#8a1c4f" : "#ffffff", stroke: counted ? "#ffffff" : "#8a1c4f", "stroke-width": counted ? 1.5 : 2.5,
-        "class": "cx-diamond"
+        "class": "cx-diamond cx-grab"
       });
       svg.appendChild(diamond);
     }
@@ -209,10 +220,12 @@
       sMoney.value = String(pos[1]);
       sNights.setAttribute("aria-valuetext", pos[0] + " nights out");
       sMoney.setAttribute("aria-valuetext", pos[1] + " dollars");
+      sNights.readout.textContent = String(pos[0]);
+      sMoney.readout.textContent = "$" + pos[1];
       cells.sixth.textContent = pos[0] + (pos[0] === 1 ? " night out, $" : " nights out, $") + pos[1] + (counted ? "" : " (not counted)");
       cells.r5.textContent = fmt(base.r);
       cells.r6.textContent = fmt(withSixth.r);
-      cells.read.textContent = reading(res.r);
+      cells.read.textContent = (counted ? "With the sixth friend" : "Five friends") + " (r = " + fmt(res.r) + "): " + reading(res.r);
       var text = "The sixth friend is at " + pos[0] + (pos[0] === 1 ? " night out and " : " nights out and ") + pos[1] + " dollars. " +
         "For the five friends alone, r is " + fmt(base.r) + ". With the sixth friend counted, r is " + fmt(withSixth.r) +
         " (" + reading(withSixth.r) + ")." + (counted ? "" : " The sixth friend is not counted right now, so the chart shows r = " + fmt(base.r) + ".");
@@ -237,8 +250,10 @@
     bHome.addEventListener("click", function () { setPos(7, 0, true); });
     toggle.addEventListener("change", function () { counted = toggle.checked; update(true); });
 
-    // Dragging with a mouse, pen or finger. The sliders do the same job from the keyboard.
-    var dragging = false;
+    // Drag the diamond with a mouse, pen or finger, or click (tap) the chart to move it there. A drag starts only
+    // on the diamond, and a tap moves it only when the finger lifts. So a thumb that lands on the chart while
+    // scrolling the page still scrolls, and does not move the point. The sliders do the same job from the keyboard.
+    var dragging = false, dragged = false;
     function fromPointer(ev) {
       var box = svg.getBoundingClientRect();
       if (!box.width || !box.height) return;
@@ -248,17 +263,34 @@
       var y = PY0 + ((Y0 - py) / (Y0 - Y1)) * (PY1 - PY0);
       setPos(x, y, false);
     }
+    function onGrab(ev) {
+      var t = ev.target;
+      return !!(t && t.classList && t.classList.contains("cx-grab"));
+    }
+    // touch-action on a shape inside an SVG is not honored everywhere, so a finger that starts on the diamond
+    // is kept from scrolling the page here. A finger that starts anywhere else still scrolls.
+    svg.addEventListener("touchstart", function (ev) { if (onGrab(ev)) ev.preventDefault(); }, { passive: false });
     svg.addEventListener("pointerdown", function (ev) {
+      dragged = false;                                  // a new press: forget any earlier drag
+      if (!onGrab(ev)) return;
       dragging = true;
       if (svg.setPointerCapture) { try { svg.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ } }
-      fromPointer(ev);
       ev.preventDefault();
     });
-    svg.addEventListener("pointermove", function (ev) { if (dragging) fromPointer(ev); });
-    function endDrag() { if (dragging) { dragging = false; update(true); } }
-    svg.addEventListener("pointerup", endDrag);
-    svg.addEventListener("pointercancel", endDrag);
+    svg.addEventListener("pointermove", function (ev) { if (dragging) { dragged = true; fromPointer(ev); } });
+    svg.addEventListener("pointerup", function () { if (dragging) { dragging = false; update(true); } });
+    svg.addEventListener("pointercancel", function () { if (dragging) { dragging = false; dragged = false; update(true); } });
+    svg.addEventListener("click", function (ev) {
+      if (dragged) { dragged = false; return; }       // the click that ends a drag
+      fromPointer(ev);
+      update(true);
+    });
 
+    var wasNarrow = narrow();
+    window.addEventListener("resize", function () {
+      var now = narrow();
+      if (now !== wasNarrow) { wasNarrow = now; update(false); }
+    });
     update(false);
   }
 

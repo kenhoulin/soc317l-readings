@@ -31,13 +31,13 @@ Each one asks the same thing: how much does a sample average move around, just b
 
 To see sampling variability, we need something we almost never have, which is a population we know completely. Here we have one. The City of Austin inspects places that serve food and gives each a score out of 100. Take the latest routine inspection of all {{< var ch09.N >}} places as the population. We can compute the true mean, because every score is there: {{< var ch09.mu >}} points. Then we can play the clipboard game with a computer, as many times as we like, and see how the samples do.
 
-There are three different distributions in this game, and nearly every confusion in this chapter comes from mixing them up. The figure shows all three on the same scale. As you go down, ask what **one unit** is in each: what is being counted by the bars?
+There are three different distributions in this game, and nearly every confusion in this chapter comes from mixing them up. Figure 1 shows all three on the same scale. As you go down, ask what **one unit** is in each: what is being counted by the bars?
 
-![Three distributions, all in inspection points.](../images/09-three.svg){fig-alt="Three histograms on the same axis from 55 to 100 points. Top, the population of {{< var ch09.N >}} inspection scores: skewed left, piled up near 100 with a long, thin tail running down toward 55 that is barely visible below 70, mean {{< var ch09.mu >}}, standard deviation {{< var ch09.sigma >}}. Middle, one random sample of 25 scores: ragged, mean {{< var ch09.one.mean >}}, standard deviation {{< var ch09.one.sd >}}. Bottom, the means of {{< var ch09.reps >}} samples of 25: a narrow, nearly symmetric bell centered at {{< var ch09.n25.mean >}} with standard deviation {{< var ch09.n25.se >}}."}
+![Figure 1. Three distributions, all in inspection points.](../images/09-three.svg){fig-alt="Three histograms of inspection scores, 55 to 100 points. Top, all {{< var ch09.N >}} scores: skewed left, piled near 100, with a thin tail, mean {{< var ch09.mu >}}, SD {{< var ch09.sigma >}}. Middle, one random sample of 25: ragged, mean {{< var ch09.one.mean >}}, SD {{< var ch09.one.sd >}}. Bottom, means of {{< var ch09.reps >}} samples of 25: a narrow, nearly symmetric bell, mean {{< var ch09.n25.mean >}}, SD {{< var ch09.n25.se >}}."}
 
 1. **The population distribution.** One unit is one place. It is lopsided, skewed left: {{< var ch09.top_pct >}} percent score 90 or more, nothing can go above {{< var ch09.max >}}, and a long tail runs down to {{< var ch09.min >}}. In real life you usually do not get to see it.
 2. **The sample distribution.** One unit is still one place, but only the 25 that were picked. It looks like a rough sketch of the population. Its mean is {{< var ch09.one.mean >}}, which misses the truth by {{< var ch09.one.gap >}} points. In real life, this is all you have.
-3. **The sampling distribution of the mean.** One unit is now a whole *sample*. Each of {{< var ch09.reps >}} samples was boiled down to its average, and the bars count those averages. In real life you never see this one either, because you take only one sample. But it is the one that tells you how far to trust it.
+3. **The sampling distribution of the mean.** One unit is now a whole *sample*. Each of {{< var ch09.reps >}} samples was boiled down to its average, and the bars count those averages. That many samples are enough to show its shape. The real thing would use every possible sample of 25. In real life you never see this one either, because you take only one sample. But it is the one that tells you how far to trust it.
 
 The names are unfortunate. The **sample** distribution is made of individuals. The **sampling** distribution is made of averages.
 
@@ -45,34 +45,34 @@ Here are the first five averages from another run of the game, five samples of 2
 
 ### The Central Limit Theorem
 
-Look at the bottom panel again and compare it with the top one. Three things happened, and together they are the **Central Limit Theorem**.
+Look at the bottom panel of Figure 1 again and compare it with the top one. Three things happened, and together they are the **Central Limit Theorem**.
 
 **The center is right.** The averages pile up around the true mean. Some samples are too high and some are too low, and over many samples the misses balance out: the mean of all {{< var ch09.reps >}} averages is {{< var ch09.n25.mean >}}, against a true mean of {{< var ch09.mu >}}.
 
 **The spread is much smaller.** Individual scores range from {{< var ch09.min >}} to {{< var ch09.max >}}. Averages of 25 scores mostly fall between {{< var ch09.mid_lo >}} and {{< var ch09.mid_hi >}}. An average is harder to push around than a single score is. To get a sample average of 70, you would have to pick a whole sample of poor scores, and that hardly ever happens. In an ordinary sample, a 72 and a few 98s pull against each other.
 
-**The shape is a bell.** This is the surprise. The population is nothing like a bell: it is crowded against a hard stop at 100. We did nothing to straighten it out. Yet the averages come close to the normal distribution from the [previous chapter](08-normal-distribution.qmd). If the samples are large, that happens **whatever the shape of the population**: skewed, flat, two-humped, anything.
+**The shape is a bell.** This is the surprise. The population is nothing like a bell: it is crowded against a hard stop at 100. We did nothing to straighten it out. Yet the averages come close to the normal distribution from the [previous chapter](08-normal-distribution.qmd). If the samples are large, and each is drawn at random with its cases picked independently, that happens **whatever the shape of the population**: skewed, flat, two-peaked, anything.
 
 That is why the normal curve matters so much in this course. It is not because individuals are normally distributed. Often they are not. It is because *averages of samples* are close to it.
 
-How large is "large"? A common rule of thumb is 30 or more. If the population is close to a bell already, far fewer will do. If it is extremely skewed, 30 is not enough. The next figure shows the inspection scores again at three sample sizes. Watch the shape and the width.
+How large is "large"? A common rule of thumb is 30 or more. If the population is close to a bell already, far fewer will do. If it is extremely skewed, 30 is not enough. Figure 2 shows the inspection scores again at three sample sizes. Watch the shape and the width.
 
-![Sample means at three sample sizes.](../images/09-sizes.svg){fig-alt="Three histograms of 10,000 sample means each, on the same axis from 75 to 100 points. With samples of 4, the histogram is wide, with a longer tail on the left, and a standard error of {{< var ch09.n4.se >}}. With samples of 25, it is a narrower bell with a slight left lean, standard error {{< var ch09.n25.se >}}. With samples of 100, a narrow bell, standard error {{< var ch09.n100.se >}}. All three are centered near {{< var ch09.mu >}}."}
+![Figure 2. Sample means at three sample sizes.](../images/09-sizes.svg){fig-alt="Three histograms of 10,000 sample means each, on one axis from 75 to 100 points, all centered near {{< var ch09.mu >}}. Samples of 4: wide, with a longer left tail; standard error in the simulation {{< var ch09.n4.se >}} (the formula gives {{< var ch09.n4.formula >}}). Samples of 25: a narrower bell with a slight left lean, {{< var ch09.n25.se >}}. Samples of 100: a narrow bell, {{< var ch09.n100.se >}}."}
 
-With 4 scores per sample, the averages still lean to the left, a leftover of the skew in the population. By 25, the lean is slight. By 100, it is hard to see, and the averages are packed tightly around the truth.
+With 4 scores per sample, the averages still lean to the left, a leftover of the skew in the population. By 25, the lean is slight. By 100, it is hard to see, and the averages are packed tightly around the truth. The center and the spread do not depend on a large sample: even with samples of 4, the averages center on the true mean, and the formula in Section 3 gives their spread.
 
 ### The standard error
 
 The spread of the sampling distribution is so useful that it gets its own name. The **standard error of the mean**, or just **standard error**, is the standard deviation of the sampling distribution. In plain words, it says **how far a sample average typically lands from the true average**.
 
-For samples of 25 scores, it is {{< var ch09.n25.se >}} points. Because the averages follow a normal curve, the 68-95-99.7 rule applies to them: about 95 percent of samples of 25 will have an average within 2 standard errors of the truth, which here is about {{< var ch09.two_se >}} points (before rounding). When we counted, {{< var ch09.within2se >}} percent of the {{< var ch09.reps >}} samples did.
+For samples of 25 scores, it is {{< var ch09.n25.se >}} points. Because the averages follow a normal curve, the 68-95-99.7 rule applies to them: about 95 percent of samples of 25 will have an average within 2 standard errors of the truth. By the formula in Section 3, 2 standard errors are {{< var ch09.two_se >}} points. When we counted, {{< var ch09.within2se >}} percent of the {{< var ch09.reps >}} samples did. Samples of 25 are a little under the rule of thumb, and Figure 2 shows a slight lean, but the rule still works well here.
 
 Pause on that for a moment. We could say how accurate a sample average is likely to be, and the only trouble is that we needed {{< var ch09.reps >}} samples to find out. The next section removes the trouble. There is a formula, and it works from just one sample.
 
 ::: {.box .remember}
 ### Remember: parameter and statistic, σ and s
 
-From the [chapter on data and samples](02-data-and-samples.qmd): the population mean μ is a **parameter**, fixed and usually unknown, and the sample mean x̄ is a **statistic**. This chapter adds the missing piece: μ stays still, and x̄ moves from sample to sample. From the [chapter on center and spread](04-center-spread.qmd): σ is the standard deviation of a whole population, and s is the one you compute from a sample.
+From the [chapter on data and samples](02-data-and-samples.qmd): a **parameter** describes a population and is fixed and usually unknown, and a **statistic** is computed from a sample. The population mean μ is a parameter, and the sample mean x̄ is a statistic. This chapter adds the missing piece: μ stays still, and x̄ moves from sample to sample. From the [chapter on center and spread](04-center-spread.qmd): μ and σ are the mean and standard deviation of a whole population, and x̄ and s are the ones you compute from a sample.
 :::
 
 ::: {.box .watchout}
@@ -111,9 +111,9 @@ Now the square root, which is the part worth remembering. Take σ = 4.
 
 Each row has **four times** the people of the row before it and **half** the standard error. To cut the uncertainty in half, you must quadruple the sample. The first hundred people you interview teach you a great deal. The next hundred teach you less.
 
-The figure draws the same thing for the inspection scores. The curve is the standard error at every sample size, and three sizes are marked. See how steeply it falls on the left and how flat it is on the right.
+Figure 3 draws the same thing for the inspection scores. The curve is the standard error at every sample size, and three sizes are marked. See how steeply it falls on the left and how flat it is on the right.
 
-![The standard error at every sample size, inspection points.](../images/09-root-n.svg){fig-alt="A curve of the standard error against sample size from 0 to 400. It falls steeply at first and then flattens. Three points are marked: n equals 25, standard error {{< var ch09.n25.formula >}}; n equals 100, {{< var ch09.n100.formula >}}; n equals 400, {{< var ch09.n400.formula >}}."}
+![Figure 3. The standard error at every sample size, inspection points.](../images/09-root-n.svg){fig-alt="A curve of the standard error against sample size from 0 to 400. It falls steeply at first and then flattens. Three points are marked: n equals 25, standard error {{< var ch09.n25.formula >}}; n equals 100, {{< var ch09.n100.formula >}}; n equals 400, {{< var ch09.n400.formula >}}."}
 
 That flat stretch explains something about the world: why national polls so often stop at around a thousand people. Going from 1,000 to 4,000 would cost four times as much and cut the standard error only in half.
 
@@ -129,9 +129,9 @@ The standard error is in the same units as the data: points, minutes, dollars.
 
 The simulation, with {{< var ch09.reps >}} random samples, gave {{< var ch09.n25.se >}}. One line of arithmetic did the work of {{< var ch09.reps >}} clipboards.
 
-Now the realistic version, where you do not know σ. Suppose you had drawn only the one sample in the middle panel of the first figure. Its standard deviation is {{< var ch09.one.sd >}}, so your standard error is {{< var ch09.one.sd >}} ÷ 5 = {{< var ch09.one.se >}}. You never saw the population, and your estimate is still in the neighborhood of the true {{< var ch09.n25.formula >}}. With only 25 scores, s itself is a bit off. Larger samples pin it down better.
+Now the realistic version, where you do not know σ. Suppose you had drawn only the one sample in the middle panel of Figure 1 in Section 2. Its standard deviation is {{< var ch09.one.sd >}}, so your standard error is {{< var ch09.one.sd >}} ÷ 5 = {{< var ch09.one.se >}}. You never saw the population, and your estimate is still in the neighborhood of the true {{< var ch09.n25.formula >}}. With only 25 scores, s itself is a bit off. Larger samples pin it down better.
 
-**Step 5. What it tells you.** A small standard error means that another sample would probably have given nearly the same average. A large one means that your average owes a lot to luck. It does **not** tell you whether the sample was chosen well. If all five clipboards had stood outside a coffee shop, the averages could agree beautifully with each other and all be wrong. The formula covers the luck of the draw and nothing else.
+**Step 5. What it tells you.** A small standard error means that another sample would probably have given nearly the same average. A large one means that your average owes a lot to luck. It does **not** tell you whether the sample was chosen well. If all five clipboards had stood outside a coffee shop, the averages could agree beautifully with each other and all be wrong. The Speedway clipboards share that limit. They reach students who walk Speedway at noon, and the standard error says nothing about everyone else. The formula assumes a random sample of independent cases. It covers the luck of the draw and nothing else.
 
 <details>
 <summary>Want to see it work with only 3 friends? (All 9 samples)</summary>
@@ -145,7 +145,7 @@ This is the tiny population from the chapter on center and spread: three friends
 | **4** | 2 | 3 | 4 |
 
 - **The center.** The nine averages add to 18, and 18 ÷ 9 = 2. That is the true mean.
-- **The spread.** The standard deviation of the nine averages is 1.15. The formula says 1.63 ÷ √2 = 1.15.
+- **The spread.** The nine averages are every possible sample, a whole population of averages, so divide by 9 (`STDEV.P`): the standard deviation is 1.15. The formula says 1.63 ÷ √2 = 1.15.
 - **The shape.** The averages 0, 1, 2, 3, and 4 appear 1, 2, 3, 2, and 1 times. The population was flat, with one friend at each value. The averages already have a peak in the middle, with samples of only two, because there are three ways to average 2 and only one way to average 4.
 
 </details>
@@ -165,16 +165,16 @@ For centuries, the English mint had to prove that its gold and silver coins were
 
 How large a margin? The statistician Howard Wainer tells this story in an essay called "The Most Dangerous Equation." The authorities had set how much a *single* coin could be off. For a hundred coins, they allowed a hundred times as much. It sounds fair. It is wrong. In a pile of coins, some are heavy and some are light, and the errors partly cancel. The total should be off by about ten times what one coin is, the square root of a hundred, and not by a hundred times.
 
-So the allowance was far too generous. Wainer points out that somebody who understood this could have collected the heavier coins, recast them at the proper weight, and kept the extra gold. He does not claim to know that anybody did. The equation that would have closed the gap, σ divided by the square root of n, came out of the work of Abraham de Moivre in the 1700s, nearly 600 years after the first trial, by Wainer's count.
+So the allowance was far too generous. Taking gold out of the heavy coins makes the whole pile lighter, but with an allowance this wide the shortfall would pass. Wainer points out that somebody who understood this could have collected the heavier coins, recast them at the proper weight, and kept the extra gold. He does not claim to know that anybody did. The equation that would have closed the gap, σ divided by the square root of n, came out of the work of Abraham de Moivre in the 1700s, nearly 600 years after the first trial, by Wainer's count.
 :::
 
 ## 4. Worked example on real data
 
 ::: {.callout-note}
 ## About the data
-**Who:** a random sample of {{< var ch09.trip.n >}} trips from the {{< var ch09.true.N >}} MetroBike trips taken between September 1, 2025, and May 23, 2026. One row is a trip, not a person. **What:** `Minutes`, the length of the trip (trips longer than 120 minutes are left out). **Source:** {{< var src.trips.cite >}} [City of Austin Open Data]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips).
 
-The population in Sections 2 and 3 was every score in {{< var src.food.short >}}. **Source:** {{< var src.food.cite >}} [City of Austin Open Data]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
+- **Bike trips (Section 4).** **Who:** a random sample of {{< var ch09.trip.n >}} trips from the {{< var ch09.true.N >}} MetroBike trips taken between September 1, 2025, and May 24, 2026. One row is a trip, not a person. **What:** `Minutes`, the length of the trip (trips longer than 120 minutes are left out). **Source:** {{< var src.trips.cite >}} [Austin MetroBike Trips on the City of Austin Open Data Portal]({{< var src.trips.url >}}). [Download bike-trips.xlsx](../datasets/bike-trips.xlsx) or read the [bike trips codebook](../datasets.qmd#bike-trips).
+- **Restaurant inspections (Sections 2 and 3).** **Who:** all {{< var ch09.N >}} places that serve food in the Austin area, each at its latest routine inspection, December 2023 to November 2026. One row is a place, not a person. **What:** `Score`, out of 100. Follow-up inspections are left out. **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City of Austin Open Data Portal]({{< var src.food.url >}}). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurants codebook](../datasets.qmd#restaurants).
 :::
 
 Back to real life, with one sample and no answer key, at least for a moment. The {{< var ch09.trip.n >}} trips lasted {{< var ch09.trip.mean >}} minutes on average, with a standard deviation of {{< var ch09.trip.s >}} minutes. How far is that average likely to be from the average for all the trips?
@@ -187,7 +187,7 @@ Back to real life, with one sample and no answer key, at least for a moment. The
 
 **Read the two spreads side by side.** The standard deviation is {{< var ch09.trip.s >}} minutes. The standard error is {{< var ch09.trip.se >}}. They answer different questions.
 
-| | Standard deviation (s) | Standard error (SE) |
+| Compare | Standard deviation (s) | Standard error (SE) |
 |---|---|---|
 | **Describes** | How much *trips* differ from each other | How much *sample averages* would differ from each other |
 | **Here** | {{< var ch09.trip.s >}} minutes | {{< var ch09.trip.se >}} minutes, about {{< var ch09.trip.se_sec >}} seconds |
@@ -196,13 +196,13 @@ Back to real life, with one sample and no answer key, at least for a moment. The
 
 Both sentences in the last row are true at once. We are unsure about any one trip and quite sure about the average.
 
-**Say it in words.** "A random sample of MetroBike trips averaged {{< var ch09.trip.mean >}} minutes (s = {{< var ch09.trip.s >}}, n = {{< var ch09.trip.n >}}, standard error = {{< var ch09.trip.se >}} minutes). An average like this typically lands within about {{< var ch09.trip.se_sec >}} seconds of the average for all trips."
+**Say it in words.** "A random sample of MetroBike trips averaged {{< var ch09.trip.mean >}} minutes (s = {{< var ch09.trip.s >}}, n = {{< var ch09.trip.n >}}, standard error = {{< var ch09.trip.se >}} minutes). An average like this typically lands about {{< var ch09.trip.se_sec >}} seconds from the average for all trips."
 
-**Now open the answer key.** This time we can. The average of all {{< var ch09.true.N >}} trips is {{< var ch09.true.mean >}} minutes. Our sample missed it by {{< var ch09.true.gap >}} minutes, which is {{< var ch09.true.ses >}} standard errors (before rounding): well within what the standard error led us to expect.
+**Now open the answer key.** This time we can. The average of all {{< var ch09.true.N >}} trips is {{< var ch09.true.mean >}} minutes. Our sample missed it by about {{< var ch09.true.gap >}} minutes ({{< var ch09.trip.mean3 >}} − {{< var ch09.true.mean3 >}}), which is {{< var ch09.true.ses >}} standard errors (before rounding): well within what the standard error led us to expect.
 
 **Say what it does not cover.** The sample was drawn at random from trips in that period, so it speaks for those trips. The standard error says nothing about summer, other years, or how people get around without these bikes. It covers the luck of the draw and no more.
 
-Why this matters in Austin: the typical trip is short (the median is about {{< var ch09.trip.median >}} minutes), which is useful to know for anyone thinking about where bike stations should go, and the standard error says how far to trust an average from a sample.
+Why this matters in Austin: the typical trip is short (the median is {{< var ch09.trip.median >}} minutes), so stations need to be close together. A city planner who sees an average from a sample can now say how far to trust it.
 
 ### The same idea, for places
 
@@ -211,7 +211,7 @@ The same formula applies whenever a place is summarized by an average, and it ex
 Suppose a state ranks its school districts by average test score, and suppose, for the sake of argument, that every district is equally good. Big districts average thousands of students, so their standard errors are tiny and they all land near the middle. Small districts average a few dozen, so their averages bounce. Which districts will be at the top of the list? Small ones. Which will be at the bottom? Also small ones. Nothing about being small made them good or bad. It only made their averages less steady. The same goes for crime rates in small towns and for five-star ratings of a taco truck with three reviews.
 
 ::: {.box .funfact}
-### Fun fact: the billion-dollar case for small schools
+### Fun fact: the small-schools movement that looked only at the top
 
 Around 2000, many education reformers noticed that small schools were overrepresented among the highest-scoring schools in the country. The conclusion seemed obvious: make schools smaller. Foundations poured in money. Howard Wainer, the statistician who tells the story of the Pyx, reports that the Gates Foundation alone had given about \$1.7 billion to education projects by 2001, with small schools among its causes. Large high schools were broken up into little ones.
 
@@ -222,7 +222,7 @@ The Gates Foundation moved away from the strategy in 2005. A look at the bottom 
 
 ## 5. How to do it in Excel
 
-Excel has no function called "standard error." You build it from three you already know. Download [`bike-trips.xlsx`](../datasets/bike-trips.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `Minutes` is in column {{< var ch09.colm >}} of the `Trips` sheet.
+Excel has no function called "standard error." You build it from two you already know and one new one, `SQRT`. Download [`bike-trips.xlsx`](../datasets/bike-trips.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `Minutes` is in column {{< var ch09.colm >}} of the `Trips` sheet.
 
 | You want | Type this | You get |
 |---|---|---|
@@ -237,17 +237,17 @@ Excel has no function called "standard error." You build it from three you alrea
 - Watch the parentheses. `=STDEV.S(...)/SQRT(COUNT(...))` divides by the square root. `=SQRT(STDEV.S(...)/COUNT(...))` is a different number and is wrong.
 - If your standard error is larger than your standard deviation, stop. That can never happen.
 
-**Play the clipboard game yourself.** Open [`restaurants.xlsx`](../datasets/restaurants.xlsx), where `Score` is in column {{< var ch09.col >}}. In an empty cell, type <code>{{< var ch09.game >}}</code>. It picks four scores at random and averages them. Copy it down 200 rows, select those cells, and insert a histogram. Every time you press F9, you get 200 new samples. With only four scores each, the pile still leans left.
+**Play the clipboard game yourself.** Open [`restaurants.xlsx`](../datasets/restaurants.xlsx), where `Score` is in column {{< var ch09.col >}}. In an empty column, such as G, type <code>{{< var ch09.game >}}</code>. It picks four scores at random and averages them. Copy it down 200 rows, select those cells, and insert a histogram. Every time you press F9, you get 200 new samples. With only four scores each, the pile still leans left.
 
 ## 6. Try it yourself: interactive
 
 Draw hundreds of samples in a few seconds and watch the bell appear, whatever the population looks like.
 
-**What this shows.** The top chart is a population whose shape you choose. The bottom chart collects the averages of the samples you draw. The table compares the standard error seen in the simulation with the one from the formula.
+**What this shows.** The top chart is a population whose shape you choose. The bottom chart collects the averages of the samples you draw. After you draw 1 sample, ticks under the top chart show its values, and a triangle marks their mean. The table compares the standard error seen in the simulation with the one from the formula.
 
 **What to try.**
 
-1. Choose "Two humps," leave n at 10, and draw 1 sample a few times. Do the averages land near the humps?
+1. Choose "Two humps," a two-peaked population, leave n at 10, and draw 1 sample a few times. Do the averages land near the peaks?
 2. Now draw 100 samples, several times. What shape does the bottom chart take?
 3. Choose "Right-skewed" and set n to 2. Is the bottom chart a bell? Raise n to 50 and try again.
 4. Note the standard error from the formula at n = 25. What n would cut it in half? Check your prediction.
@@ -256,15 +256,15 @@ Draw hundreds of samples in a few seconds and watch the bell appear, whatever th
 <div class="sampling-sim"></div>
 <script src="../widgets/sampling-sim.js" defer></script>
 
-*Keyboard: Tab moves between the controls, the arrow keys change the shape and the sample size, and Enter or Space presses a button.*
+*Keyboard: Tab moves between the controls, the arrow keys change the shape and the sample size, Enter or Space presses a button, and you can type the sample size in the box.*
 
-**What you should have noticed.** With two humps, the averages collect in the gap *between* them, where almost nobody in the population is. With a skewed population and samples of 2, the averages are still skewed, and by 50 they form a bell. Halving the standard error took four times the sample, from 25 to 100. And after a few hundred samples, the simulation and the formula agree closely.
+**What you should have noticed.** With a two-peaked population, the averages collect in the gap *between* the peaks, where almost nobody in the population is. With a skewed population and samples of 2, the averages are still skewed, and by 50 they form a bell. Halving the standard error took four times the sample, from 25 to 100. And after a few hundred samples, the simulation and the formula agree closely.
 
 ## 7. Key ideas in review
 
 **Why it matters**
 
-- You get only one sample. The standard error tells you how much its average owes to the luck of who was picked, and every test and interval in this course is built from it. (Section 2)
+- You get only one sample. The standard error tells you how much its average owes to the luck of who was picked, and most tests and intervals in this course are built from it. (Section 2)
 
 **Three distributions**
 
@@ -272,12 +272,13 @@ Draw hundreds of samples in a few seconds and watch the bell appear, whatever th
 
 **The Central Limit Theorem**
 
-- If samples are large, the sampling distribution of the mean is **normal**, whatever the shape of the population, and it is centered on the true mean. Thirty is a common rule of thumb for "large," and very skewed data need more. (Section 2)
+- With random samples of independent cases, at any sample size, sample means center on the true mean with spread σ ÷ √n. If samples are also large, their distribution is **close to normal**, whatever the shape of the population. Thirty is a common rule of thumb for "large," and very skewed data need more. (Section 2)
 - It is about averages. It does not make the data themselves normal. (Section 2)
 
 **The standard error**
 
 - **SE = σ ÷ √n**, with s in place of σ when σ is unknown. It is the standard deviation of the sampling distribution: how far a sample average typically lands from the truth. (Section 3)
+- It assumes a random sample of independent cases. Sampling whole friend groups or classrooms usually makes it too small. (Section 3)
 - To cut it in half, take **four times** the sample. (Section 3)
 - The standard deviation describes individuals: people, trips, or places. The standard error describes averages, and it shrinks as n grows. (Section 4)
 - Small groups produce the most extreme averages, at both ends. (Section 4)
@@ -334,7 +335,7 @@ The theorem is about sample averages, not about the answers. The 400 answers wil
 <details>
 <summary>Show the mistake</summary>
 
-Precision grows with the square root of n. Doubling the sample divides the standard error by √2, about 1.41, which gives 1.41 hours. To cut it in half you need four times the people, 200. (Section 3)
+Precision grows with the square root of n. Doubling the sample divides the standard error by √2 (about 1.41): 2 ÷ √2 is about 1.41 hours, not 1. To cut it in half you need four times the people, 200. (Section 3)
 
 </details>
 :::
@@ -354,8 +355,8 @@ Small places have large standard errors, so they fill *both* ends of any ranking
 
 ## 9. Check yourself
 
-::: {.check type="num" answer="3" tolerance="0.01"}
-A random sample of 36 students has a standard deviation of 18 minutes for the walk to class. What is the standard error of the mean, in minutes?
+::: {.check type="num" answer="3" tolerance="0"}
+A random sample of 36 students has a standard deviation of 18 minutes for the walk to class. What is the standard error of the mean, in minutes? Give the exact value.
 
 ::: {.explain}
 SE = s ÷ √n = 18 ÷ √36 = 18 ÷ 6 = 3 minutes.
@@ -384,12 +385,12 @@ Hours of paid work per week among all students are strongly skewed right. You im
 - There is no way to know
 
 ::: {.explain}
-That is the Central Limit Theorem. With large samples, the means follow a normal curve whatever the shape of the population.
+That is the Central Limit Theorem. With large samples, the means are close to a normal curve whatever the shape of the population.
 :::
 :::
 
-::: {.check type="num" answer="100" tolerance="0.5"}
-With a sample of 25, the standard error is 4. How large a sample would bring it down to 2, if the standard deviation stays the same?
+::: {.check type="num" answer="100" tolerance="0"}
+With a sample of 25, the standard error is 4. How large a sample would bring it down to 2, if the standard deviation stays the same? Give the exact value.
 
 ::: {.explain}
 Half the standard error needs four times the sample: 4 × 25 = 100. Check: the standard deviation is 4 × √25 = 20, and 20 ÷ √100 = 2.
@@ -432,4 +433,4 @@ Continue with the [practice set for this chapter](../exercises/09-clt-standard-e
 ### Sources
 
 - Opening photo: [interview score sheet](https://commons.wikimedia.org/wiki/File:2014_USAREUR_Best_Warrior_Competition_140917-A-BS310-391.jpg), by Markus Rauchenberger, U.S. Army, public domain, via Wikimedia Commons.
-- The Trial of the Pyx, the small-schools story, and its numbers: Howard Wainer, ["The Most Dangerous Equation"](https://sites.stat.washington.edu/people/peter/498.Sp16/Equation.pdf), *American Scientist*, May–June 2007. For the trial's early dates, see also [Wikipedia, Trial of the Pyx](https://en.wikipedia.org/wiki/Trial_of_the_Pyx).
+- The Trial of the Pyx, the small-schools story, and its numbers: Howard Wainer, ["The Most Dangerous Equation"](https://sites.stat.washington.edu/people/peter/498.Sp16/Equation.pdf), *American Scientist*, May–June 2007. For the trial's early dates, see also [Wikipedia: Trial of the Pyx](https://en.wikipedia.org/wiki/Trial_of_the_Pyx).

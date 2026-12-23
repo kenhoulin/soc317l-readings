@@ -9,7 +9,7 @@ This practice set belongs to the [Hypotheses chapter](../chapters/07-hypothesis.
 
 Remember from the [chapter on data and samples](../chapters/02-data-and-samples.qmd): a **parameter** describes the population, and a **statistic** describes the sample. Hypotheses are always about parameters. And remember from the [chapter on variables](../chapters/03-variables-measurement.qmd): the **independent variable** is the one that may explain, and the **dependent variable** is the one that may respond.
 
-Questions 1 to 6 follow one study. A student works in the Dean of Students office and wonders whether first-generation college students and other students at UT differ in how many hours a week they work for pay.
+Questions 1 to 6 follow one study. A student works in the Dean of Students office and wonders whether first-generation college students and other students at UT differ in how many hours a week they work for pay. Call first-generation students group 1 and other students group 2.
 
 ## Questions
 
@@ -52,16 +52,16 @@ With no strong reason, use a non-directional hypothesis: the means are different
 :::
 :::
 
-::: {.check type="num" answer="0" tolerance="0.001"}
-**4.** If the null hypothesis is true, what is μ₁ − μ₂, the difference between the two population means?
+::: {.check type="num" answer="0" tolerance="0"}
+**4.** If the null hypothesis is true, what is μ₁ − μ₂, the difference between the two population means? Give the exact value.
 
 ::: {.explain}
 No difference means exactly 0. This is why the null is the starting point: it names one exact number to compare the data with. "Different" could be any number.
 :::
 :::
 
-::: {.check type="num" answer="3" tolerance="0.01"}
-**5.** In a random sample, first-generation students average 14 hours a week and other students average 11. What is x̄₁ − x̄₂, in hours?
+::: {.check type="num" answer="3" tolerance="0"}
+**5.** In a random sample, first-generation students average 14 hours a week and other students average 11. What is x̄₁ − x̄₂, in hours? Give the exact value.
 
 ::: {.explain}
 14 − 11 = 3 hours. That is a statistic, a fact about the sample. The null is about μ₁ − μ₂, which nobody has seen.
@@ -77,7 +77,7 @@ No difference means exactly 0. This is why the null is the starting point: it na
 - First-generation status causes longer work hours.
 
 ::: {.explain}
-The question is whether 3 hours is more than the luck of the draw would produce. That takes a standard error and a p-value, which are coming in the next few chapters.
+The question is whether 3 hours is more than the luck of the draw would produce. That takes tools from the next three chapters.
 :::
 :::
 

@@ -34,7 +34,7 @@ def pets():
     s = s.sort_values(["outcome_date", "id"])
     age = (pd.to_datetime(s.intake_date) - pd.to_datetime(s.date_of_birth, errors="coerce")).dt.days / 365.25
     return pd.DataFrame({
-        "Species": s.type.replace({"Puppy": "Dog", "Kitten": "Cat"}), "Name": s["name"].str.strip("* ").str.title(), "Sex": s.sex.where(s.sex != "Unknown"),
+        "Species": s.type.replace({"Puppy": "Dog", "Kitten": "Cat"}), "Name": s["name"].str.strip("* ").str.title().where(lambda x: ~x.isin(["Unknown", "N/A", "Na"])), "Sex": s.sex.where(s.sex != "Unknown"),
         "Breed": s.primary_breed, "Color": s.primary_color, "BlackCoat": (s.primary_color == "Black").map({True: "Yes", False: "No"}),
         "AgeYears": age.where(age >= 0).round(1), "AdoptedMonth": s.outcome_date.str[:7], "DaysInShelter": s.days_in_shelter.astype(int)})
 
@@ -109,6 +109,39 @@ def bike_days():
     return g.agg(Trips=("Minutes", "size"), MeanMinutes=("Minutes", "mean")).round({"MeanMinutes": 1})
 
 
+def bike_day_sample():
+    s = bike_days().groupby("DayType").sample(20, random_state=SEED).sort_values(["DayType", "Date"])
+    return pd.DataFrame({"Date": s.Date, "Weekday": s.Weekday, "DayType": s.DayType, "Weekend": (s.DayType == "Weekend").astype(int),
+                         "Trips": s.Trips, "MeanMinutes": s.MeanMinutes})
+
+
+def inspection_pairs():
+    f = read("food_inspections.csv")
+    f = f[(f.process_description == "Routine Inspection") & (f.score > 0)].sort_values(["inspection_date", "inspectionid"])
+    f = f.assign(ZIP=pd.to_numeric(f.zip_code.astype(str).str[:5], errors="coerce").astype("Int64"))
+    g = f.groupby("facility_id").tail(2).groupby("facility_id").agg(
+        name=("restaurant_name", "last"), ZIP=("ZIP", "last"), d1=("inspection_date", "first"), s1=("score", "first"),
+        d2=("inspection_date", "last"), s2=("score", "last"), k=("score", "size"))
+    g = g[g.k == 2].reset_index().sort_values(["ZIP", "name", "facility_id"])
+    return pd.DataFrame({"Restaurant": g.name.str.strip(), "ZIP": g.ZIP, "PreviousDate": g.d1.str[:10], "PreviousScore": g.s1.astype(int),
+                         "LatestDate": g.d2.str[:10], "LatestScore": g.s2.astype(int)})
+
+
+BREEDS = {"American Pit Bull Terrier": "PitBull", "Chihuahua - Smooth": "Chihuahua", "German Shepherd": "GermanShepherd", "Labrador Retriever": "Labrador"}
+
+
+def dog_breeds():
+    d = dogs()
+    s = d[d.Breed.isin(list(BREEDS))].groupby("Breed").sample(50, random_state=SEED)
+    return pd.DataFrame({new: s[s.Breed == old].DaysInShelter.to_numpy() for old, new in BREEDS.items()})
+
+
+def neighborhood_health():
+    n = neighborhoods().dropna(subset=["LifeExpectancy", "SurfaceTempF", "MedianIncome", "NoDiplomaPct"])
+    return pd.DataFrame({"Tract": n.Tract, "LifeExpectancy": n.LifeExpectancy, "SurfaceTempF": n.SurfaceTempF,
+                         "Income10K": (n.MedianIncome.astype(float) / 10000).round(2), "NoDiplomaPct": n.NoDiplomaPct})
+
+
 def crash_victims():
     c = read("crash_victims.csv")
     c = c.assign(Year=c.crash_timestamp_ct.str[:4].astype(int))
@@ -127,7 +160,7 @@ def crash_years():
 
 
 PET_COLS = {
-    "Name": ("Nominal", "The animal's name in the shelter's records. Blank if none."), "Sex": ("Nominal", "Male or Female. Blank if unknown."),
+    "Name": ("Nominal", "The animal's name in the shelter's records. Blank if none or unknown."), "Sex": ("Nominal", "Male or Female. Blank if unknown."),
     "Breed": ("Nominal", "Primary breed, as judged by shelter staff."), "Color": ("Nominal", "Primary coat color."),
     "BlackCoat": ("Nominal (yes/no)", "Yes if Color is exactly Black. Mixed names such as Black Brindle count as No."),
     "AgeYears": ("Ratio", "Age in years on arrival, from the recorded birth date, which is often an estimate. Blank if no usable birth date."),
@@ -136,7 +169,7 @@ PET_NOTE = ["Kept adoptions only (any outcome whose name starts with Adopted). T
             "Puppies count as dogs and kittens as cats.", "One row is one adoption. An animal that was returned and adopted again appears more than once."]
 PET_WHO = "{n} adopted from the Austin Animal Center, May 2025 to December 21, 2026: every recorded adoption since the shelter changed computer systems."
 BIKE_NOTE = ["The City's file already leaves out trips under 2 minutes and trips by staff.", "Left out {long} trips longer than 120 minutes (0.2 percent), many of which look like bikes that were not docked properly.",
-             "September 1, 2025 to May 23, 2026, the last day before the service paused for the summer."]
+             "September 1, 2025 to the morning of May 24, 2026, when the service paused for the summer."]
 FILES = {
     "restaurants": dict(fn=restaurants, title="Restaurant inspections", sheet="Restaurants", ids=["ecmv-9xxi"], city="Food Establishment Inspection Scores", dept="Austin Public Health",
         unit="One place that serves food, at its most recent routine inspection", who="{n} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores.",
@@ -170,14 +203,39 @@ FILES = {
         notes=["Kept 9 of the 107 columns, and only people who said which part of the music world they work in.", "Race, gender, and sexual orientation are left out to protect privacy.",
                "Housing answers with several choices were grouped: any answer with Homeowner is Homeowner, otherwise any with Renter is Renter.", "Many people skipped questions. A skipped question is a blank cell."]),
     "bike-trips": dict(fn=bike_sample, title="MetroBike trips (random sample)", sheet="Trips", ids=["tyfh-5r8s"], city="Austin MetroBike Trips", dept="Austin Transportation and Public Works", unit="One bike-share trip",
-        who="A random sample of 500 trips from the {pop} MetroBike trips taken between September 1, 2025 and May 23, 2026.",
+        who="A random sample of 500 trips from the {pop} MetroBike trips taken between September 1, 2025 and May 24, 2026.",
         cols={"Date": ("Interval (date)", "Day the trip began."), "Weekday": ("Nominal", "Day of the week."), "DayType": ("Nominal", "Weekday (Monday to Friday) or Weekend."), "Hour": ("Interval", "Hour the trip began, 0 to 23."),
               "Pass": ("Nominal", "Annual, 31 Day Pass, 1 Day Pass, or Pay as you ride."), "StartStation": ("Nominal", "Station where the bike was checked out."), "Minutes": ("Ratio", "Length of the trip in minutes, rounded to one decimal.")},
         notes=BIKE_NOTE + [f"Drawn at random once with a fixed seed ({SEED})."]),
     "bike-days": dict(fn=bike_days, title="MetroBike trips by day", sheet="Days", ids=["tyfh-5r8s"], city="Austin MetroBike Trips", dept="Austin Transportation and Public Works", unit="One day",
-        who="{n} days, September 1, 2025 to May 23, 2026, built by adding up {pop} trips.",
+        who="{n} days, September 1, 2025 to May 24, 2026, built by adding up {pop} trips.",
         cols={"Date": ("Interval (date)", "The day."), "Weekday": ("Nominal", "Day of the week."), "DayType": ("Nominal", "Weekday (Monday to Friday) or Weekend."), "Trips": ("Ratio", "Number of trips that began that day."), "MeanMinutes": ("Ratio", "Mean length of that day's trips, in minutes.")},
         notes=BIKE_NOTE),
+    "bike-day-sample": dict(fn=bike_day_sample, title="MetroBike days (random sample)", sheet="DaySample", ids=["tyfh-5r8s"], city="Austin MetroBike Trips", dept="Austin Transportation and Public Works", unit="One day",
+        who="A random sample of 20 weekdays and 20 weekend days from the 264 days with trips between September 1, 2025 and May 24, 2026.",
+        cols={"Date": ("Interval (date)", "The day."), "Weekday": ("Nominal", "Day of the week."), "DayType": ("Nominal", "Weekday (Monday to Friday) or Weekend."), "Weekend": ("Nominal (0/1)", "DayType as a number: 1 for a weekend day, 0 for a weekday."),
+              "Trips": ("Ratio", "Number of trips that began that day."), "MeanMinutes": ("Ratio", "Mean length of that day's trips, in minutes.")},
+        notes=BIKE_NOTE[:2] + ["September 1, 2025 to the morning of May 24, 2026, when the service paused for the summer.", f"Drawn at random once with a fixed seed ({SEED}).", "Sorted by DayType: the 20 weekdays come first, then the 20 weekend days."]),
+    "inspection-pairs": dict(fn=inspection_pairs, title="Restaurant inspections in pairs", sheet="Pairs", ids=["ecmv-9xxi"], city="Food Establishment Inspection Scores", dept="Austin Public Health",
+        unit="One place that serves food, with its two most recent routine inspections", who="{n} places that serve food in the Austin area and have at least two routine inspections on record.",
+        cols={"Restaurant": ("Nominal", "Name of the place. Chains appear once per location."), "ZIP": ("Nominal", "Five-digit ZIP code. Digits, but only a label. Blank if missing."),
+              "PreviousDate": ("Interval (date)", "Date of the inspection before the latest one."), "PreviousScore": ("Ratio", "Score at that inspection, out of 100."),
+              "LatestDate": ("Interval (date)", "Date of the latest inspection."), "LatestScore": ("Ratio", "Score at the latest inspection, out of 100.")},
+        notes=["Kept each place's two latest routine inspections. Follow-up inspections are left out, and so are places with only one routine inspection.",
+               "Left out blank scores and a few scores of 0, which look like missing entries.", "Sorted by ZIP code, so each ZIP code sits in one block of rows."]),
+    "dog-breeds": dict(fn=dog_breeds, title="Days in the shelter, four breeds (random samples)", sheet="Breeds", ids=["gsvs-ypi7"], city="Austin Animal Center Outcomes", dept="Austin Animal Services",
+        unit="Four separate dogs, one per column. Dogs in the same row have nothing to do with each other", who="Random samples of 50 adoptions each from the four most common breed labels, Austin Animal Center, May 2025 to December 21, 2026.",
+        cols={"PitBull": ("Ratio", "Days from arrival to adoption, dogs labeled American Pit Bull Terrier."), "Chihuahua": ("Ratio", "The same, dogs labeled Chihuahua - Smooth."),
+              "GermanShepherd": ("Ratio", "The same, dogs labeled German Shepherd."), "Labrador": ("Ratio", "The same, dogs labeled Labrador Retriever.")},
+        notes=["Drawn from the file Adopted dogs, where each dog is one row. Here each breed is one column, the layout that Excel's Anova tool needs.",
+               "Breeds are the shelter staff's best guess, usually by eye.", f"Drawn at random once with a fixed seed ({SEED})."]),
+    "neighborhood-health": dict(fn=neighborhood_health, title="Austin neighborhoods: heat, income, and life expectancy", sheet="Health", ids=["q7j6-qjnj"], city="Levers of Economic Mobility Index (LEMI), 2026 release", dept="Austin Equity and Inclusion",
+        unit="One census tract, a neighborhood of roughly 4,000 people", who="{n} census tracts in Austin with no missing values in these columns.",
+        cols={"Tract": ("Nominal", "Census tract number. A label, not a quantity."), "LifeExpectancy": ("Ratio", "Life expectancy at birth, in years."),
+              "SurfaceTempF": ("Interval", "Highest land surface temperature in summer 2024, in degrees Fahrenheit, from satellite images. The ground gets hotter than the air."),
+              "Income10K": ("Ratio", "Median household income in units of $10,000, so 7.5 means $75,000. 25 means more than $250,000."), "NoDiplomaPct": ("Ratio", "Percent of adults 25 and older without a high school diploma.")},
+        notes=["Taken from the file Austin neighborhoods. Tracts with a blank in any of these columns are left out, because Excel's Regression tool does not accept blanks.",
+               "Income is divided by 10,000 so that one unit is a meaningful step.", "Income and education are Census Bureau survey estimates (2024 American Community Survey, 5-year), so each has a margin of error."]),
     "crash-victims": dict(fn=crash_victims, title="Serious crash victims", sheet="Victims", ids=["xecs-rpy9"], city="Austin Crash Report Data: Crash Victim Demographic Records", dept="Austin Transportation and Public Works, Vision Zero",
         unit="One person killed or seriously injured in a traffic crash", who="{n} people killed or seriously injured in crashes in Austin, 2016 to 2025. People with minor injuries or none are not in the file.",
         cols={"Year": ("Interval", "Year of the crash."), "Mode": ("Nominal", "How the person was traveling: Car, SUV or truck, Motorcycle, Pedestrian, Bicycle, E-scooter, or Other."), "Outcome": ("Ordinal", "Seriously injured or Killed."),

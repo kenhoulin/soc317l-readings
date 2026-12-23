@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 376" width="680" height="376" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
-<title>Two number lines with the same seven answers. Definitely Yes coded as 5: mean 3.86, middle answer Maybe Yes. Definitely Yes coded as 10: mean 6.00, middle answer still Maybe Yes.</title>
+<title>Two number lines with the same seven answers. Definitely Yes coded as 5: mean 3.86, middle answer Maybe Yes. Definitely Yes coded as 10: mean 6, middle answer still Maybe Yes.</title>
 <rect width="680" height="376" fill="#ffffff"/>
 <text x="50.0" y="22.0" font-size="15" text-anchor="start" font-weight="700" fill="#1f2933">Definitely Yes coded as 5</text>
 <line x1="40.0" y1="120.0" x2="640.0" y2="120.0" stroke="#4a5560" stroke-width="1.5"/>
@@ -81,5 +81,5 @@
 <line x1="282.0" y1="244.0" x2="282.0" y2="308.0" stroke="#1f2933" stroke-width="2"/>
 <text x="276.0" y="238.0" font-size="13" text-anchor="end" font-weight="700" fill="#1f2933">middle: Maybe Yes</text>
 <line x1="398.0" y1="244" x2="398.0" y2="308" stroke="#8a3d00" stroke-width="2.5" stroke-dasharray="6 4"/>
-<text x="404.0" y="238.0" font-size="13" text-anchor="start" font-weight="700" fill="#8a3d00">mean 6.00</text>
+<text x="404.0" y="238.0" font-size="13" text-anchor="start" font-weight="700" fill="#8a3d00">mean 6</text>
 </svg>

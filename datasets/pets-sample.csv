@@ -1,5 +1,5 @@
 Species,Name,Sex,Breed,Color,BlackCoat,AgeYears,AdoptedMonth,DaysInShelter
-Cat,Na,Male,Domestic Shorthair,Orange Tabby,No,0.2,2025-05,7
+Cat,,Male,Domestic Shorthair,Orange Tabby,No,0.2,2025-05,7
 Cat,,Male,Domestic Shorthair,Cream Ginger Tabby,No,0.1,2025-05,36
 Cat,Angelita,Female,Domestic Shorthair,Calico,No,0.6,2025-05,6
 Cat,Fluffy,Female,Domestic Long Hair,Brown Tabby,No,7.0,2025-05,2
@@ -520,7 +520,7 @@ Dog,Scout,Male,Golden Retriever,Red,No,0.4,2025-05,8
 Dog,Astrid,Female,German Shepherd,Black,Yes,0.2,2025-05,27
 Dog,Coriander,Male,German Shepherd,Black,Yes,1.0,2025-05,23
 Dog,Fern,Female,Labrador Retriever,Brown,No,1.0,2025-05,9
-Dog,Unknown,Male,German Shepherd,Black,Yes,0.3,2025-05,11
+Dog,,Male,German Shepherd,Black,Yes,0.3,2025-05,11
 Dog,,Female,Australian Cattle Dog,Red,No,3.0,2025-05,20
 Dog,Elly,Female,Border Collie,White,No,1.0,2025-05,12
 Dog,,Female,Australian Cattle Dog,Brown,No,0.2,2025-06,5

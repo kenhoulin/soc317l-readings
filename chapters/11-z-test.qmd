@@ -10,7 +10,7 @@ It is a bright morning on the wide steps outside Gregory Gym, and students with 
 
 You would like to answer him with evidence. The City's file is right in front of you, and the average for East Austin is a bit under 90. A bit. You also know by now what a bit under might mean: nothing at all, because sample averages wobble.
 
-So here is the job. One claim about a population, one sample, one question: is the sample far enough from the claim that luck is a poor excuse? This is your first complete statistical test. You already own every piece of it.
+So here is the job. One claim about a population, one sample, one question: is the sample far enough from the claim that luck is a poor excuse? This is your first test with a formula of its own. You already own every piece of it.
 :::
 
 ![Gregory Gym, on the UT campus.](../images/photos/11-gregory-gym.jpg){fig-alt="The brick front of Gregory Gym in sunlight, with three tall arched windows above wide steps. Students with backpacks walk past in the foreground, in silhouette."}
@@ -30,7 +30,7 @@ Benchmarks are everywhere once you look.
 
 The benchmark comes from *outside* the sample. That is what makes it a test. If you collect data, find an average of 89.2, and then test whether the average is 89.2, you will be delighted with the result and will have learned nothing.
 
-This is also the simplest member of a large family. The tests in the rest of the course, for two groups, three groups, correlations, and regression, all do the same thing: take the distance between what you saw and what the null expects, and divide it by a standard error. Learn it well once and you will recognize it every time.
+This is also the simplest member of a large family. The tests in the rest of the course, for two groups, three groups, correlations, and regression, work on the same idea: compare what you saw with what chance alone produces. Most of them do it the same way, too: take the distance between what you saw and what the null expects, and divide it by a standard error. Learn it well once and you will recognize it every time.
 
 ### Four chapters, one machine
 
@@ -41,11 +41,11 @@ Look at how the pieces from this unit fit together.
 3. **The z-score** ([Chapter 8](08-normal-distribution.qmd)). It says how far out in that curve our sample mean landed.
 4. **The p-value** ([Chapter 10](10-statistical-significance.qmd)). It says how often chance alone would land that far out, and we compare it with α.
 
-In the last chapter we built the null world by shuffling. This time we do not need to. The Central Limit Theorem tells us what it looks like: a normal curve, centered on the benchmark, with a width of one standard error.
+In the last chapter we built the null world by shuffling. This time we do not need to. The Central Limit Theorem tells us what it looks like: a normal curve, centered on the benchmark, whose standard deviation is the standard error.
 
-The figure shows that curve for the professor's claim in East Austin (ZIP code 78702). Its center is 90 points, because we are assuming he is right. The upper numbers are average inspection scores, and the lower ones count standard errors from 90. The orange marker is the average of the East Austin scores. Ask yourself whether it is somewhere ordinary or somewhere strange.
+Figure 1 shows that curve for the professor's claim in East Austin (ZIP code 78702). Its center is 90 points, because we are assuming he is right. The upper numbers are average inspection scores, and the lower ones count standard errors from 90. The marker labeled "our sample mean" is the average of the East Austin scores. Ask yourself whether it is somewhere ordinary or somewhere strange.
 
-![If the average really were 90 points, sample means would follow this curve.](../images/11-ruler.svg){fig-alt="A bell curve centered at 90 points, the null hypothesis. The axis is labeled in points and, below, in standard errors from minus 3 to 3. A marker shows the sample mean of {{< var ch11.east.mean >}} points, {{< var ch11.east.absz >}} standard errors to the left of the center."}
+![Figure 1. If the average really were 90 points, sample means would follow this curve.](../images/11-ruler.svg){fig-alt="A bell curve centered at 90 points, the null hypothesis. The axis is labeled in points and, below, in standard errors from minus 3 to 3. A marker shows the sample mean of {{< var ch11.east.mean >}} points, {{< var ch11.east.absz >}} standard errors to the left of the center."}
 
 It is toward the edge but not off the map. "Toward the edge" is not a decision. We need the exact distance and the exact area, and the formula gives them.
 
@@ -110,49 +110,54 @@ Now change one piece at a time. These three changes are worth more than memorizi
 
 The minutes cancel out, so z has no units.
 
+The test needs a large sample (about 30 or more) of independent cases that can be treated as random.
+
 ### From z to p: one tail or two?
 
 A z-score becomes a p-value through the normal curve. How much of the curve you count depends on the research hypothesis, which you wrote before you saw the data.
 
 - **Non-directional** ("the average is *different from* 60"): a sample mean far above *or* far below would count against the null. Count both tails. This is a **two-tailed test**.
-- **Directional** ("the average is *more than* 60"): only the end you predicted counts. This is a **one-tailed test**.
+- **Directional** ("the average is *more than* 60"): only the end you predicted counts. This is a **one-tailed test**. If z lands on the other side, p is more than 0.5, and you fail to reject.
 
 The curve is symmetric, so the two tails are equal. That gives the rule you will use every time: **find the area in the tail beyond your z, and for a two-tailed test, double it.**
 
-For the gym, the area above z = 2 is 0.0228. With a non-directional research hypothesis ("the average is different from 60"), p = 2 × 0.0228 = 0.0456. That is below 0.05, so we reject the claim that visits average 60 minutes. It is not below 0.01.
+For the gym, the area above z = 2 is 0.023 (`=1-NORM.S.DIST(2,TRUE)`, the function from Chapter 8). With a non-directional research hypothesis ("the average is different from 60"), p = 2 × 0.023 = 0.046. That is below 0.05, so we reject the claim that visits average 60 minutes. It is not below 0.01.
 
-**Step 4. Put in the numbers.** Now the professor's claim, with the scores of the {{< var ch11.east.n >}} places in ZIP code 78702:
+You can also make the decision straight from z. In a two-tailed test, p falls below 0.05 when z is beyond 1.96 in either direction, and below 0.01 when it is beyond 2.58 (more exactly 2.576). (For a 0.10 level it is 1.645.) These are called **critical values**. For the gym, z = 2 is beyond 1.96 and not beyond 2.58.
+
+### The professor's claim, step by step
+
+**Step 4. Put in the numbers.** Take the professor's claim, with the scores of the {{< var ch11.east.n >}} places in ZIP code 78702:
 
 ::: {.formula-steps}
 1. [SE]{.term .term-d} = [s]{.term .term-e} ÷ √n = {{< var ch11.east.s >}} ÷ {{< var ch11.east.root >}} = {{< var ch11.east.se3 >}} points.
 2. [x̄]{.term .term-b} − [μ₀]{.term .term-c} = {{< var ch11.east.mean >}} − 90 = {{< var ch11.east.gap >}} points.
 3. [z]{.term .term-a} = {{< var ch11.east.gap >}} ÷ {{< var ch11.east.se3 >}} = {{< var ch11.east.z >}}. (Excel keeps all the decimals. With the rounded numbers printed here you get {{< var ch11.rounded >}}.)
-4. The area below z = {{< var ch11.east.z >}} is {{< var ch11.east.tail >}}.
-5. The research hypothesis is non-directional, so p = 2 × {{< var ch11.east.tail >}} = {{< var ch11.east.p >}}.
+4. The area below z = {{< var ch11.east.z >}} is {{< var ch11.east.tail4 >}}, from `=NORM.S.DIST(H6,TRUE)`, with the unrounded z in cell H6 (Section 5).
+5. The research hypothesis is non-directional, so p = 2 × {{< var ch11.east.tail4 >}} = {{< var ch11.east.p >}}.
 :::
 
 **Step 5. What it tells you.** If the true average were 90 points, about {{< var ch11.east.ppct >}} percent of samples this size would land at least this far from it, on one side or the other. That is above 5 percent. At α = 0.05, we fail to reject the null hypothesis.
 
+Figure 2 shows both p-values for this z of {{< var ch11.east.z >}}. In the top panel, only the area below z is shaded. In the bottom panel, both ends are. Compare each p with 0.05.
+
+![Figure 2. One result, two p-values.](../images/11-tails.svg){fig-alt="Two standard normal curves for z = {{< var ch11.east.z >}}. Top, one-tailed, less than 90: the left tail is shaded, area {{< var ch11.east.tail4 >}}, p = {{< var ch11.east.tail >}}. Bottom, two-tailed, different from 90: both tails are shaded, {{< var ch11.east.tail4 >}} each, p = {{< var ch11.east.p >}}." style="width: 100%; max-width: 400px;"}
+
+We wrote a non-directional hypothesis, so the bottom panel of Figure 2 is ours.
+
 <details>
 <summary>Another way to do the same check: one tail against half of α</summary>
 
-Some courses, tables, and slides leave the tail area alone and cut the significance level in half. For a two-tailed test at α = 0.05, they compare *one* tail with 0.025. For the professor's claim, the tail is {{< var ch11.east.tail >}}, which is larger than 0.025, so we fail to reject. Doubling one side of a comparison is the same as halving the other, so the two methods always agree.
+Some courses, tables, and slides leave the tail area alone and cut the significance level in half. For a two-tailed test at α = 0.05, they compare *one* tail with 0.025. For the professor's claim, the tail is {{< var ch11.east.tail4 >}}, which is larger than 0.025, so we fail to reject. Doubling one side of a comparison is the same as halving the other, so the two methods always agree.
 
 Do one or the other, and never both. If a p-value is *already* two-tailed, as it is in most Excel output later in this course, compare it with α itself.
-
-</details>
-
-<details>
-<summary>A shortcut for two-tailed tests: 1.96 and 2.58</summary>
-
-You can make the decision straight from z. In a two-tailed test, p falls below 0.05 when z is beyond 1.96 in either direction, and below 0.01 when it is beyond 2.58. These are called **critical values**. For the professor, {{< var ch11.east.absz >}} is less than 1.96, so we fail to reject. It is a handy check on your p-value: z and p must tell the same story.
 
 </details>
 
 ::: {.box .why}
 ### Why does it matter so much whether I use one tail or two?
 
-Look at the professor's numbers again. One tail is {{< var ch11.east.tail >}}. Both tails are {{< var ch11.east.p >}}. One is below 0.05 and the other is above it. **The same data are significant with one tail and not with two.** Section 4 has a picture of this.
+Look at the professor's numbers again. One tail is {{< var ch11.east.tail4 >}}. Both tails are {{< var ch11.east.p >}}. One is below 0.05 and the other is above it. **The same data are significant with one tail and not with two.** Figure 2 shows this.
 
 That is a temptation. Somebody who gets p = {{< var ch11.east.p >}} and wishes it were smaller can decide, afterward, that the hypothesis was "less than 90" all along. But the 5 percent was a promise about how often you would raise a false alarm. If you would have been just as excited by a result on the high side, then you were really watching both tails, and your false alarm rate is double what you claim.
 
@@ -162,9 +167,9 @@ So the choice has to come first, and it has to come from a reason. When in doubt
 ::: {.box .watchout}
 ### Watch out: when a Z test is the wrong tool
 
-The Z test needs a large sample. There are two reasons. The Central Limit Theorem promises a normal curve only when n is large. And we use s where the formula wants σ, which is a safe swap only when s comes from plenty of people.
+The Z test needs a large sample. There are two reasons. The Central Limit Theorem promises a normal curve only when n is large. And we use s where the standard error formula from Chapter 9 has σ, which is a safe swap only when s comes from plenty of people.
 
-With a sample smaller than about 30, use the **t test**, which was invented for exactly this problem by the brewer you met in the [chapter on center and spread](04-center-spread.qmd). It comes in the [chapter on the t test](13-t-test.qmd), and it works almost the same way.
+With a sample smaller than about 30, use the **t test**, which was invented for exactly this problem by the brewer you met in the [chapter on center and spread](04-center-spread.qmd). The [chapter on the t test](13-t-test.qmd) shows the repair: the same kind of ratio, compared with a t curve. With large samples, z and t nearly agree.
 
 The test also needs a sample that can reasonably be treated as random. No formula repairs a sample of people who were all standing in the same line.
 :::
@@ -173,25 +178,21 @@ The test also needs a sample that can reasonably be treated as random. No formul
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. This chapter uses the {{< var ch11.east.n >}} in ZIP code 78702 (East Austin), the {{< var ch11.south.n >}} in 78704 (South Austin, around South Congress and Zilker), and the {{< var ch11.west.n >}} in 78705 (West Campus and north of campus). **What:** the inspection score out of 100 (`Score`) at each place's latest routine inspection, December 2023 to November 2026. These are all the places in the file, not a random draw. In Chapter 9, the latest scores were themselves the whole population. Here the question is about the longer run behind them: another day could have scored differently, and kitchens open and close. So we treat each ZIP code's scores as a sample from that longer run. **Source:** {{< var src.food.cite >}} [City data page]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants).
+**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. This chapter uses the {{< var ch11.east.n >}} in ZIP code 78702 (East Austin), the {{< var ch11.south.n >}} in 78704 (South Austin, around South Congress and Zilker), and the {{< var ch11.west.n >}} in 78705 (West Campus and north of campus). **What:** the inspection score out of 100 (`Score`) at each place's latest routine inspection, December 2023 to November 2026. These are all the places in the file, not a random draw. **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurants codebook](../datasets.qmd#restaurants).
 :::
+
+In Chapter 9, the latest scores were themselves the whole population. Here the question is about the longer run behind them: another day could have scored differently, and kitchens open and close. So we treat each ZIP code's scores as a sample from that longer run. (Across the whole file the average is {{< var ch11.allmean >}} points. The question here is about one neighborhood at a time.)
 
 A test always follows the same six steps. Here they are for the professor's claim, from start to finish, as you would write them in a report.
 
 1. **Research question.** Do East Austin restaurants average 90 points on inspections?
 2. **Hypotheses.** H₀: the average score in ZIP code 78702 is 90 (μ = 90). H₁: it is not 90 (μ ≠ 90).
 3. **Significance level.** α = 0.05, two-tailed.
-4. **Data.** n = {{< var ch11.east.n >}}, x̄ = {{< var ch11.east.mean >}}, s = {{< var ch11.east.s >}}.
+4. **Data and conditions.** n = {{< var ch11.east.n >}}, x̄ = {{< var ch11.east.mean >}}, s = {{< var ch11.east.s >}}. The sample is large, each score is a different place (independent cases), and we treat the scores as a random sample from the longer run.
 5. **Test.** SE = {{< var ch11.east.se3 >}}, z = {{< var ch11.east.z >}}, p = {{< var ch11.east.p >}}.
 6. **Decision and plain-English conclusion.** p is not less than 0.05, so we fail to reject the null hypothesis. "Places in ZIP code 78702 averaged {{< var ch11.east.mean >}} points, {{< var ch11.east.gapabs >}} points under 90. A difference that size is within what chance could produce, so the data are not strong enough to rule out an average of 90 (z = {{< var ch11.east.z >}}, p = {{< var ch11.east.p >}})."
 
 The professor survives in East Austin. He has not been proved right. We only failed to show that he is wrong.
-
-Now the picture that goes with the box on tails. Both panels show the same z of {{< var ch11.east.z >}}. On the left, only the area below it is shaded. On the right, both ends are. Compare each p with 0.05.
-
-![One result, two p-values.](../images/11-tails.svg){fig-alt="Two standard normal curves for the same z of {{< var ch11.east.z >}}. Left, one-tailed, less than 90: only the left tail is shaded, {{< var ch11.east.tailpct >}} percent, p equals {{< var ch11.east.tail >}}. Right, two-tailed, different from 90: both tails are shaded, {{< var ch11.east.tailpct >}} percent each, p equals {{< var ch11.east.p >}}."}
-
-We wrote a non-directional hypothesis, so the right-hand panel is ours.
 
 ### What about the other side of town?
 
@@ -203,11 +204,11 @@ Same benchmark, different ZIP codes. Before you read the table, make a guess: wi
 | South Austin (78704) | {{< var ch11.south.mean >}} | {{< var ch11.south.s >}} | {{< var ch11.south.se3 >}} | {{< var ch11.south.z >}} | {{< var ch11.south.p >}} | **Reject** | **Reject** |
 | West Campus area (78705) | {{< var ch11.west.mean >}} | {{< var ch11.west.s >}} | {{< var ch11.west.se3 >}} | {{< var ch11.west.z >}} | {{< var ch11.west.p >}} | Fail to reject | Fail to reject |
 
-South Austin places averaged {{< var ch11.south.mean >}} points, {{< var ch11.south.gapabs >}} points *under* 90, and that is more than chance would explain, even at the 0.01 level. So much for "South Congress, wherever." The West Campus area sits above 90, at {{< var ch11.west.mean >}}, and z = {{< var ch11.west.z >}} is an unremarkable result.
+South Austin places averaged {{< var ch11.south.mean >}} points, {{< var ch11.south.gapabs >}} points *under* 90, and that is more than chance would explain, even at the 0.01 level. So much for "South Congress, wherever." The West Campus area sits above 90, at {{< var ch11.west.mean >}}, and z = {{< var ch11.west.z >}} is an unremarkable result. (Each z is computed before rounding.)
 
 Three things to notice.
 
-- **The benchmark matters.** Test the same East Austin scores against 70, the line below which the City labels a score Red, and z is {{< var ch11.red.z >}}, with p less than 0.001. A test does not tell you whether kitchens are "clean enough." It tells you how they compare with the number *you* chose, and you have to defend that choice.
+- **The benchmark matters.** Test the same East Austin scores against 70, the line below which the City labels a score Red, and z is {{< var ch11.red.z >}}, with p < 0.001. A test does not tell you whether kitchens are "clean enough." It tells you how they compare with the number *you* chose, and you have to defend that choice.
 - **Look at the points, not only the p-value.** The gap is {{< var ch11.east.gapabs >}} points in East Austin and {{< var ch11.south.gapabs >}} in South Austin. One is "significant" and one is not, and the two gaps are not far apart. The [chapter on effect size](14-effect-size.qmd) is about this.
 - **Averages hide places.** East Austin scores run from {{< var ch11.min >}} to {{< var ch11.max >}}. An average near 90 says little about the one kitchen that is making your lunch.
 
@@ -220,14 +221,14 @@ Ask anybody for normal body temperature, and you will hear 98.6 degrees Fahrenhe
 
 In 1992 Philip Mackowiak and his colleagues put it to the test. They took 700 temperature readings from 148 healthy adults, aged 18 to 40. If 98.6 were right, the readings should have centered on it. They did not. The average was 98.2.
 
-Four-tenths of a degree sounds like nothing. But with so many readings, the standard error is tiny, so a gap that size is far more than chance would produce. The authors wrote that 98.6 "should be abandoned as a concept relevant to clinical thermometry."
+Four-tenths of a degree sounds like nothing. But with 148 people, the standard error is small, so a gap that size is far more than chance would produce. The authors wrote that 98.6 "should be abandoned as a concept relevant to clinical thermometry."
 
 It is this chapter in one story: a benchmark that everybody repeats, a sample, a small gap, and a small standard error. It has a second moral, too. You still hear 98.6 everywhere. A famous number is hard to retire.
 :::
 
 ## 5. How to do it in Excel
 
-You can build the whole test from functions you know. [Download the file](../datasets/restaurants.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the Restaurants sheet, `Score` is in column {{< var ch11.col >}}. The file is sorted by ZIP code, so ZIP code 78702 is one block, rows {{< var ch11.first >}} to {{< var ch11.last >}}; check column {{< var ch11.zipcol >}} at both ends. Put the results in column H, with labels in column G.
+You can build the whole test from functions you know. [Download restaurants.xlsx](../datasets/restaurants.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the Restaurants sheet, `Score` is in column {{< var ch11.col >}}. The file is sorted by ZIP code, so ZIP code 78702 is one block, rows {{< var ch11.first >}} to {{< var ch11.last >}}; check column {{< var ch11.zipcol >}} at both ends. Put the results in column H, with labels in column G.
 
 | Cell | Label | Type this | You get |
 |---|---|---|---|
@@ -239,7 +240,7 @@ You can build the whole test from functions you know. [Download the file](../dat
 | H6 | z | `=(H2-H1)/H5` | {{< var ch11.east.z >}} |
 | H7 | p, two-tailed | `=2*(1-NORM.S.DIST(ABS(H6),TRUE))` | {{< var ch11.east.p >}} |
 
-Two details in the last two lines. The parentheses in the z formula make Excel subtract before it divides. And `ABS` drops the minus sign, so that the formula works for a z on either side: it finds the area beyond z in the right-hand tail and doubles it.
+Two details in the last two lines. The parentheses in the z formula make Excel subtract before it divides. And `ABS` drops the minus sign, so that the formula works for a z on either side: it finds the area beyond z in the right-hand tail and doubles it. For a one-tailed test, type `=NORM.S.DIST(H6,TRUE)` in H7 for "less than," or `=1-NORM.S.DIST(H6,TRUE)` for "greater than."
 
 To test South Austin, change the range in H2, H3, and H4 to <code>{{< var ch11.srange >}}</code>. Everything below updates.
 
@@ -251,7 +252,7 @@ Excel has a shortcut: <code>{{< var ch11.x.ztest >}}</code>, the data and then t
 
 <code>{{< var ch11.x.two >}}</code>
 
-`MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.east.p >}}, the same as your table. For a one-tailed test, use the side your hypothesis predicted.
+`MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.east.p >}}, the same as your table. For a one-tailed test, `Z.TEST` itself is the p-value for "greater than," and 1 minus `Z.TEST` is the p-value for "less than."
 
 All of this works in Google Sheets too. Build the table the first few times, even though the shortcut is faster. The table shows you the mean, the standard error, and z. A p-value of {{< var ch11.upper >}} with no z next to it is an easy mistake to miss.
 
@@ -272,9 +273,9 @@ Change the sample and see what it takes to reject the claim that restaurants ave
 <div class="z-explorer"></div>
 <script src="../widgets/11-z-explorer.js" defer></script>
 
-*Keyboard: Tab moves between the controls, and the arrow keys change a slider or a menu.*
+*Keyboard: Tab moves between the controls, the arrow keys change a slider or a menu, and you can type a number in the box beside the sample mean and SD sliders.*
 
-**What you should have noticed.** The starting sample is significant at 0.05 (p = 0.048) and not at 0.01. More variety among places made the standard error larger, and z shrank from −1.98 to −1.48. A 0.6-point gap is not significant with 250 places and is with 1,000, even though it is the same 0.6 points. And if you predicted "greater" and the sample came out lower, p is close to 1: you bet on the wrong side, and a one-tailed test cannot save you.
+**What you should have noticed.** The starting sample is significant at 0.05 (p = 0.048) and not at 0.01. More variety among places made the standard error larger, and z shrank from −1.98 to −1.48. The same 0.6-point gap is not significant with 500 places (p = 0.062) and is with 600 (p = 0.041). And if you predicted "greater" and the sample came out lower, p is close to 1: you bet on the wrong side, and a one-tailed test cannot save you.
 
 ## 7. Key ideas in review
 
@@ -297,7 +298,7 @@ Change the sample and see what it takes to reject the claim that restaurants ave
 
 - `Z.TEST` returns the area on the right, not the two-tailed p-value. (Section 5)
 - The benchmark comes from outside the sample, and you must be able to defend it. (Sections 2 and 4)
-- You need a large sample that can be treated as random. With a sample smaller than about 30, use a t test. (Section 3)
+- You need a large sample of independent cases that can be treated as random. With a sample smaller than about 30, use a t test. (Section 3)
 
 ## 8. Spot the mistake
 
@@ -370,8 +371,8 @@ Failing to reject is not proof. The same data would also fail to reject an avera
 
 ## 9. Check yourself
 
-::: {.check type="num" answer="2.5" tolerance="0.01"}
-A sample of 100 commuters averages 35 minutes, with a standard deviation of 12. The benchmark is 32 minutes. What is z?
+::: {.check type="num" answer="2.5" tolerance="0"}
+A sample of 100 commuters averages 35 minutes, with a standard deviation of 12. The benchmark is 32 minutes. What is z? Give the exact value.
 
 ::: {.explain}
 SE = 12 ÷ √100 = 1.2. The gap is 35 − 32 = 3. z = 3 ÷ 1.2 = 2.5.
@@ -425,8 +426,8 @@ False. The sample size matters. The larger study has a smaller standard error, a
 :::
 :::
 
-::: {.check type="num" answer="0.8" tolerance="0.005"}
-A sample of 225 has a standard deviation of 12. What is the standard error?
+::: {.check type="num" answer="0.8" tolerance="0"}
+A sample of 225 has a standard deviation of 12. What is the standard error? Give the exact value.
 
 ::: {.explain}
 √225 = 15, and 12 ÷ 15 = 0.8.
@@ -466,7 +467,7 @@ Continue with the [practice set for this chapter](../exercises/11-z-test.qmd).
 ### Sources
 
 - Opening photo: [Gregory Gym](https://commons.wikimedia.org/wiki/File:Gregory_Gym.jpg), by Enoch Lai, public domain, via Wikimedia Commons; cropped.
-- Arbuthnot's paper: [*Philosophical Transactions* 27 (1710)](https://www.york.ac.uk/depts/maths/histstat/arbuthnot.htm), text at the University of York. "First significance test" and his life: [Wikipedia, John Arbuthnot](https://en.wikipedia.org/wiki/John_Arbuthnot).
-- Body temperature: Mackowiak, Wasserman, and Levine (1992), *JAMA* 268, 1578–1580, [abstract](https://europepmc.org/article/MED/1302471). The number of readings: [Shoemaker (1996), *Journal of Statistics Education*](https://jse.amstat.org/v4n2/datasets.shoemaker.html).
+- Arbuthnot's paper: [*Philosophical Transactions* 27 (1710)](https://www.york.ac.uk/depts/maths/histstat/arbuthnot.htm), text at the University of York. "First significance test" and his life: [Wikipedia: John Arbuthnot](https://en.wikipedia.org/wiki/John_Arbuthnot).
+- Body temperature: Mackowiak, Wasserman, and Levine (1992), *JAMA* 268, 1578–1580, [abstract at Europe PMC](https://europepmc.org/article/MED/1302471). The number of readings: [Shoemaker (1996), *Journal of Statistics Education*](https://jse.amstat.org/v4n2/datasets.shoemaker.html).
 - Overtime after 40 hours: [U.S. Department of Labor](https://www.dol.gov/agencies/whd/flsa).
-- Excel: [Z.TEST](https://support.microsoft.com/en-us/office/z-test-function-d633d5a3-2031-4614-a016-92180ad82bee) and [NORM.S.DIST](https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88). Google Sheets: [Z.TEST](https://support.google.com/docs/answer/3094067?hl=en).
+- Excel: [Z.TEST](https://support.microsoft.com/en-us/office/z-test-function-d633d5a3-2031-4614-a016-92180ad82bee) and [NORM.S.DIST](https://support.microsoft.com/en-us/office/norm-s-dist-function-1e787282-3832-4520-a9ae-bd2a8d99ba88). Google Sheets: [Z.TEST in Google Sheets](https://support.google.com/docs/answer/3094067?hl=en).

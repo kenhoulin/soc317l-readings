@@ -5,9 +5,14 @@
 .story + p { margin-top: 1rem; }
 .ch05-fig .ch05-svg { display: block; height: auto; margin: 0 auto; background: #ffffff;
   border: 1px solid var(--c-border, #7b8791); border-radius: 4px; }
+/* Narrow screens: keep chart text at full size and scroll sideways. */
+@media screen and (max-width: 800px) {
+  .ch05-fig > p:has(> .ch05-svg) { overflow-x: auto; }
+  .ch05-fig .ch05-svg { max-width: none !important; }
+}
 .ch05-fig .ch05-cap { margin-top: .4rem; font-size: .92rem; color: var(--c-muted, #4a5560); text-align: left; }
 
-.ch05-axis { border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0;
+.ch05-axis { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0;
   background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
 .ch05-axis .ax-controls { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
 .ch05-axis .ax-field { min-width: 0; max-width: 100%; }
@@ -22,9 +27,15 @@
 .ch05-axis .ax-results dt { font-weight: 400; flex: 1 1 16rem; }
 .ch05-axis .ax-results dd { font-weight: 700; margin: 0; flex: 1 1 16rem; }
 .ch05-axis .ax-desc { margin-top: .75rem; }
-.ch05-axis .ax-status { min-height: 1.5em; }
+/* Shown until the script has built the widget: JavaScript is off, or the script did not load. */
+.ch05-axis:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
+/* Announcements for screen readers. Not shown. */
+.ch05-axis .ax-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .ch05-axis .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
+.ch05-axis .btn-outline-secondary:hover, .ch05-axis .btn-outline-secondary:focus-visible { background: var(--c-text, #1f2933); color: var(--c-bg, #ffffff); }
 .ch05-axis input:focus-visible, .ch05-axis button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
+
+@media (max-width: 480px) { .ch05-axis { padding: .75rem .5rem; } }
 
 /* PDF: the widget is replaced by a note (print-prepare.js only knows the older widgets). */
 .ch05-print-note { display: none; }

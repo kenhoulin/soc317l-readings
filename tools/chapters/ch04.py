@@ -143,7 +143,8 @@ def bpm_figure(bpm, clean, bad):
     right, sx2, sy2, base2, top2 = hist_panel(390, 390, c2, edges2, "Without the typo", xt, str,
                                              ymax2, ystep2, hi, lo)
     med, mean_c = st.median(clean), st.mean(clean)
-    for v, col, dash in ((med, INK, ""), (mean_c, ACCENT, ' stroke-dasharray="6 4"')):
+    # median dashed, mean solid: the same convention as 04-shapes.svg, the section 6 widget and chapter 5
+    for v, col, dash in ((med, INK, ' stroke-dasharray="6 4"'), (mean_c, ACCENT, "")):
         right.append(f'<line x1="{sx2(v):.1f}" y1="{top2 - 6:.1f}" x2="{sx2(v):.1f}" y2="{base2:.1f}" stroke="{col}" stroke-width="2"{dash}/>')
     # labels sit above the plot area, clear of the y-axis tick labels
     right.append(text(sx2(med) - 4, top2 - 12, f"median {plain(med)}", 12, "end", 700))
@@ -158,6 +159,74 @@ def bpm_figure(bpm, clean, bad):
         "n_first_bin": commas(c1[0]), "bin_width": str(width), "clean_min": plain(min(clean)),
         "clean_max": plain(max(clean)), "mode_bin": f"{edges2[c2.index(max(c2))]} to {edges2[c2.index(max(c2))] + width}",
         "mode_bin_n": str(max(c2)),
+    }}
+
+
+DAY_CUT, DAY_WIDTH = 120, 10  # days histogram: 10-day bins below DAY_CUT, then one bar for DAY_CUT or more
+
+
+def days_figure(days, med_label, mean_label):
+    """Histogram of days in the shelter, with a last bar for the long tail. The labels are the printed values."""
+    n = len(days)
+    counts = [0] * (DAY_CUT // DAY_WIDTH)
+    for v in days:
+        if v < DAY_CUT:
+            counts[int(v // DAY_WIDTH)] += 1
+    over = sum(1 for v in days if v >= DAY_CUT)
+    assert sum(counts) + over == n
+    peak = counts.index(max(counts))
+    peak_bin = f"{peak * DAY_WIDTH} to {(peak + 1) * DAY_WIDTH - 1}"
+    # claims made in the alt text: the tallest bar is the first, and the bars mostly shrink to the right
+    assert peak == 0 and max(counts) > over
+    assert sum(b < a for a, b in zip(counts, counts[1:])) >= len(counts) - 2
+
+    W, H = 780, 340
+    x0, x1, y0, y1 = 72, 660, H - 56, 66
+    tail_x, tail_w = 692, 50
+    ystep = 200
+    ymax = ystep * math.ceil(max(counts + [over]) / ystep)
+
+    def sx(v):
+        return x0 + v / DAY_CUT * (x1 - x0)
+
+    def sy(v):
+        return y0 - v / ymax * (y0 - y1)
+
+    def seg(a, b, c, d, stroke=INK, width=2, dash=""):
+        return f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{c:.1f}" y2="{d:.1f}" stroke="{stroke}" stroke-width="{width}"{dash}/>'
+
+    def bar(x, w, c):
+        return f'<rect x="{x:.1f}" y="{sy(c):.1f}" width="{w:.1f}" height="{y0 - sy(c):.1f}" fill="{BAR}"/>'
+
+    o = [text(W / 2, 24, f"Days in the shelter, {commas(n)} dog adoptions", 15, weight=700)]
+    for t in range(0, ymax + 1, ystep):
+        o.append(seg(x0, sy(t), W - 24, sy(t), GRID, 1))
+        o.append(text(x0 - 8, sy(t) + 4.5, f"{t:,}", 12, "end", fill=MUTED))
+    for i, c in enumerate(counts):
+        o.append(bar(sx(i * DAY_WIDTH) + 0.5, sx(DAY_WIDTH) - x0 - 1, c))
+    o.append(bar(tail_x, tail_w, over))
+    o.append(text(sx(peak * DAY_WIDTH + DAY_WIDTH / 2), sy(counts[peak]) - 5, f"{counts[peak]:,}", 12, weight=700))
+    o.append(text(tail_x + tail_w / 2, sy(over) - 5, f"{over:,}", 12, weight=700))
+    o.append(seg(x0, y0, x1, y0))
+    o.append(seg(tail_x - 8, y0, tail_x + tail_w + 8, y0))
+    o.append(seg(x0, y0, x0, y1))
+    for t in range(0, DAY_CUT + 1, 20):
+        o.append(seg(sx(t), y0, sx(t), y0 + 5, INK, 1))
+        o.append(text(sx(t), y0 + 20, str(t), 12, fill=MUTED))
+    o.append(text(tail_x + tail_w / 2, y0 + 20, f"{DAY_CUT}+", 12, fill=MUTED))
+    o.append(text((x0 + x1) / 2, H - 14, "Days in the shelter", 13, fill=MUTED))
+    o.append(text(18, (y0 + y1) / 2, "Adoptions", 13, rotate=-90, fill=MUTED))
+    # median dashed, mean solid; labels sit above the plot area
+    med, mean = st.median(days), st.mean(days)
+    o.append(seg(sx(med), y1 - 6, sx(med), y0, INK, 2, ' stroke-dasharray="6 4"'))
+    o.append(seg(sx(mean), y1 - 6, sx(mean), y0, ACCENT))
+    o.append(text(sx(med), y1 - 12, f"median {med_label} days", 12, weight=700))
+    o.append(text(sx(mean), y1 - 12, f"mean {mean_label} days", 12, weight=700, fill=ACCENT))
+    title = (f"Histogram of days in the shelter for {commas(n)} dog adoptions, median {med_label} days "
+             f"and mean {mean_label} days.")
+    return {"svg": svg_doc(W, H, "\n".join(o), title), "vars": {
+        "width": str(DAY_WIDTH), "cut": str(DAY_CUT), "n_over": commas(over),
+        "peak_bin": peak_bin, "peak_n": commas(counts[peak]),
     }}
 
 
@@ -193,6 +262,9 @@ def variables(data):
         "mode": plain(modes[0]), "mode_n": str(top), "n_above_mean": commas(n_above),
         "col": col, "last_row": str(n + 1),
     }
+    fig = days_figure(days, out["days"]["median"], out["days"]["mean"])
+    out["days"].update(fig["vars"])
+    write_figure("04-days.svg", fig["svg"])
 
     # --- Color of the dog's coat: nominal, so the mode only
     colors = [r["Color"] for r in dogs if r["Color"].strip() != ""]

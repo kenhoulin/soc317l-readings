@@ -19,17 +19,17 @@ Is it? The pollsters did not say it is winning. They said 52, *plus or minus thr
 
 ### One number is a guess. A range is an answer.
 
-Every average you have computed in this course was a single number standing in for a truth you cannot see. Statisticians call that a **point estimate**. It is your best guess, and it is almost certainly not exactly right.
+Most averages in the last few chapters came from a sample, a single number standing in for a truth you cannot see. Statisticians call that a **point estimate**. It is your best guess, and it is almost certainly not exactly right.
 
 You already know how to answer that kind of question better in daily life.
 
 - **"When will you be here?"** "Around 7:10" is a point. "Between 7:00 and 7:20" is a range, and your friend can plan around it.
 - **"What will the apartment cost?"** A landlord who says "utilities average \$90" has told you less than one who says "between \$60 and \$120."
-- **"How big is the gap?"** A study says that women in a particular occupation earn \$4,000 less a year than men. If the plausible range is \$3,500 to \$4,500, that is a solid finding. If it is −\$2,000 to \$10,000, the study has barely narrowed anything down.
+- **"How big is the gap?"** Suppose a study finds that women in one occupation earn \$4,000 less a year than men. If the plausible range is \$3,500 to \$4,500, that is a solid finding. If it is −\$2,000 to \$10,000, the study has barely narrowed anything down.
 
-A **confidence interval** is that kind of answer: a range of plausible values for a population mean, built from one sample. Its two ends are called the **confidence limits**. It gives your best guess *and* how well you know it, in one line.
+A **confidence interval** is that kind of answer: a range of plausible values for a population value, such as a mean or a percent, built from one sample. Its two ends are called the **confidence limits**. It gives your best guess *and* how well you know it, in one line.
 
-It also fixes something about the tests in the [last chapter](11-z-test.qmd). A test takes one value, such as 90 points, and says yes or no. The professor's 90 survived in East Austin, but so would 89.5. An interval gives you the whole list of survivors at once.
+It also fixes something about the tests in the [chapter on the Z test](11-z-test.qmd). A test takes one value, such as 90 points, and says yes or no. The claim that East Austin places average 90 points survived, but so would 89.5. An interval gives you the whole list of survivors at once.
 
 ### Turning the standard error around
 
@@ -45,13 +45,13 @@ The distance you reach is the **margin of error**. The full span, from one hand 
 
 This is the most misunderstood part, so let us look at it. Once more we will use a population we know completely: the latest inspection score of every one of the {{< var src.food.n >}} places in the City's restaurant file. Their true mean is {{< var ch12.cover.mu >}} points. Now draw 20 random samples of 50 places, and build a 95 percent confidence interval from each one.
 
-In the figure, each horizontal line is one sample's interval, with a dot at the sample's mean. The dashed vertical line is the truth. Count how many intervals touch it.
+In Figure 1, each horizontal line is one sample's interval, with a dot at the sample's mean. The dashed vertical line is the truth. Count how many intervals touch it.
 
-![Twenty samples, twenty intervals, one truth.](../images/12-coverage.svg){fig-alt="Twenty horizontal lines, each a 95 percent confidence interval for the mean inspection score from a random sample of 50 places. A dashed vertical line marks the true mean, {{< var ch12.cover.mu >}} points. {{< var ch12.cover.hit >}} of the lines cross it. One, drawn thicker and labeled missed, lies entirely to the left of it."}
+![Figure 1. Twenty samples, twenty intervals, one truth.](../images/12-coverage.svg){fig-alt="Twenty horizontal lines, each a 95 percent confidence interval for the mean inspection score from a random sample of 50 places. A dashed vertical line marks the true mean, {{< var ch12.cover.mu >}} points. {{< var ch12.cover.hit >}} of the lines cross it. One, drawn thicker and labeled missed, lies entirely to the left of it."}
 
 In this run, {{< var ch12.cover.hit >}} of the 20 caught the truth and {{< var ch12.cover.miss >}} missed. Another run might have no misses, or three. When we did it 10,000 times, {{< var ch12.cover.pct >}} percent of the intervals caught it, very close to what was promised.
 
-Look at what moves and what stands still. The truth never moves. The *intervals* move, because each sample is different. So "95 percent" describes the **method**: a net that catches the truth in 95 of every 100 throws. **Confidence level** is the name for that success rate.
+Look at what moves and what stands still. The truth never moves. The *intervals* move, because each sample is different. So "95 percent" describes the **method**: a net that catches the truth in 95 of every 100 throws. **Confidence level** is the name for the success rate the method promises.
 
 In real life, you throw the net once. Your one interval has either caught the truth or missed it, and it does not come with a label that says which. What you can say is that you used a method that works 95 percent of the time. That is what **"we are 95 percent confident"** means.
 
@@ -65,7 +65,7 @@ You are free to choose another confidence level. But there is a price. To be mor
 | **95%** (the usual choice) | **1.96 standard errors** | About 1 time in 20 |
 | 99% | 2.576 standard errors | About 1 time in 100 |
 
-There is only one way to get a narrower interval *without* giving up confidence, and you know it already: a larger sample.
+To get a narrower interval *without* giving up confidence, the lever you control is one you already know: a larger sample.
 
 ::: {.box .remember}
 ### Remember: where 1.96 comes from
@@ -78,9 +78,9 @@ From the [chapter on the normal distribution](08-normal-distribution.qmd): 95 pe
 
 On June 19, 1934, a Polish mathematician named Jerzy Neyman stood in front of the Royal Statistical Society in London and presented a long paper on how to take samples of people. Along the way, he introduced a new term: the confidence interval.
 
-The room was not convinced. After such a talk, members rose to comment, and it was the custom to begin with thanks. Arthur Bowley, a professor who had been a pioneer of social surveys, had this to say about the new idea: "I am not at all sure that the 'confidence' is not a 'confidence trick.'"
+Not everyone was convinced. In the discussion that followed, Arthur Bowley had this to say about the new idea: "I am not at all sure that the 'confidence' is not a 'confidence trick.'"
 
-It was a good joke, and it was a fair question. Bowley wanted to know how likely it was that the truth lay inside *this* interval, the one in front of him. Neyman's answer was that his method could not say. It could only promise how often it would be right over many samples. To Bowley, that sounded like a dodge.
+It was a good joke, and it was a fair question. Bowley wanted to know how likely it was that the truth lay inside *this* interval, the one in front of him. Neyman's method could not say. It could only promise how often it would be right over many samples. To Bowley, that sounded like a dodge.
 
 Neyman published the full theory in 1937, and in time his idea won. It is behind every "plus or minus" you hear on the news. But Bowley's puzzled look is still on the face of nearly everyone who meets the idea for the first time. If it bothers you, you are in distinguished company.
 :::
@@ -95,14 +95,14 @@ Neyman published the full theory in 1937, and in time his idea won. It is behind
 $$\text{CI} = \term{a}{\bar{x}} \pm \term{b}{z^*} \times \term{c}{\frac{s}{\sqrt{n}}}$$
 
 - [x̄]{.term .term-a} is the **sample mean**, your best single guess. The interval is always centered on it.
-- [z\*]{.term .term-b} ("z-star") is the **multiplier** for the confidence level: 1.645 for 90 percent, 1.96 for 95 percent, and 2.576 for 99 percent. More confidence, bigger multiplier, wider interval.
+- [z\*]{.term .term-b} ("z-star") is the **multiplier** for the confidence level: 1.645 for 90 percent, 1.96 for 95 percent, and 2.576 for 99 percent. 1.96 and 2.576 are critical values from the [chapter on the Z test](11-z-test.qmd). A 90 percent interval leaves 5 percent in each tail, so it uses 1.645, the cutoff with 95 percent below it in the [chapter on the normal distribution](08-normal-distribution.qmd). More confidence, bigger multiplier, wider interval.
 - [s ÷ √n]{.term .term-c} is the **standard error**. More variety makes the interval wider, and a larger sample makes it narrower.
 - The sign ± means "do it twice": once with minus for the lower limit, and once with plus for the upper limit.
 :::
 
 The part after the ± is the **margin of error**: [z\*]{.term .term-b} × [SE]{.term .term-c}. It is half the width of the interval.
 
-**Step 3. How the pieces work together.** The interval answers two questions with two separate parts. *Where?* The sample mean says where the interval sits. *How wide?* The margin of error says how much to trust it. The mean plays no part in the width, and the width plays no part in the location.
+**Step 3. How the pieces work together.** The interval answers two questions with two separate parts. *Where?* The sample mean says where the interval sits. *How wide?* The margin of error says how much to trust it. For a mean, the estimate plays no part in the width, and the width plays no part in the location.
 
 Suppose a tenants' group takes a random sample of 100 renters in Riverside. They pay an average of \$1,150 a month, with a standard deviation of \$300.
 
@@ -129,7 +129,7 @@ Everything is in the units of the data, here dollars.
 4. Lower limit: {{< var ch12.trips.mean >}} − {{< var ch12.trips.moe >}} = {{< var ch12.trips.lo >}}. Upper limit: {{< var ch12.trips.mean >}} + {{< var ch12.trips.moe >}} = {{< var ch12.trips.hi >}}. (Excel works with unrounded numbers, so its last digit can differ by 1 from a sum of rounded ones.)
 :::
 
-**Step 5. What it tells you.** We are 95 percent confident that the average trip lasts between {{< var ch12.trips.lo >}} and {{< var ch12.trips.hi >}} minutes. Values inside the interval are plausible. Values well outside it are not. And the width, about {{< var ch12.trips.moe >}} minutes each way, tells you that the average has been pinned down rather well.
+**Step 5. What it tells you.** We are 95 percent confident that the average trip lasts between {{< var ch12.trips.lo >}} and {{< var ch12.trips.hi >}} minutes. Values inside the interval are plausible. Values well outside it are not. And the margin of error, about {{< var ch12.trips.moe >}} minutes each way, tells you that the average has been pinned down rather well.
 
 ### The same recipe for a percent
 
@@ -138,7 +138,7 @@ The poll in the coffee line reports a percent, not a mean. The recipe does not c
 ::: {.formula}
 $$\text{CI} = \term{a}{\hat{p}} \pm \term{b}{1.96} \times \term{c}{\sqrt{\frac{\hat{p}(1 - \hat{p})}{n}}}$$
 
-- [p̂]{.term .term-a} ("p-hat") is the **sample proportion**, from the [chapter on data and samples](02-data-and-samples.qmd). For the poll, it is 0.52.
+- [p̂]{.term .term-a} ("p-hat") is the **sample proportion**, from the [chapter on data and samples](02-data-and-samples.qmd). It is not the p-value of the last two chapters. For the poll, it is 0.52.
 - [1.96]{.term .term-b} is the multiplier for 95 percent confidence.
 - [√(p̂(1 − p̂) ÷ n)]{.term .term-c} is the **standard error of a proportion**. It is largest when opinion is split evenly and shrinks as nearly everybody agrees.
 :::
@@ -147,7 +147,7 @@ Suppose the pollsters interviewed 1,065 likely voters. The standard error is √
 
 So the interval runs from 49 to 55 percent. It includes 50. The poll *cannot rule out* that the measure is tied, or slightly behind. "It's winning" says more than the data do. "It's close, and it may be slightly ahead" is about right.
 
-For a quick estimate, use **1 ÷ √n**. For 1,065 people, that is 1 ÷ 32.6 = 0.031, about 3 points. For 400 people it is 5 points, and for 100 it is 10. You can now check any poll on your phone while you wait for your coffee.
+At 95 percent confidence, a quick estimate is **1 ÷ √n**. It is a little more than the largest the margin can be, and it is close when opinion is near 50-50. For 1,065 people, that is 1 ÷ 32.6 = 0.031, about 3 points. For 400 people it is 5 points, and for 100 it is 10. You can now check any poll on your phone while you wait for your coffee.
 
 ::: {.box .why}
 ### Why can't I say there is a 95 percent chance that the truth is in my interval?
@@ -171,7 +171,12 @@ The confidence interval is about where the *mean* is. A quick test: would the ra
 
 ::: {.callout-note}
 ## About the data
-**Who:** two files from the City of Austin. First, {{< var src.trips.n >}} MetroBike bike-share trips, drawn at random from the {{< var ch12.pop.n >}} trips taken between September 1, 2025, and May 23, 2026 (the City's file leaves out trips under 2 minutes and staff trips, and trips over 120 minutes are left out too). Second, the latest routine inspection of {{< var src.food.n >}} places that serve food, December 2023 to November 2026, of which this section uses ZIP codes 78702 (East Austin) and 78704 (South Austin). **What:** trip length in minutes (`Minutes`) and the inspection score out of 100 (`Score`). **Source:** {{< var src.trips.cite >}} [City data page]({{< var src.trips.url >}}). [Download the file](../datasets/bike-trips.xlsx) or read its [codebook](../datasets.qmd#bike-trips). {{< var src.food.cite >}} [City data page]({{< var src.food.url >}}). [Download the file](../datasets/restaurants.xlsx) or read its [codebook](../datasets.qmd#restaurants). The household income figures below come from the U.S. Census Bureau.
+**Who:** two files from the City of Austin.
+
+- **MetroBike trips.** {{< var src.trips.n >}} bike-share trips, drawn at random from the {{< var ch12.pop.n >}} trips taken between September 1, 2025, and May 24, 2026 (the City's file leaves out trips under 2 minutes and staff trips; this site also left out trips over 120 minutes). **What:** trip length in minutes (`Minutes`). **Source:** {{< var src.trips.cite >}} [Austin MetroBike Trips on the City's data portal]({{< var src.trips.url >}}). [Download bike-trips.xlsx](../datasets/bike-trips.xlsx) or read the [bike-trips codebook](../datasets.qmd#bike-trips).
+- **Restaurant inspections.** The latest routine inspection of {{< var src.food.n >}} places that serve food, December 2023 to November 2026, of which this section uses ZIP codes 78702 (East Austin) and 78704 (South Austin). **What:** the inspection score out of 100 (`Score`). **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurants codebook](../datasets.qmd#restaurants).
+
+The household income figures below come from the U.S. Census Bureau.
 :::
 
 ### Did the interval catch the truth?
@@ -180,7 +185,7 @@ Usually you never find out. This time you can, because the {{< var ch12.trips.n 
 
 ### Three confidence levels, one sample
 
-Now the inspection scores from the [last chapter](11-z-test.qmd). As in that chapter, we treat the {{< var ch12.east.n >}} scores in ZIP code 78702 as a sample from a longer run of kitchens and inspection days. The table gives the interval at three levels of confidence. The mean and the standard error are the same in every row. Watch the last column, and look for the row where 90 points is no longer inside.
+Now the inspection scores from the [chapter on the Z test](11-z-test.qmd). As in that chapter, we treat the {{< var ch12.east.n >}} scores in ZIP code 78702 as a sample from a longer run of kitchens and inspection days. The table gives the interval at three levels of confidence. The mean, {{< var ch12.east.mean >}}, and the standard error, {{< var ch12.east.se >}}, are the same in every row. (Limits and widths are computed before rounding.) Watch the last column, and look for the row where 90 points is no longer inside.
 
 | Confidence | Multiplier | Margin of error | Interval | Width | Is 90 inside? |
 |---|---|---|---|---|---|
@@ -190,15 +195,15 @@ Now the inspection scores from the [last chapter](11-z-test.qmd). As in that cha
 
 ### An interval is a test in disguise
 
-In the last chapter, a two-tailed test of "the average is 90 points" gave p = {{< var ch12.east.p >}} for East Austin, not significant at 0.05, and p = {{< var ch12.south.p >}} for South Austin, significant. Now look at the same two results as intervals. The dashed line is at 90 points. Which interval crosses it?
+In the last chapter, a two-tailed test of "the average is 90 points" gave p = {{< var ch12.east.p >}} for East Austin, not significant at 0.05, and p = {{< var ch12.south.p >}} for South Austin, significant. Now look at the same two results as intervals in Figure 2. The dashed line is at 90 points. Which interval crosses it?
 
-![95 percent confidence intervals for two ZIP codes, with the 90-point benchmark.](../images/12-two.svg){fig-alt="Two horizontal 95 percent confidence intervals. East Austin, 78702: {{< var ch12.east.lo >}} to {{< var ch12.east.hi >}} points, which includes 90. South Austin, 78704: {{< var ch12.south.lo >}} to {{< var ch12.south.hi >}} points, which lies entirely below 90. A dashed vertical line marks 90 points."}
+![Figure 2. 95 percent confidence intervals for two ZIP codes, with the 90-point benchmark.](../images/12-two.svg){fig-alt="Two horizontal 95 percent confidence intervals. East Austin, 78702: {{< var ch12.east.lo >}} to {{< var ch12.east.hi >}} points, which includes 90. South Austin, 78704: {{< var ch12.south.lo >}} to {{< var ch12.south.hi >}} points, which lies entirely below 90. A dashed vertical line marks 90 points."}
 
 The East Austin interval includes 90, and the test failed to reject 90. The South Austin interval, {{< var ch12.south.lo >}} to {{< var ch12.south.hi >}}, does not include 90, and the test rejected it. That is no accident.
 
 > A 95 percent confidence interval contains exactly the values that a two-tailed test at the 0.05 level would **fail to reject**.
 
-The pairs always match up: 95 percent with 0.05, 99 percent with 0.01, and 90 percent with 0.10. So you can run a test by looking: is the benchmark inside the interval or outside it?
+The pairs always match up: 95 percent with 0.05, 99 percent with 0.01, and 90 percent with 0.10. So you can run a test by looking: is the benchmark inside the interval or outside it? That is why the 90 percent row of the table left 90 out: p = {{< var ch12.east.p >}} is below 0.10.
 
 The interval tells you more than the test does, because it also shows the size. "Significant, p = {{< var ch12.south.p >}}" could describe a gap of {{< var ch12.south.gap >}} points or of 30. "Between {{< var ch12.south.lo >}} and {{< var ch12.south.hi >}} points" makes it plain that South Austin's average is below 90 by somewhere between {{< var ch12.south.near >}} and {{< var ch12.south.far >}} points. If you can report only one thing, report the interval.
 
@@ -220,45 +225,49 @@ Why should you care? Because income figures like this one feed decisions about h
 
 ### What the margin of error leaves out
 
-The margin of error covers **one** kind of error: the luck of the draw. It assumes that the sample was random and that people told the truth. It says nothing about
+The margin of error covers **one** kind of error: the luck of the draw. It assumes that the sample was random and that people told the truth. The recipe also needs a large sample: about 30 or more for a mean, and for a percent, at least about 10 of each answer. With less, the interval misses more often than promised.
+
+The margin of error says nothing about
 
 - people who were never reached or did not answer,
 - a question worded so that one answer sounds better,
 - people who say what they think they ought to say, or
 - voters who change their minds after the poll.
 
-In the [chapter on data and samples](02-data-and-samples.qmd) you met a poll in 1936 with more than two million ballots. By the formula, its margin of error would have been less than a tenth of a percentage point. It picked the wrong president. A small margin of error on a bad sample is a very precise wrong answer.
+In the History box in [Chapter 2](02-data-and-samples.qmd) you met a poll in 1936 with more than two million ballots. By the formula, its margin of error would have been less than a tenth of a percentage point. It picked the wrong president. A small margin of error on a bad sample is a very precise wrong answer.
 
 Compare the two files here. The trips were drawn at random. The restaurant scores were not: they are every place's latest inspection. Those intervals make sense only if you picture the scores as a sample from a longer run of kitchens and inspection days, and they cover no other kind of error.
 
 ## 5. How to do it in Excel
 
-`CONFIDENCE.NORM` gives the margin of error, not the interval. It takes three things: 1 minus the confidence level (so **0.05 for 95 percent**), the standard deviation, and the sample size. [Download the file](../datasets/bike-trips.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the Trips sheet, `Minutes` is in column {{< var ch12.col >}}. Put the results in column I, with labels in column H.
+`CONFIDENCE.NORM` gives the margin of error, not the interval. It takes three things: 1 minus the confidence level (so **0.05 for 95 percent**), the standard deviation, and the sample size. Excel calls the first input alpha. It is the significance level α from the [chapter on statistical significance](10-statistical-significance.qmd). [Download bike-trips.xlsx](../datasets/bike-trips.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the Trips sheet, `Minutes` is in column {{< var ch12.col >}}. Put the results in column I, with labels in column H.
 
 | Cell | Label | Type this | You get |
 |---|---|---|---|
 | I1 | Mean | <code>{{< var ch12.x.mean >}}</code> | {{< var ch12.trips.mean >}} |
-| I2 | Margin of error | <code>{{< var ch12.x.moe >}}</code> | {{< var ch12.trips.moe >}} |
-| I3 | Lower limit | `=I1-I2` | {{< var ch12.trips.lo >}} |
-| I4 | Upper limit | `=I1+I2` | {{< var ch12.trips.hi >}} |
+| I2 | Standard deviation | <code>{{< var ch12.x.sd >}}</code> | {{< var ch12.trips.s >}} |
+| I3 | Sample size | <code>{{< var ch12.x.n >}}</code> | {{< var ch12.trips.n >}} |
+| I4 | Margin of error | `=CONFIDENCE.NORM(0.05,I2,I3)` | {{< var ch12.trips.moe >}} |
+| I5 | Lower limit | `=I1-I4` | {{< var ch12.trips.lo >}} |
+| I6 | Upper limit | `=I1+I4` | {{< var ch12.trips.hi >}} |
 
 For a ZIP code interval, open [restaurants.xlsx](../datasets/restaurants.xlsx) and use the same formulas on {{< var ch12.erange >}} (78702) or {{< var ch12.srange >}} (78704).
 
 - **By hand.** <code>{{< var ch12.x.hand >}}</code> gives the same margin of error. It is the formula from Section 3.
 - **Other levels.** Change 0.05 to 0.10 for 90 percent or 0.01 for 99 percent.
 - **A common slip.** Typing 0.95 in place of 0.05. Excel will not complain. It returns a tiny margin, because it thinks you want *5* percent confidence. If your interval is suspiciously narrow, check this first.
-- **Any multiplier.** `=NORM.S.INV(0.975)` returns 1.96. It is 0.975 and not 0.95 because the 5 percent outside is split between two tails, with 2.5 percent in each.
+- **Any multiplier.** `=NORM.S.INV(0.975)` returns 1.959964, which rounds to 1.96. For 90 percent use `=NORM.S.INV(0.95)`, and for 99 percent `=NORM.S.INV(0.995)`. It is 0.975 and not 0.95 because the 5 percent outside is split between two tails, with 2.5 percent in each.
 - **A percent.** For the poll, `=1.96*SQRT(0.52*(1-0.52)/1065)` returns 0.030.
 
 All of these work in Google Sheets.
 
-There is also a function called `CONFIDENCE.T`, for small samples. It belongs with the [t test](13-t-test.qmd).
+`CONFIDENCE.T` uses the t curve from the [chapter on the t test](13-t-test.qmd). With hundreds of cases it gives almost the same margin, so this site uses `CONFIDENCE.NORM`.
 
 ## 6. Try it yourself: interactive
 
 Throw the net yourself, a hundred times, and count how often it catches the truth.
 
-**What this shows.** Each horizontal line is the confidence interval from one new random sample of students' commute times to campus. The vertical line is the true mean, 25 minutes, which only the computer knows. Intervals that miss it are dashed, and the table counts the hits.
+**What this shows.** Each horizontal line is the confidence interval from one new random sample of students' commute times to campus. The vertical line is the true mean, 25 minutes, which in real life nobody would know. Intervals that miss it are dashed, and the table counts the hits.
 
 **What to try.**
 
@@ -297,6 +306,7 @@ Throw the net yourself, a hundred times, and count how often it catches the trut
 **Careful**
 
 - The margin of error covers only the luck of the draw, not a biased sample or a bad question. (Section 4)
+- The recipe needs a large sample: about 30 or more for a mean, and at least about 10 of each answer for a percent. (Section 4)
 - `CONFIDENCE.NORM` wants 0.05 for 95 percent, and it returns the margin, not the interval. (Section 5)
 - Check the confidence level before you compare. The Census Bureau uses 90 percent. (Section 4)
 
@@ -371,8 +381,8 @@ The arithmetic is right, and the claim is not. The formula assumes a random samp
 
 ## 9. Check yourself
 
-::: {.check type="num" answer="3.92" tolerance="0.02"}
-A random sample of 100 students has a mean of 30 hours of screen time a week and a standard deviation of 20. What is the 95 percent margin of error, in hours?
+::: {.check type="num" answer="3.92" tolerance="0"}
+A random sample of 100 students has a mean of 30 hours of screen time a week and a standard deviation of 20. What is the 95 percent margin of error, in hours? Give the exact value.
 
 ::: {.explain}
 SE = 20 ÷ √100 = 2. The margin of error is 1.96 × 2 = 3.92 hours, so the interval is about 26.1 to 33.9.
@@ -439,8 +449,8 @@ Only random sampling variability. The other three can push a poll off target by 
 :::
 :::
 
-::: {.check type="num" answer="0.05" tolerance="0.002"}
-Use the quick estimate 1 ÷ √n. About what is the margin of error for a poll of 400 people, as a proportion?
+::: {.check type="num" answer="0.05" tolerance="0"}
+Use the quick estimate 1 ÷ √n. What is the margin of error for a poll of 400 people, as a proportion? Give the exact value.
 
 ::: {.explain}
 √400 = 20, and 1 ÷ 20 = 0.05, or 5 percentage points.
@@ -454,6 +464,6 @@ Continue with the [practice set for this chapter](../exercises/12-confidence-int
 ### Sources
 
 - Opening photo: [Jo's Coffee & Tacos](https://commons.wikimedia.org/wiki/File:Jo%27s_Coffee_%26_Tacos,_Austin.jpg), by Tom Purves, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons; cropped.
-- Neyman's 1934 paper and the term "confidence interval": [Hedlin (2024)](https://arxiv.org/pdf/2402.10000). Bowley's remark: quoted in [this open-access article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4742505/). The 1937 paper: [MacTutor, Jerzy Neyman](https://mathshistory.st-andrews.ac.uk/Biographies/Neyman.html).
+- Neyman's 1934 paper and the term "confidence interval": [Hedlin (2024)](https://arxiv.org/pdf/2402.10000). Bowley's remark: quoted in [Morey and others (2016), "The fallacy of placing confidence in confidence intervals"](https://pmc.ncbi.nlm.nih.gov/articles/PMC4742505/). The 1937 paper: [MacTutor, Jerzy Neyman](https://mathshistory.st-andrews.ac.uk/Biographies/Neyman.html).
 - Median household income, city of Austin, 2024: U.S. Census Bureau, American Community Survey 1-year estimates, table B19013, read through [Census Reporter](https://censusreporter.org/data/table/?table=B19013&geo_ids=16000US4805000). The 90 percent confidence level: [ACS accuracy document](https://www2.census.gov/programs-surveys/acs/tech_docs/accuracy/ACS_Accuracy_of_Data_2021.pdf).
-- Excel: [CONFIDENCE.NORM](https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4) and [NORM.S.INV](https://support.microsoft.com/en-us/office/norm-s-inv-function-d6d556b4-ab7f-49cd-b526-5a20918452b1).
+- Excel: [CONFIDENCE.NORM](https://support.microsoft.com/en-us/office/confidence-norm-function-7cec58a6-85bb-488d-91c3-63828d4fbfd4) and [NORM.S.INV](https://support.microsoft.com/en-us/office/norm-s-inv-function-d6d556b4-ab7f-49cd-b526-5a20918452b1). Google Sheets: [function list](https://support.google.com/docs/table/25273?hl=en).

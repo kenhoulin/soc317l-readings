@@ -13,16 +13,16 @@ Questions 1 to 4 use one story. A student organization has 80 members. Before Sa
 
 ## Questions
 
-::: {.check type="num" answer="75" tolerance="0.5"}
-**1.** What percent of the members who answered say they are going to the game?
+::: {.check type="num" answer="75" tolerance="0"}
+**1.** What percent of the members who answered say they are going to the game? Give the exact value as a percent (for example, 40, not 0.40).
 
 ::: {.explain}
 Percent = count ÷ total × 100. The count is 48 and the total is the 64 who answered: 48 ÷ 64 = 0.75, and 0.75 × 100 = 75 percent.
 :::
 :::
 
-::: {.check type="num" answer="20" tolerance="0.5"}
-**2.** What percent of all 80 members did not answer the survey?
+::: {.check type="num" answer="20" tolerance="0"}
+**2.** What percent of all 80 members did not answer the survey? Give the exact value as a percent (for example, 40, not 0.40).
 
 ::: {.explain}
 Now the total is all 80 members, because the question is about all of them: 16 ÷ 80 = 0.20, and 0.20 × 100 = 20 percent. The same survey gives different totals for different questions, so always say what a percent is out of.
@@ -63,8 +63,8 @@ Choosing between the median (the middle value) and the mean (add up and divide) 
 :::
 :::
 
-::: {.check type="num" answer="55" tolerance="0.5"}
-**6.** Six friends go out on Sixth Street. They spend \$20, \$25, \$25, \$30, \$30, and \$200 (one of them paid for a table). What is the mean amount spent, in dollars?
+::: {.check type="num" answer="55" tolerance="0"}
+**6.** Six friends go out on Sixth Street. They spend \$20, \$25, \$25, \$30, \$30, and \$200 (one of them paid for a table). What is the mean amount spent, in dollars? Give the exact value.
 
 ::: {.explain}
 Add them up: 20 + 25 + 25 + 30 + 30 + 200 = 330. Divide by 6 friends: 330 ÷ 6 = 55. Excel: `=AVERAGE(20,25,25,30,30,200)`.
@@ -105,8 +105,8 @@ The data start in row 2 and end in row 46. The second formula stops one row earl
 :::
 :::
 
-::: {.check type="num" answer="25" tolerance="0.5"}
-**10.** In a lab section of 36 students, 9 say country is the music they listen to most. What percent is that?
+::: {.check type="num" answer="25" tolerance="0"}
+**10.** In a lab section of 36 students, 9 say country is the music they listen to most. What percent is that? Give the exact value as a percent (for example, 40, not 0.40).
 
 ::: {.explain}
 9 ÷ 36 = 0.25, and 0.25 × 100 = 25 percent. One student in four.

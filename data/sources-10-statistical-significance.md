@@ -9,9 +9,9 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 | American Statistical Association statement on p-values (2016). | https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf | PRIMARY |
 | The dead salmon: 16 of 8,064 voxels active before correction. | http://prefrontal.org/files/posters/Bennett-Salmon-2009.pdf | PRIMARY (poster). The number of photographs differs between the poster and the paper. |
 | The salmon was about 18 inches long, weighed 3.8 pounds, was not alive, and was asked what emotion the person in each photograph was feeling; voxel threshold p < 0.001. | same poster and the paper below | PRIMARY |
-| Presented in 2009. | file name of the poster | Not confirmed in the text of the poster or paper. |
+| Presented in 2009. | file name of the poster | Not confirmed in the text of the poster or paper. The chapter no longer states a year: it says "first shown on a research poster." |
 | The published paper. | https://w.mriquestions.com/uploads/3/4/5/7/34572113/bennett_salmon_journal_serendipity.pdf | PRIMARY |
-| Ig Nobel Prize, 2012. | https://sites.utexas.edu/curtispe/2012/09/21/2012-ig-nobel-prizes-awarded/ | SECONDARY |
+| Ig Nobel Prize, 2012 (neuroscience). Improbable Research's list of winners. Read through the Internet Archive copy of 2021-06-17 on 2026-12-23. | https://improbable.com/ig-about/winners/ | PRIMARY |
 
 ## Not sourced, and how the chapter handles it
 

@@ -18,6 +18,10 @@ The files come from the [City of Austin Open Data Portal](https://data.austintex
 | [Austin Music Census](#music-census) | One person who works in Austin music | 2,059 |
 | [MetroBike trips (random sample)](#bike-trips) | One bike-share trip | 500 |
 | [MetroBike trips by day](#bike-days) | One day | 264 |
+| [MetroBike days (random sample)](#bike-day-sample) | One day | 40 |
+| [Restaurant inspections in pairs](#inspection-pairs) | One place that serves food, with its two most recent routine inspections | 5,248 |
+| [Days in the shelter, four breeds (random samples)](#dog-breeds) | Four separate dogs, one per column. Dogs in the same row have nothing to do with each other | 50 |
+| [Austin neighborhoods: heat, income, and life expectancy](#neighborhood-health) | One census tract, a neighborhood of roughly 4,000 people | 214 |
 | [Serious crash victims](#crash-victims) | One person killed or seriously injured in a traffic crash | 5,751 |
 | [Crashes by year](#crashes-by-year) | One year | 16 |
 
@@ -57,7 +61,7 @@ The City offers the data free and without restriction and asks for credit ([term
 
 | Variable | Level | Meaning |
 |:---|:---|:---|
-| `Name` | Nominal | The animal's name in the shelter's records. Blank if none. (430 blank.) |
+| `Name` | Nominal | The animal's name in the shelter's records. Blank if none or unknown. (434 blank.) |
 | `Sex` | Nominal | Male or Female. Blank if unknown. (4 blank.) |
 | `Breed` | Nominal | Primary breed, as judged by shelter staff. |
 | `Color` | Nominal | Primary coat color. |
@@ -85,7 +89,7 @@ The City offers the data free and without restriction and asks for credit ([term
 | Variable | Level | Meaning |
 |:---|:---|:---|
 | `Species` | Nominal | Dog or Cat. |
-| `Name` | Nominal | The animal's name in the shelter's records. Blank if none. (173 blank.) |
+| `Name` | Nominal | The animal's name in the shelter's records. Blank if none or unknown. (175 blank.) |
 | `Sex` | Nominal | Male or Female. Blank if unknown. (2 blank.) |
 | `Breed` | Nominal | Primary breed, as judged by shelter staff. |
 | `Color` | Nominal | Primary coat color. |
@@ -169,7 +173,7 @@ The City offers the data free and without restriction and asks for credit ([term
 
 **One row is:** one bike-share trip.
 
-**Who or what:** A random sample of 500 trips from the 298,781 MetroBike trips taken between September 1, 2025 and May 23, 2026.
+**Who or what:** A random sample of 500 trips from the 298,781 MetroBike trips taken between September 1, 2025 and May 24, 2026.
 
 | Variable | Level | Meaning |
 |:---|:---|:---|
@@ -185,7 +189,7 @@ The City offers the data free and without restriction and asks for credit ([term
 
 - The City's file already leaves out trips under 2 minutes and trips by staff.
 - Left out 589 trips longer than 120 minutes (0.2 percent), many of which look like bikes that were not docked properly.
-- September 1, 2025 to May 23, 2026, the last day before the service paused for the summer.
+- September 1, 2025 to the morning of May 24, 2026, when the service paused for the summer.
 - Drawn at random once with a fixed seed (317).
 
 **Source:** Austin Transportation and Public Works. (n.d.). Austin MetroBike Trips [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/tyfh-5r8s>
@@ -196,7 +200,7 @@ The City offers the data free and without restriction and asks for credit ([term
 
 **One row is:** one day.
 
-**Who or what:** 264 days, September 1, 2025 to May 23, 2026, built by adding up 298,781 trips.
+**Who or what:** 264 days, September 1, 2025 to May 24, 2026, built by adding up 298,781 trips.
 
 | Variable | Level | Meaning |
 |:---|:---|:---|
@@ -210,9 +214,108 @@ The City offers the data free and without restriction and asks for credit ([term
 
 - The City's file already leaves out trips under 2 minutes and trips by staff.
 - Left out 589 trips longer than 120 minutes (0.2 percent), many of which look like bikes that were not docked properly.
-- September 1, 2025 to May 23, 2026, the last day before the service paused for the summer.
+- September 1, 2025 to the morning of May 24, 2026, when the service paused for the summer.
 
 **Source:** Austin Transportation and Public Works. (n.d.). Austin MetroBike Trips [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/tyfh-5r8s>
+
+## MetroBike days (random sample) {#bike-day-sample}
+
+[Download bike-day-sample.xlsx](datasets/bike-day-sample.xlsx) (40 rows, 8 KB)
+
+**One row is:** one day.
+
+**Who or what:** A random sample of 20 weekdays and 20 weekend days from the 264 days with trips between September 1, 2025 and May 24, 2026.
+
+| Variable | Level | Meaning |
+|:---|:---|:---|
+| `Date` | Interval (date) | The day. |
+| `Weekday` | Nominal | Day of the week. |
+| `DayType` | Nominal | Weekday (Monday to Friday) or Weekend. |
+| `Weekend` | Nominal (0/1) | DayType as a number: 1 for a weekend day, 0 for a weekday. |
+| `Trips` | Ratio | Number of trips that began that day. |
+| `MeanMinutes` | Ratio | Mean length of that day's trips, in minutes. |
+
+**What we changed:**
+
+- The City's file already leaves out trips under 2 minutes and trips by staff.
+- Left out 589 trips longer than 120 minutes (0.2 percent), many of which look like bikes that were not docked properly.
+- September 1, 2025 to the morning of May 24, 2026, when the service paused for the summer.
+- Drawn at random once with a fixed seed (317).
+- Sorted by DayType: the 20 weekdays come first, then the 20 weekend days.
+
+**Source:** Austin Transportation and Public Works. (n.d.). Austin MetroBike Trips [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/tyfh-5r8s>
+
+## Restaurant inspections in pairs {#inspection-pairs}
+
+[Download inspection-pairs.xlsx](datasets/inspection-pairs.xlsx) (5,248 rows, 214 KB)
+
+**One row is:** one place that serves food, with its two most recent routine inspections.
+
+**Who or what:** 5,248 places that serve food in the Austin area and have at least two routine inspections on record.
+
+| Variable | Level | Meaning |
+|:---|:---|:---|
+| `Restaurant` | Nominal | Name of the place. Chains appear once per location. |
+| `ZIP` | Nominal | Five-digit ZIP code. Digits, but only a label. Blank if missing. (2 blank.) |
+| `PreviousDate` | Interval (date) | Date of the inspection before the latest one. |
+| `PreviousScore` | Ratio | Score at that inspection, out of 100. |
+| `LatestDate` | Interval (date) | Date of the latest inspection. |
+| `LatestScore` | Ratio | Score at the latest inspection, out of 100. |
+
+**What we changed:**
+
+- Kept each place's two latest routine inspections. Follow-up inspections are left out, and so are places with only one routine inspection.
+- Left out blank scores and a few scores of 0, which look like missing entries.
+- Sorted by ZIP code, so each ZIP code sits in one block of rows.
+
+**Source:** Austin Public Health. (n.d.). Food Establishment Inspection Scores [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/ecmv-9xxi>
+
+## Days in the shelter, four breeds (random samples) {#dog-breeds}
+
+[Download dog-breeds.xlsx](datasets/dog-breeds.xlsx) (50 rows, 7 KB)
+
+**One row is:** four separate dogs, one per column. Dogs in the same row have nothing to do with each other.
+
+**Who or what:** Random samples of 50 adoptions each from the four most common breed labels, Austin Animal Center, May 2025 to December 21, 2026.
+
+| Variable | Level | Meaning |
+|:---|:---|:---|
+| `PitBull` | Ratio | Days from arrival to adoption, dogs labeled American Pit Bull Terrier. |
+| `Chihuahua` | Ratio | The same, dogs labeled Chihuahua - Smooth. |
+| `GermanShepherd` | Ratio | The same, dogs labeled German Shepherd. |
+| `Labrador` | Ratio | The same, dogs labeled Labrador Retriever. |
+
+**What we changed:**
+
+- Drawn from the file Adopted dogs, where each dog is one row. Here each breed is one column, the layout that Excel's Anova tool needs.
+- Breeds are the shelter staff's best guess, usually by eye.
+- Drawn at random once with a fixed seed (317).
+
+**Source:** Austin Animal Services. (n.d.). Austin Animal Center Outcomes [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/gsvs-ypi7>
+
+## Austin neighborhoods: heat, income, and life expectancy {#neighborhood-health}
+
+[Download neighborhood-health.xlsx](datasets/neighborhood-health.xlsx) (214 rows, 13 KB)
+
+**One row is:** one census tract, a neighborhood of roughly 4,000 people.
+
+**Who or what:** 214 census tracts in Austin with no missing values in these columns.
+
+| Variable | Level | Meaning |
+|:---|:---|:---|
+| `Tract` | Nominal | Census tract number. A label, not a quantity. |
+| `LifeExpectancy` | Ratio | Life expectancy at birth, in years. |
+| `SurfaceTempF` | Interval | Highest land surface temperature in summer 2024, in degrees Fahrenheit, from satellite images. The ground gets hotter than the air. |
+| `Income10K` | Ratio | Median household income in units of $10,000, so 7.5 means $75,000. 25 means more than $250,000. |
+| `NoDiplomaPct` | Ratio | Percent of adults 25 and older without a high school diploma. |
+
+**What we changed:**
+
+- Taken from the file Austin neighborhoods. Tracts with a blank in any of these columns are left out, because Excel's Regression tool does not accept blanks.
+- Income is divided by 10,000 so that one unit is a meaningful step.
+- Income and education are Census Bureau survey estimates (2024 American Community Survey, 5-year), so each has a margin of error.
+
+**Source:** Austin Equity and Inclusion. (n.d.). Levers of Economic Mobility Index (LEMI), 2026 release [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from <https://data.austintexas.gov/d/q7j6-qjnj>
 
 ## Serious crash victims {#crash-victims}
 

@@ -18,9 +18,9 @@
     ordinal: { name: "Ordinal", says: "The answers have an order, but the steps between them are not known to be equal.",
                use: "Count the answers and report the mode or the median. No mean for now." },
     interval: { name: "Interval", says: "The answers are numbers with equal steps, but 0 is only a point on the scale. It does not mean none.",
-                use: "Mode, median and mean all work. You can say how much more, but not how many times more." },
+                use: "Mode, median, and mean all work. You can say how much more, but not how many times more." },
     ratio: { name: "Ratio", says: "The answers are numbers with equal steps, and 0 means none.",
-             use: "Mode, median and mean all work, and so does \"twice as much\"." }
+             use: "Mode, median, and mean all work, and so does \"twice as much.\"" }
   };
 
   // key: the right answer to each question that gets asked (true = yes). why: one line per step.
@@ -29,12 +29,12 @@
   var ITEMS = [
     { source: "Music census, variable Housing", q: "Are you a homeowner, a renter, or something else?",
       a: "Homeowner; Renter; Other", level: "nominal", key: [false],
-      why: ["No. A renter is not more or less than a homeowner. Any order you put the three choices in would be your own invention."] },
+      why: ["No. A renter is not more or less than a homeowner. You could rank them by housing security, but that would be a different question. As asked, the answers name kinds of housing."] },
     { source: "Music census, variable StayInAustin", q: "Do you plan to stay in Austin?",
       a: "Definitely No; Maybe No; Unsure; Maybe Yes; Definitely Yes", level: "ordinal", key: [true, false],
       why: ["Yes. Each choice is a stronger plan to stay than the one before it.",
             "No. The answers are words, not numbers in a unit. Nobody knows whether the step from \"Unsure\" to \"Maybe Yes\" is as big as the step from \"Maybe Yes\" to \"Definitely Yes.\""] },
-    { source: "Music census, variable DistanceMiles", q: "How far away is your home, in miles?",
+    { source: "Music census, variable DistanceMiles", q: "Distance of your home, in miles (the City's file does not say from where).",
       a: "A number of miles from 0 up", level: "ratio", key: [true, true, true],
       why: ["Yes. 5 miles is farther than 2 miles.",
             "Yes. The unit is one mile, and every extra mile adds the same distance.",
@@ -45,12 +45,12 @@
     { source: "Music census, variable YearsExperience", q: "How many years have you worked in music?",
       a: "Less than 3; 3 to 5; 6 to 10; More than 10", level: "ordinal", key: [true, false],
       why: ["Yes. The choices run from the least experience to the most.",
-            "No. The answers are ranges of years, and the ranges are different widths. You know who has worked longer, not how much longer."] },
+            "No. The answers are ranges of years, not numbers of years. You know who has worked longer, not how much longer."] },
     { source: "Not from either dataset", q: "What was the temperature at kickoff, in degrees Fahrenheit?",
       a: "A number such as 68 or 101", level: "interval", key: [true, true, false],
       why: ["Yes. 101 degrees is hotter than 68.",
             "Yes. A degree is a fixed unit. Going from 68 to 69 is the same step as going from 100 to 101.",
-            "No. 0 degrees Fahrenheit is cold, but it is not \"no temperature\". So 100 degrees is not twice as hot as 50."] },
+            "No. 0 degrees Fahrenheit is cold, but it is not \"no temperature.\" So 100 degrees is not twice as hot as 50."] },
     { source: "Music & Mental Health survey, variable Primary streaming service", q: "Which streaming service do you use the most?",
       a: "Spotify; YouTube Music; Apple Music; Pandora; Other streaming service; I do not use a streaming service",
       level: "nominal", key: [false],
@@ -58,7 +58,7 @@
     { source: "Music & Mental Health survey, variable Anxiety", q: "How would you rate your anxiety?",
       a: "0 to 10", level: "ordinal", key: [true, false],
       why: ["Yes. A 7 means more anxiety than a 2.",
-            "No. This one is tempting, because the answers are digits. But the digits are only ranked choices from 0 to 10 (one person even wrote 7.5). Nothing says the step from 1 to 2 is as big as the step from 8 to 9, or that two people mean the same thing by a 7."] },
+            "No. This one is tempting, because the answers are digits. But the digits are only ranked choices from 0 to 10. Nothing says the step from 1 to 2 is as big as the step from 8 to 9, or that two people mean the same thing by a 7."] },
     { source: "Music & Mental Health survey, variable Hours per day", q: "How many hours a day do you listen to music?",
       a: "A number of hours, such as 3 or 1.5", level: "ratio", key: [true, true, true],
       why: ["Yes. 4 hours is more than 1 hour.",
@@ -67,11 +67,11 @@
     { source: "Not from either dataset", q: "How many hours a week do you spend on social media?",
       a: "Less than 1 hour; 1 to 7 hours; More than 7 hours", level: "ordinal", key: [true, false],
       why: ["Yes. Each choice means more hours than the one before.",
-            "No. The topic is hours, but the answer is one of three bins, and the bins are different widths. You know who spends more, not how much more."] },
+            "No. The topic is hours, but the answer is one of three bins, not a number of hours. You know who spends more, not how much more."] },
     { source: "Music & Mental Health survey, variable Frequency [Rock]", q: "How often do you listen to rock music?",
       a: "Never; Rarely; Sometimes; Very frequently", level: "ordinal", key: [true, false],
       why: ["Yes. Each choice means more listening than the one before.",
-            "No. The answers are words, not numbers in a unit. Nobody knows whether \"Rarely\" to \"Sometimes\" is the same step as \"Sometimes\" to \"Very frequently\"."] },
+            "No. The answers are words, not numbers in a unit. Nobody knows whether \"Rarely\" to \"Sometimes\" is the same step as \"Sometimes\" to \"Very frequently.\""] },
     { source: "Not from either dataset", q: "What time did you wake up this morning?",
       a: "A clock time such as 7:15 a.m.", level: "interval", key: [true, true, false],
       why: ["Yes. 9:00 is later than 7:00.",
@@ -142,6 +142,8 @@
   }
 
   function init(root) {
+    while (root.firstChild) root.removeChild(root.firstChild);   // anything already in the div (a fallback message) goes
+    root.classList.add("is-ready");                               // turns off the "needs JavaScript" message in the css
     printNote(root);
     var uid = "ls" + Math.floor(Math.random() * 1e6);
     var order = [], pos = 0, step = 0, turnsWrong = 0, clean = 0, done = 0, itemWrong = false;
@@ -167,7 +169,7 @@
     var trail = el("ol", { "class": "ls-trail" });
     var result = el("div", { "class": "ls-result" });
     var nav = el("div", { "class": "ls-nav" });
-    var next = el("button", { type: "button", "class": "btn ls-btn ls-next" }, "Next question");
+    var next = el("button", { type: "button", "class": "btn ls-btn ls-next" }, "Next variable");
     var restart = el("button", { type: "button", "class": "btn ls-btn-plain" }, "Start over");
     nav.appendChild(next); nav.appendChild(restart);
     var status = el("div", { "class": "ls-status", role: "status", "aria-live": "polite" });
@@ -220,7 +222,7 @@
         result.appendChild(el("p", { "class": "ls-level" },
           "That was the last one. You sorted " + clean + " of " + ITEMS.length + " without a wrong turn."));
         next.hidden = true;
-        status.textContent = lv.name + ". That was the last question. You sorted " + clean + " of " + ITEMS.length + " without a wrong turn.";
+        status.textContent = lv.name + ". That was the last variable. You sorted " + clean + " of " + ITEMS.length + " without a wrong turn.";
         restart.focus();
       } else {
         next.hidden = false;

@@ -9,6 +9,8 @@ All pages were accessed on 2026-12-21. Re-verify a figure before relying on it e
 | The lady was Muriel Bristol; William Roach; the reported result that she got every cup right. | https://en.wikipedia.org/wiki/Muriel_Bristol and https://en.wikipedia.org/wiki/Lady_tasting_tea | SECONDARY. The result is hearsay reported later, so the chapter says it was reported. |
 | Which order she preferred: milk first (Wikipedia) or milk second (Science History Institute). | both pages | SECONDARY. The chapter says accounts differ. |
 | Date and setting of the tea. | https://www.sciencehistory.org/stories/magazine/ronald-fisher-a-bad-cup-of-tea-and-the-birth-of-modern-statistics/ | SECONDARY |
+| Excel AVERAGEIF(range, criteria, [average_range]). (Accessed 2026-12-23.) | https://support.microsoft.com/en-us/excel/functions/averageif-function | PRIMARY (vendor documentation) |
+| AVERAGEIF and COUNTIF exist in Google Sheets. (Accessed 2026-12-23.) | https://support.google.com/docs/answer/3256529?hl=en and https://support.google.com/docs/answer/3093480?hl=en | PRIMARY (vendor documentation) |
 
 ## Not sourced, and how the chapter handles it
 

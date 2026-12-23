@@ -8,7 +8,7 @@ Files: [`adopted-dogs.xlsx`](../adopted-dogs.xlsx), [`adopted-dogs.csv`](../adop
 
 | Variable | Level | Meaning |
 |:---|:---|:---|
-| `Name` | Nominal | The animal's name in the shelter's records. Blank if none. (430 blank.) |
+| `Name` | Nominal | The animal's name in the shelter's records. Blank if none or unknown. (434 blank.) |
 | `Sex` | Nominal | Male or Female. Blank if unknown. (4 blank.) |
 | `Breed` | Nominal | Primary breed, as judged by shelter staff. |
 | `Color` | Nominal | Primary coat color. |

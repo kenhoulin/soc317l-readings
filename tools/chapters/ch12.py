@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from unit2_plot import *  # noqa: E402,F403
 
 Z = {"90": 1.645, "95": 1.96, "99": 2.576}
-SEED = 315
+SEED = 536
 
 
 def ci(v, level="95"):
@@ -18,7 +18,7 @@ def ci(v, level="95"):
 
 
 def pack(c):
-    return {"n": str(c["n"]), "mean": f(c["m"]), "s": f(c["s"]), "se": f(c["se"], 3), "moe": f(c["moe"]), "moe3": f(c["moe"], 3),
+    return {"n": str(c["n"]), "mean": f(c["m"]), "s": f(c["s"]), "se": f(c["se"], 3), "moe": f(c["moe"]),
             "lo": f(c["lo"]), "hi": f(c["hi"]), "width": f(c["hi"] - c["lo"])}
 
 
@@ -82,6 +82,7 @@ def variables(data):
     assert t["lo"] < pop["mean"] < t["hi"]
     assert a["lo"] < 90 < a["hi"] and b["hi"] < 90
     assert not ci(ev, "90")["lo"] < 90 < ci(ev, "90")["hi"] and ci(ev, "99")["lo"] < 90 < ci(ev, "99")["hi"]
+    assert 0.05 < two_p(a, 90) < 0.10  # typed: "the 90 percent row of the table left 90 out: p ... is below 0.10"
     assert two_p(a, 90) > 0.05 > two_p(b, 90) and two_p(a, 89.5) > 0.05
     assert t["s"] > 10 and 0 < 90 - b["hi"] < 90 - b["lo"] < 2
     assert a["s"] > 7 and min(ev) < 70
@@ -119,7 +120,7 @@ def variables(data):
             "col": c, "range": r,
             "erange": f"{fc}{idx['78702'][0] + 2}:{fc}{idx['78702'][-1] + 2}",
             "srange": f"{fc}{idx['78704'][0] + 2}:{fc}{idx['78704'][-1] + 2}",
-            "x": {"mean": f"=AVERAGE({r})", "moe": f"=CONFIDENCE.NORM(0.05,STDEV.S({r}),COUNT({r}))",
+            "x": {"mean": f"=AVERAGE({r})", "sd": f"=STDEV.S({r})", "n": f"=COUNT({r})",
                   "hand": f"=1.96*STDEV.S({r})/SQRT(COUNT({r}))"}}
 
 
@@ -129,6 +130,7 @@ def _check_practice():
     from statistics import NormalDist
     assert round(1.96 * 6, 2) == 11.76 and round(2.576 * 6, 2) == 15.46
     assert round(1.96 * sqrt(0.24 / 400), 3) == 0.048
+    assert round(NormalDist().inv_cdf(0.975) * 6, 2) == 11.76
     assert round(NormalDist().inv_cdf(0.525) * 6, 2) == 0.38
 
 

@@ -14,13 +14,13 @@
 
   var LEVELS = {
     nominal: { name: "Nominal", says: "The answers are names. You can say two people are the same or different, and nothing more.",
-               use: "Count the answers and report the mode. No median, no mean." },
+               use: "Count the answers. They have no order, and there is nothing to add." },
     ordinal: { name: "Ordinal", says: "The answers have an order, but the steps between them are not known to be equal.",
-               use: "Count the answers and report the mode or the median. No mean for now." },
+               use: "Count the answers and put them in order. You cannot say how much more." },
     interval: { name: "Interval", says: "The answers are numbers with equal steps, but 0 is only a point on the scale. It does not mean none.",
-                use: "Mode, median, and mean all work. You can say how much more, but not how many times more." },
+                use: "Count, put in order, and add and subtract. You can say how much more, but not how many times more." },
     ratio: { name: "Ratio", says: "The answers are numbers with equal steps, and 0 means none.",
-             use: "Mode, median, and mean all work, and so does \"twice as much.\"" }
+             use: "Count, put in order, add and subtract, and say \"twice as much.\"" }
   };
 
   // key: the right answer to each question that gets asked (true = yes). why: one line per step.

@@ -1,13 +1,13 @@
 ---
 title: "Center and spread: practice set"
-description: "Eleven practice questions on the mean, median, mode, range, standard deviation, and variance, all about live music."
+description: "Twelve practice questions on the mean, median, mode, range, standard deviation, and variance, all about live music."
 ---
 
 ## Before you start
 
 This practice set belongs to the [Center and spread chapter](../chapters/04-center-spread.qmd). It is for practice only and is not graded. You can use paper, a calculator, or a spreadsheet.
 
-Remember from the [previous chapter](../chapters/03-variables-measurement.qmd): the level of measurement decides which center you may use (question 5 asks about this).
+Remember from the [previous chapter](../chapters/03-variables-measurement.qmd): the level of measurement decides which center you may use (questions 5 and 6 ask about this).
 
 Questions 1 to 4 use one list. A student bought tickets to five live shows this fall. The prices, in dollars, were 20, 35, 35, 50, and 60.
 
@@ -58,8 +58,21 @@ Genre is nominal. The categories have no order, so there is no middle category a
 :::
 :::
 
+::: {.check type="mc" answer="2"}
+**6.** A survey at a show asks, "How was the sound tonight? Poor, fair, good, or great." Which measures of center can you use?
+
+- The mode only
+- The mode and the median
+- The mean only
+- The mode, the median, and the mean
+
+::: {.explain}
+The variable is ordinal. Any variable has a mode. An order lets you line the answers up and find the middle one, the median. The mean needs equal steps between the answers, which words such as "fair" and "good" do not have.
+:::
+:::
+
 ::: {.check type="num" answer="4" tolerance="0"}
-**6.** Six friends went to 0, 2, 3, 5, 9, and 30 live shows since August. What is the median? Give the exact value.
+**7.** Six friends went to 0, 2, 3, 5, 9, and 30 live shows since August. What is the median? Give the exact value.
 
 ::: {.explain}
 Six values is an even count, so the median is the midpoint of the middle two: (3 + 5) ÷ 2 = 4.
@@ -67,7 +80,7 @@ Six values is an even count, so the median is the midpoint of the middle two: (3
 :::
 
 ::: {.check type="tf" answer="true"}
-**7.** True or false: if the 30 in question 6 were changed to 300, the median would stay the same and the mean would go up a lot.
+**8.** True or false: if the 30 in question 7 were changed to 300, the median would stay the same and the mean would go up a lot.
 
 ::: {.explain}
 True. The middle two values are still 3 and 5, so the median is still 4. The mean goes from about 8.17 to about 53.17, because the mean uses the size of every value. This is why the median is called resistant.
@@ -75,7 +88,7 @@ True. The middle two values are still 3 and 5, so the median is still 4. The mea
 :::
 
 ::: {.check type="num" answer="2.58" tolerance="0.005"}
-**8.** Four students went to 3, 5, 7, and 9 shows. What is the sample standard deviation? Round to two decimals.
+**9.** Four students went to 3, 5, 7, and 9 shows. What is the sample standard deviation? Round to two decimals.
 
 ::: {.explain}
 The mean is 24 ÷ 4 = 6. The distances are −3, −1, 1, and 3, and their squares are 9, 1, 1, and 9. They add to 20. Divide by n − 1 = 3 to get 6.67, then take the square root: about 2.58. Excel: `=STDEV.S(3,5,7,9)`.
@@ -83,7 +96,7 @@ The mean is 24 ÷ 4 = 6. The distances are −3, −1, 1, and 3, and their squar
 :::
 
 ::: {.check type="num" answer="6.67" tolerance="0.005"}
-**9.** What is the variance of the list in question 8? It is in shows squared. Round to two decimals.
+**10.** What is the variance of the list in question 9? It is in shows squared. Round to two decimals.
 
 ::: {.explain}
 The variance is the sum of squared distances divided by n − 1: 20 ÷ 3 = 6.67 shows squared. It is the square of the standard deviation: 2.58 × 2.58 = 6.66, or 6.67 before rounding. Excel: `=VAR.S(3,5,7,9)`.
@@ -91,7 +104,7 @@ The variance is the sum of squared distances divided by n − 1: 20 ÷ 3 = 6.67 
 :::
 
 ::: {.check type="mc" answer="2"}
-**10.** A venue adds a flat \$5 service fee to every ticket in the list 20, 35, 35, 50, and 60. What happens to the mean and the sample standard deviation?
+**11.** A venue adds a flat \$5 service fee to every ticket in the list 20, 35, 35, 50, and 60. What happens to the mean and the sample standard deviation?
 
 - Both go up by \$5.
 - The mean goes up by \$5. The standard deviation stays the same.
@@ -104,7 +117,7 @@ Every price moves up by 5, so the center moves up by 5: the mean goes from 40 to
 :::
 
 ::: {.check type="num" answer="2.24" tolerance="0.005"}
-**11.** Suppose the four students in question 8 (3, 5, 7, and 9 shows) are the whole group you care about, such as every member of a small club. What is the population standard deviation? Round to two decimals.
+**12.** Suppose the four students in question 9 (3, 5, 7, and 9 shows) are the whole group you care about, such as every member of a small club. What is the population standard deviation? Round to two decimals.
 
 ::: {.explain}
 The sum of squared distances is still 20. For a population, divide by N = 4 instead of n − 1 = 3: 20 ÷ 4 = 5, and the square root of 5 is about 2.24. This is smaller than the sample answer of 2.58. Excel: `=STDEV.P(3,5,7,9)`.

@@ -23,7 +23,7 @@ One of the most common mistakes in statistics is not a wrong calculation—it is
 - **Your music app sends an end-of-year summary.** It gives your top genre and your minutes listened. The app can say you listened to twice as many minutes as a friend. It cannot say your top genre is twice your friend's top genre. One answer is an amount and the other is a name.
 - **Two apartment surveys ask about rent.** One asks for your rent in dollars. The other offers three choices: under \$1,000, \$1,000 to \$1,500, and over \$1,500. The second is quicker to answer, but nobody can compute the exact average rent from it, now or ever. Whoever wrote the question made that decision for everyone who uses the data.
 
-There is a second reason, which is about this course. Every method in the rest of the course starts with the same question: what kind of variables do I have? The [next chapter](04-center-spread.qmd) uses the answer to choose between the mean, the median, and the mode (the most common answer). Later chapters use it to choose a chart and a test. Software will not make this choice for you. Excel will average any column stored as numbers, including numbers that are only labels. That is the point of the [first chapter](01-why-statistics.qmd): a person still has to check, and this is one of the first things to check.
+There is a second reason, which is about this course. Every method in the rest of the course starts with the same question: what kind of variables do I have? The [next chapter](04-center-spread.qmd) uses the answer to choose a summary. Later chapters use it to choose a chart and a test. Software will not make this choice for you. Excel will average any column stored as numbers, including numbers that are only labels. That is the point of the [first chapter](01-why-statistics.qmd): a person still has to check, and this is one of the first things to check.
 
 ### What a variable is
 
@@ -43,7 +43,7 @@ The **level of measurement** of a variable says how much its values tell you. Th
 
 **Ordinal.** The values are categories that have an order, but the distances between them are not defined. Think "order." The census records each person's plans to stay in Austin as Definitely No, Maybe No, Unsure, Maybe Yes, or Definitely Yes (`StayInAustin`). "Definitely Yes" is a stronger plan to stay than "Maybe Yes." Nobody can say how much stronger, or whether that step is as big as the step from "Unsure" to "Maybe Yes." Years in music (`YearsExperience`, recorded in ranges such as "3 to 5") is ordinal as well, and so is how often you listen to a genre: Never, Rarely, Sometimes, or Very frequently.
 
-Nominal and ordinal variables together are often called **categorical**, because their values are categories. (The lecture slides use the older shorthand "nominal / categorical" for the nominal level alone.)
+Nominal and ordinal variables together are often called **categorical**, because their values are categories. 
 
 **Interval.** The values are numbers, and the steps between them are equal, but zero is only a point on the scale. It does not mean "none." Temperature in degrees Fahrenheit is the standard example. The step from 70 to 71 degrees is the same as the step from 99 to 100, so you can add and subtract: a 100-degree afternoon is 30 degrees hotter than a 70-degree morning. But 0 degrees is not "no temperature," so you cannot say 100 degrees is twice as hot as 50. Clock time and calendar years work the same way.
 
@@ -81,7 +81,7 @@ Most variables are easy to classify. These four kinds cause nearly all the mista
 - **Numbers that are only labels.** A jersey number, a room number, and a code such as 1 = West Campus, 2 = Riverside are numbers on the page and names in meaning. They are nominal.
 - **A quantity sorted into bins.** "How many hours a week do you spend on social media: less than 1 hour, 1 to 7 hours, or more than 7 hours?" The topic is hours, but the answer is one of three ranked bins, not a number of hours. You know that a student in the third bin spends more time than a student in the second. You do not know how much more. It is ordinal.
 - **A count with an open top.** "How many people do you live with: 0, 1, 2, 3, 4, or more than 4?" Strictly this is ordinal, because "more than 4" is not a number. If almost nobody picks the top choice, many researchers treat it as interval or ratio anyway. That is a judgment call, and you should say that you made it. (`YearsExperience` in the music census also has an open top, "More than 10," but its other choices are ranges, so it is ordinal either way.)
-- **A rating scale.** The Music & Mental Health survey asks people to rate their anxiety from 0 to 10 (`Anxiety`). The answers are digits, and 0 even sounds like "none." But the digits only number eleven ranked choices, and nobody knows that one person's 8 is the same amount of anxiety as another person's 8, or that the step from 1 to 2 is as big as the step from 8 to 9. Strictly, the variable is ordinal. Many researchers average such scales anyway, which treats the steps as equal. That is also a judgment call. For now this course uses the median and the mode for them, as the [next chapter](04-center-spread.qmd) explains.
+- **A rating scale.** The Music & Mental Health survey asks people to rate their anxiety from 0 to 10 (`Anxiety`). The answers are digits, and 0 even sounds like "none." But the digits only number eleven ranked choices, and nobody knows that one person's 8 is the same amount of anxiety as another person's 8, or that the step from 1 to 2 is as big as the step from 8 to 9. Strictly, the variable is ordinal. Many researchers average such scales anyway, which treats the steps as equal. That is also a judgment call, and the [next chapter](04-center-spread.qmd) comes back to it.
 
 ### Discrete and continuous
 
@@ -170,16 +170,12 @@ This chapter has no formula. In its place is a method: three questions that deci
 
 **Step 3. How the pieces work together.** The three questions are a ladder. Each "yes" takes you up one rung, and each rung lets you do one more thing with the data.
 
-1. **Every variable starts on the bottom rung.** Even with no order at all, you can count how many units gave each answer and find the most common one, the mode.
-2. **A "yes" to order buys ranking.** You can line the units up from least to most and find the one in the middle. That is the median.
-3. **A "yes" to equal steps buys adding and subtracting.** Now differences mean something, so you can add the values up and share the total out. That is the mean, and the standard deviation needs it too. Both arrive in the [next chapter](04-center-spread.qmd).
+1. **Every variable starts on the bottom rung.** Even with no order at all, you can count how many units gave each answer and see which answer is most common.
+2. **A "yes" to order buys ranking.** You can line the units up from least to most and say who has more and who has less.
+3. **A "yes" to equal steps buys adding and subtracting.** Now differences mean something, so you can say how much more one unit has than another, and you can add the values up.
 4. **A "yes" to true zero buys ratios between values.** Now "twice as many" and "half as much" are true statements.
 
 The order of the questions is not arbitrary. You cannot have equal steps without an order, and a true zero is no use without equal steps. That is why you stop at the first "no."
-
-Here is why a mean really does need the third rung, equal steps. Seven people answer the question about staying in Austin: one says Maybe No, two say Unsure, one says Maybe Yes, and three say Definitely Yes. Code the five choices 1 to 5, from Definitely No to Definitely Yes. The seven codes are 2, 3, 3, 4, 5, 5, and 5. They add up to {{< var ch03.chk.ord_sum_a >}}, and the mean is {{< var ch03.chk.ord_sum_a >}} ÷ 7 = {{< var ch03.chk.ord_mean_a >}}. Now code "Definitely Yes" as 10 instead of 5. Figure 1 shows both codings. The order of the answers is exactly the same, and nothing about the people has changed, but the codes now add up to {{< var ch03.chk.ord_sum_b >}}, and the mean is {{< var ch03.chk.ord_sum_b >}} ÷ 7 = {{< var ch03.chk.ord_mean_b >}}. The mean depends on an arbitrary spacing that we chose. The median does not: under both codings the middle person of the seven answered "{{< var ch03.chk.ord_median >}}." That is the whole reason an ordinal variable gets a median and not a mean.
-
-![Figure 1. The same seven answers, coded two ways. The mean moves; the middle answer does not.](../images/03-coding.svg){fig-alt="Two stacked number lines from 0 to 10 with the same seven answers: one Maybe No, two Unsure, one Maybe Yes, three Definitely Yes. Top, Definitely Yes coded as 5: the dashed mean line sits at {{< var ch03.chk.ord_mean_a >}}, just left of the solid middle line at Maybe Yes. Bottom, Definitely Yes coded as 10: the three Definitely Yes dots move to 10 and the dashed mean line moves to {{< var ch03.chk.ord_mean_b >}}, while the middle stays at Maybe Yes."}
 
 One detail about units. Questions 2 and 3 only make sense when the answers come in a unit: shows, dollars, minutes, degrees. If you cannot name the unit, the answer to question 2 is "no."
 
@@ -192,21 +188,21 @@ One detail about units. Questions 2 and 3 only make sense when the answers come 
 4. **`DistanceMiles`: the distance of home from downtown Austin in miles.** [Order]{.term .term-a}: yes. [Equal steps]{.term .term-b}: yes, the unit is one mile. [True zero]{.term .term-c}: yes, 0 means no distance from downtown at all. **Ratio.**
 :::
 
-**Step 5. What it tells you.** The level is a permission slip. The table below lists what each level allows. A "Yes" means the summary or the statement is meaningful at that level. The three middle columns match the [table of measures in chapter 4](04-center-spread.qmd#which-measure-fits-which-variable).
+**Step 5. What it tells you.** The level is a permission slip. The table below lists what each level allows. A "Yes" means the step makes sense at that level. The next chapter uses these permissions to choose [which summary fits which variable](04-center-spread.qmd#which-measure-fits-which-variable).
 
-| Level | Count the answers | Mode | Median | Mean | "Twice as much" |
-|---|---|---|---|---|---|
-| Nominal | Yes | Yes | No | No | No |
-| Ordinal | Yes | Yes | Yes | No | No |
-| Interval | Yes | Yes | Yes | Yes | No |
-| Ratio | Yes | Yes | Yes | Yes | Yes |
+| Level | Count the answers | Put them in order | Add and subtract | "Twice as much" |
+|---|---|---|---|---|
+| Nominal | Yes | No | No | No |
+| Ordinal | Yes | Yes | No | No |
+| Interval | Yes | Yes | Yes | No |
+| Ratio | Yes | Yes | Yes | Yes |
 
 Every row keeps the "Yes" answers of the row above it. A higher level never takes a permission away.
 
 ::: {.box .why}
 ### Why is 100 degrees not twice as hot as 50?
 
-Because the answer changes when you change the unit, and a true statement should not. Take a {{< var ch03.temp.lo_f >}}-degree morning and a {{< var ch03.temp.hi_f >}}-degree afternoon, in Fahrenheit. Dividing gives {{< var ch03.temp.ratio_f >}}, so it looks like "twice as hot." Now convert both to Celsius: subtract 32, then divide by 1.8. The morning is {{< var ch03.temp.lo_c >}} degrees and the afternoon is {{< var ch03.temp.hi_c >}}. Dividing now gives {{< var ch03.temp.ratio_c >}}. The same two temperatures cannot be both {{< var ch03.temp.ratio_f >}} times and {{< var ch03.temp.ratio_c >}} times as hot. The problem is the zero. Water freezes at 0 degrees Celsius and at 32 degrees Fahrenheit, and neither zero means "no heat at all."
+Take a {{< var ch03.temp.lo_f >}}-degree morning and a {{< var ch03.temp.hi_f >}}-degree afternoon, in Fahrenheit. Dividing gives {{< var ch03.temp.ratio_f >}}, so it looks like "twice as hot." Now convert both to Celsius: subtract 32, then divide by 1.8. The morning is {{< var ch03.temp.lo_c >}} degrees and the afternoon is {{< var ch03.temp.hi_c >}}. Dividing now gives {{< var ch03.temp.ratio_c >}}. The same two temperatures cannot be both {{< var ch03.temp.ratio_f >}} times and {{< var ch03.temp.ratio_c >}} times as hot. The problem is the zero. Water freezes at 0 degrees Celsius and at 32 degrees Fahrenheit, and neither zero means "no heat at all."
 
 Differences do survive. From {{< var ch03.temp.g1 >}} to {{< var ch03.temp.g2 >}} degrees Fahrenheit and from {{< var ch03.temp.g3 >}} to {{< var ch03.temp.g4 >}} are both {{< var ch03.temp.gap_f >}}-degree steps. In Celsius both steps are {{< var ch03.temp.gap_c >}} degrees. They are still equal to each other. That is what "interval" means.
 
@@ -227,7 +223,7 @@ Two files appear in this chapter.
 - **The Austin Music Census.** **Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. It is called a census, but people volunteered, so it is not a count of everyone and not a random sample. **What:** their role, housing, plans, and how far out they live, in {{< var ch03.survey.n_cols >}} columns. **Source:** {{< var src.music.cite >}} ([2022 Music Census Details, City of Austin Open Data Portal]({{< var src.music.url >}})). [Download music-census.xlsx](../datasets/music-census.xlsx) or read the [music census codebook](../datasets.qmd#music-census).
 - **The Music & Mental Health survey.** **Who:** {{< var src.mxmh.n >}} people who answered an online survey. It is a **self-selected** sample, so it does not represent UT students or any defined population, and respondents span all ages. **Source:** {{< var src.mxmh.cite >}} ([Music & Mental Health Survey Results, Kaggle]({{< var src.mxmh.url >}})). The file is not hosted on this site.
 
-Blank answers are left out of each calculation, and every number below is computed from the two files.
+Blank answers are left out of each calculation, and every number below is computed from the music census file.
 :::
 
 Both files hold survey answers, so the first job is to sort some of their variables. Running the three questions on the {{< var ch03.survey.n_sorted >}} variables in the list below gives this.
@@ -239,7 +235,7 @@ Both files hold survey answers, so the first job is to sort some of their variab
 
 Now take one variable from each level and see what the level lets us report.
 
-**A nominal variable: `Housing`.** The only thing to do with names is count them. The table below gives the number of people in the music census who fall in each group and the percent of the {{< var ch03.house.n >}} who answered. Look for the largest count. That answer is the mode.
+**A nominal variable: `Housing`.** The only thing to do with names is count them. The table below gives the number of people in the music census who fall in each group and the percent of the {{< var ch03.house.n >}} who answered.
 
 | Housing | People | Percent |
 |---|---|---|
@@ -247,22 +243,9 @@ Now take one variable from each level and see what the level lets us report.
 | Renter | {{< var ch03.house.renter >}} | {{< var ch03.house.renter_pct >}} |
 | Other | {{< var ch03.house.other >}} | {{< var ch03.house.other_pct >}} |
 
-The mode is **{{< var ch03.house.mode >}}**, with {{< var ch03.house.mode_n >}} people, or {{< var ch03.house.mode_pct >}} percent. There is no median, because the three answers have no order, and no mean, because there is nothing to add.
+The most common answer is **{{< var ch03.house.mode >}}**, with {{< var ch03.house.mode_n >}} people, or {{< var ch03.house.mode_pct >}} percent. Counts and percents are as far as names can take you. The three answers have no order, and there is nothing to add.
 
-**What happens if you average a nominal variable anyway.** Survey software often stores categories as code numbers. Take the streaming service that people in the Music & Mental Health survey use most (`Primary streaming service`). The next table codes the same six answers twice: once in the order of the table's rows, and once in alphabetical order. Both codings are equally reasonable, because the order means nothing.
-
-| Streaming service | Code in listed order | Code in alphabetical order |
-|---|---|---|
-| {{< var ch03.stream.a1 >}} | 1 | {{< var ch03.stream.a1_code_b >}} |
-| {{< var ch03.stream.a2 >}} | 2 | {{< var ch03.stream.a2_code_b >}} |
-| {{< var ch03.stream.a3 >}} | 3 | {{< var ch03.stream.a3_code_b >}} |
-| {{< var ch03.stream.a4 >}} | 4 | {{< var ch03.stream.a4_code_b >}} |
-| {{< var ch03.stream.a5 >}} | 5 | {{< var ch03.stream.a5_code_b >}} |
-| {{< var ch03.stream.a6 >}} | 6 | {{< var ch03.stream.a6_code_b >}} |
-
-Average the codes of all {{< var ch03.stream.n >}} people who answered and the first coding gives {{< var ch03.stream.mean_a >}}. The second gives {{< var ch03.stream.mean_b >}}. Nobody switched services. The "average" changed because we relabeled the categories, which shows it was never a fact about the people. The mode does not have this problem. Under both codings the most common answer is **{{< var ch03.stream.mode >}}**, with {{< var ch03.stream.mode_n >}} people ({{< var ch03.stream.mode_pct >}} percent), whether its code is {{< var ch03.stream.mode_code_a >}} or {{< var ch03.stream.mode_code_b >}}.
-
-**An ordinal variable: `AgeGroup`.** An order lets us do one more thing: line the people up and find the middle. The table below lists the age groups in the music census from youngest to oldest. The last column is a running total, which shows how far down the line each group reaches.
+**An ordinal variable: `AgeGroup`.** An order lets us do one more thing: line the people up. The table below lists the age groups in the music census from youngest to oldest. The last column is a running total, which shows how far down the line each group reaches.
 
 | Age group | People | Running total |
 |---|---|---|
@@ -272,19 +255,17 @@ Average the codes of all {{< var ch03.stream.n >}} people who answered and the f
 | 55 to 64 | {{< var ch03.age.c4 >}} | {{< var ch03.age.cum4 >}} |
 | 65 or more | {{< var ch03.age.c5 >}} | {{< var ch03.age.cum5 >}} |
 
-With {{< var ch03.age.n >}} people in line, the middle is at {{< var ch03.age.mid_pos >}}, with {{< var ch03.age.mid_before >}} people before and {{< var ch03.age.mid_before >}} after. Read down the running total until it reaches the middle. The median answer is **{{< var ch03.age.median >}}**. The mode is **{{< var ch03.age.mode >}}** ({{< var ch03.age.mode_n >}} people). The two differ: the mode is the most common answer, and the median is the answer at the middle of the line.
+Because the groups are in order, the running total says something: of the {{< var ch03.age.n >}} people who gave an age group, {{< var ch03.age.cum2 >}} are under 40 and {{< var ch03.age.cum3 >}} are under 55. A running total of `Housing` would say nothing, because no answer comes before another.
 
-**A 0-to-10 rating: `Anxiety`.** In the Music & Mental Health survey, {{< var ch03.anx.n >}} people rated their own anxiety from 0 to 10. The median rating is **{{< var ch03.anx.median >}}** and the mode is **{{< var ch03.anx.mode >}}** ({{< var ch03.anx.mode_n >}} people). For why there is no mean here, see [Cases that fool people](#cases-that-fool-people).
+**A ratio variable, taken down the ladder: `DistanceMiles`.** The census file records how far each person lives from downtown Austin as a number of miles, so every step on the ladder is allowed. The table below shows the same answers three ways: as recorded, sorted into four bins, and reduced to yes or no. Watch what you still know about each person at each step down.
 
-**A ratio variable, taken down the ladder: `DistanceMiles`.** The census file records how far each person lives from downtown Austin as a number of miles, so we can do everything, including the mean. The table below shows the same answers three ways: as recorded, sorted into four bins, and reduced to yes or no. Watch what can still be reported at each step down.
-
-| Version of the variable | Level | What the data look like | What you can report |
+| Version of the variable | Level | What the data look like | What you still know about a person |
 |---|---|---|---|
-| Distance from downtown in miles (as recorded) | Ratio | A number of miles for each of {{< var ch03.miles.n >}} people | Mean {{< var ch03.miles.mean >}}, median {{< var ch03.miles.median >}}, and everything in the rows that follow |
-| 0 to 4; 5 to 9; 10 to 19; 20 or more | Ordinal | {{< var ch03.miles.bin0 >}}; {{< var ch03.miles.bin1 >}}; {{< var ch03.miles.bin2 >}}; {{< var ch03.miles.bin3 >}} people | Median answer "{{< var ch03.miles.bin_median >}}," the mode, and the percents |
-| 10 miles or more? Yes; No | Nominal | {{< var ch03.miles.yes >}} yes; {{< var ch03.miles.no >}} no | The mode, and the percent who said yes: {{< var ch03.miles.yes_pct >}} percent |
+| Distance from downtown in miles (as recorded) | Ratio | A number of miles for each of {{< var ch03.miles.n >}} people | Exactly how many miles from downtown the person lives |
+| 0 to 4; 5 to 9; 10 to 19; 20 or more | Ordinal | {{< var ch03.miles.bin0 >}}; {{< var ch03.miles.bin1 >}}; {{< var ch03.miles.bin2 >}}; {{< var ch03.miles.bin3 >}} people | Which of the four ranges, but not where in it |
+| 10 miles or more? Yes; No | Nominal | {{< var ch03.miles.yes >}} yes; {{< var ch03.miles.no >}} no | Only whether it is 10 miles or more |
 
-Each step down throws information away. From "{{< var ch03.miles.yes >}} yes, {{< var ch03.miles.no >}} no" nobody can work back to a mean of {{< var ch03.miles.mean >}} miles. This is the one-way conversion from section 2, in numbers.
+Each step down throws information away. From "{{< var ch03.miles.yes >}} yes, {{< var ch03.miles.no >}} no" nobody can work back to how far away anyone lives. This is the one-way conversion from section 2, in numbers.
 
 **Two variables at a time.** Finally, give variables their roles. "Do homeowners live farther from downtown than renters?" has a nominal X (`Housing`) and a ratio Y (`DistanceMiles`). "Do people who listen to more hours of music like a faster tempo?" has a ratio X (`Hours per day`) and a ratio Y (`BPM`). Later in the course, the levels of X and Y are what pick the method. A nominal X with a ratio Y leads to comparing group means, in the chapters on the [t test](13-t-test.qmd) and [ANOVA](15-anova.qmd). Two ratio variables lead to [correlation](06-correlation-describing.qmd). Two nominal variables lead to [chi-square](19-chi-square.qmd).
 
@@ -324,7 +305,7 @@ The table below is a small sheet with columns like the ones in this chapter's tw
 - **Column C is numbers that are ratings** from 0 to 10. The variable is ordinal.
 - **Column D is numbers that are amounts.** Each one is a home's distance from downtown Austin in miles. The variable is ratio.
 
-Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:C9)` and Excel answers {{< var ch03.sheet.anx_mean >}} without any warning, the same way it answers {{< var ch03.sheet.miles_mean >}} for `=AVERAGE(D2:D9)`. Only the second is the mean of an amount. Checking the level is your job.
+Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:C9)` and Excel answers {{< var ch03.sheet.anx_mean >}} without any warning, the same way it answers {{< var ch03.sheet.miles_mean >}} for `=AVERAGE(D2:D9)`. Only the second is an average of amounts. Checking the level is your job.
 
 **Counting categories.** For nominal and ordinal variables the basic summary is a count of each answer. Type each formula below into an empty cell and press Enter. The last column shows what it returns for this sheet, so you can check your typing.
 
@@ -383,10 +364,10 @@ Before you test yourself, here is the chapter in one screen. If a line does not 
 
 **Four levels of measurement**
 
-- **Nominal:** categories with no order. You can count them and report the mode. (Sections 2 and 3)
-- **Ordinal:** categories in order, with unknown distances between them. Add the median. (Sections 2 and 3)
-- **Interval:** numbers with equal steps but no true zero. Add the mean. (Sections 2 and 3)
-- **Ratio:** numbers with equal steps and a true zero. Add "twice as much." (Sections 2 and 3)
+- **Nominal:** categories with no order. You can count them. (Sections 2 and 3)
+- **Ordinal:** categories in order, with unknown distances between them. You can also rank them. (Sections 2 and 3)
+- **Interval:** numbers with equal steps but no true zero. You can also add and subtract. (Sections 2 and 3)
+- **Ratio:** numbers with equal steps and a true zero. You can also say "twice as much." (Sections 2 and 3)
 - To classify, ask three questions in order and stop at the first "no": **order? equal steps? true zero?** (Section 3)
 - The level belongs to the question as asked, not to the topic. Digits can be labels, and bins of a quantity are ordinal. (Section 2)
 - You can convert a variable down the levels, never up. (Sections 2 and 4)
@@ -417,7 +398,7 @@ A survey stores the app students use most as a code: 1 = TikTok, 2 = Instagram, 
 <details>
 <summary>Show the mistake</summary>
 
-The codes are labels, so the variable is **nominal** and the mean is meaningless. Nobody in the list even chose YouTube. Swap the code numbers around and the "average" changes although no student changed apps. Report counts: TikTok 2, Snapchat 2, Instagram 1. This list has two modes. (Sections 2 and 4)
+The codes are labels, so the variable is **nominal** and the average is meaningless. Nobody in the list even chose YouTube. Swap the code numbers around and the "average" changes although no student changed apps. Report counts: TikTok 2, Snapchat 2, Instagram 1. (Section 2)
 
 </details>
 :::
@@ -425,12 +406,12 @@ The codes are labels, so the variable is **nominal** and the mean is meaningless
 ::: {.spot}
 **Mistake 2. It is about hours, so it is ratio**
 
-A question asks, "How many hours a week do you work for pay?" with the choices None; more than 0 and up to 10; more than 10 and up to 20; more than 20. A student writes: "Hours are numbers with a true zero, so this variable is ratio and I can report the mean." **Can you spot the mistake?**
+A question asks, "How many hours a week do you work for pay?" with the choices None; more than 0 and up to 10; more than 10 and up to 20; more than 20. A student writes: "Hours are numbers with a true zero, so this variable is ratio." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-The level belongs to the answers, not to the topic. The answers here are four ranked bins, not hours. You know that "more than 10 and up to 20" is more than "more than 0 and up to 10," but not by how much, so the variable is **ordinal**. Report the median answer or the mode. Asking for the exact number of hours gives a version that is ratio. (Section 2)
+The level belongs to the answers, not to the topic. The answers here are four ranked bins, not hours. You know that "more than 10 and up to 20" is more than "more than 0 and up to 10," but not by how much, so the variable is **ordinal**. Report how many people chose each answer. Asking for the exact number of hours gives a version that is ratio. (Section 2)
 
 </details>
 :::
@@ -584,10 +565,10 @@ Reliability is getting the same answer when the same unit is measured again and 
 :::
 
 ::: {.check type="tf" answer="false"}
-True or false: if a survey only recorded whether each person lives 10 or more miles out (yes or no), you can still compute the mean distance.
+True or false: if a survey only recorded whether each person lives 10 or more miles out (yes or no), you can still work out how many miles away each person lives.
 
 ::: {.explain}
-False. Conversion goes down the levels, never up. The distances were never collected, so the mean cannot be recovered. With distances you could make the yes-or-no variable, but not the other way around.
+False. Conversion goes down the levels, never up. The distances were never collected, so they cannot be recovered. With distances you could make the yes-or-no variable, but not the other way around.
 :::
 :::
 

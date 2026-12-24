@@ -147,7 +147,7 @@ Inference goes from a sample to a population. Only the second sentence makes a c
 **12.** True or false: a convenience sample of 5,000 people is always a better guide to a population than a random sample of 500.
 
 ::: {.explain}
-False. If most of the people drawn answer, a random sample of 500 misses mainly by the luck of the draw. A convenience sample can lean toward one answer, and more people do not remove the lean. The chapter's interactive shows this: bigger tailgate samples pile up more tightly around the wrong answer.
+False. If most of the people drawn answer, a random sample of 500 misses mainly by the luck of the draw. A convenience sample can lean toward one answer, and more people do not remove the lean. The chapter's interactive shows the lean: tailgate samples land around 70 percent when the campus value is 30 percent. Asking more people at the tailgate would only settle the answer more tightly around the wrong number.
 :::
 :::
 

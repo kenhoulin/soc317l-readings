@@ -3,20 +3,21 @@
 .sample-picker:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
 .sample-picker .sp-controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-start; margin-bottom: .75rem; }
 .sample-picker .sp-field { min-width: 0; max-width: 100%; border: 0; padding: 0; margin: 0; }
-.sample-picker .sp-field legend, .sample-picker .sp-field > label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: .25rem; float: none; width: auto; }
+.sample-picker .sp-field legend { display: block; font-weight: 600; font-size: 1rem; margin-bottom: .25rem; float: none; width: auto; }
 .sample-picker .sp-radio { display: block; font-weight: 400; }
-.sample-picker .sp-field input[type=range] { width: 16rem; max-width: 100%; box-sizing: border-box; display: block; }
 .sample-picker .sp-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
 .sample-picker .sp-title { font-weight: 600; margin: .75rem 0 .25rem; }
-.sample-picker .sp-legend { margin: 0 0 .35rem; font-size: .95rem; }
-.sample-picker .sp-legend svg { vertical-align: -2px; background: #ffffff; border-radius: 3px; }
-.sample-picker .sp-svg { width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
-.sample-picker .sp-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
-.sample-picker .sp-table th { text-align: left; font-weight: 400; padding-right: 1rem; }
+.sample-picker .sp-legend { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 0 0 .35rem; font-size: .95rem; }
+.sample-picker .sp-key { box-sizing: content-box; padding: 2px; vertical-align: -4px; background: #ffffff; border-radius: 3px; }
+.sample-picker .sp-svg { display: block; width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
+.sample-picker .sp-recent { margin: .35rem 0 0; }
+.sample-picker .sp-table { width: 100%; table-layout: fixed; margin: 1rem 0 0; font-size: .95rem; }
+.sample-picker .sp-table :is(th, td) { padding: .3rem .4rem; text-align: right; }
+.sample-picker .sp-table th:first-child { width: 34%; text-align: left; }
+.sample-picker .sp-table thead th { font-weight: 600; border-bottom: 2px solid var(--c-border, #5b6770); }
+.sample-picker .sp-table tbody th { font-weight: 400; }
 .sample-picker .sp-table td { font-weight: 700; }
-.sample-picker .sp-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
-.sample-picker .sp-desc { margin-top: .75rem; }
 .sample-picker .sp-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sample-picker .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
 .sample-picker input:focus-visible, .sample-picker button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
-@media (max-width: 480px) { .sample-picker { padding: .75rem .5rem; } }
+@media (max-width: 480px) { .sample-picker { padding: .75rem .5rem; } .sample-picker .sp-table { font-size: .8rem; } .sample-picker .sp-table :is(th, td) { padding: .3rem .15rem; } .sample-picker .sp-table th:first-child { width: 31%; } }

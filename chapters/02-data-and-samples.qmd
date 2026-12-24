@@ -45,7 +45,7 @@ The **unit of analysis** is the kind of thing your conclusion is about. In a dat
 
 Here is the part that trips people up. The unit you collect data from can be different from the unit you analyze. Suppose you ask 200 students what they pay in rent and where they live. You collected from students. If you then work out the average rent in each neighborhood and compare the six neighborhoods, your table now has six rows, and the unit of analysis is the **neighborhood**. In the same way, a stadium scans tickets one person at a time, but "attendance at each home game" is a fact about games.
 
-A quick test: finish the sentence "Each row in my table is one ___."
+The unit of analysis is the unit that you analyze the data, not the unit you collect the data.
 
 ### Population and sample
 
@@ -106,7 +106,7 @@ So what about the music census as a sample of the people who work in Austin musi
 ::: {.box .remember}
 ### Remember: a claim still has to be checked by a person
 
-[Chapter 1](01-why-statistics.qmd) made the case that a statistical claim has to be checked by a person, even when software or an AI produced it. Here is the first check, and no software can run it for you: who was asked, and who is the claim about? The data file does not know where your friend was standing.
+[Chapter 1](01-why-statistics.qmd) made the case that a statistical claim has to be checked by a person, even when software or an AI produced it. Here is the first check: who was asked, and who is the claim about? The data file does not know where your friend was standing.
 :::
 
 ::: {.box .watchout}
@@ -139,7 +139,7 @@ Ask these in order. Each one names a term from section 2.
 2. **Who or what do I want to know about?** That is the **population**. Be specific about who, where, and when: "UT undergraduates this semester," not "students."
 3. **Who or what do I actually have data on?** That is the **sample**. Count the units. That count is n.
 4. **How did they get in?** By a random draw, or because they were easy to reach, or because they volunteered? Then ask who is missing, and whether the reason they are missing is connected to what you are measuring.
-5. **What is the number, and whose is it?** If it was computed from the sample, it is a **statistic**. The matching number for the population is the **parameter**, and it is usually unknown.
+5. **What is the number, and whose is it?** If it was computed from the sample, it is a **statistic**. The corresponding number for the population is the **parameter**, and it is usually unknown.
 
 Here are the five questions answered for the tailgate poll. The left column is the question, and the right column is the answer for your friend's study.
 
@@ -153,7 +153,8 @@ Here are the five questions answered for the tailgate poll. The left column is t
 
 Question 4 is where the headline fails. The reason people were in the sample (they came to a tailgate) is tied directly to the thing she measured (caring about football).
 
-Sometimes the answer to question 3 is "all of them." A fan who wants the average points scored across this season's home games can look up every game. The unit is the game, the population is the season's home games, the data cover the whole population, and the average is a parameter. Nothing has to be inferred.
+How would you change the headline to make it correct?
+
 
 ### The sample proportion
 
@@ -205,13 +206,13 @@ Now the music census, where people marked what they struggle to afford (see the 
 ::: {.box .watchout}
 ### Watch out: a statistic wearing a parameter's clothes
 
-"{{< var ch02.tailgate.pct >}} percent of the people I asked at the tailgate care a lot" is a statistic, and it is true. "{{< var ch02.tailgate.pct >}} percent of UT students care a lot" is a claim about a parameter, and nobody has checked it. The number is the same in both sentences. Only the words after "percent of" changed. When you read a percent, read those words first.
+"{{< var ch02.tailgate.pct >}} percent of the people I asked at the tailgate care a lot" is a statistic, and it is true. "{{< var ch02.tailgate.pct >}} percent of UT students care a lot" is a claim about a parameter, and the data cannot support it. The number is the same in both sentences. Only the words after "percent of" changed. When you read a percent, read those words first.
 :::
 
 ::: {.box .why}
 ### Why is the parameter "usually unknown"? Can't someone just look it up?
 
-Sometimes someone can. The registrar could count every enrolled student who is from Texas, because that is already in its records. But most things worth asking are in nobody's records. No office knows how much each UT student cares about football, how much they study, or what they spend on a weekend. To get the parameter, somebody would have to reach every student and get an answer from each one. That is why section 2 said that data on a whole population are rare and expensive. So we do the next best thing. We compute a statistic from a sample, and then think hard about how far to trust it. The second half of this course is about doing that thinking with numbers.
+Sometimes we can. The registrar could count every enrolled student who is from Texas, because that is already in its records. But most things worth asking are in nobody's records. No office knows how much each UT student cares about football, how much they study, or what they spend on a weekend. To get the parameter, somebody would have to reach every student and get an answer from each one. That is why section 2 said that data on a whole population are rare and expensive. So we do the next best thing. We compute a statistic from a sample, and then think hard about how far to trust it. The second half of this course is about doing that thinking with numbers.
 :::
 
 ## 4. Worked example on real data
@@ -276,7 +277,7 @@ So who can this sample speak for? The trips in that period. It cannot speak for 
 
 ### Putting the three side by side
 
-The sizes are {{< var ch02.n >}}, {{< var src.healthyhorns.n >}}, and {{< var ch02.trips.n >}}. The smallest is the only random one, so it is the one that can best speak for its population, and that population is trips. The survey of students is the only guide to UT, because it set out to reach UT students. The self-selected census is the most dangerous to generalize from, even though {{< var ch02.n >}} people is a lot. The honest report for each says who was asked or what was counted, in one sentence: "Among {{< var ch02.struggle.n >}} people in Austin music who answered the question, {{< var ch02.struggle.pct >}} percent said they struggle to afford rent or mortgage." That sentence is descriptive, and it is true whatever those who stayed silent would say. The reader can decide how far to stretch it.
+The sizes are {{< var ch02.n >}}, {{< var src.healthyhorns.n >}}, and {{< var ch02.trips.n >}}. The smallest is the only random one, so it is the one that can best speak for its population, and that population is all trips during that period. The survey of students is the only guide to UT, because it set out to reach UT students. The self-selected census is the most dangerous to generalize from, even though {{< var ch02.n >}} people is a lot. The honest report for each says who was asked or what was counted, in one sentence: "Among {{< var ch02.struggle.n >}} people in Austin music who answered the question, {{< var ch02.struggle.pct >}} percent said they struggle to afford rent or mortgage." That sentence is descriptive, and it is true whatever those who stayed silent would say. The reader can decide how far to stretch it.
 
 ::: {.box .funfact}
 ### Fun fact: what it takes to ask everyone
@@ -311,24 +312,24 @@ Excel will divide any count by any other count. It has no way of knowing that th
 
 ## 6. Try it yourself: interactive
 
-Draw samples from a campus of 400 students two ways—by a random draw, and by asking whoever is at the tailgate—to see what a bigger sample does and does not fix.
+Draw samples of 60 from a campus of 400 students two ways—by a random draw, and by asking whoever is at the tailgate—to see how much the way you choose a sample matters.
 
-**What this shows.** Top: the whole campus, one circle per student (filled = cares a lot about football, 120 of 400, or 30 percent). Under "Tailgate," the shaded group of 150 students is 70 percent fans, and samples come only from them. Bottom: each sample adds a dot at its sample percent beside the dashed 30 percent truth line, with running stats in the table below.
+**What this shows.** Top: the whole campus, one circle per student (filled = cares a lot about football, 120 of 400, or 30 percent). The shaded block on the right is the 150 students at the tailgate, 70 percent of them fans, and "Tailgate" draws from that block only. Each draw picks its 60 students one by one, then adds a mark to the bottom chart at the sample percent: a circle for a random sample, a diamond for a tailgate sample. A triangle marks the mean of each kind, and the dashed line is the campus's true 30 percent.
 
 **What to try.**
 
-1. Keep "Random draw" at n = 20 and click "Draw 1 sample" five times. Does the sample percent hit 30 every time? How far off does it get?
-2. Click "Draw 50 samples." Where do the dots pile up relative to the dashed line?
-3. Switch to "Tailgate" and draw 50 samples. Where do the dots pile up now?
-4. Stay on "Tailgate." Before you change n, write down the lowest and highest percents from the table. Then raise n to 100 and draw 50 samples. Did the bigger sample move the dots toward 30 percent, or only squeeze them tighter around the wrong number?
+1. Keep "Random draw" and click "Draw another sample" five times. Does the sample percent hit 30 every time? How far off does it get?
+2. Find the triangle that marks the mean of your random samples. Is it closer to the dashed line than most of the circles are?
+3. Switch to "Tailgate" and draw five more. Where do the diamonds sit? Does any of them, or their mean, come near 30 percent?
+4. Click "Clear all samples" and split your 10 draws differently. Does taking more tailgate samples bring their mean any closer to the dashed line?
 
 <link rel="stylesheet" href="../widgets/02-sample-picker.css">
 <div class="sample-picker sampling-sim"></div>
 <script src="../widgets/02-sample-picker.js" defer></script>
 
-*Keyboard: Tab moves between controls, arrow keys change the sampling method or slider, and Enter or Space presses a button.*
+*Keyboard: Tab moves between controls, arrow keys change the sampling method, and Enter or Space presses a button.*
 
-**What you should have noticed.** Random samples miss too, but they scatter around the true 30 percent and average close to it. Tailgate samples pile up around 70 percent every time. A bigger sample shrinks only the luck of the draw. It does nothing about how the sample was chosen, so a bigger biased sample just makes you wrong with more confidence.
+**What you should have noticed.** Random samples miss too, but they scatter around the true 30 percent, and their mean usually lands close to it. Tailgate samples land around 70 percent every time, and so does their mean, however many you take. Both kinds have 60 students, so the gap comes from how the sample was chosen, not from its size. A bigger sample would shrink only the luck of the draw, so a bigger biased sample just makes you wrong with more confidence.
 
 ::: {.box .funfact}
 ### Fun fact: 250,000 answers a week, worth about ten

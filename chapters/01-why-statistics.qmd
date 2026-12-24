@@ -8,7 +8,7 @@ description: "Explain why a statistical claim still has to be checked by a perso
 ::: {.story}
 It is a sunny afternoon in West Campus, and the renewal email from your leasing office has been sitting unread for three days. Your bed costs \${{< var ch01.bld.yours >}} a month. Your roommate does what anyone would do: she opens an AI chatbot and types, "Is \${{< var ch01.bld.yours >}} a month a good deal for West Campus?" Two seconds later she reads the answer to the room. "Yes. The average rent is about \${{< var ch01.bld.mean >}}, so you are paying less than average." She is already hovering over the "Sign" button.
 
-You have questions. Average of what? Whose rents went into that number, and when? Is "average" the rent most people pay, or something else? Nobody in the room can say, and neither can the chatbot's answer. The arithmetic took two seconds. The questions are the hard part, and they are what this course teaches.
+You have questions. Average of what? Whose rents went into that number, and when? Is "average" the rent most people pay, or something else? Nobody in the room can say, and neither can the chatbot's answer. The arithmetic took two seconds. The questions are the hard part, and they are what this course is about.
 :::
 
 ![West Campus, the neighborhood just west of the UT campus.](../images/photos/01-west-campus.jpg){fig-alt="A sunny West Campus street lined with four- and five-story student apartment buildings. A student on a rental bike rides across the intersection."}
@@ -17,13 +17,17 @@ You have questions. Average of what? Whose rents went into that number, and when
 
 ### Three moments when a number is not enough
 
-Why take a statistics course when a spreadsheet or an AI can do the arithmetic for you? Because the arithmetic was never the hard part. Here are three situations you are already in, or soon will be.
+Why take a statistics course when a spreadsheet or an AI can do the arithmetic for you? Because the arithmetic was never the hard part. Consider the following scenarios:
 
 - **You are about to sign a lease.** A chatbot, a leasing agent, or a website gives you an "average rent." If that number comes from the wrong buildings, or is the wrong kind of average, you can sign a bad deal and feel good about it. By the end of this chapter you will see how one building can honestly produce an average of \${{< var ch01.bld.mean >}} when almost nobody in it pays that much.
-- **A campus poster says "9 out of 10 students" love a study app.** Nine out of which ten? Who was asked, and who did the asking? The number can be perfectly true and still tell you nothing about whether the app will work for you.
-- **Your team has a report due.** In this course you will use Excel to work with real data about Austin and about students. Excel will give you a number for anything you ask, including things that make no sense. Your grade depends on asking for the right thing, noticing when the output is wrong, and saying in plain words what it means.
 
-That third situation is also your future job. Whatever you do after UT, someone will hand you a number that a machine produced and ask, "Can we trust this?" The person who can answer is useful. That is what the rest of this course builds, one tool at a time: how to describe a group (chapters 2 to 6), and then how to decide whether a pattern is real or just luck (the rest of the course).
+- **A campus poster says "9 out of 10 students" love a study app.** Nine out of which ten? Who was asked, and who did the asking? The number can be perfectly true and still tell you nothing about whether the app will work for you.
+
+- **Your team has a report due.** In this course you will use Excel to work with real data about Austin and about students. Excel will give you a number for anything you ask, including things that make no sense. Your grade depends on asking for the right thing, noticing when the output is wrong, and explaining in plain words what it means.
+
+We do these team reports because you are likely to do them on your future job. Whatever you do after UT, you will encounter a number that a machine produced and ask, "Can we trust this?" Knowing what the number says and what it does not say is useful. That is what the rest of this course builds, one tool at a time: how to describe a group (chapters 2 to 6), and then how to decide whether a pattern is real or just luck (the rest of the course).
+
+Soon you will realize that this skill is less about being good at calculating and more about being good at making judgments.
 
 ### What statistics is
 
@@ -32,7 +36,9 @@ That third situation is also your future job. Whatever you do after UT, someone 
 Three words in that sentence will come back in every chapter.
 
 - **Data** are recorded answers or measurements: the rent of each bed in a building, the answer each student gave to a survey question. The [next chapter](02-data-and-samples.qmd) is about where data come from.
+
 - A **summary** is a small number of figures that stand in for all the data: a count, a percent, an average. Nobody can read 500 rents and see what they say. A summary boils them down.
+
 - A **claim** is a sentence about the world that leans on the summary: "A typical renter in this building pays about \${{< var ch01.bld.median >}}." A claim is what people repeat, post, and act on.
 
 ### What the machine does, and the three jobs it leaves you
@@ -42,37 +48,14 @@ Software is very good at one of those steps: turning data into a summary. Give E
 That leaves three jobs, and they are yours.
 
 1. **Choose.** Decide what question you are really asking, which data can answer it, and which summary fits. The machine summarizes whatever it is handed, in whatever way it is told.
+
 2. **Check.** Look at the output and ask whether it can possibly be right. A rent of \$14,000 is a typo. An average that almost nobody pays is a warning sign. An AI can also state things that are false in the same calm voice it uses for things that are true, so "it sounded sure" is not a check. Neither is asking the same tool "are you sure?" A check goes around the tool.
+
 3. **Explain.** Say in plain words what the number means, who it is about, and what it does not show.
 
 Can an AI help with these three jobs? Yes, and you may find it useful. But to prompt it well and to catch it when it is wrong, you have to know what a good answer looks like. That knowledge is what you are here to get.
 
-### Why a sociology student needs this
-
-Sociology asks about groups. Do students who work for pay take fewer classes? Do people who grew up in Texas plan to stay in Austin? Are first-year students lonelier than seniors? You cannot answer any of these from one person's story, including your own. You need many people, and the moment you have many people you have data that must be summarized and claims that must be defended.
-
-It runs the other way too. Much of what you will read in sociology, and in the news about society, is a statistical claim: a percent, an average, a gap between two groups. If you cannot judge those claims, you have to take them on trust.
-
-### How these chapters work
-
-This is the first chapter, so here is how to read the rest. Every chapter has the same ten numbered sections in the same order, listed under "On this page."
-
-- **Section 1** is a short scene. The rest of the chapter stays in that scene.
-- **Section 3** takes a formula apart. Each piece of the formula has its own color, and the same color marks that piece in the explanation. Section 3 of this chapter shows you the colors on a very gentle formula.
-- **Boxes** sit at the end of a section and never interrupt it. The title always names the kind:
-    - **Why:** a question a curious student would ask.
-    - **Watch out:** a common mistake.
-    - **Remember:** a reminder of an earlier chapter, starting in chapter 2.
-    - **History** and **Fun fact:** true stories, with sources listed at the end of the chapter.
-- **Section 6** has something to play with. If you only have time for one section, make it that one.
-- **Sections 7 to 9** are for testing yourself: a one-screen review, then "Spot the mistake" (sample wrong answers; select "Show the mistake" to see what went wrong), then "Check yourself" (a short quiz that tells you right away if you are right). None of it is graded and nothing you type is sent anywhere.
-- **Section 10** links to a practice set with more questions.
-
-At the top of the page there are three controls:
-
-- A switch between **Light mode** and **Dark mode**.
-- A button that shows or hides the menu of chapters.
-- At the top right of every chapter, an icon that **downloads the page as a PDF** for printing or reading offline. In the PDF, the answers are collected at the end.
+Remember, you can outsource the work, but **you can never outsource the understanding.**
 
 ::: {.box .why}
 ### Why can't the AI just do the judging too?
@@ -84,6 +67,13 @@ It also cannot know what it was not told: that the listing prices it found are f
 So the useful question is not "human or AI?" It is "who is responsible for the claim?" If you repeat a number, you are. The more of the work a tool does for you, the more your own part is choosing, checking, and explaining.
 :::
 
+### Why a sociology student needs this
+
+Sociology asks about groups. Do students who work for pay take fewer classes? Do people who grew up in Texas plan to stay in Austin? Are first-year students lonelier than seniors? You cannot answer any of these from one person's story, including your own. You need many people, and the moment you have many people you have data that must be summarized and claims that must be defended.
+
+It runs the other way too. Much of what you will read in sociology, and in the news about society, is a statistical claim: a percent, an average, a gap between two groups. If you cannot judge those claims, you have to take them on trust.
+
+
 ::: {.box .history}
 ### History: The sociologist who knocked on every door
 
@@ -91,12 +81,12 @@ In the summer of 1896 the University of Pennsylvania gave a 28-year-old scholar,
 
 Du Bois prepared six different questionnaires, for families, individuals, homes, streets, organizations, and house servants. Then came the doors. From August 1896 to December 1897 he canvassed the ward house by house, in interviews that lasted from ten minutes to an hour. The study gathered about 5,000 personal interviews. His one appointed assistant, Isabel Eaton, added a report on domestic service.
 
-The book that followed in 1899, *The Philadelphia Negro*, is described as the first sociological case study of a Black community in the United States. Much of its data came from conversations on doorsteps. Du Bois had no computer and no chatbot. He had a clear question, data gathered with care, and summaries he could stand behind. A machine can now do the summarizing in a second. The question and the data are still the job.
+The book that followed in 1899, *The Philadelphia Negro*, is described as the first sociological case study of a Black community in the United States. Much of its data came from conversations on doorsteps. Du Bois had no computer and no chatbot. He had a clear question, data gathered with care, and summaries he could stand behind. A machine can now do the summarizing in a second. The question and the data are still the job of sociologists.
 :::
 
 ## 3. The method, piece by piece
 
-In most chapters this section takes a formula apart. This chapter has no real formula, so the section takes apart a method: the path every statistical claim travels. Then it shows one very gentle formula, the percent, so you can see how formulas are treated on this site.
+In most chapters this section takes a formula apart. This chapter has no real formula, so the section takes apart a method: the path every statistical claim travels. Then it shows one very common formula, the percent, so you can see how formulas are treated on this site.
 
 ### The path from a question to a claim
 
@@ -107,17 +97,23 @@ In most chapters this section takes a formula apart. This chapter has no real fo
 ::: {.formula}
 $$\term{a}{\text{Question}} \;\rightarrow\; \term{b}{\text{Data}} \;\rightarrow\; \term{c}{\text{Summary}} \;\rightarrow\; \term{d}{\text{Claim}}$$
 
-- [Question]{.term .term-a} is **what you want to know**, said clearly enough that a number could answer it: about whom, and about what.
+- [Question]{.term .term-a} is **what you want to know**, said clearly enough that a number could answer it: about whom, and about what. There are many different types of data we can collect and many different ways we can collect them. Without a question, we do not know what to look for.
+
 - [Data]{.term .term-b} are **the recorded answers** you will use: which people or things, measured how, and when.
+
 - [Summary]{.term .term-c} is **the number that stands in for the data**: a count, a percent, an average.
-- [Claim]{.term .term-d} is **the sentence you say out loud** at the end, about some group, based on the summary.
+
+- [Claim]{.term .term-d} is **the sentence you say out loud** at the end, about some group, based on the summary. Numbers cannot speak for themselves.
 :::
 
 **Step 3. How the pieces work together.** Each step on the path is a decision, and each decision can go wrong even when the arithmetic is perfect. Take them in order, using the building from the story. It has {{< var ch01.bld.n >}} beds. Their monthly rents, in dollars, are {{< var ch01.bld.list >}}. The last one is a penthouse.
 
 1. **From nothing to a [question]{.term .term-a}.** "Is my rent a good deal?" is not yet a question a number can answer. "What does a typical renter in my building pay?" is. So is "How much rent does the owner collect per bed?" These are different questions, and they will turn out to have different answers. *What can go wrong:* a vague question lets any number look like an answer.
-2. **From the question to [data]{.term .term-b}.** To answer a question about the building you need the rents of the building: all {{< var ch01.bld.n >}} beds, or a fair selection of them. *What can go wrong:* the data are about someone else. An ad that shows the {{< var ch01.bld.ad_n >}} cheapest beds ({{< var ch01.bld.ad_list >}}) is true and still not the building.
-3. **From data to a [summary]{.term .term-c}.** This is the step software does. One kind of average is the **mean**: add up all the rents and divide by the number of beds. Another is the **median**: line the rents up from lowest to highest and take the one in the middle. *What can go wrong:* the summary does not fit the question. [Chapter 4](04-center-spread.qmd) is about this choice, and you will get a first look in a moment.
+
+2. **From the question to [data]{.term .term-b}.** To answer a question about the building you need the rents of the building: all {{< var ch01.bld.n >}} beds, or a fair selection of them. *What can go wrong:* the data are about someone else. An ad that shows the {{< var ch01.bld.ad_n >}} cheapest beds ({{< var ch01.bld.ad_list >}}) is true and still does not speak about the building in general.
+
+3. **From data to a [summary]{.term .term-c}.** This is the step software can do. One kind of average is the **mean**: add up all the rents and divide by the number of beds. Another is the **median**: line the rents up from lowest to highest and take the one in the middle. *What can go wrong:* the summary does not fit the question. [Chapter 4](04-center-spread.qmd) is about this choice, and you will get a first look in a moment.
+
 4. **From the summary to a [claim]{.term .term-d}.** A summary is about the data you used. A claim reaches for something bigger: "renters in this building," "West Campus," "students." *What can go wrong:* the claim reaches further than the data. Nine beds in one building say nothing about the building next door.
 
 The four pieces form a chain. A claim is only as strong as its weakest step, and software strengthens only one of them.
@@ -231,7 +227,7 @@ Now check the claim against the path, as section 3 taught.
 
 Food safety matters to anyone in Austin who eats food that someone else prepared, including students in school kitchens. A claim about it is worth checking before you repeat it.
 
-Excel could produce every number in this section in under a second. It could not have told you what "filthy" should mean, which bands to use, or to stop the claim at the edge of the file.
+Excel could produce every number in this section in under a second. It could not have told you what "filthy" should mean, which bands to use, or to stop the claim at the edge of the file. The researcher should tell the readers what they mean by filthy.
 
 ## 5. How to do it in Excel
 
@@ -252,7 +248,7 @@ The small table that follows shows how the first four columns of such a sheet ar
 
 Now one formula. The question: what is the mean inspection score?
 
-1. Click an empty cell, on the same sheet to the right of the data or on a new sheet.
+1. Click an **empty** cell, on the same sheet to the right of the data or on a new sheet.
 2. Type <code>{{< var ch01.food.formula_mean >}}</code> and press Enter.
 3. Read the result. For this file it is {{< var ch01.food.mean >}}.
 
@@ -281,7 +277,12 @@ In 2016 three researchers, Mark Ziemann, Yotam Eren, and Assam El-Osta, decided 
 In the end it was the genes that changed. By 2020, the committee in charge of human gene names had renamed 27 of them: SEPT1 is now SEPTIN1, and MARCH1 is now MARCHF1.
 
 The trouble in those papers was not arithmetic. What was missing was a person looking at the sheet and asking, "Is this what I put in?"
+
+
 :::
+
+
+![Figure 1. How Excel sees a half-full glass. Post by Ed Hansberry (@ehansalytics).](../images/01-excel-joke.png){fig-alt="Screenshot of a social media post by Ed Hansberry, in three lines. Optimist: The glass is 1/2 full. Pessimist: The glass is 1/2 empty. Excel: The glass is January 2."}
 
 ## 6. Try it yourself: interactive
 
@@ -300,7 +301,7 @@ Use the tool below to build a claim about the nine-bed building from section 3, 
 <div class="claim-builder"></div>
 <script src="../widgets/01-claim-builder.js" defer></script>
 
-*Keyboard: Tab moves between groups, arrow keys change a choice, and "Start over" resets to the starting choices.*
+*Tab moves between groups, arrow keys change a choice, and "Start over" resets to the starting choices.*
 
 **What you should have noticed.** The building's rents gave \${{< var ch01.bld.mean >}} (the mean), \${{< var ch01.bld.median >}} (the median), \${{< var ch01.bld.lowest >}} (the lowest rent), and \${{< var ch01.bld.ad_mean >}} (the mean of the three beds in the ad), and every one was computed correctly. Which summary fits depends on the question: the median for a typical renter, the mean for rent collected per bed. No summary can rescue cherry-picked data or an overreaching claim.
 
@@ -473,13 +474,6 @@ Check. You asked whether the output could possibly be right, decided it could no
 :::
 :::
 
-::: {.check type="num" answer="1200" tolerance="0"}
-Five roommates pay \$1,000, \$1,100, \$1,100, \$1,200, and \$1,600 a month. What is the mean rent, in dollars? (Add them up and divide by how many there are.) Give the exact value.
-
-::: {.explain}
-The rents add up to 1,000 + 1,100 + 1,100 + 1,200 + 1,600 = 6,000. Divide by 5 roommates: 6,000 ÷ 5 = 1,200. Notice that only one of the five pays more than the mean.
-:::
-:::
 
 ::: {.check type="mc" answer="1"}
 In a data sheet such as the restaurant inspection file, what is in one row (other than row 1)?
@@ -514,5 +508,6 @@ Next comes [chapter 2](02-data-and-samples.qmd), on where data come from and who
 - W. E. B. Du Bois and *The Philadelphia Negro*: [Penn Today, University of Pennsylvania](https://penntoday.upenn.edu/news/times-and-life-web-du-bois-penn) and [Wikipedia: The Philadelphia Negro](https://en.wikipedia.org/wiki/The_Philadelphia_Negro).
 - The made-up court cases: *Mata v. Avianca, Inc.*, [Opinion and Order on Sanctions, June 22, 2023](https://storage.courtlistener.com/recap/gov.uscourts.nysd.575368/gov.uscourts.nysd.575368.54.0_3.pdf) (United States District Court, Southern District of New York).
 - Gene names turned into dates: Ziemann, Eren, and El-Osta (2016), "Gene name errors are widespread in the scientific literature," *Genome Biology*, [full text at PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC4994289/). The renaming of genes in 2020: [Engadget: Scientists rename genes because Microsoft Excel reads them as dates](https://www.engadget.com/scientists-rename-genes-due-to-excel-151748790.html).
+- Figure 1: screenshot of a post by Ed Hansberry (@ehansalytics); blank space at the bottom cropped.
 - The restaurant inspection data are cited in the "About the data" note in section 4.
 - The Excel function [AVERAGE](https://support.microsoft.com/en-us/office/average-function-047bac88-d466-426c-a32b-8f33eb960cf6).

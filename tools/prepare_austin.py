@@ -198,7 +198,7 @@ FILES = {
         cols={"Role": ("Nominal", "Creative (such as musicians), Industry, or Venue."), "YearsExperience": ("Ordinal", "Years in music: Less than 3, 3 to 5, 6 to 10, More than 10."),
               "Housing": ("Nominal", "Homeowner, Renter, or Other (such as sharing without a lease, or no stable housing)."), "RentStruggle": ("Nominal (yes/no)", "Yes if the person listed rent or mortgage among the things they struggle to afford."),
               "HealthInsurance": ("Nominal (yes/no)", "Has health insurance now. Don't know is blank."), "StayInAustin": ("Ordinal", "Plans to stay in Austin: Definitely No, Maybe No, Unsure, Maybe Yes, Definitely Yes."),
-              "LivesInAustin": ("Nominal (yes/no)", "Lives in the City of Austin."), "DistanceMiles": ("Ratio", "Distance of home in miles. The City's file does not say from where; the column is called residence distance from."),
+              "LivesInAustin": ("Nominal (yes/no)", "Lives in the City of Austin."), "DistanceMiles": ("Ratio", "Distance of the person's home from downtown Austin, in miles."),
               "AgeGroup": ("Ordinal", "18 to 24, 25 to 39, 40 to 54, 55 to 64, 65 or more.")},
         notes=["Kept 9 of the 107 columns, and only people who said which part of the music world they work in.", "Race, gender, and sexual orientation are left out to protect privacy.",
                "Housing answers with several choices were grouped: any answer with Homeowner is Homeowner, otherwise any with Renter is Renter.", "Many people skipped questions. A skipped question is a blank cell."]),

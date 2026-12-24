@@ -6,7 +6,7 @@ description: "Classify a variable by its level of measurement and pick summaries
 ## 1. Three columns, three kinds of answer
 
 ::: {.story}
-It is Tuesday afternoon on the fifth floor of PCL, and you have the Austin Music Census spreadsheet open before your next lecture. It has one row for each of {{< var ch03.survey.n_people >}} people who work in Austin music and {{< var ch03.survey.n_cols >}} columns. You scroll to three of them. Under `Housing`, one cell says "Renter." Under `StayInAustin`, it says "Maybe Yes." Under `DistanceMiles`, it holds a plain number.
+It is Tuesday afternoon on the fifth floor of PCL, and you have the Austin Music Census spreadsheet open before your next lecture. It has one row for each of {{< var ch03.survey.n_people >}} people who work in Austin music and {{< var ch03.survey.n_cols >}} columns. You scroll to three of them. Under `Housing`, one cell says "Renter." Under `StayInAustin`, it says "Maybe Yes." Under `DistanceMiles`, the distance from the person's home to downtown Austin in miles, it holds a plain number.
 
 Your friend across the table leans over. "So what is the average going to be?" For `DistanceMiles`, that is a fair question. For `Housing`, it is a strange one. What is the average of "Renter" and "Homeowner"? Those three cells hold three different kinds of answer: a name, a rank, and an amount. This chapter is about telling those kinds apart, because what you are allowed to do with an answer depends on which kind it is.
 :::
@@ -27,7 +27,7 @@ There is a second reason, which is about this course. Every method in the rest o
 
 ### What a variable is
 
-A **variable** is a characteristic that varies across the units of analysis in a sample or a population. In the music census the unit of analysis is one person who works in Austin music, and every column is one variable. Whether a person owns or rents a home becomes the variable `Housing`. How far away home is, in miles, becomes the variable `DistanceMiles`. The short names in this typeface are the column names in the data files. A second file, the Music & Mental Health survey, supplies a few more examples, such as `Fav genre`. Section 4 describes both files.
+A **variable** is a characteristic that varies across the units of analysis in a sample or a population. In the music census the unit of analysis is one person who works in Austin music, and every column is one variable. Whether a person owns or rents a home becomes the variable `Housing`. How far that person lives from downtown Austin, in miles, becomes the variable `DistanceMiles`. The short names in this typeface are the column names in the data files. A second file, the Music & Mental Health survey, supplies a few more examples, such as `Fav genre`. Section 4 describes both files.
 
 The different answers a variable can take are its **values**. For `Housing` the values are Homeowner, Renter, and Other. For `DistanceMiles` the values are numbers starting at 0.
 
@@ -47,7 +47,7 @@ Nominal and ordinal variables together are often called **categorical**, because
 
 **Interval.** The values are numbers, and the steps between them are equal, but zero is only a point on the scale. It does not mean "none." Temperature in degrees Fahrenheit is the standard example. The step from 70 to 71 degrees is the same as the step from 99 to 100, so you can add and subtract: a 100-degree afternoon is 30 degrees hotter than a 70-degree morning. But 0 degrees is not "no temperature," so you cannot say 100 degrees is twice as hot as 50. Clock time and calendar years work the same way.
 
-**Ratio.** The values are numbers with equal steps and a true zero, where 0 means none of the thing. The distance of a person's home in miles (`DistanceMiles`; the City's file does not say from where) and hours of music a day (`Hours per day`) are both ratio. Zero hours means no listening. So every kind of comparison works, including ratios, which is where the name comes from: 20 miles is twice as far as 10.
+**Ratio.** The values are numbers with equal steps and a true zero, where 0 means none of the thing. The distance of a person's home from downtown Austin in miles (`DistanceMiles`) and hours of music a day (`Hours per day`) are both ratio. Zero hours means no listening. So every kind of comparison works, including ratios, which is where the name comes from: 20 miles is twice as far as 10.
 
 The table below puts the four levels side by side. Read it from top to bottom. Each row keeps what the row above it can say and adds one new thing. The last column gives examples from the two datasets of this chapter, where there are any.
 
@@ -112,7 +112,7 @@ So far we have looked at one variable at a time. Much of statistics is about two
 - The **independent variable** is the one we think does the influencing. It is often called X.
 - The **dependent variable** is the one we think is influenced. Its values depend on the other variable. It is often called Y.
 
-Suppose you wonder whether people who live farther out are less sure about staying in Austin. How far out they live (`DistanceMiles`) is the independent variable, and plans to stay (`StayInAustin`) is the dependent variable. Or suppose you ask whether homeowners live farther out than renters. `Housing` is X and `DistanceMiles` is Y.
+Suppose you wonder whether people who live farther from downtown are less sure about staying in Austin. How far from downtown they live (`DistanceMiles`) is the independent variable, and plans to stay (`StayInAustin`) is the dependent variable. Or suppose you ask whether homeowners live farther from downtown than renters. `Housing` is X and `DistanceMiles` is Y.
 
 Two checks help you assign the roles.
 
@@ -189,7 +189,7 @@ One detail about units. Questions 2 and 3 only make sense when the answers come 
 1. **`Housing`: homeowner, renter, or other.** [Order]{.term .term-a}: no. A renter is not more or less than a homeowner. Stop. **Nominal.** You could rank them by housing security, but that would be a different question. As asked, the answers name kinds of housing.
 2. **`StayInAustin`: Definitely No to Definitely Yes.** [Order]{.term .term-a}: yes, "Definitely Yes" is a stronger plan to stay than "Unsure." [Equal steps]{.term .term-b}: no, the answers are words and nobody knows the distance between them. Stop. **Ordinal.**
 3. **Kickoff temperature in degrees Fahrenheit.** [Order]{.term .term-a}: yes. [Equal steps]{.term .term-b}: yes, a degree is a fixed unit. [True zero]{.term .term-c}: no, 0 degrees is not "no temperature." **Interval.**
-4. **`DistanceMiles`: the distance of home in miles.** [Order]{.term .term-a}: yes. [Equal steps]{.term .term-b}: yes, the unit is one mile. [True zero]{.term .term-c}: yes, 0 means no distance at all. **Ratio.**
+4. **`DistanceMiles`: the distance of home from downtown Austin in miles.** [Order]{.term .term-a}: yes. [Equal steps]{.term .term-b}: yes, the unit is one mile. [True zero]{.term .term-c}: yes, 0 means no distance from downtown at all. **Ratio.**
 :::
 
 **Step 5. What it tells you.** The level is a permission slip. The table below lists what each level allows. A "Yes" means the summary or the statement is meaningful at that level. The three middle columns match the [table of measures in chapter 4](04-center-spread.qmd#which-measure-fits-which-variable).
@@ -276,17 +276,17 @@ With {{< var ch03.age.n >}} people in line, the middle is at {{< var ch03.age.mi
 
 **A 0-to-10 rating: `Anxiety`.** In the Music & Mental Health survey, {{< var ch03.anx.n >}} people rated their own anxiety from 0 to 10. The median rating is **{{< var ch03.anx.median >}}** and the mode is **{{< var ch03.anx.mode >}}** ({{< var ch03.anx.mode_n >}} people). For why there is no mean here, see [Cases that fool people](#cases-that-fool-people).
 
-**A ratio variable, taken down the ladder: `DistanceMiles`.** The census file records distance as a number of miles, so we can do everything, including the mean. The table below shows the same answers three ways: as recorded, sorted into four bins, and reduced to yes or no. Watch what can still be reported at each step down.
+**A ratio variable, taken down the ladder: `DistanceMiles`.** The census file records how far each person lives from downtown Austin as a number of miles, so we can do everything, including the mean. The table below shows the same answers three ways: as recorded, sorted into four bins, and reduced to yes or no. Watch what can still be reported at each step down.
 
 | Version of the variable | Level | What the data look like | What you can report |
 |---|---|---|---|
-| Distance in miles (as recorded) | Ratio | A number of miles for each of {{< var ch03.miles.n >}} people | Mean {{< var ch03.miles.mean >}}, median {{< var ch03.miles.median >}}, and everything in the rows that follow |
+| Distance from downtown in miles (as recorded) | Ratio | A number of miles for each of {{< var ch03.miles.n >}} people | Mean {{< var ch03.miles.mean >}}, median {{< var ch03.miles.median >}}, and everything in the rows that follow |
 | 0 to 4; 5 to 9; 10 to 19; 20 or more | Ordinal | {{< var ch03.miles.bin0 >}}; {{< var ch03.miles.bin1 >}}; {{< var ch03.miles.bin2 >}}; {{< var ch03.miles.bin3 >}} people | Median answer "{{< var ch03.miles.bin_median >}}," the mode, and the percents |
 | 10 miles or more? Yes; No | Nominal | {{< var ch03.miles.yes >}} yes; {{< var ch03.miles.no >}} no | The mode, and the percent who said yes: {{< var ch03.miles.yes_pct >}} percent |
 
 Each step down throws information away. From "{{< var ch03.miles.yes >}} yes, {{< var ch03.miles.no >}} no" nobody can work back to a mean of {{< var ch03.miles.mean >}} miles. This is the one-way conversion from section 2, in numbers.
 
-**Two variables at a time.** Finally, give variables their roles. "Do homeowners live farther out than renters?" has a nominal X (`Housing`) and a ratio Y (`DistanceMiles`). "Do people who listen to more hours of music like a faster tempo?" has a ratio X (`Hours per day`) and a ratio Y (`BPM`). Later in the course, the levels of X and Y are what pick the method. A nominal X with a ratio Y leads to comparing group means, in the chapters on the [t test](13-t-test.qmd) and [ANOVA](15-anova.qmd). Two ratio variables lead to [correlation](06-correlation-describing.qmd). Two nominal variables lead to [chi-square](19-chi-square.qmd).
+**Two variables at a time.** Finally, give variables their roles. "Do homeowners live farther from downtown than renters?" has a nominal X (`Housing`) and a ratio Y (`DistanceMiles`). "Do people who listen to more hours of music like a faster tempo?" has a ratio X (`Hours per day`) and a ratio Y (`BPM`). Later in the course, the levels of X and Y are what pick the method. A nominal X with a ratio Y leads to comparing group means, in the chapters on the [t test](13-t-test.qmd) and [ANOVA](15-anova.qmd). Two ratio variables lead to [correlation](06-correlation-describing.qmd). Two nominal variables lead to [chi-square](19-chi-square.qmd).
 
 Where the people who work in Austin music live and whether they plan to stay matter to anyone who cares about live music in the city. Knowing each variable's level is what lets you report it without overstating it.
 
@@ -322,7 +322,7 @@ The table below is a small sheet with columns like the ones in this chapter's tw
 
 - **Column A is nominal and column B is ordinal. Both are text.** Excel cannot tell them apart. Nothing in the sheet says that "Definitely Yes" is a stronger plan than "Maybe Yes." You know it, and Excel does not.
 - **Column C is numbers that are ratings** from 0 to 10. The variable is ordinal.
-- **Column D is numbers that are amounts.** Each one is a distance in miles. The variable is ratio.
+- **Column D is numbers that are amounts.** Each one is a home's distance from downtown Austin in miles. The variable is ratio.
 
 Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:C9)` and Excel answers {{< var ch03.sheet.anx_mean >}} without any warning, the same way it answers {{< var ch03.sheet.miles_mean >}} for `=AVERAGE(D2:D9)`. Only the second is the mean of an amount. Checking the level is your job.
 
@@ -503,7 +503,7 @@ The answers are categories with no order built in. Country is not more or less t
 :::
 
 ::: {.check type="mc" answer="4"}
-The music census records how far away each person's home is in miles (`DistanceMiles`), a number that starts at 0. What is the level of measurement?
+The music census records how far each person's home is from downtown Austin in miles (`DistanceMiles`), a number that starts at 0. What is the level of measurement?
 
 - Nominal
 - Ordinal

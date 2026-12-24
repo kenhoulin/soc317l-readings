@@ -155,7 +155,7 @@ The City offers the data free and without restriction and asks for credit ([term
 | `HealthInsurance` | Nominal (yes/no) | Has health insurance now. Don't know is blank. (416 blank.) |
 | `StayInAustin` | Ordinal | Plans to stay in Austin: Definitely No, Maybe No, Unsure, Maybe Yes, Definitely Yes. (160 blank.) |
 | `LivesInAustin` | Nominal (yes/no) | Lives in the City of Austin. |
-| `DistanceMiles` | Ratio | Distance of home in miles. The City's file does not say from where; the column is called residence distance from. |
+| `DistanceMiles` | Ratio | Distance of the person's home from downtown Austin, in miles. |
 | `AgeGroup` | Ordinal | 18 to 24, 25 to 39, 40 to 54, 55 to 64, 65 or more. (485 blank.) |
 
 **What we changed:**

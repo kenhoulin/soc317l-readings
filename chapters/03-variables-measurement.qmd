@@ -72,7 +72,7 @@ The first question gives the most information and the last gives the least. From
 
 So why not always ask for the number? Because a number costs the person answering more effort. You have to remember, count, or look something up. A question that asks for the exact hours of music you listened to yesterday takes some adding up, and some people will skip it or guess. A good survey asks for the number when the number matters and offers choices when it does not.
 
-**Conversion goes one way.** You can always turn a higher level into a lower one after the data are in. If you know each student's taco count, you can sort the counts into none, 1 to 3, and 4 or more, or into yes and no. You can never go back up. If all you collected was yes or no, the counts are gone. This is why the rent question with three choices can never produce an exact average rent.
+**Conversion goes one way.** You can always turn a higher level into a lower one after the data are in. If you know each student's taco count, you can sort the counts into none, 1 to 3, and 4 or more, or into yes and no. You can never go back up. If all you collected was yes or no, the counts are gone. Remember the Austin restaurant inspections in [section 4 of chapter 1](01-why-statistics.qmd#worked-example-on-real-data): the City sorts each score out of 100 into Green, Yellow, or Red, but if all you know is that a place is Green, you cannot tell whether it scored 90 or 100. This is why the rent question with three choices can never produce an exact average rent.
 
 ### Cases that fool people
 

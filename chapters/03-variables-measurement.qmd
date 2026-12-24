@@ -267,19 +267,7 @@ Because the groups are in order, the running total says something: of the {{< va
 
 Each step down throws information away. From "{{< var ch03.miles.yes >}} yes, {{< var ch03.miles.no >}} no" nobody can work back to how far away anyone lives. This is the one-way conversion from section 2, in numbers.
 
-**Two variables at a time.** Finally, give variables their roles. "Do homeowners live farther from downtown than renters?" has a nominal X (`Housing`) and a ratio Y (`DistanceMiles`). "Do people who listen to more hours of music like a faster tempo?" has a ratio X (`Hours per day`) and a ratio Y (`BPM`). Later in the course, the levels of X and Y are what pick the method. A nominal X with a ratio Y leads to comparing group means, in the chapters on the [t test](13-t-test.qmd) and [ANOVA](15-anova.qmd). Two ratio variables lead to [correlation](06-correlation-describing.qmd). Two nominal variables lead to [chi-square](19-chi-square.qmd).
 
-Where the people who work in Austin music live and whether they plan to stay matter to anyone who cares about live music in the city. Knowing each variable's level is what lets you report it without overstating it.
-
-::: {.box .history}
-### History: The football numbers that did not know where they came from
-
-In 1953 Frederic Lord of the Educational Testing Service published a short story in the journal *The American Psychologist*. Its hero, Professor X, taught his students that numbers that are only ranks must never be added or averaged. In private he loved averaging test scores, and he did it behind a locked door. The guilt wore him down. He retired, and the university gave him the "football numbers" concession: a vending machine that sold players the cloth numbers for their uniforms.
-
-Then the freshman team came to complain. They had bought 1,600 numbers, and the sophomores were laughing at them because their numbers were so low. The professor asked a statistician, who added up every number that had been loaded into the machine and divided: 54.3. The freshmen's numbers averaged 50.3. The professor protested that football numbers are only labels and cannot be added. The statistician answered, "The numbers don't know that." A gap that size, he showed, would almost never happen by chance.
-
-A reply appeared in the same journal the next year, and a re-analysis was published as late as 2009. The average said nothing about the players, yet it answered a real question about the machine. So keep the rules of this chapter, and keep asking the question behind them: what would this number mean?
-:::
 
 ## 5. How to do it in Excel
 
@@ -351,7 +339,7 @@ Practice the three-question method from section 3 on twelve variables—eight fr
 
 ## 7. Key ideas in review
 
-Before you test yourself, here is the chapter in one screen. If a line does not ring a bell, go back to the section named at its end.
+Before you test yourself, read through this summary. If something looks unfamiliar, the section number at the end of the line tells you where to find it.
 
 **Why it matters**
 

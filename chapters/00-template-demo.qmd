@@ -96,7 +96,7 @@ The sliders and buttons work with the keyboard: Tab to move between controls, ar
 
 ## 7. Key ideas in review
 
-Before you test yourself, here is the page in one screen.
+Here is a summary of the page.
 
 - A **sample mean** changes from sample to sample. (Section 2)
 - The **standard error** says how much sample means typically vary. It is the standard deviation divided by the square root of the sample size. (Section 3)

@@ -159,11 +159,12 @@ Keyboard: say how to operate the controls (Tab, arrow keys).
 
 ## 7. Key ideas in review
 
-<!-- A quick review, always directly before Check yourself. One screen: short bullets grouped
+<!-- A quick review, always directly before Check yourself. Keep it short: bullets grouped
      under three or four bold labels, each key term in bold, each bullet ending with the section
-     to reread. No new material and no new numbers. -->
+     to reread. No new material and no new numbers.
+     Word the opening sentence differently from the other chapters. -->
 
-Before you test yourself, here is the chapter in one screen.
+Here is a summary of the chapter.
 
 **First group of ideas**
 

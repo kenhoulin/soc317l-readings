@@ -402,7 +402,7 @@ Nine customers sit at the bar, and each has \${{< var nm1.bar.usual >}}. The mea
 
 ## 7. Key ideas in review
 
-Before you test yourself, here is the chapter in one screen. If a line does not ring a bell, go back to the section named at its end.
+Here are the main points of the chapter. If one of them feels shaky, go back to the section named after it.
 
 **Why it matters**
 

@@ -263,8 +263,9 @@ the mistakes and Check yourself may all use it. If an earlier section must name 
 function, point ahead to section 5.
 
 **Key ideas in review.** Every chapter has a section 7, "Key ideas in review", directly before
-Check yourself: one screen of short bullets with the key terms in bold, each pointing back to
-its section. No new material.
+Check yourself: a short summary in bullets with the key terms in bold, each pointing back to
+its section. No new material. Open with one plain sentence ("Here is a summary"), worded differently from
+the other chapters.
 
 **Spot the mistake.** Every chapter has a section 8, "Spot the mistake", between the review and
 Check yourself: four to six mistakes students are likely to make, each a short wrong answer, ending "Can you spot the mistake?", with the explanation hidden in a

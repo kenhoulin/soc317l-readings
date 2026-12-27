@@ -286,7 +286,7 @@ It is tempting to read the standard deviation as "the average distance from the 
 
 So why square the distances instead of just dropping the minus signs? The plain distances above and below the mean always cancel to 0, so the minus signs have to go somehow. The average distance is a real measure of spread, it is easier to explain, and you may use it to check your intuition. Statisticians still prefer squaring, for three reasons.
 
-- **It belongs with the mean.** The mean is the one point with the smallest sum of *squared* distances. So a spread built from squared distances is the natural partner of the mean. The point with the smallest sum of plain distances is a different one, the median.
+- **It belongs with the mean.** Take 1, 2, 3, 6, 8 again. From the median, 3, the plain distances add to 11 and the squared distances add to 39. From the mean, 4, they add to 12 and 34. So plain distances are smallest around the median, and squared distances are smallest around the mean. That is true for any list, which is why squared distances are the natural match for the mean.
 - **It notices outliers.** Take two lists with a mean of 4: the list 2, 2, 6, 6 and the list 1, 3, 4, 8. In both, the average distance is 2. But the second list has a value 4 away from the mean, and the first has none more than 2 away. The standard deviation tells them apart: 2.31 for the first and 2.94 for the second.
 - **The rest of the course is built on it.** Squared distances follow simple rules that plain distances do not. Those rules are what make the normal curve, the standard error, and regression work, and each of them uses the standard deviation.
 

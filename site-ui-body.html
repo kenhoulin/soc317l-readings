@@ -1,20 +1,51 @@
 <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle-btn" aria-controls="quarto-sidebar" aria-expanded="true" hidden>
   <span class="stb-icon" aria-hidden="true">&#9776;</span><span class="stb-label">Hide menu</span>
 </button>
+<button type="button" id="reader-toggle-btn" aria-controls="reader-popover" aria-expanded="false" hidden>
+  <span class="rtb-glyph" aria-hidden="true">Aa</span><span class="rtb-label">Reader</span>
+</button>
+<div id="reader-popover" role="region" aria-label="Reading appearance" hidden>
+  <p class="rp-heading">Reading appearance</p>
+  <div class="rp-group">
+    <div class="rp-label">Surface</div>
+    <div class="rp-row rp-row-3">
+      <button type="button" class="rp-btn" data-surface="paper" aria-pressed="false">Paper</button>
+      <button type="button" class="rp-btn" data-surface="sepia" aria-pressed="false">Sepia</button>
+      <button type="button" class="rp-btn" data-surface="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+  <div class="rp-group">
+    <div class="rp-label">Typeface</div>
+    <div class="rp-row rp-row-2">
+      <button type="button" class="rp-btn" data-font="serif" aria-pressed="false">Serif</button>
+      <button type="button" class="rp-btn" data-font="sans" aria-pressed="false">Sans</button>
+    </div>
+  </div>
+  <div class="rp-group">
+    <div class="rp-label">Text size</div>
+    <div class="rp-row rp-row-3">
+      <button type="button" class="rp-btn" data-size="sm" aria-pressed="false">A-</button>
+      <button type="button" class="rp-btn" data-size="md" aria-pressed="false">Default</button>
+      <button type="button" class="rp-btn" data-size="lg" aria-pressed="false">A+</button>
+    </div>
+  </div>
+</div>
 <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 <script>
-/* Sidebar hide/show button and reading-progress bar. No network access. Print/PDF hides both (print.css). */
+/* Sidebar hide/show button, Option C reader appearance controls, and reading-progress bar.
+   No network access. Print/PDF hides all of them (print.css). */
 (function () {
   "use strict";
   var KEY = "soc317-sidebar";
+  var RKEY = "soc317-reader";
   var root = document.documentElement;
   var btn = document.getElementById("sidebar-toggle-btn");
+  var rBtn = document.getElementById("reader-toggle-btn");
+  var rPop = document.getElementById("reader-popover");
   var bar = document.getElementById("reading-progress");
   var hasSidebar = !!document.getElementById("quarto-sidebar");
+  var tools = document.querySelector(".quarto-navbar-tools");
 
-  // The visible label is the button's name and says what selecting it will do ("Show menu" / "Hide menu").
-  // That is the only place the state is given: aria-expanded is in the markup for tools/check_site.py and for
-  // readers without JavaScript, and is removed here so that a screen reader does not hear the state twice.
   function update() {
     var hidden = root.classList.contains("sidebar-hidden");
     btn.querySelector(".stb-label").textContent = hidden ? "Show menu" : "Hide menu";
@@ -24,10 +55,8 @@
       btn.remove();
       root.classList.remove("sidebar-hidden");
     } else {
-      // The button lives in the top bar, before the light/dark switch.
-      var tools = document.querySelector(".quarto-navbar-tools");
       if (tools) { tools.insertBefore(btn, tools.firstChild); }
-      btn.hidden = false;   // CSS still shows it only at desktop widths
+      btn.hidden = false;
       btn.removeAttribute("aria-expanded");
       update();
       btn.addEventListener("click", function () {
@@ -41,11 +70,102 @@
     }
   }
 
-  // Light/dark switch: add a visible text label that says what selecting it will do.
+  /* ---- Option C Reader Appearance Controls ---- */
+  function loadReader() {
+    try {
+      var p = JSON.parse(window.localStorage.getItem(RKEY) || "{}");
+      return {
+        surface: p.surface === "sepia" ? "sepia" : "paper",
+        font: p.font === "sans" ? "sans" : "serif",
+        size: (p.size === "sm" || p.size === "lg") ? p.size : "md"
+      };
+    } catch (e) { return { surface: "paper", font: "serif", size: "md" }; }
+  }
+  function saveReader(p) {
+    try { window.localStorage.setItem(RKEY, JSON.stringify(p)); } catch (e) { /* ignore */ }
+  }
+  function syncReaderUI() {
+    if (!rPop) return;
+    var p = loadReader();
+    var isDark = document.body.classList.contains("quarto-dark");
+    var activeSurface = isDark ? "dark" : p.surface;
+    Array.prototype.forEach.call(rPop.querySelectorAll("[data-surface]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-surface") === activeSurface ? "true" : "false");
+    });
+    Array.prototype.forEach.call(rPop.querySelectorAll("[data-font]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-font") === p.font ? "true" : "false");
+    });
+    Array.prototype.forEach.call(rPop.querySelectorAll("[data-size]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-size") === p.size ? "true" : "false");
+    });
+  }
+  if (rBtn && rPop) {
+    if (tools) { tools.insertBefore(rBtn, btn && btn.parentNode === tools ? btn.nextSibling : tools.firstChild); }
+    rBtn.hidden = false;
+    rBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = rPop.hidden;
+      rPop.hidden = !open;
+      rBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) syncReaderUI();
+    });
+    document.addEventListener("click", function (e) {
+      if (!rPop.hidden && !rPop.contains(e.target) && e.target !== rBtn && !rBtn.contains(e.target)) {
+        rPop.hidden = true;
+        rBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !rPop.hidden) {
+        rPop.hidden = true;
+        rBtn.setAttribute("aria-expanded", "false");
+        rBtn.focus();
+      }
+    });
+    Array.prototype.forEach.call(rPop.querySelectorAll("[data-surface]"), function (b) {
+      b.addEventListener("click", function () {
+        var val = b.getAttribute("data-surface");
+        var isDark = document.body.classList.contains("quarto-dark");
+        var p = loadReader();
+        if (val === "dark") {
+          if (!isDark && typeof window.quartoToggleColorScheme === "function") { window.quartoToggleColorScheme(); }
+        } else {
+          p.surface = val;
+          saveReader(p);
+          root.setAttribute("data-reading-surface", val);
+          if (isDark && typeof window.quartoToggleColorScheme === "function") { window.quartoToggleColorScheme(); }
+        }
+        syncReaderUI();
+      });
+    });
+    Array.prototype.forEach.call(rPop.querySelectorAll("[data-font]"), function (b) {
+      b.addEventListener("click", function () {
+        var p = loadReader();
+        p.font = b.getAttribute("data-font");
+        saveReader(p);
+        root.setAttribute("data-reading-font", p.font);
+        syncReaderUI();
+      });
+    });
+    Array.prototype.forEach.call(rPop.querySelectorAll("[data-size]"), function (b) {
+      b.addEventListener("click", function () {
+        var p = loadReader();
+        p.size = b.getAttribute("data-size");
+        saveReader(p);
+        root.setAttribute("data-reading-size", p.size);
+        syncReaderUI();
+        window.dispatchEvent(new Event("resize"));
+      });
+    });
+    syncReaderUI();
+  }
+
+  // Light/dark quick switch: compact label and synced with Reader popover.
   var toggles = document.querySelectorAll(".quarto-color-scheme-toggle");
   function labelTheme() {
     var dark = document.body.classList.contains("quarto-dark");
-    var text = dark ? "Light mode" : "Dark mode";
+    var text = dark ? "Light" : "Dark";
+    var full = dark ? "Switch to light mode" : "Switch to dark mode";
     Array.prototype.forEach.call(toggles, function (t) {
       var lab = t.querySelector(".theme-label");
       if (!lab) {
@@ -53,13 +173,13 @@
         lab.className = "theme-label";
         t.appendChild(lab);
       }
-      lab.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (dark ? "\u2600" : "\u263E") + "</span> " + text;
-      t.setAttribute("aria-label", "Switch to " + text.toLowerCase());
-      t.setAttribute("title", "Switch to " + text.toLowerCase());
+      lab.innerHTML = '<span class="theme-icon" aria-hidden="true">' + (dark ? "\u2600" : "\u263E") + '</span> <span class="theme-text">' + text + "</span>";
+      t.setAttribute("aria-label", full);
+      t.setAttribute("title", full);
     });
+    syncReaderUI();
   }
   if (toggles.length) {
-    // Quarto writes the switch as a link (<a href="">). It acts on the page, so it is a button: say so, and let Space work.
     Array.prototype.forEach.call(toggles, function (t) {
       t.setAttribute("role", "button");
       t.addEventListener("keydown", function (e) {
@@ -93,18 +213,17 @@
 (function () {
   "use strict";
   var doc = document;
-  // Parts of the shell (the previous/next links, the footer) come after this script in the page: wait for all of it.
   if (doc.readyState === "loading") { doc.addEventListener("DOMContentLoaded", patch); } else { patch(); }
 
   function patch() {
   function each(sel, fn) { Array.prototype.forEach.call(doc.querySelectorAll(sel), fn); }
-  function onKeys(el, withEnter) {     // Space (and Enter, for elements that are not links) acts like a click
+  function onKeys(el, withEnter) {
     el.addEventListener("keydown", function (e) {
       if (e.key === " " || e.key === "Spacebar" || (withEnter && e.key === "Enter")) { e.preventDefault(); el.click(); }
     });
   }
 
-  // 1. Skip link: the first stop on the page, visible when it has keyboard focus (custom-components.scss).
+  // 1. Skip link
   var main = doc.getElementById("quarto-document-content");
   var skip = doc.querySelector("#quarto-skip-link, .skip-link");
   if (main && !skip) {
@@ -124,7 +243,7 @@
   // 2. The phone menu button is a button, not a menu.
   each(".navbar-toggler[role=menu]", function (b) { b.removeAttribute("role"); });
 
-  // 3. Current page: Quarto marks "Home" as current on every page and leaves the sidebar link unmarked.
+  // 3. Current page
   function norm(path) { return String(path).replace(/index\.html$/, "").replace(/\.html$/, ""); }
   var here = norm(window.location.pathname);
   each(".navbar-nav a.nav-link[href], .navbar-nav a.dropdown-item[href]", function (a) {
@@ -136,8 +255,7 @@
   });
   each("#quarto-sidebar a.sidebar-link.active[href]", function (a) { a.setAttribute("aria-current", "page"); });
 
-  // 4. Sidebar unit headings open and close a list: buttons that the keyboard can reach. The arrow next to each
-  //    one does the same thing, so it is hidden from screen readers. Quarto gives both role="navigation".
+  // 4. Sidebar unit headings
   each("#quarto-sidebar a[data-bs-toggle=collapse]", function (a) {
     if (a.classList.contains("sidebar-item-toggle")) {
       a.removeAttribute("role");
@@ -148,7 +266,7 @@
       onKeys(a, true);
     }
   });
-  each(".quarto-secondary-nav a[role=navigation]", function (a) {   // empty strip beside the phone's menu button
+  each(".quarto-secondary-nav a[role=navigation]", function (a) {
     a.removeAttribute("role");
     a.setAttribute("aria-hidden", "true");
   });
@@ -169,7 +287,7 @@
     else { toc.setAttribute("aria-label", "On this page"); }
   }
 
-  // 6. Previous and next page links say which is which (the arrows are pictures).
+  // 6. Previous and next page links
   function direction(sel, word) {
     each(sel, function (a) {
       var t = a.getAttribute("aria-label") || a.textContent.replace(/\s+/g, " ").replace(/^ | $/g, "");
@@ -179,7 +297,7 @@
   direction(".nav-page-previous a.pagination-link", "Previous");
   direction(".nav-page-next a.pagination-link", "Next");
 
-  // 7. "Back to top" has no href, so the keyboard cannot reach it. After a keyboard press, focus goes to the top too.
+  // 7. Back to top
   var top = doc.getElementById("quarto-back-to-top");
   if (top) {
     if (!top.getAttribute("href")) top.setAttribute("href", "#");
@@ -187,15 +305,14 @@
     top.addEventListener("click", function (e) { if (e.detail === 0 && skip) skip.focus(); });
   }
 
-  // 8. The "Practice sets" trigger opens a menu: a button, not a link.
+  // 8. Practice sets dropdown
   each(".navbar a.dropdown-toggle", function (a) {
     a.setAttribute("role", "button");
     a.setAttribute("aria-haspopup", "true");
     onKeys(a, false);
   });
 
-  // 9. Blocks that scroll sideways (a wide table, a long formula, a chart on a phone) can be reached and
-  //    scrolled with the keyboard while they overflow, and only then.
+  // 9. Sideways scrollers
   function scrollers() {
     var list = [];
     each(".table-scroll", function (el) { list.push([el, "Table"]); });

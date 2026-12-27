@@ -8,39 +8,39 @@
      light-on-dark colors. This block is a copy of the :root block in custom.scss: keep the two the same. */
   :root {
     color-scheme: light;
-    --bs-body-color: #1f2933; --bs-body-bg: #ffffff; --bs-heading-color: #14202b; --bs-code-color: #8a1c4f;
+    --bs-body-color: #22262B; --bs-body-bg: #ffffff; --bs-heading-color: #13161A; --bs-code-color: #8A1C4F;
     --c-bg: #ffffff;
-    --c-text: #1f2933;
-    --c-heading: #14202b;
-    --c-muted: #4a5560;
-    --c-link: #7d3700;
-    --c-accent: #7d3700;
-    --c-info: #0b4f8a;
-    --c-danger: #9a2a2a;
-    --c-border: #7b8791;
-    --c-border-soft: #d5dbe1;
-    --c-surface: #f7f7f5;
-    --c-surface-2: #fafbfc;
-    --c-story-bg: #fbf6ef;
-    --c-stub-bg: #f1f3f4;
-    --c-th-bg: #eef1f4;
-    --c-zebra: #f7f8fa;
-    --c-nav-active-bg: #fbf1e8;
+    --c-text: #22262B;
+    --c-heading: #13161A;
+    --c-muted: #555D66;
+    --c-link: #8B3A00;
+    --c-accent: #9E4300;
+    --c-info: #15568F;
+    --c-danger: #9A2A2A;
+    --c-border: #767D86;
+    --c-border-soft: #E5E2DC;
+    --c-surface: #F3F1EC;
+    --c-surface-2: #F7F5F0;
+    --c-story-bg: #F5EFE6;
+    --c-stub-bg: #F0EEEA;
+    --c-th-bg: transparent;
+    --c-zebra: transparent;
+    --c-nav-active-bg: #F4E9DC;
     --c-spot-bg: #ffffff;
-    --c-spot-open: #f4f6f8;
-    --c-focus: #0b4f8a;
+    --c-spot-open: #F3F1EC;
+    --c-focus: #15568F;
     --c-paper: #ffffff;
-    --c-btn-bg: #7d3700;
-    --c-btn-bg-hover: #6b2f00;
+    --c-btn-bg: #8B3A00;
+    --c-btn-bg-hover: #6E2D00;
     --c-btn-fg: #ffffff;
-    --term-a: #7d3700; --term-b: #0b4f8a; --term-c: #14562c; --term-d: #6b2fa0; --term-e: #931452;
-    --box-why-bg: #eaf3fb;      --box-why-bd: #0b4f8a;
-    --box-history-bg: #f3eefa;  --box-history-bd: #6b2fa0;
-    --box-funfact-bg: #ebf6ee;  --box-funfact-bd: #1b6e3a;
-    --box-watchout-bg: #fdf1e6; --box-watchout-bd: #8a3d00;
-    --box-remember-bg: #e9f5f5; --box-remember-bd: #0a5c5c;
-    --cy-ok-fg: #0b5a27;  --cy-ok-bg: #e3f3e8;
-    --cy-bad-fg: #8a1c1c; --cy-bad-bg: #fbe9e9;
+    --term-a: #8B3A00; --term-b: #15568F; --term-c: #156236; --term-d: #6B2FA0; --term-e: #931452;
+    --box-why-bg: #EEF4FA;      --box-why-bd: #2A669C;
+    --box-history-bg: #F4F0F9;  --box-history-bd: #70499E;
+    --box-funfact-bg: #EDF6F0;  --box-funfact-bd: #246F40;
+    --box-watchout-bg: #FCF2E8; --box-watchout-bd: #964400;
+    --box-remember-bg: #ECF5F5; --box-remember-bd: #156666;
+    --cy-ok-fg: #125C30;  --cy-ok-bg: #E5F4EB;
+    --cy-bad-fg: #8E2424; --cy-bad-bg: #FAEAEA;
   }
   /* The dark theme's code chips and "About the data" title bar, back to their light values */
   code, p code, li code, td code, p code:not(.sourceCode), li code:not(.sourceCode), td code:not(.sourceCode) { background-color: #f8f9fa; color: #8a1c4f; }
@@ -52,10 +52,11 @@
   #quarto-header, #quarto-sidebar, #quarto-sidebar-glass, #quarto-margin-sidebar, .sidebar,
   .nav-footer, .page-navigation, .quarto-search, #quarto-search, .pdf-download,
   .quarto-title-meta-contents .doc-actions, .toc-actions, .quarto-alternate-formats, .anchorjs-link,
-  .sidebar-toggle-btn, .skip-link, #quarto-skip-link, .reading-progress, .progress-mark-read, .progress-mark, .progress-clear-page, #progress-continue, #progress-reset, #quarto-back-to-top, .cy-button, .cy-feedback, .cy-explain, .cy-noscript, noscript { display: none !important; }
+  .sidebar-toggle-btn, #reader-toggle-btn, #reader-popover, .skip-link, #quarto-skip-link, .reading-progress, .progress-mark-read, .progress-mark, .progress-clear-page, #progress-continue, #progress-reset, #quarto-back-to-top, .cy-button, .cy-feedback, .cy-explain, .cy-noscript, noscript { display: none !important; }
 
   /* One readable column */
-  html { font-size: 11pt; }
+  html, html[data-reading-size="sm"], html[data-reading-size="md"], html[data-reading-size="lg"] { font-size: 11pt !important; }
+  html[data-reading-surface="sepia"] body { background: #fff !important; color: #22262B !important; }
   body { display: block !important; background: #fff !important; color: #1f2933; font-size: 11pt; line-height: 1.45;
     -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   #quarto-content, .page-columns, .page-layout-article { display: block !important; width: auto !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }

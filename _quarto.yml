@@ -169,15 +169,15 @@ lang: en
 format:
   html:
     theme:
-      dark: [custom-dark.scss, custom-components.scss]
       light: [custom.scss, custom-components.scss]
-    respect-user-color-scheme: false
+      dark: [custom-dark.scss, custom-components.scss]
+    respect-user-color-scheme: true
     include-in-header: site-ui-head.html
     include-after-body:
       - site-ui-body.html
       - site-progress.html
     grid:
-      sidebar-width: 420px
+      sidebar-width: 320px
     toc: true
     toc-title: "On this page"
     code-copy: false

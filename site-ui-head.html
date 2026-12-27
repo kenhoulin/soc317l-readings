@@ -1,11 +1,27 @@
 <script>
-/* Runs before the page paints: the left menu is hidden by default; it shows only if the reader chose "Show menu".
-   The matching button and logic are in site-ui-body.html. */
+/* Runs before the page paints: restores sidebar state and Option C reader preferences
+   (surface: paper/sepia, font: serif/sans, size: sm/md/lg) with zero flash of unstyled content. */
 (function () {
+  var root = document.documentElement;
   try {
     if (window.localStorage.getItem("soc317-sidebar") !== "shown") {
-      document.documentElement.classList.add("sidebar-hidden");
+      root.classList.add("sidebar-hidden");
     }
-  } catch (e) { document.documentElement.classList.add("sidebar-hidden"); /* storage blocked: default applies */ }
+  } catch (e) { root.classList.add("sidebar-hidden"); }
+
+  try {
+    var raw = window.localStorage.getItem("soc317-reader");
+    var prefs = raw ? JSON.parse(raw) : {};
+    var surface = prefs.surface === "sepia" ? "sepia" : "paper";
+    var font = prefs.font === "sans" ? "sans" : "serif";
+    var size = (prefs.size === "sm" || prefs.size === "lg") ? prefs.size : "md";
+    root.setAttribute("data-reading-surface", surface);
+    root.setAttribute("data-reading-font", font);
+    root.setAttribute("data-reading-size", size);
+  } catch (e) {
+    root.setAttribute("data-reading-surface", "paper");
+    root.setAttribute("data-reading-font", "serif");
+    root.setAttribute("data-reading-size", "md");
+  }
 })();
 </script>

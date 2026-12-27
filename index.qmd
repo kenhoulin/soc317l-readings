@@ -12,11 +12,37 @@ You do not need to be good at math to learn statistics. The course asks you to c
 
 ## How the course is organized
 
-1. **Unit 1: Describing data.** What data are, how variables are measured, and how to summarize them with numbers and charts.
-2. **Unit 2: Foundations of inference.** How a sample lets you say something about a population, and how sure you can be.
-3. **Unit 3: Comparing and explaining.** Comparing groups, measuring the size of an effect, and explaining one variable with another.
+::: {.unit-grid}
+::: {.unit-card}
+[Unit 1 · Chapters 1–6]{.unit-eyebrow}
 
-Start with [chapter 1, Why statistics when AI exists](chapters/01-why-statistics.qmd).
+### Describing data
+
+What data are, how variables are measured, and how to summarize them with numbers and charts.
+
+[Start with chapter 1: Why statistics when AI exists](chapters/01-why-statistics.qmd)
+:::
+
+::: {.unit-card}
+[Unit 2 · Chapters 7–12]{.unit-eyebrow}
+
+### Foundations of inference
+
+How a sample lets you say something about a population, and how sure you can be.
+
+[Start Unit 2 with chapter 7: Hypotheses](chapters/07-hypothesis.qmd)
+:::
+
+::: {.unit-card}
+[Unit 3 · Chapters 13–19]{.unit-eyebrow}
+
+### Comparing and explaining
+
+Comparing groups, measuring the size of an effect, and explaining one variable with another.
+
+[Start Unit 3 with chapter 13: The two-sample t test](chapters/13-t-test.qmd)
+:::
+:::
 
 ## What is in each chapter
 

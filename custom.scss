@@ -1,59 +1,66 @@
 /*-- scss:defaults --*/
-$body-bg: #ffffff;
-$body-color: #1f2933;          // about 14.8:1 on white
-$link-color: #7d3700;          // 8.7:1 on white, 7.6:1 or better on every box tint
+$body-bg: #FAF9F6;
+$body-color: #22262B;          // ~13.8:1 on warm paper
+$link-color: #8B3A00;          // ~7.6:1 on paper, 7:1+ on box tints
+$link-hover-color: #6B2C00;
 $link-decoration: underline;
-$primary: #7d3700;
-$code-color: #8a1c4f;          // about 8.9:1 on white
-$navbar-bg: #1f2933;
-$navbar-fg: #ffffff;
-$navbar-hl: #ffd9b8;
+$primary: #8B3A00;
+$code-color: #8A1C4F;          // ~8.5:1 on paper
+$navbar-bg: #FAF9F6;
+$navbar-fg: #13161A;
+$navbar-hl: #8B3A00;
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 $font-size-root: 18px;
-$line-height-base: 1.65;
-$headings-color: #14202b;
-$callout-color-note: #0b4f8a;
+$line-height-base: 1.7;
+$headings-color: #13161A;
+$callout-color-note: #15568F;
 
 /*-- scss:rules --*/
-/* Component colors are CSS custom properties. The values below are the LIGHT theme.
+/* Component colors are CSS custom properties. The values below are the LIGHT ("Paper") theme.
    custom-dark.scss (bundled only into the dark theme) overrides them in :root.
+   Sepia overrides them in custom-components.scss via html[data-reading-surface="sepia"].
    Other stylesheets (print.css, filters/check-yourself.css, widgets/*.css) read them
    with var(--name, light-fallback), so they also work if this file is not loaded.
-   print.css repeats this block inside @media print (so a page printed from the dark theme is
+   print.css repeats this block inside @media print (so a page printed from dark or sepia is
    readable): when you change a value here, change it there too. */
 :root {
-  --c-bg: #ffffff;
-  --c-text: #1f2933;
-  --c-heading: #14202b;
-  --c-muted: #4a5560;
-  --c-link: #7d3700;
-  --c-accent: #7d3700;
-  --c-info: #0b4f8a;
-  --c-danger: #9a2a2a;
-  --c-border: #7b8791;          /* structural borders, 3:1 or better */
-  --c-border-soft: #d5dbe1;     /* decorative rules */
-  --c-surface: #f7f7f5;         /* widgets, quiz */
-  --c-surface-2: #fafbfc;       /* formula */
-  --c-story-bg: #fbf6ef;
-  --c-stub-bg: #f1f3f4;
-  --c-th-bg: #eef1f4;
-  --c-zebra: #f7f8fa;
-  --c-nav-active-bg: #fbf1e8;
-  --c-spot-bg: #ffffff;
-  --c-spot-open: #f4f6f8;
-  --c-focus: #0b4f8a;
-  --c-paper: #ffffff;           /* chart panel: stays white in both themes */
-  --c-btn-bg: #7d3700;
-  --c-btn-bg-hover: #6b2f00;
-  --c-btn-fg: #ffffff;
-  /* all five are 7:1 or better on the page, the formula, the quiz and every box tint */
-  --term-a: #7d3700; --term-b: #0b4f8a; --term-c: #14562c; --term-d: #6b2fa0; --term-e: #931452;
-  --box-why-bg: #eaf3fb;      --box-why-bd: #0b4f8a;
-  --box-history-bg: #f3eefa;  --box-history-bd: #6b2fa0;
-  --box-funfact-bg: #ebf6ee;  --box-funfact-bd: #1b6e3a;
-  --box-watchout-bg: #fdf1e6; --box-watchout-bd: #8a3d00;
-  --box-remember-bg: #e9f5f5; --box-remember-bd: #0a5c5c;
-  --cy-ok-fg: #0b5a27;  --cy-ok-bg: #e3f3e8;
-  --cy-bad-fg: #8a1c1c; --cy-bad-bg: #fbe9e9;
-  --radius: 8px;
+  --c-bg: #FAF9F6;
+  --c-text: #22262B;
+  --c-heading: #13161A;
+  --c-muted: #555D66;
+  --c-link: #8B3A00;
+  --c-accent: #9E4300;
+  --c-info: #15568F;
+  --c-danger: #9A2A2A;
+  --c-border: #767D86;          /* structural borders for inputs/controls, >=3:1 */
+  --c-border-soft: #E5E2DC;     /* hairline card & section rules */
+  --c-surface: #F3F1EC;         /* widgets, quiz, unit cards */
+  --c-surface-2: #F7F5F0;       /* formula */
+  --c-story-bg: #F5EFE6;
+  --c-stub-bg: #F0EEEA;
+  --c-th-bg: transparent;
+  --c-zebra: transparent;
+  --c-nav-bg: rgba(250, 249, 246, 0.9);
+  --c-nav-fg: #13161A;
+  --c-nav-border: #E5E2DC;
+  --c-nav-active-bg: #F4E9DC;
+  --c-spot-bg: #FAF9F6;
+  --c-spot-open: #F3F1EC;
+  --c-focus: #15568F;
+  --c-paper: #FFFFFF;           /* chart panel: stays white in all themes */
+  --c-btn-bg: #8B3A00;
+  --c-btn-bg-hover: #6E2D00;
+  --c-btn-fg: #FFFFFF;
+  --c-card-shadow: 0 1px 3px rgba(19, 22, 26, 0.04);
+  --c-photo-shadow: 0 6px 20px rgba(19, 22, 26, 0.08);
+  /* all five are 7:1 or better on paper, sepia, formula, quiz, and box tints */
+  --term-a: #8B3A00; --term-b: #15568F; --term-c: #156236; --term-d: #6B2FA0; --term-e: #931452;
+  --box-why-bg: #EEF4FA;      --box-why-bd: #2A669C;
+  --box-history-bg: #F4F0F9;  --box-history-bd: #70499E;
+  --box-funfact-bg: #EDF6F0;  --box-funfact-bd: #246F40;
+  --box-watchout-bg: #FCF2E8; --box-watchout-bd: #964400;
+  --box-remember-bg: #ECF5F5; --box-remember-bd: #156666;
+  --cy-ok-fg: #125C30;  --cy-ok-bg: #E5F4EB;
+  --cy-bad-fg: #8E2424; --cy-bad-bg: #FAEAEA;
+  --radius: 12px;
 }

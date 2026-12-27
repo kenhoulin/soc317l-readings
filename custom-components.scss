@@ -1,152 +1,318 @@
 /*-- scss:rules --*/
-// Component rules shared by the light and dark themes. Colors come from the CSS custom properties
-// defined in custom.scss (light) and custom-dark.scss (dark).
-main.content { max-width: 46rem; }
-html { scroll-padding-top: 4.5rem; }
+// Component rules shared by the Paper (light), Sepia, and Warm Charcoal (dark) themes.
+// Colors come from CSS custom properties defined in custom.scss (light), custom-dark.scss (dark),
+// and the Sepia override block below.
 
-/* ---- Headings: clear hierarchy, anchors clear the sticky navbar ---- */
-h1, h2, h3, h4, h5, h6 { scroll-margin-top: 4.5rem; color: var(--c-heading); line-height: 1.25; }
-@media screen {
-h1.title { font-size: 2.1rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: .5rem; }
-section.level2 > h2 { font-size: 1.6rem; font-weight: 750; margin-top: 3rem; margin-bottom: 1rem;
-  padding-bottom: .35rem; border-bottom: 2px solid var(--c-border-soft); }
-section.level3 > h3 { font-size: 1.28rem; font-weight: 700; margin-top: 2rem; margin-bottom: .6rem; }
-section.level4 > h4 { font-size: 1.1rem; font-weight: 700; margin-top: 1.5rem; }
-.quarto-title-block .description, .quarto-title .description { color: var(--c-muted); }
-.quarto-title-block .description, .quarto-title .description { margin-bottom: 1.2rem; }
-#title-block-header { margin-bottom: 1.2rem; }
-main.content p, main.content li { line-height: 1.7; }
+:root {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Sitka Text", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --reading-font-body: var(--font-serif);
+  --reading-font-heading: var(--font-serif);
 }
 
+/* ---- Reader typography & sizing preferences (set early by site-ui-head.html) ---- */
+html[data-reading-font="sans"] {
+  --reading-font-body: var(--font-sans);
+  --reading-font-heading: var(--font-sans);
+}
+html[data-reading-size="sm"] { font-size: 16.5px; }
+html[data-reading-size="md"] { font-size: 18px; }
+html[data-reading-size="lg"] { font-size: 20px; }
+
+/* ---- Warm Sepia surface (active in light mode when reader selects Sepia) ---- */
+html[data-reading-surface="sepia"] body:not(.quarto-dark) {
+  --c-bg: #F4ECD8;
+  --c-text: #2F261C;
+  --c-heading: #1F1810;
+  --c-muted: #66594A;
+  --c-link: #843700;
+  --c-accent: #843700;
+  --c-info: #164C7D;
+  --c-border: #877865;
+  --c-border-soft: #DFD3BA;
+  --c-surface: #ECE1C8;
+  --c-surface-2: #F0E6CF;
+  --c-story-bg: #EBDFC5;
+  --c-stub-bg: #E9DEC5;
+  --c-nav-bg: rgba(244, 236, 216, 0.92);
+  --c-nav-fg: #1F1810;
+  --c-nav-border: #DFD3BA;
+  --c-nav-active-bg: #E6D7B9;
+  --c-spot-bg: #F4ECD8;
+  --c-spot-open: #ECE1C8;
+  --c-btn-bg: #7A3300;
+  --c-btn-bg-hover: #5E2700;
+  --c-btn-fg: #FDF9F0;
+  --term-a: #843700; --term-b: #164C7D; --term-c: #19562E; --term-d: #662D96; --term-e: #8D154E;
+  --box-why-bg: #E7E9DF;      --box-why-bd: #285E8E;
+  --box-history-bg: #ECE3DC;  --box-history-bd: #6B4494;
+  --box-funfact-bg: #E5EBD9;  --box-funfact-bd: #236B3D;
+  --box-watchout-bg: #F2E3CA; --box-watchout-bd: #8C4000;
+  --box-remember-bg: #E3EAE0; --box-remember-bd: #156262;
+  --bs-body-bg: #F4ECD8;
+  --bs-body-color: #2F261C;
+  background-color: #F4ECD8;
+  color: #2F261C;
+}
+
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+main.content {
+  max-width: 40rem;
+  font-family: var(--reading-font-body);
+}
+html { scroll-padding-top: 4.5rem; }
+
+/* ---- Headings: editorial hierarchy, anchors clear the sticky navbar ---- */
+h1, h2, h3, h4, h5, h6 {
+  scroll-margin-top: 4.5rem;
+  color: var(--c-heading);
+  font-family: var(--reading-font-heading);
+  line-height: 1.25;
+}
+@media screen {
+  h1.title { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 0.55rem; }
+  section.level2 > h2 { font-size: 1.55rem; font-weight: 750; margin-top: 2.9rem; margin-bottom: 0.9rem;
+    padding-bottom: 0; border-bottom: none; letter-spacing: -0.01em; }
+  section.level3 > h3 { font-size: 1.24rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.55rem; }
+  section.level4 > h4 { font-size: 1.08rem; font-weight: 700; margin-top: 1.4rem; }
+  .quarto-title-block .description, .quarto-title .description { color: var(--c-muted); font-size: 1.02rem; line-height: 1.55; margin-bottom: 1.25rem; }
+  #title-block-header { margin-bottom: 1.5rem; }
+  main.content p, main.content li { line-height: 1.75; }
+  main.content p { margin-bottom: 1.1rem; }
+}
+
+/* ---- Focus & keyboard accessibility ---- */
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 3px solid var(--c-focus);
   outline-offset: 2px;
 }
-/* Bootstrap removes the outline on .nav-link and .btn and leaves a faint shadow (under 2:1). Put the ring back. */
 .nav-link:focus-visible, .btn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; box-shadow: none; }
-/* Skip link: added as the first element of the page by site-ui-body.html; shows when it has keyboard focus. */
 .skip-link { position: absolute; left: .5rem; top: -5rem; z-index: 3000; padding: .5rem 1rem; font-weight: 700;
-  color: var(--c-link); background: var(--c-bg); border: 2px solid var(--c-border); border-radius: var(--radius); }
+  font-family: var(--font-sans); color: var(--c-link); background: var(--c-bg); border: 2px solid var(--c-border); border-radius: var(--radius); }
 .skip-link:focus { top: .5rem; }
 main.content:focus { outline: none; }
-/* Scrolling blocks (wide tables, formulas, figures on a phone) get tabindex="0" from site-ui-body.html while they overflow. */
 .table-scroll:focus-visible, .formula:focus-visible, p[tabindex]:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+.btn { font-family: var(--font-sans); border-radius: 8px; }
 .btn-primary { background-color: var(--c-btn-bg); border-color: var(--c-btn-bg); color: var(--c-btn-fg); }
 .btn-primary:hover { background-color: var(--c-btn-bg-hover); border-color: var(--c-btn-bg-hover); color: var(--c-btn-fg); }
-/* "Clear my answers" buttons: Bootstrap's gray (#6c757d) is 3.8:1 on the dark page. */
+.btn-outline-primary { --bs-btn-color: var(--c-link); --bs-btn-border-color: var(--c-border);
+  --bs-btn-hover-bg: var(--c-btn-bg); --bs-btn-hover-border-color: var(--c-btn-bg); --bs-btn-hover-color: var(--c-btn-fg); }
 .btn-outline-secondary { --bs-btn-color: var(--c-muted); --bs-btn-border-color: var(--c-border);
   --bs-btn-hover-color: var(--c-bg); --bs-btn-hover-bg: var(--c-muted); --bs-btn-hover-border-color: var(--c-muted);
   --bs-btn-active-color: var(--c-bg); --bs-btn-active-bg: var(--c-muted); --bs-btn-active-border-color: var(--c-muted); }
-/* The widget stylesheets set their own text color on these buttons, which left dark text on Bootstrap's focus
-   fill. Set both colors, with enough specificity to win over every widgets/*.css file. */
 main .btn.btn-outline-secondary:is(:hover, :focus-visible, :active) { background-color: var(--c-text); color: var(--c-bg); }
 
-/* ---- Tables: tinted header, zebra rows, tabular numerals, scroll instead of overflow ---- */
-main.content table { font-variant-numeric: tabular-nums; border-color: var(--c-border-soft); }
+/* ---- Tables: sleek horizontal hairlines, tabular numerals, clean sans UI ---- */
+main.content table { font-family: var(--font-sans); font-size: 0.92rem; font-variant-numeric: tabular-nums; border-color: var(--c-border-soft); }
 main.content table:not(.ox-table):not(.ss-table) thead th { background-color: var(--c-th-bg); color: var(--c-heading);
-  border-bottom: 2px solid var(--c-border); }
+  border-bottom: 1.5px solid var(--c-border-soft); font-weight: 650; padding: 0.6rem 0.75rem; }
+main.content table:not(.ox-table):not(.ss-table) tbody td,
+main.content table:not(.ox-table):not(.ss-table) tbody th { padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--c-border-soft); }
 main.content table:not(.ox-table):not(.ss-table) tbody tr:nth-child(even) > * { background-color: var(--c-zebra); }
 main.content table:not(.ox-table):not(.ss-table) > :not(caption) > * > * { box-shadow: none; color: var(--c-text); }
-main.content table caption { color: var(--c-muted); }
-/* filters/tables.lua wraps each table in .table-scroll and marks row headers. The wrapper scrolls, so the
-   table stays a table for screen readers. Row headers look like the other cells. */
-.table-scroll { max-width: 100%; overflow-x: auto; margin: .5rem 0; }
-.table-scroll > table a:not(.uri) { word-break: normal; overflow-wrap: normal; } /* link text in a cell breaks between words; a table too wide for a phone scrolls in its wrapper */
-.table-scroll > table { margin-top: 0; margin-bottom: 0; } /* the wrapper carries the table's margins, so spacing is unchanged */
+main.content table caption { color: var(--c-muted); font-family: var(--font-sans); font-size: 0.88rem; }
+
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 0.75rem 0 1.25rem; }
+.table-scroll > table a:not(.uri) { word-break: normal; overflow-wrap: normal; }
+.table-scroll > table { margin-top: 0; margin-bottom: 0; }
 main.content tbody th { font-weight: inherit; }
 @media screen and (max-width: 46rem) {
-  /* tables that have no wrapper (inside a quiz question) */
   main.content table:not(.ox-table):not(.ss-table):not(.table-scroll > table) { display: block; max-width: 100%; overflow-x: auto; }
-  main.content :is(p, li) > code { white-space: pre-wrap; overflow-wrap: anywhere; } /* long Excel formulas wrap on phones */
-  main.content a.uri { overflow-wrap: anywhere; } /* a web address written out as link text */
-  .table-scroll td code { white-space: pre-wrap; overflow-wrap: anywhere; } /* and in table cells */
+  main.content :is(p, li) > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  main.content a.uri { overflow-wrap: anywhere; }
+  .table-scroll td code { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
 
-/* ---- Navigation ---- */
-.sidebar-navigation { font-size: .88rem; }
-.sidebar-navigation .sidebar-item-text { line-height: 1.35; }
-/* long numbered titles wrap in the phone menu instead of running off the edge */
+/* ---- Theme-matched translucent Navbar & quiet controls ---- */
+#quarto-header .navbar {
+  background-color: var(--c-nav-bg) !important;
+  color: var(--c-nav-fg);
+  border-bottom: 1px solid var(--c-nav-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-sans);
+  box-shadow: none;
+}
+#quarto-header .navbar .navbar-brand,
+#quarto-header .navbar .navbar-title,
+#quarto-header .navbar .nav-link,
+#quarto-header .navbar .navbar-toggler {
+  color: var(--c-nav-fg) !important;
+}
+#quarto-header .navbar .nav-link { font-size: 0.9rem; font-weight: 500; opacity: 0.85; }
+#quarto-header .navbar .nav-link:hover,
+#quarto-header .navbar .nav-link.active { opacity: 1; color: var(--c-link) !important; }
+#quarto-header .navbar .navbar-toggler { border-color: var(--c-border-soft); }
+
+/* Secondary mobile breadcrumb bar */
+.quarto-secondary-nav {
+  background-color: var(--c-bg) !important;
+  border-bottom: 1px solid var(--c-border-soft) !important;
+}
+
+.quarto-navbar-tools { display: inline-flex; align-items: center; gap: 0.45rem; position: relative; }
+
+.navbar .quarto-color-scheme-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
+  text-decoration: none; font-family: var(--font-sans);
+  background: var(--c-surface); color: var(--c-heading) !important;
+  border: 1px solid var(--c-border-soft); border-radius: 8px;
+  padding: 0.25rem 0.6rem; font-size: 0.82rem; font-weight: 600; line-height: 1.4;
+}
+.navbar .quarto-color-scheme-toggle .bi { display: none; }
+.navbar .quarto-color-scheme-toggle .theme-icon { font-size: 0.95rem; line-height: 1; }
+.navbar .quarto-color-scheme-toggle:hover { background: var(--c-nav-active-bg); border-color: var(--c-border); }
+
+#reader-toggle-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-family: var(--font-sans); font-size: 0.82rem; font-weight: 600; line-height: 1.4;
+  cursor: pointer; color: var(--c-heading); background: var(--c-surface);
+  border: 1px solid var(--c-border-soft); border-radius: 8px; padding: 0.25rem 0.65rem;
+}
+#reader-toggle-btn .rtb-glyph { font-family: var(--font-serif); font-size: 0.95rem; font-weight: 700; }
+#reader-toggle-btn:hover { background: var(--c-nav-active-bg); border-color: var(--c-border); }
+
+#reader-popover {
+  position: fixed; top: 3.4rem; right: 1rem; z-index: 2500;
+  width: 16.5rem; max-width: calc(100vw - 2rem);
+  background: var(--c-bg); color: var(--c-text);
+  border: 1px solid var(--c-border-soft); border-radius: 12px;
+  padding: 0.9rem 1rem; font-family: var(--font-sans); font-size: 0.82rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+}
+#reader-popover[hidden] { display: none !important; }
+.rp-heading { font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-muted); margin: 0 0 0.75rem; }
+.rp-group { margin-bottom: 0.75rem; }
+.rp-group:last-child { margin-bottom: 0; }
+.rp-label { font-size: 0.78rem; color: var(--c-muted); margin-bottom: 0.35rem; font-weight: 600; }
+.rp-row { display: grid; gap: 0.4rem; }
+.rp-row-3 { grid-template-columns: repeat(3, 1fr); }
+.rp-row-2 { grid-template-columns: repeat(2, 1fr); }
+.rp-btn {
+  padding: 0.38rem 0.4rem; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--c-border-soft);
+  background: var(--c-surface); color: var(--c-text); font-family: var(--font-sans);
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.rp-btn:hover { border-color: var(--c-border); }
+.rp-btn[aria-pressed="true"] { border-color: var(--c-accent); box-shadow: inset 0 0 0 1px var(--c-accent); }
+.rp-btn[data-surface="paper"] { background: #FAF9F6; color: #22262B; }
+.rp-btn[data-surface="sepia"] { background: #F4ECD8; color: #2F261C; }
+.rp-btn[data-surface="dark"]  { background: #171717; color: #DFDCD6; }
+.rp-btn[data-font="serif"] { font-family: var(--font-serif); }
+.rp-btn[data-font="sans"]  { font-family: var(--font-sans); }
+
+.navbar a:focus-visible, .navbar button:focus-visible, .navbar .nav-link:focus-visible,
+.navbar .quarto-color-scheme-toggle:focus-visible, #sidebar-toggle-btn:focus-visible, #reader-toggle-btn:focus-visible {
+  outline: 3px solid var(--c-focus); outline-offset: 2px; box-shadow: none;
+}
+.navbar .dropdown-menu {
+  background-color: var(--c-bg); border-color: var(--c-border-soft);
+  --bs-dropdown-link-color: var(--c-text);
+  --bs-dropdown-link-hover-color: var(--c-heading);
+  --bs-dropdown-link-hover-bg: var(--c-surface);
+}
+.navbar .dropdown-menu a:focus-visible { outline-color: var(--c-focus); outline-offset: -3px; }
+
+@media (max-width: 575.98px) {
+  .navbar .quarto-color-scheme-toggle .theme-text,
+  #reader-toggle-btn .rtb-label { display: none; }
+  .navbar .quarto-color-scheme-toggle, #reader-toggle-btn { padding: 0.25rem 0.5rem; }
+}
+
+/* ---- Sidebar & TOC navigation ---- */
+.sidebar-navigation { font-family: var(--font-sans); font-size: 0.86rem; }
+.sidebar-navigation .sidebar-item-text { line-height: 1.38; }
 @media (max-width: 991.98px) { #quarto-sidebar .sidebar-item-text { white-space: normal; } }
 .sidebar nav[role=doc-toc] ul > li > a { color: var(--c-text); }
 div.sidebar-item-container { color: var(--c-muted); }
 div.sidebar-item-container:hover, div.sidebar-item-container:focus { color: var(--c-link); }
 .sidebar-navigation .sidebar-link.active, .sidebar-navigation .sidebar-item .active {
   color: var(--c-heading) !important; font-weight: 700; background: var(--c-nav-active-bg);
-  border-radius: 4px; box-shadow: inset 3px 0 0 var(--c-accent); padding-left: .4rem; }
+  border-radius: 6px; box-shadow: inset 3px 0 0 var(--c-accent); padding-left: 0.45rem; }
 .sidebar-navigation .sidebar-section .sidebar-item-section > a { font-weight: 700; }
-#TOC .nav-link, #quarto-margin-sidebar .nav-link { font-size: .85rem; line-height: 1.35; }
+
+#TOC, #quarto-margin-sidebar { font-family: var(--font-sans); }
+#TOC .nav-link, #quarto-margin-sidebar .nav-link { font-size: 0.82rem; line-height: 1.4; color: var(--c-muted); }
 #quarto-margin-sidebar .active, #TOC .nav-link.active { color: var(--c-link) !important; font-weight: 700;
   border-left-color: var(--c-accent) !important; }
-#quarto-margin-sidebar h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--c-muted); }
-.nav-footer { border-top: 1px solid var(--c-border-soft) !important; font-size: .85rem; color: var(--c-muted); }
-.nav-page { border-radius: var(--radius); min-width: 0; }
+#quarto-margin-sidebar h2 { font-family: var(--font-sans); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--c-muted); }
+
+.nav-footer { border-top: 1px solid var(--c-border-soft) !important; font-family: var(--font-sans); font-size: 0.82rem; color: var(--c-muted); background-color: var(--c-bg); }
+.nav-page { border-radius: var(--radius); min-width: 0; font-family: var(--font-sans); }
 .nav-page a { font-weight: 600; min-width: 0; white-space: normal; overflow-wrap: break-word; }
 .nav-page .nav-page-text, .quarto-page-breadcrumbs .breadcrumb-item, .quarto-page-breadcrumbs .breadcrumb-item.active,
 .quarto-page-breadcrumbs .breadcrumb-item::before { color: var(--c-muted); }
-/* Quarto colors these with Bootstrap's gray (#6c757d): 3.8:1 on the dark page. */
 .quarto-title-breadcrumbs .breadcrumb li:last-of-type a { color: var(--c-muted); }
-#quarto-back-to-top { border-radius: 999px; left: auto; right: 1rem; transform: none; color: var(--c-muted); }
-/* Quarto pulls a jumped-to section up over the end of the one before it; scroll-margin-top does the offset. */
+#quarto-back-to-top { border-radius: 999px; left: auto; right: 1rem; transform: none; color: var(--c-muted); font-family: var(--font-sans); }
 section:target::before { display: none !important; }
+
 @media (max-width: 991.98px) {
-  /* one line, cut with an ellipsis, so the phone header stays short */
   .quarto-page-breadcrumbs, .quarto-page-breadcrumbs .breadcrumb { min-width: 0; flex-wrap: nowrap; }
   .quarto-page-breadcrumbs .breadcrumb-item { display: flex; align-items: center; min-width: 0; }
   .quarto-page-breadcrumbs .breadcrumb-item > a { min-width: 24px; min-block-size: 24px; line-height: 1.5;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
-@media screen and (max-width: 600px) {
-  #quarto-back-to-top { display: none !important; } /* it covered text and the footer */
-}
+@media screen and (max-width: 600px) { #quarto-back-to-top { display: none !important; } }
 @media screen and (max-width: 575.98px) {
   .page-navigation { flex-direction: column; }
   .page-navigation .nav-page { width: 100%; }
 }
-/* the title gives up width (ellipsis) so that the menu button, theme switch, and search stay on one row */
 @media (max-width: 480px) {
   .navbar .navbar-brand-container { flex: 1 1 0; min-width: 0; }
-  .navbar .navbar-brand { font-size: .85rem; margin-right: 0; }
+  .navbar .navbar-brand { font-size: 0.85rem; margin-right: 0; }
 }
-details > summary { color: var(--c-info); }
-figcaption, .figure-caption, .blockquote { color: var(--c-muted); }
-/* Top-bar menu: the hovered or focused item keeps the theme's text color on a theme surface. */
-.dropdown-menu { --bs-dropdown-link-hover-color: var(--c-text); --bs-dropdown-link-hover-bg: var(--c-th-bg); }
+details > summary { color: var(--c-info); font-family: var(--font-sans); }
+figcaption, .figure-caption, .blockquote { color: var(--c-muted); font-family: var(--font-sans); font-size: 0.86rem; }
 
-/* ---- PDF link (top right of the reading column) ---- */
-.pdf-download { float: right; display: inline-flex; align-items: center; gap: .35rem; font-size: .82rem; font-weight: 600;
-  border: 1px solid var(--c-border); border-radius: 999px; padding: .15rem .7rem; margin: 0 0 .5rem .75rem; text-decoration: none; }
-.pdf-download:hover { background: var(--c-nav-active-bg); }
+/* ---- PDF link ---- */
+.pdf-download {
+  float: right; display: inline-flex; align-items: center; gap: 0.35rem;
+  font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600;
+  color: var(--c-muted); border: 1px solid var(--c-border-soft); background: var(--c-surface);
+  border-radius: 999px; padding: 0.2rem 0.75rem; margin: 0 0 0.5rem 0.75rem; text-decoration: none;
+}
+.pdf-download:hover { background: var(--c-nav-active-bg); color: var(--c-link); border-color: var(--c-border); }
 
-/* ---- Figures on a phone: an SVG chart keeps a readable size and scrolls sideways inside its own block ---- */
+/* ---- Figures & opening photos ---- */
+main.content figure img:not([src$=".svg"]) {
+  border-radius: var(--radius);
+  box-shadow: var(--c-photo-shadow);
+}
 @media screen and (max-width: 600px) {
   .quarto-figure > figure > p { overflow-x: auto; }
   .quarto-figure > figure > p > img[src$=".svg"]:not([src$="11-tails.svg"]):not([src$="14-ad.svg"]) { width: max(100%, 560px); max-width: none; height: auto; }
 }
-/* Chapter 5's inline SVG charts keep their drawn size and scroll, so the scale labels stay readable. */
 @media screen and (max-width: 600px) {
   .ch05-fig > p:has(> .ch05-svg) { overflow-x: auto; }
   .ch05-fig .ch05-svg { max-width: none !important; }
 }
-/* A visible cue while a figure or formula runs off the side (site-ui-body.html sets data-scrolls). */
 @media screen {
   .quarto-figure > figure > p[data-scrolls]::before, .ch05-fig > p[data-scrolls]::before, .formula[data-scrolls]::before {
     content: "Scroll sideways \2192" / ""; display: block; position: sticky; left: 0; width: max-content;
-    font-size: .8rem; font-weight: 700; color: var(--c-muted); }
+    font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700; color: var(--c-muted); }
 }
 
 /* ---- Story, stub note ---- */
-.stub-note { border-left: 6px solid var(--c-border); background: var(--c-stub-bg); padding: 1rem 1.25rem; border-radius: var(--radius); }
-.story { border-left: 6px solid var(--c-accent); padding-left: 1rem; font-size: 1.05rem; }
+.stub-note { border-left: 3px solid var(--c-border); background: var(--c-stub-bg); padding: 1rem 1.25rem; border-radius: var(--radius); }
+.story { border-left: 3px solid var(--c-accent); padding-left: 1rem; font-size: 1.03rem; }
 @media screen {
-  .story { border: 1px solid var(--c-border-soft); border-left: 6px solid var(--c-accent); background: var(--c-story-bg);
-    padding: 1rem 1.25rem; border-radius: var(--radius); margin: 1.25rem 0; }
+  .story {
+    border: 1px solid var(--c-border-soft); border-left: 3px solid var(--c-accent);
+    background: var(--c-story-bg); padding: 1.15rem 1.4rem; border-radius: var(--radius);
+    margin: 1.35rem 0; box-shadow: var(--c-card-shadow);
+  }
 }
 .story > :last-child { margin-bottom: 0; }
 
-/* Colored formulas (filters/formula.lua). The five term colors are 4.5:1 or better on the formula
-   background and on every box tint, in both themes. Color is never the only cue: every piece is also
-   named next to its symbol in the text. formula.lua turns \term{a}{...} into <mrow class="term term-a">,
-   so the CSS color below also colors MathML. */
+/* ---- Colored formulas ---- */
 .term { font-weight: 600; }
 .term-a { color: var(--term-a); }
 .term-b { color: var(--term-b); }
@@ -154,63 +320,64 @@ figcaption, .figure-caption, .blockquote { color: var(--c-muted); }
 .term-d { color: var(--term-d); }
 .term-e { color: var(--term-e); }
 math .term { font-weight: inherit; }
-.formula { border: 1px solid var(--c-border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 1.25rem 0; background: var(--c-surface-2);
-  overflow-x: auto; } /* a formula wider than the screen scrolls inside its box, not the page */
-main.content :not(.formula) > p:has(> math[display="block"]) { overflow-x: auto; overflow-y: hidden; padding-block: .3rem; }
-.formula math { font-size: 1.7rem; }
-.formula math[display="block"] { margin: .75rem 0 1.25rem; }
-@media (max-width: 480px) { .formula math { font-size: 1.35rem; } } /* long formulas fit a phone */
+.formula {
+  border: 1px solid var(--c-border-soft); border-radius: var(--radius);
+  padding: 1.15rem 1.4rem; margin: 1.35rem 0; background: var(--c-surface-2);
+  box-shadow: var(--c-card-shadow); overflow-x: auto;
+}
+main.content :not(.formula) > p:has(> math[display="block"]) { overflow-x: auto; overflow-y: hidden; padding-block: 0.3rem; }
+.formula math { font-size: 1.65rem; }
+.formula math[display="block"] { margin: 0.75rem 0 1.25rem; }
+@media (max-width: 480px) { .formula math { font-size: 1.35rem; } }
 .formula ul { margin-bottom: 0; }
-.formula-steps { border-left: 6px solid var(--c-info); padding-left: 1rem; }
+.formula-steps { border-left: 3px solid var(--c-info); padding-left: 1.1rem; }
 
-/* Spot the mistake: a wrong answer with a click-to-reveal explanation (<details>). */
-.spot { border: 1px solid var(--c-border); border-left: 6px solid var(--c-danger); border-radius: var(--radius); padding: .75rem 1.25rem; margin: 1.25rem 0; background: var(--c-spot-bg); }
+/* ---- Spot the mistake ---- */
+.spot {
+  border: 1px solid var(--c-border-soft); border-left: 3px solid var(--c-danger);
+  border-radius: var(--radius); padding: 0.9rem 1.3rem; margin: 1.35rem 0;
+  background: var(--c-spot-bg); box-shadow: var(--c-card-shadow);
+}
 .spot > :last-child { margin-bottom: 0; }
-.spot summary { cursor: pointer; font-weight: 700; color: var(--c-info); padding: .35rem 0; }
-.spot details[open] { background: var(--c-spot-open); border-radius: 6px; padding: .25rem .9rem .6rem; }
+.spot summary { cursor: pointer; font-weight: 700; color: var(--c-info); padding: 0.35rem 0; }
+.spot details[open] { background: var(--c-spot-open); border-radius: 8px; padding: 0.35rem 1rem 0.7rem; margin-top: 0.35rem; }
 .spot details > :last-child { margin-bottom: 0; }
 
-/* Explanation boxes (fenced divs: .box .why, .history, .funfact, .watchout, .remember).
-   The heading written as the box's first line names the box type in words, so color is never the only cue. */
-.box { border: 1px solid var(--c-border-soft); border-left: 6px solid var(--c-border); border-radius: var(--radius); padding: .75rem 1.25rem; margin: 1.5rem 0; color: var(--c-text); }
+/* ---- Explanation boxes (.why, .history, .funfact, .watchout, .remember) ---- */
+.box {
+  border: 1px solid var(--c-border-soft); border-left: 3px solid var(--c-border);
+  border-radius: var(--radius); padding: 1rem 1.35rem; margin: 1.6rem 0;
+  color: var(--c-text); box-shadow: var(--c-card-shadow);
+}
 .box > :last-child { margin-bottom: 0; }
-/* The box title is a real heading (so it appears in "On this page"), styled as a compact title. */
-.box > h2, .box > h3, .box > h4 { margin: 0 0 .5rem 0; padding: 0; border: 0; font-size: 1.1rem; font-weight: 700; line-height: 1.3; color: var(--c-text); }
+.box > h2, .box > h3, .box > h4 {
+  margin: 0 0 0.5rem 0; padding: 0; border: 0;
+  font-size: 1.08rem; font-weight: 700; line-height: 1.3; color: var(--c-heading);
+}
 .box.why { background: var(--box-why-bg); border-left-color: var(--box-why-bd); }
 .box.history { background: var(--box-history-bg); border-left-color: var(--box-history-bd); }
 .box.funfact { background: var(--box-funfact-bg); border-left-color: var(--box-funfact-bd); }
 .box.watchout { background: var(--box-watchout-bg); border-left-color: var(--box-watchout-bd); }
 .box.remember { background: var(--box-remember-bg); border-left-color: var(--box-remember-bd); }
 
-/* ---- Sidebar hide/show button (assets in site-ui.js; hidden state is set early by site-ui-head.html) ---- */
+/* ---- Sidebar hide/show button & reading progress bar ---- */
 #sidebar-toggle-btn { display: none; }
 #reading-progress { padding: 0; min-height: 0; position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--c-accent);
   transform: scaleX(0); transform-origin: 0 50%; z-index: 2000; pointer-events: none; }
-/* Top-bar controls. The navbar is dark in both themes, so these colors are fixed. */
-.quarto-navbar-tools { display: inline-flex; align-items: center; gap: .6rem; }
-.navbar .quarto-color-scheme-toggle { display: inline-flex; align-items: center; gap: .4rem; text-decoration: none;
-  background: #ffd9b8; color: #14202b !important; border: 2px solid #ffd9b8; border-radius: 999px;
-  padding: .2rem .8rem .2rem .6rem; font-size: .85rem; font-weight: 700; line-height: 1.4; }
-.navbar .quarto-color-scheme-toggle .bi { display: none; }
-.navbar .quarto-color-scheme-toggle .theme-icon { font-size: 1rem; line-height: 1; }
-.navbar .quarto-color-scheme-toggle:hover { background: #ffffff; border-color: #ffffff; }
-.navbar a:focus-visible, .navbar button:focus-visible, .navbar .nav-link:focus-visible,
-.navbar .quarto-color-scheme-toggle:focus-visible, #sidebar-toggle-btn:focus-visible { outline: 3px solid #8cc8ff; outline-offset: 2px; box-shadow: none; }
-/* the open menu has the page colors, not the navbar's */
-.navbar .dropdown-menu a:focus-visible { outline-color: var(--c-focus); outline-offset: -3px; }
-@media (max-width: 575.98px) { .navbar .quarto-color-scheme-toggle .theme-label { font-size: 0; }
-  .navbar .quarto-color-scheme-toggle .theme-label .theme-icon { font-size: 1rem; }
-  .navbar .quarto-color-scheme-toggle { padding: .2rem .5rem; } }
+
 @media (min-width: 992px) {
-  #sidebar-toggle-btn { display: inline-flex; align-items: center; gap: .4rem; font: inherit; font-size: .85rem; font-weight: 700;
-    line-height: 1.4; cursor: pointer; color: #ffffff; background: transparent; border: 2px solid #c5ccd3; border-radius: 999px;
-    padding: .2rem .8rem; }
-  #sidebar-toggle-btn:hover { background: rgba(255,255,255,.14); border-color: #ffffff; }
-  #sidebar-toggle-btn .stb-icon { font-size: .9rem; line-height: 1; }
+  #sidebar-toggle-btn {
+    display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-sans);
+    font-size: 0.82rem; font-weight: 600; line-height: 1.4; cursor: pointer;
+    color: var(--c-muted); background: transparent; border: 1px solid var(--c-border-soft);
+    border-radius: 8px; padding: 0.25rem 0.65rem;
+  }
+  #sidebar-toggle-btn:hover { background: var(--c-surface); color: var(--c-heading); border-color: var(--c-border); }
+  #sidebar-toggle-btn .stb-icon { font-size: 0.9rem; line-height: 1; }
   html.sidebar-hidden #quarto-sidebar { display: none !important; }
   html.sidebar-hidden body.docked .page-columns {
     grid-template-columns: [screen-start] 1.5em [screen-start-inset page-start page-start-inset body-start-outset body-start] 1fr
-      [body-content-start] minmax(500px, 46rem) [body-content-end] 1.5em [body-end] 50px [body-end-outset] minmax(50px, 12rem)
+      [body-content-start] minmax(500px, 40rem) [body-content-end] 1.5em [body-end] 50px [body-end-outset] minmax(50px, 12rem)
       [page-end-inset] 50px [page-end] 1fr [screen-end-inset] 1.5em [screen-end];
   }
 }
@@ -218,9 +385,31 @@ main.content :not(.formula) > p:has(> math[display="block"]) { overflow-x: auto;
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
 
-/* ---- Saved progress (site-progress.html) ---- */
-.progress-mark { margin-left: .4rem; font-size: .8rem; font-weight: 700; color: var(--c-accent); white-space: nowrap; }
+/* ---- Home page cards & saved progress ---- */
+.unit-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+  margin: 1.25rem 0 1.75rem; font-family: var(--font-sans);
+}
+@media (max-width: 767.98px) { .unit-grid { grid-template-columns: 1fr; } }
+.unit-card {
+  background: var(--c-surface); border: 1px solid var(--c-border-soft); border-radius: var(--radius);
+  padding: 1.1rem 1.2rem; box-shadow: var(--c-card-shadow); display: flex; flex-direction: column;
+}
+.unit-eyebrow {
+  font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--c-accent); margin-bottom: 0.35rem;
+}
+.unit-card h3 { font-size: 1.05rem; font-weight: 700; margin: 0 0 0.45rem; color: var(--c-heading); font-family: var(--reading-font-heading); }
+.unit-card p { font-size: 0.88rem; line-height: 1.55; color: var(--c-muted); margin: 0 0 0.85rem; flex: 1; }
+.unit-card a { font-size: 0.86rem; font-weight: 600; }
+
+.progress-mark { margin-left: 0.4rem; font-size: 0.8rem; font-weight: 700; color: var(--c-accent); white-space: nowrap; }
 .progress-mark-read, .progress-clear-page { display: block; margin: 2rem 0 1rem; }
 .progress-mark-read.is-read { font-weight: 700; }
-#progress-continue { margin: 0 0 1rem; font-weight: 600; }
+#progress-continue {
+  margin: 1.25rem 0 1.75rem; padding: 1rem 1.25rem;
+  background: var(--c-story-bg); border: 1px solid var(--c-border-soft);
+  border-left: 3px solid var(--c-accent); border-radius: var(--radius);
+  box-shadow: var(--c-card-shadow); font-family: var(--font-sans); font-weight: 600;
+}
 #progress-continue:empty, #progress-reset:empty { display: none; }

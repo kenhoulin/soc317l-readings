@@ -9,7 +9,9 @@
   "use strict";
   var main = document.querySelector("main.content") || document.body;
 
-  // 0. PDFs are always the light theme (the site's default is dark).
+  // 0. PDFs are always the light paper theme at standard print size.
+  document.documentElement.removeAttribute("data-reading-surface");
+  document.documentElement.removeAttribute("data-reading-size");
   if (document.body.classList.contains("quarto-dark") && typeof window.quartoToggleColorScheme === "function") {
     window.quartoToggleColorScheme();
   }

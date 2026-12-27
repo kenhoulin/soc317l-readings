@@ -1,61 +1,67 @@
 /*-- scss:defaults --*/
-// Dark theme defaults (bundled instead of custom.scss) and dark values of the component color variables.
-$body-bg: #12171c;
-$body-color: #e4e8eb;          // about 14:1 on the page background
-$link-color: #ffb27a;
-$link-hover-color: #ffc79d;    // hover brightens (Bootstrap would darken it): 9.3:1 or better on every surface
-$primary: #ffb27a;
-$code-color: #ff9ec7;
-$navbar-bg: #0a0e12;
-$navbar-fg: #ffffff;
-$navbar-hl: #ffd9b8;
-$headings-color: #f4f6f8;
+// Dark theme ("Warm Charcoal", bundled instead of custom.scss) and dark values of component color variables.
+$body-bg: #171717;
+$body-color: #DFDCD6;          // ~12.8:1 on warm charcoal (reduces halation)
+$link-color: #F4A971;
+$link-hover-color: #FFC599;    // hover brightens (Bootstrap would darken it): 9:1+ on every surface
+$primary: #F4A971;
+$code-color: #FF9EC7;
+$navbar-bg: #171717;
+$navbar-fg: #F4F2EE;
+$navbar-hl: #F4A971;
+$headings-color: #F4F2EE;
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-$font-size-root: 18px;         // same as the light theme, so switching does not reflow the page
-$line-height-base: 1.65;
-$code-bg: #232d37;
-$callout-color-note: #8cc8ff;
+$font-size-root: 18px;         // same as light theme, so switching does not reflow
+$line-height-base: 1.7;
+$code-bg: #242322;
+$callout-color-note: #89C0F5;
 
 /*-- scss:rules --*/
 :root {
-  --c-bg: #12171c;
-  --c-text: #e4e8eb;
-  --c-heading: #f4f6f8;
-  --c-muted: #aeb8c1;
-  --c-link: #ffb27a;
-  --c-accent: #ff9c55;
-  --c-info: #8cc8ff;
-  --c-danger: #ff8f8f;
-  --c-border: #7f8b96;
-  --c-border-soft: #2d3741;
-  --c-surface: #1a2129;
-  --c-surface-2: #1a2129;
-  --c-story-bg: #1d2128;
-  --c-stub-bg: #1c232b;
-  --c-th-bg: #232d37;
-  --c-zebra: #171e25;
-  --c-nav-active-bg: #2a2119;
-  --c-spot-bg: #161c23;
-  --c-spot-open: #1f2832;
-  --c-focus: #8cc8ff;
-  --c-paper: #ffffff;
-  --c-btn-bg: #ffb27a;
-  --c-btn-bg-hover: #ffc79d;
-  --c-btn-fg: #14202b;
-  --term-a: #ffb27a; --term-b: #8cc8ff; --term-c: #7fdc9d; --term-d: #cfa9ff; --term-e: #ff93c6;
-  --box-why-bg: #16283a;      --box-why-bd: #5aa9ec;
-  --box-history-bg: #251d35;  --box-history-bd: #b58cf0;
-  --box-funfact-bg: #16291e;  --box-funfact-bd: #4fc27a;
-  --box-watchout-bg: #31211a; --box-watchout-bd: #ff9c55;
-  --box-remember-bg: #152a2a; --box-remember-bd: #4fc4c4;
-  --cy-ok-fg: #8fe3ab;  --cy-ok-bg: #14301f;
-  --cy-bad-fg: #ffb3b3; --cy-bad-bg: #3a1a1a;
+  --c-bg: #171717;
+  --c-text: #DFDCD6;
+  --c-heading: #F4F2EE;
+  --c-muted: #A6A29B;
+  --c-link: #F4A971;
+  --c-accent: #F4A971;
+  --c-info: #89C0F5;
+  --c-danger: #F79494;
+  --c-border: #787570;
+  --c-border-soft: #2B2A28;
+  --c-surface: #201F1E;
+  --c-surface-2: #1D1C1B;
+  --c-story-bg: #211F1C;
+  --c-stub-bg: #201F1E;
+  --c-th-bg: transparent;
+  --c-zebra: transparent;
+  --c-nav-bg: rgba(23, 23, 23, 0.9);
+  --c-nav-fg: #F4F2EE;
+  --c-nav-border: #2B2A28;
+  --c-nav-active-bg: #2B231C;
+  --c-spot-bg: #1B1A19;
+  --c-spot-open: #242321;
+  --c-focus: #89C0F5;
+  --c-paper: #FFFFFF;
+  --c-btn-bg: #F4A971;
+  --c-btn-bg-hover: #FFC599;
+  --c-btn-fg: #171717;
+  --c-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --c-photo-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --term-a: #F4A971; --term-b: #89C0F5; --term-c: #80D99E; --term-d: #CFA9FF; --term-e: #FF93C6;
+  --box-why-bg: #19232E;      --box-why-bd: #5A9AD4;
+  --box-history-bg: #231E2C;  --box-history-bd: #A984DC;
+  --box-funfact-bg: #17261D;  --box-funfact-bd: #52BF7B;
+  --box-watchout-bg: #2D2018; --box-watchout-bd: #F49E5B;
+  --box-remember-bg: #162626; --box-remember-bd: #52BEBE;
+  --cy-ok-fg: #8CE0A7;  --cy-ok-bg: #162C1E;
+  --cy-bad-fg: #F7A3A3; --cy-bad-bg: #361B1B;
+  --radius: 12px;
 }
 :root { color-scheme: dark; }
 /* Code: Bootstrap's light chip background must not survive into the dark theme. */
-code, p code, li code, td code { background-color: #232d37; color: #ffb0d2; }
-pre, pre code, div.sourceCode, div.sourceCode pre, pre.sourceCode { background-color: #1a2129; color: #e4e8eb; }
+code, p code, li code, td code { background-color: #242322; color: #FFB0D2; }
+pre, pre code, div.sourceCode, div.sourceCode pre, pre.sourceCode { background-color: #1D1C1B; color: #DFDCD6; }
 pre code { background-color: transparent; }
-body.quarto-dark main.content a { text-decoration-color: rgba(255,178,122,.6); }
+body.quarto-dark main.content a { text-decoration-color: rgba(244, 169, 113, 0.55); }
 /* The drawn figures have white backgrounds: soften them on the dark page. Photos are not touched. */
-body.quarto-dark main.content .quarto-figure img[src$=".svg"], body.quarto-dark main.content .ch05-svg { filter: brightness(.88); border-radius: var(--radius, 8px); }
+body.quarto-dark main.content .quarto-figure img[src$=".svg"], body.quarto-dark main.content .ch05-svg { filter: brightness(.88); border-radius: var(--radius, 12px); }

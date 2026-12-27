@@ -106,8 +106,8 @@
 
   // 1. Skip link: the first stop on the page, visible when it has keyboard focus (custom-components.scss).
   var main = doc.getElementById("quarto-document-content");
-  var skip = null;
-  if (main && !doc.querySelector(".skip-link")) {
+  var skip = doc.querySelector("#quarto-skip-link, .skip-link");
+  if (main && !skip) {
     main.setAttribute("tabindex", "-1");
     skip = doc.createElement("a");
     skip.className = "skip-link";

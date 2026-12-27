@@ -52,7 +52,7 @@
   #quarto-header, #quarto-sidebar, #quarto-sidebar-glass, #quarto-margin-sidebar, .sidebar,
   .nav-footer, .page-navigation, .quarto-search, #quarto-search, .pdf-download,
   .quarto-title-meta-contents .doc-actions, .toc-actions, .quarto-alternate-formats, .anchorjs-link,
-  .sidebar-toggle-btn, .skip-link, .reading-progress, .progress-mark-read, .progress-mark, .progress-clear-page, #progress-continue, #progress-reset, #quarto-back-to-top, .cy-button, .cy-feedback, .cy-explain, .cy-noscript, noscript { display: none !important; }
+  .sidebar-toggle-btn, .skip-link, #quarto-skip-link, .reading-progress, .progress-mark-read, .progress-mark, .progress-clear-page, #progress-continue, #progress-reset, #quarto-back-to-top, .cy-button, .cy-feedback, .cy-explain, .cy-noscript, noscript { display: none !important; }
 
   /* One readable column */
   html { font-size: 11pt; }
@@ -74,6 +74,8 @@
   h3 { font-size: 12.5pt; margin: 1.1rem 0 .4rem; }
   h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; }
   h2 + *, h3 + * { break-before: avoid-page; }
+  details[open] > summary { display: block; font-weight: 700; color: inherit; break-after: avoid-page; }
+  details[open] > summary + * { break-before: avoid-page; }
   p, li { orphans: 3; widows: 3; }
   p { margin: 0 0 .6rem; }
 

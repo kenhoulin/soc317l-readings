@@ -34,7 +34,7 @@ Suppose 100 students choose one of four class times. If students did not care, e
 | Observed (O) | 10 | 35 | 30 | 25 |
 | Expected (E) | 25 | 25 | 25 | 25 |
 
-Observed and expected are never exactly equal, even when nobody cares about the time. If you flip a coin 100 times, you do not get 50 heads every time. So a gap alone proves nothing. The test asks whether the gaps, taken together, are larger than luck usually makes them.
+Even when all four times are equally popular, the observed counts will usually differ from the expected counts. Think of flipping a fair coin 100 times. You might get exactly 50 heads, but you would hardly expect that every time. So a gap alone proves nothing. The test asks whether the gaps, taken together, are larger than luck usually makes them.
 
 This is called a **goodness-of-fit** test: how well do the counts fit the expectation?
 

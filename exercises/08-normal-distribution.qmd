@@ -66,7 +66,7 @@ z = (2.4 − 4) ÷ 0.8 = −1.6 ÷ 0.8 = −2. The minus sign says that it was f
 :::
 :::
 
-::: {.check type="num" answer="78.9" tolerance="0.1"}
+::: {.check type="num" answer="78.9" tolerance="0.05"}
 **7.** What percent of orders take between 3 and 5 minutes? Round to one decimal.
 
 ::: {.explain}
@@ -74,7 +74,7 @@ Subtract the smaller area from the larger: `=NORM.DIST(5,4,0.8,TRUE)-NORM.DIST(3
 :::
 :::
 
-::: {.check type="num" answer="5.03" tolerance="0.01"}
+::: {.check type="num" answer="5.03" tolerance="0.005"}
 **8.** The manager wants a sign that says "90 percent of orders are ready within ___ minutes." What number goes in the blank? Round to two decimals.
 
 ::: {.explain}

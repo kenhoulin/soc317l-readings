@@ -78,7 +78,7 @@
       if (saving) { try { P.setAnswer(qkey, patch); } catch (e) { /* ignore */ } }
     }
 
-    function check(restoring) {
+    function check(restoring, previousOK) {
       var ok;
       if (type === "num") {
         var input = root.querySelector(".cy-input");
@@ -105,7 +105,8 @@
         ok = chosen.value === answer;
       }
       show(ok, ok ? "Correct." : "Not quite. Read the explanation and try again.", restoring === true);
-      if (restoring !== true) remember({ checked: true, ok: ok });
+      // A revised key or tolerance can change the verdict on a saved answer.
+      if (restoring !== true || ok !== previousOK) remember({ checked: true, ok: ok });
     }
 
     button.addEventListener("click", function () { check(); });
@@ -147,7 +148,7 @@
         // screen reader does not read out every restored answer when the page opens.
         if (restored && saved.checked === true) {
           live.setAttribute("aria-live", "off");
-          check(true);
+          check(true, saved.ok);
           window.setTimeout(function () { live.setAttribute("aria-live", "polite"); }, 1000);
         }
       }

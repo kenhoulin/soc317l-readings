@@ -116,7 +116,7 @@ People say it like this: "Nights out **account for {{< var ch17.friends.r2p >}} 
 
 ### Could the slope be luck?
 
-A sample of dots will always have *some* slope. The test is the usual one. H₀ says that the slope in the population is 0, a flat line. Divide the slope by its standard error, and you get a t with n − 2 degrees of freedom.
+Even when the line in the population is flat, the line through a sample of dots will usually slope up or down. The test is the usual one. H₀ says that the slope in the population is 0, a flat line. Divide the slope by its standard error, and you get a t with n − 2 degrees of freedom.
 
 You already did this test. With one X, testing the slope and testing the correlation give exactly the same t and exactly the same p. If r is significant, so is b. For the five friends, neither is (p = {{< var ch16.friends.p >}}). In the [next chapter](18-regression-2.qmd), Excel will print the slope's standard error for you.
 

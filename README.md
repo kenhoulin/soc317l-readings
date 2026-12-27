@@ -38,8 +38,9 @@ Every chapter and practice-set page has a "Download this page as PDF" icon at th
 - `tools/make_pdfs.py` runs automatically after `quarto render` (see `post-render` in `_quarto.yml`). It prints each page in
   `_site/chapters` and `_site/exercises` with headless Chrome, Chromium or Edge to `<name>.pdf` beside the page,
   using the `@media print` rules in `print.css` (Letter size, one column, no navigation, page numbers and chapter title in the footer).
-- `tools/print-prepare.js` runs in the browser copy only: each interactive widget becomes a boxed note with the page URL, and all
-  check-yourself answers and explanations are collected under "Answers to Check yourself" at the end of the PDF.
+- `tools/print-prepare.js` changes only the copy used to make the PDF. It replaces interactive widgets with links to the
+  chapter, moves "Spot the mistake" explanations to the end, and expands the remaining `<details>` sections in place.
+  The PDF ends with the answers and explanations for "Check yourself".
 - Browser lookup: environment variable `SOC317_BROWSER` (path), then PATH, then the usual install folders. With no browser a
   local render prints a warning and builds the site without PDFs (and `check_site.py` then skips the PDF checks); when the
   environment variable `CI` is set (GitHub Actions sets it) a missing browser or a failed PDF fails the build.
@@ -142,8 +143,10 @@ Why.
 
 True or false: `::: {.check type="tf" answer="true"}` with no list.
 
-Numeric: `::: {.check type="num" answer="2" tolerance="0.01"}` with no list.
-The answer counts as correct if it is within the tolerance.
+For a numeric question, use a block such as `::: {.check type="num" answer="5.03" tolerance="0.005"}` with no list.
+State how to round in the question. The grader includes the tolerance endpoints. Use at most half a unit in the
+last requested place (0.05 for one decimal, 0.005 for two, 0.0005 for three). The site checker flags larger tolerances.
+For an exact answer, set `tolerance="0"` and write "Give the exact value."
 
 ## Interactives
 
@@ -201,6 +204,7 @@ No class data, ever. The readings use public data from the City of Austin, hoste
 
 - Stored in the browser's `localStorage` under the key `soc317-progress`: check-yourself answers, chapters marked read, per-practice-set scores, and the last page and scroll position. Browser-only; nothing is sent anywhere, no cookies.
 - Code: `site-progress.html` (helper `window.SOC317Progress`, mark-as-read, sidebar marks, continue link, reset) and `filters/check-yourself.js` (answers). If storage is blocked, the buttons are not shown.
+- Anyone sharing the same browser profile can see saved answers. Reopening a page rechecks saved submissions and updates the score if an answer key or tolerance changed.
 - Each answer is keyed `<chapters|exercises>/<name>|<hash of the question text>` (leading number removed, whitespace collapsed; repeats get `|2`, `|3`). Editing a question's text drops its saved answer; renumbering does not.
 
 ## Formulas: colored and explained piece by piece

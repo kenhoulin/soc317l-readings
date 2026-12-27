@@ -498,7 +498,6 @@ Move the bottom of the flyer's vertical axis yourself and watch a {{< var ch05.f
 4. Divide the second "Height of each bar above the start of the axis" by the first. Does it match the "times as tall" figure?
 
 <div class="ch05-axis"></div>
-<p class="ch05-print-note"><strong>This section has an interactive chart.</strong> Open this chapter on the course reading site to use it.</p>
 <script src="../widgets/ch05-axis-explorer.js" defer></script>
 
 *Keyboard: Tab moves between controls, arrow keys step the slider by \$10, or type a number directly in the box.*

@@ -19,9 +19,9 @@ You know a better way to have this conversation. The City publishes a file with 
 
 ### From describing to deciding
 
-In [Chapter 6](06-correlation-describing.qmd), you learned to describe how two numbers move together. The correlation, **r**, runs from −1 to 1. The sign gives the direction, and the distance from 0 gives the strength. That chapter left one question for later. A sample always has *some* correlation. When should you believe that there is one in the population?
+In [Chapter 6](06-correlation-describing.qmd), you learned to describe how two numbers move together. The correlation, **r**, runs from −1 to 1. The sign gives the direction, and the distance from 0 gives the strength. That chapter left one question for later. When does a correlation in your sample give you reason to think there is one in the population?
 
-Pick ten students and correlate the last digit of their phone numbers with their heights. The answer will not be exactly 0. It might be 0.2, or −0.3. Nobody would believe that phone numbers make people tall. But if the variables were hours of paid work and GPA, you might be tempted.
+Pick ten students and correlate the last digit of their phone numbers with their heights. You could get exactly 0, but you will usually get a value a little above or below it, say 0.2 or −0.3. Nobody would believe that phone numbers make people tall. But if the variables were hours of paid work and GPA, you might be tempted.
 
 ### How large a correlation can luck make?
 
@@ -55,7 +55,7 @@ From [Chapter 6](06-correlation-describing.qmd): r measures how closely the dots
 ::: {.box .why}
 ### Why do small samples make such big correlations?
 
-Take it to the limit. Suppose you have only *two* people. Put them on a scatterplot, and draw a line through the two dots. It fits perfectly. It always will. So with n = 2, the correlation is always exactly 1 or −1, whatever you measured. Two people's shoe sizes and their opinions about cilantro are perfectly correlated.
+Take it to the limit. Suppose you have only *two* people. They wear different shoe sizes and give cilantro different ratings. Draw a line through the two dots on a scatterplot. It fits perfectly. With n = 2, r is exactly 1 or −1 whenever both variables vary. If the two people wear the same shoe size or give the same rating, one standard deviation is 0 and you cannot compute r.
 
 A third person will probably miss the line a little, and a fourth will too. Each new case is a chance for the pattern to fail. A correlation that survives 223 chances to fail is worth more than one that survived three. That is why the formula in the next section does not count cases. It counts cases *minus 2*, because the first two could never have failed.
 :::
@@ -105,7 +105,7 @@ Now change one piece at a time.
 - **Fewer cases.** With 6 students and the same r, the standard error is √(0.64 ÷ 4) = 0.4, t = −1.5, and p = 0.208. Not significant.
 - **A weaker correlation.** With 18 students and r = −0.3, the standard error is √(0.91 ÷ 16) = 0.238, t = −1.26, and p = 0.226. Not significant.
 
-As always, the sign only gives the direction. A correlation of −0.6 is exactly as strong, and exactly as significant, as one of 0.6.
+A correlation of −0.6 is as strong as one of 0.6. With the same sample size, both give the same p-value in a **two-tailed test**. In a **one-tailed test**, the direction matters. If you predicted a positive correlation, a negative r points the other way.
 
 **Conditions.** The test assumes independent cases (one case tells you nothing about another), a roughly straight-line pattern, and no extreme outliers. Neighboring tracts are not fully independent, so treat the p-values in Section 4 as approximate.
 
@@ -234,14 +234,14 @@ The formula for n needs a word. `ISNUMBER` checks each cell in a column: does it
 
 Choose a correlation and a number of cases, and find the edge of significance.
 
-**What this shows.** The scatterplot always has exactly the correlation you choose. The table gives t, the degrees of freedom, p, the decision, and the smallest correlation that would be significant with that many cases. Two menus set the research hypothesis and the significance level. Leave them at "different from 0 (two-tailed)" and 0.05.
+**What this shows.** The scatterplot has the correlation you choose. The table gives t, the degrees of freedom, p, and the decision. For a two-tailed test it also shows how far r must be from 0 to be significant. Start with the menus set to "different from 0 (two-tailed)" and 0.05.
 
 **What to try.**
 
 1. At the start, r = 0.30 with 20 cases. Is it significant? Raise the number of cases to 50.
 2. Rebuild the five friends: r = 0.87 with 5 cases. Then find the smallest n in the list at which 0.87 is significant.
 3. Set r to 0.09, about what we found for poverty and evictions, with 225 cases. Now raise n to 500. What changes in the picture, and what changes in the decision?
-4. Pick any r and flip its sign. What stays the same?
+4. Keep n at 500 and change r from 0.09 to −0.09. What happens to the two-tailed p-value? Now choose "greater than 0 (one-tailed)" and compare the same two correlations.
 
 <link rel="stylesheet" href="../widgets/unit3-widgets.css">
 <div class="u3-widget r-explorer"></div>
@@ -250,19 +250,19 @@ Choose a correlation and a number of cases, and find the edge of significance.
 
 *Keyboard: Tab moves between the controls, the arrow keys change a slider or a menu, and you can type a number in the box beside a slider.*
 
-**What you should have noticed.** A correlation of 0.30 is not significant with 20 cases (p = 0.199) and is with 50 (p = 0.034). The five friends just miss. With ten people, the next size in the list, the same r is clearly significant (p = 0.001). With 500 cases, r = 0.09 becomes significant (p = 0.044), although the cloud of dots still looks like nothing in particular. Flipping the sign changes the direction and nothing else.
+**What you should have noticed.** A correlation of 0.30 is not significant with 20 cases (p = 0.199) and is with 50 (p = 0.034). The five friends just miss. With ten people, the next size in the list, the same r is clearly significant (p = 0.001). With 500 cases, r = 0.09 becomes significant (p = 0.044), although the cloud of dots still looks like nothing in particular. Flipping the sign leaves the two-tailed p-value unchanged. When you test for a positive correlation, the same switch from a positive r to a negative r takes the p-value above 0.5.
 
 ## 7. Key ideas in review
 
 **The question**
 
-- Every sample has some correlation. The test asks whether the *population* correlation, ρ, could be 0. (Section 2)
+- Even when the *population* correlation, ρ, is 0, the sample correlation will usually differ from 0. (Section 2)
 - In small samples, luck alone produces large correlations. (Section 2)
 
 **The formula**
 
 - **t = r ÷ SE~r~**, with SE~r~ = √((1 − r²) ÷ (n − 2)) and df = n − 2. (Section 3)
-- t gets farther from 0 when r is stronger or when there are more cases. The sign of r does not affect the strength of the evidence. (Section 3)
+- t gets farther from 0 when r is stronger or when there are more cases. At a fixed sample size, flipping the sign of r changes the one-tailed p-value and leaves the two-tailed p-value unchanged. (Section 3)
 - n is the number of complete pairs. (Sections 3 and 5)
 
 **Reading the result**

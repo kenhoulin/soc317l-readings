@@ -37,10 +37,6 @@
 
 @media (max-width: 480px) { .ch05-axis { padding: .75rem .5rem; } }
 
-/* PDF: the widget is replaced by a note (print-prepare.js only knows the older widgets). */
-.ch05-print-note { display: none; }
 @media print {
   .ch05-axis { display: none !important; }
-  .ch05-print-note { display: block; border: 1.5px dashed #5b6770; border-radius: 4px; padding: .6rem 1rem; margin: 1rem 0;
-    background: #f7f7f5; font-size: 10pt; break-inside: avoid; }
 }

@@ -15,6 +15,7 @@ alt, alt over 400 characters or equal to the figure caption, a header row whose 
 vague link text ("here", "codebook", ...) and one link text used for two targets; a table inside a
 <legend>; a check-yourself form control without a label; a numeric check-yourself question whose key
 is not a whole number, has a tolerance of 0.01 or less and does not say how to round (or "Give the exact value.").
+For questions specifying one to three decimals, flag tolerances over half the last decimal place.
 Standard library only. Usage: python tools/check_site.py [site_dir]
 """
 import os
@@ -279,13 +280,22 @@ def accessibility_problems(f, rel, p):
 
     for c in p.checks:
         key, tolerance = number(c["answer"]), number(c["tolerance"])
+        question = squash(c["question"])
         if key is None:
             found.append(f"{rel}: numeric check {c['id']}: key is not a number: {c['answer']!r}")
         elif (not key.is_integer() and tolerance is not None and tolerance <= 0.01
               # word starts only, so that "around" does not count as rounding advice
-              and not re.search(r"\b(round|decimal|exact)", squash(c["question"]), re.I)):
+              and not re.search(r"\b(round|decimal|exact)", question, re.I)):
             found.append(f"{rel}: numeric check {c['id']}: key {c['answer']} with tolerance {c['tolerance']} "
-                         f"and no rounding instruction: {squash(c['question'])}")
+                         f"and no rounding instruction: {question}")
+        rounding = re.search(r"\bto (one|two|three|[123]) decimals?\b", question.lower())
+        if rounding and tolerance is not None:
+            precision = rounding.group(1)
+            places = int(precision) if precision.isdigit() else {"one": 1, "two": 2, "three": 3}[precision]
+            limit = 0.5 / 10**places
+            if tolerance > limit:
+                found.append(f"{rel}: numeric check {c['id']}: tolerance {tolerance} exceeds {limit} "
+                             f"for {places} decimal place(s)")
     return found
 
 
@@ -306,12 +316,12 @@ def main():
                 problems.append(f"{rel}: data file in the built site (not in ALLOWED_DATA_FILES)")
 
     pdf_sections = ("chapters", "exercises")
+    pdfs_built = bool(os.environ.get("CI"))
     for sec in pdf_sections:
         for f in sorted(SITE.joinpath(sec).rglob("*.pdf")):
+            pdfs_built = True
             if re.search(rb"/URI\s*\(file:", f.read_bytes()):
                 problems.append(f"{f.relative_to(SITE).as_posix()}: PDF links to a local file (/URI (file:...))")
-    pdfs_built = bool(os.environ.get("CI")) or any(
-        SITE.joinpath(sec).glob("*.pdf") for sec in pdf_sections if SITE.joinpath(sec).is_dir())
     pdf_pages_seen = [f for f in files if f.parent.name in pdf_sections and f.parent.parent == SITE
                       and not f.name.startswith("_")]
     for f in pdf_pages_seen:

@@ -117,4 +117,37 @@ def variables(data):
         "renter": f"=COUNTIF({h},{q}Renter{q})/COUNTA({h})",
         "long": f"=COUNTIF({c},{q}&gt;30{q})/COUNTA({c})",
     }
+    out["sm"] = small_files(data)
     return out
+
+
+def small_files(data):
+    """Section 5 (How to do it in Excel) uses music-census-18to24.xlsx (every respondent aged 18 to 24, a complete
+    subset of the census) and bike-trips-small.xlsx (a random sample of the trips)."""
+    music, trips = data["music_s"], data["trips_s"]
+    n_all, n_t = len(music), len(trips)
+    assert n_all <= 150 and n_t <= 150
+    last, tlast = n_all + 1, n_t + 1
+    hc = col_letter(data["music_s_columns"].index("Housing"))
+    rc = col_letter(data["music_s_columns"].index("RentStruggle"))
+    mc = col_letter(data["trips_s_columns"].index("Minutes"))
+    house = [r["Housing"] for r in music if r["Housing"] != ""]
+    rent = [r["RentStruggle"] for r in music if r["RentStruggle"] != ""]
+    n_yes, n_rent = rent.count("Yes"), house.count("Renter")
+    long_ = sum(1 for r in trips if float(r["Minutes"]) > 30)
+    assert all(r["Minutes"] for r in trips) and long_ > 0
+    # prose: everyone in this age group answered both questions; most struggle with rent and most rent, unlike the whole census
+    assert len(rent) == len(house) == n_all and all(r["AgeGroup"] == "18 to 24" for r in music)
+    full_rent = [r["RentStruggle"] for r in data["music"] if r["RentStruggle"] != ""]
+    assert n_yes / len(rent) > 0.5 > full_rent.count("Yes") / len(full_rent) and n_rent / len(house) > 0.5
+    b, h, c, q = f"{rc}2:{rc}{last}", f"{hc}2:{hc}{last}", f"{mc}2:{mc}{tlast}", "&quot;"
+    return {
+        "n": str(n_all), "last_row": str(last), "rent_col": rc, "house_col": hc,
+        "struggle": dict(_prop(n_yes, len(rent)), n=str(len(rent))),
+        "renter": _prop(n_rent, len(house)),
+        "trips": {"n": str(n_t), "min_col": mc, "last_row": str(tlast), "long": _prop(long_, n_t)},
+        "formula_html": {
+            "count_yes": f"=COUNTIF({b},{q}Yes{q})", "count_all": f"=COUNTA({b})",
+            "phat": f"=COUNTIF({b},{q}Yes{q})/COUNTA({b})", "renter": f"=COUNTIF({h},{q}Renter{q})/COUNTA({h})",
+            "long": f"=COUNTIF({c},{q}&gt;30{q})/COUNTA({c})"},
+    }

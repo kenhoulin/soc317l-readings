@@ -185,7 +185,7 @@ Both halves of the story matter. A curve that fits can hide a bad idea: people a
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.hoods.n >}} census tracts, neighborhoods that lie wholly or partly in Austin. One row is a tract, not a person. **What:** `SurfaceTempF`, the highest land surface temperature in summer 2024, in degrees Fahrenheit, from satellite images, and `EvictionRate`, eviction cases filed in 2024 per 100 renter-occupied homes (blank for some tracts, mostly outside Travis County). **Source:** {{< var src.hoods.cite >}} [Levers of Economic Mobility Index on the City of Austin Open Data Portal]({{< var src.hoods.url >}}). [Download neighborhoods.xlsx](../datasets/neighborhoods.xlsx) or read the [neighborhoods codebook](../datasets.qmd#neighborhoods).
+**Who:** {{< var src.hoods.n >}} census tracts, neighborhoods that lie wholly or partly in Austin. One row is a tract, not a person. **What:** `SurfaceTempF`, the highest land surface temperature in summer 2024, in degrees Fahrenheit, from satellite images, and `EvictionRate`, eviction cases filed in 2024 per 100 renter-occupied homes (blank for some tracts, mostly outside Travis County). **Source:** {{< var src.hoods.cite >}} [Levers of Economic Mobility Index on the City of Austin Open Data Portal]({{< var src.hoods.url >}}). [Download neighborhoods-small.xlsx](../datasets/neighborhoods-small.xlsx), {{< var src.hoods_s.n >}} of these neighborhoods, drawn at random for Section 5, or read the [neighborhoods codebook](../datasets.qmd#neighborhoods), where the full file is.
 :::
 
 The bus was tidy because we said it was normal. Real variables have to earn it. Here are two from the same neighborhoods. One earns it reasonably well, and one fails badly.
@@ -250,11 +250,11 @@ For the other two kinds of questions, do the subtraction yourself:
 | The share **above** 40 minutes | `=1-NORM.DIST(40,35,5,TRUE)` | 0.1587 |
 | The share **between** 30 and 45 | `=NORM.DIST(45,35,5,TRUE)-NORM.DIST(30,35,5,TRUE)` | 0.8186 |
 
-**On the neighborhoods.** Download [`neighborhoods.xlsx`](../datasets/neighborhoods.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `SurfaceTempF` is in column {{< var ch08.col >}} of the `Neighborhoods` sheet.
+**On the neighborhoods.** Download [`neighborhoods-small.xlsx`](../datasets/neighborhoods-small.xlsx) and open it. It holds {{< var ch08.sm.n >}} of Section 4's {{< var src.hoods.n >}} neighborhoods, picked at random, so that you can see the whole sheet. If Excel shows Protected View, click Enable Editing. `SurfaceTempF` is in column {{< var ch08.col >}} of the `Neighborhoods` sheet.
 
-1. Find the mean and the standard deviation: <code>{{< var ch08.x.mean >}}</code> and <code>{{< var ch08.x.sd >}}</code>. (The course rule is `STDEV.P` when the data are a whole population, as these tracts are. Here it differs from `STDEV.S` by less than 0.01.)
-2. Find the share the normal curve expects above 123 degrees: <code>{{< var ch08.x.above >}}</code>. Excel returns {{< var ch08.typed_above_p >}}, or {{< var ch08.typed_above >}} percent, the value in Section 4. If you point at the two cells from step 1 instead of typing rounded numbers, the answer is the same to three decimals.
-3. Count the real share: <code>{{< var ch08.x.count >}}</code>. It returns {{< var ch08.temp.real_above_p >}}, or {{< var ch08.temp.real_above >}} percent.
+1. Find the mean and the standard deviation: <code>{{< var ch08.sm.x.mean >}}</code> and <code>{{< var ch08.sm.x.sd >}}</code>. They return {{< var ch08.sm.mean >}} and {{< var ch08.sm.sd >}}, close to Section 4's {{< var ch08.temp.mean >}} and {{< var ch08.temp.sd >}} for all the neighborhoods. (This file is a sample of the neighborhoods, so `STDEV.S` is the one to use.)
+2. Find the share the normal curve expects above 123 degrees: <code>{{< var ch08.sm.x.above >}}</code>. Excel returns {{< var ch08.sm.typed_above_p >}}, or {{< var ch08.sm.typed_above >}} percent. Section 4 got {{< var ch08.temp.model_above >}} percent from all the neighborhoods. If you point at the two cells from step 1 instead of typing rounded numbers, the answer is the same to three decimals.
+3. Count the real share: <code>{{< var ch08.sm.x.count >}}</code>. It returns {{< var ch08.sm.real_above_p >}}, or {{< var ch08.sm.real_above >}} percent: {{< var ch08.sm.count_above >}} of the {{< var ch08.sm.n >}} neighborhoods. In the full file the real share is {{< var ch08.temp.real_above >}} percent.
 
 These functions also work in Google Sheets, typed the same way.
 

@@ -5,13 +5,18 @@ Run by hand on the instructor's computer (needs pandas and openpyxl), never duri
 Raw downloads (not in this repository): ../external-data/austin/raw/, downloaded 2026-12-21.
 Writes datasets/NAME.csv, datasets/NAME.xlsx (sheets: data + Codebook), datasets/codebooks/NAME.md,
 datasets/README.md and datasets.qmd (the site page). Everything about a file is stated once, in FILES.
+No file that a "How to do it in Excel" section asks students to open may have more than SMALL_N (150) rows, except the
+complete campus ZIP code (restaurants-campus, 194 rows): a longer file
+gets a small file beside it (the _small entries): a complete subset where a meaningful one exists, a subset and then a
+random sample where the subset is still too long, and a plain random sample otherwise. Section 5 uses the small file while
+Section 4 keeps the full file.
 """
 import json
 from datetime import date
 from pathlib import Path
 
 import pandas as pd
-from openpyxl import Workbook
+from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -159,6 +164,60 @@ def crash_years():
     return pd.DataFrame({"Year": y.year, "Crashes": y.crashes, "Deaths": y.deaths, "SeriousInjuries": y.serious})
 
 
+SMALL_N = 150  # the most rows a student file used in a "How to do it in Excel" section may have
+
+
+def small(df, n=SMALL_N):
+    """A simple random sample of n rows, kept in the parent file's row order."""
+    return df.sample(n, random_state=SEED).sort_index()
+
+
+def restaurants_campus():
+    """A complete subset, not a sample: every place in the ZIP code west and north of campus. At 194 rows it is the one
+    file allowed over SMALL_N (the instructor's decision, 2026-12-28), so that there is no sampling to explain."""
+    r = restaurants()
+    return r[r.ZIP == 78705]
+
+
+def restaurants_two_zips():
+    r = restaurants()
+    return pd.concat([small(r[r.ZIP == z], SMALL_N // 2) for z in (78702, 78704)])
+
+
+def dogs_small():
+    return small(dogs())
+
+
+def pets_small():
+    p = pets_sample()
+    return pd.concat([small(p[p.Species == k], SMALL_N // 2) for k in ("Cat", "Dog")])
+
+
+def neighborhoods_small():
+    return small(neighborhoods())
+
+
+def music_young():
+    """A complete subset, not a sample: every respondent who gave an age of 18 to 24."""
+    m = music()
+    m = m[m.AgeGroup == "18 to 24"]
+    assert len(m) <= SMALL_N
+    return m
+
+
+def bike_small():
+    return small(bike_sample().reset_index(drop=True))
+
+
+def pairs_small():
+    p = inspection_pairs()
+    return small(p[p.ZIP == 78745])
+
+
+def health_small():
+    return small(neighborhood_health())
+
+
 PET_COLS = {
     "Name": ("Nominal", "The animal's name in the shelter's records. Blank if none or unknown."), "Sex": ("Nominal", "Male or Female. Blank if unknown."),
     "Breed": ("Nominal", "Primary breed, as judged by shelter staff."), "Color": ("Nominal", "Primary coat color."),
@@ -248,8 +307,65 @@ FILES = {
 }
 
 
+def _small(parent, key, fn, title, who, extra=(), sampled=True):
+    """A file of SMALL_N rows or fewer for the Excel sections. Prefer a complete, meaningful subset of the full file
+    (sampled=False). Where the natural subset is still too long, subset first and then sample. Draw a plain random
+    sample only where no such group exists or where the chapter is about random samples (the bike trips)."""
+    m = dict(FILES[parent])
+    if not sampled:
+        m.update(fn=fn, title=title, who=who, parent=parent,
+                 notes=list(extra) + [f"Taken from the file {FILES[parent]['title']}, and kept in that file's row order. That file's codebook says how the data were cleaned.",
+                                      "Made small so that you can see the whole sheet. Section 4 of each chapter uses the full file, so its numbers describe a larger group than this file does."])
+        return key, m
+    m.update(fn=fn, title=title, who=who, parent=parent,
+             notes=list(extra) + [f"Drawn at random once with a fixed seed ({SEED}) from the file {FILES[parent]['title']}, and kept in that file's row order. That file's codebook says how the data were cleaned.",
+                                  "Made small so that you can see the whole sheet. Section 4 of each chapter uses the full file, so its numbers are close to the ones you get from this file, but not the same."])
+    return key, m
+
+
+_SMALL = dict([
+    _small("restaurants", "restaurants-campus", restaurants_campus, "Restaurant inspections near campus",
+           "All {n} places that serve food in ZIP code 78705, which covers West Campus and the blocks north of campus: restaurants, coffee shops, and the kitchens of dorms and co-ops. This is every such place in the file, not a sample of them.",
+           ["Kept only ZIP code 78705."], sampled=False),
+    _small("restaurants", "restaurants-two-zips", restaurants_two_zips, "Restaurant inspections, two ZIP codes (small sample)",
+           "A random sample of 75 of the {z1} places in ZIP code 78702 (East Austin) and 75 of the {z2} places in ZIP code 78704 (South Austin).",
+           ["Sorted by ZIP code: the 75 places in 78702 come first, then the 75 places in 78704."]),
+    _small("adopted-dogs", "adopted-dogs-small", dogs_small, "Adopted dogs (small sample)",
+           "A random sample of {n} of the {parent_n} dog adoptions at the Austin Animal Center, May 2025 to December 21, 2026."),
+    _small("pets-sample", "pets-small", pets_small, "Adopted dogs and cats (small sample)",
+           "A random sample of 75 cat adoptions and 75 dog adoptions from the Austin Animal Center, May 2025 to December 21, 2026.",
+           ["Sorted by species: the 75 cats come first, then the 75 dogs."]),
+    _small("neighborhoods", "neighborhoods-small", neighborhoods_small, "Austin neighborhoods (small sample)",
+           "A random sample of {n} of the {parent_n} census tracts that lie wholly or partly in Austin."),
+    _small("music-census", "music-census-18to24", music_young, "Austin Music Census, ages 18 to 24",
+           "All {n} people in the Austin Music Census who gave their age as 18 to 24. This is every such person in the file, not a sample of them. Like everyone in the census, they volunteered, so they are not a random sample of young music workers.",
+           ["Kept only the rows where AgeGroup is 18 to 24."], sampled=False),
+    _small("bike-trips", "bike-trips-small", bike_small, "MetroBike trips (small sample)",
+           "A random sample of {n} trips from the {pop} MetroBike trips taken between September 1, 2025 and May 24, 2026."),
+    _small("inspection-pairs", "inspection-pairs-small", pairs_small, "Restaurant inspections in pairs, ZIP code 78745 (small sample)",
+           "A random sample of {n} of the {z3} places in ZIP code 78745 (South Austin) that have at least two routine inspections on record."),
+    _small("neighborhood-health", "neighborhood-health-small", health_small, "Austin neighborhoods: heat, income, and life expectancy (small sample)",
+           "A random sample of {n} of the {parent_n} census tracts in Austin with no missing values in these columns."),
+])
+# Each small file is listed right after the full file it was drawn from.
+FILES = {k2: m2 for k, m in FILES.items() for k2, m2 in [(k, m)] + [(a, b) for a, b in _SMALL.items() if b["parent"] == k]}
+
+
 def cite(m):
     return f"{m['dept']}. (n.d.). {m['city']} [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026 from {PORTAL}{m['ids'][0]}"
+
+
+def same_cells(path, wb):
+    """True if the workbook already saved at path holds the same sheets and cell values as wb. An .xlsx file is a zip
+    with timestamps, so saving the same data again changes its bytes. Skipping the save keeps git quiet when nothing changed."""
+    if not path.exists():
+        return False
+    old = load_workbook(path)
+    if old.sheetnames != wb.sheetnames:
+        return False
+    # a saved file gives back None for an empty string and a datetime for a date
+    cells = lambda ws: [[c.date() if hasattr(c, "date") else (None if c == "" else c) for c in r] for r in ws.iter_rows(values_only=True)]
+    return all(cells(old[n]) == cells(wb[n]) and [c.number_format for c in old[n][2]] == [c.number_format for c in wb[n][2]] for n in wb.sheetnames)
 
 
 def write_xlsx(path, df, m, rows):
@@ -275,7 +391,8 @@ def write_xlsx(path, df, m, rows):
     for row in cb.iter_rows():
         row[0].font = Font(bold=True)
         row[-1].alignment = Alignment(wrap_text=True, vertical="top")
-    wb.save(path)
+    if not same_cells(path, wb):
+        wb.save(path)
 
 
 def main():
@@ -286,12 +403,15 @@ def main():
     # The true values for the whole population of trips, which chapters 9 and 12 compare with the random sample.
     (OUT / "bike-population.json").write_text(json.dumps({"n": pop_n, "mean": round(pop.mean(), 4), "sd": round(pop.std(ddof=0), 4)}) + "\n", encoding="utf-8", newline="\n")
     fill = dict(pop=f"{pop_n:,}", long=f"{raw_n - pop_n:,}")
+    _r, _p = restaurants(), inspection_pairs()
+    fill.update(z0=f"{(_r.ZIP == 78705).sum():,}", z1=f"{(_r.ZIP == 78702).sum():,}", z2=f"{(_r.ZIP == 78704).sum():,}", z3=f"{(_p.ZIP == 78745).sum():,}")
     page, index = [], []
     for key, m in FILES.items():
         df = m["fn"]().reset_index(drop=True)
         assert list(df.columns) == list(m["cols"]), (key, list(df.columns))
         n = f"{len(df):,}"
-        who = m["who"].format(n=n, **fill)
+        assert "parent" not in m or len(df) <= (194 if key == "restaurants-campus" else SMALL_N), key
+        who = m["who"].format(n=n, parent_n=f"{len(FILES[m['parent']]['fn']()):,}" if "parent" in m else "", **fill)
         notes = [x.format(**fill) for x in m["notes"]]
         df.to_csv(OUT / f"{key}.csv", index=False, lineterminator="\n", encoding="utf-8")
         table = [["Variable", "Level", "Meaning"]] + [[c, *m["cols"][c]] for c in df.columns]
@@ -311,15 +431,16 @@ def main():
         index.append((key, m, n, len(df.columns), kb))
         print(f"{key:16s} rows={n:>6s} cols={len(df.columns):2d} xlsx={kb}KB csv={(OUT / (key + '.csv')).stat().st_size // 1024}KB")
     (OUT / "README.md").write_text("\n".join([
-        "# Austin datasets for these readings", "", f"Small teaching files made from the [City of Austin Open Data Portal](https://data.austintexas.gov), downloaded {FROZEN} and frozen so the numbers in the readings do not change.",
+        "# Austin datasets for these readings", "", f"Teaching files made from the [City of Austin Open Data Portal](https://data.austintexas.gov), downloaded {FROZEN} and frozen so the numbers in the readings do not change.",
         "The City keeps updating its own copies. Each Excel file has a second sheet named Codebook.", "", "| Data | Codebook | One row is | Rows | City source |", "|:---|:---|:---|---:|:---|"]
         + [f"| [{m['title']}]({k}.xlsx) ([csv]({k}.csv)) | [codebook](codebooks/{k}.md) | {m['unit']} | {n} | [{m['city']}]({PORTAL}{m['ids'][0]}) |" for k, m, n, _, _ in index]
         + ["", f"**Terms.** The City offers these data free and without restriction ([terms of use]({TERMS})) and asks for credit to the City and the department. Do not try to identify any person in the data. The City makes no warranty about the data, and it does not endorse this site.",
            "", "Made by `tools/prepare_austin.py`. Do not edit these files by hand.", ""]), encoding="utf-8", newline="\n")
     head = ["---", 'title: "Data and codebooks"', 'description: "The Austin datasets used in these readings, with a codebook for each."', "---", "",
             "<!-- GENERATED by tools/prepare_austin.py. Do not edit by hand. -->", "",
-            "These are the public Austin datasets used in the readings. Each one is a small Excel file, and its second sheet is a codebook: what every column means and how it was measured.", "",
-            "The files come from the [City of Austin Open Data Portal](https://data.austintexas.gov). They were downloaded on December 21, 2026 and frozen, so your numbers will match the ones in the readings. The City keeps updating its own copies.", "",
+            "These are the public Austin datasets used in the readings. Each one is an Excel file, and its second sheet is a codebook: what every column means and how it was measured.", "",
+            f"Some files have thousands of rows. Each of those is followed by a small file of {SMALL_N} rows or fewer (194 for the places near campus), which is the one that Section 5 of a chapter (How to do it in Excel) asks you to open. A small file is one group from the full file (people aged 18 to 24, places near campus) or a random sample of it, and its codebook says which. Section 4 of a chapter uses the full file, so a small file's results differ from the chapter's numbers.", "",
+            "The files come from the [City of Austin Open Data Portal](https://data.austintexas.gov). They were downloaded on December 21, 2026 and frozen, so your numbers will match the ones the readings give for each file. The City keeps updating its own copies.", "",
             "| Dataset | One row is | Rows |", "|:---|:---|---:|"] + [f"| [{m['title']}](#{k}) | {m['unit']} | {n} |" for k, m, n, _, _ in index] + ["",
             f"The City offers the data free and without restriction and asks for credit ([terms of use]({TERMS})). Do not use the data to try to identify anyone. The City does not vouch for these files or endorse this site.", ""]
     (ROOT / "datasets.qmd").write_text("\n".join(head + page), encoding="utf-8", newline="\n")

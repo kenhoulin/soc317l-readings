@@ -97,7 +97,21 @@ def variables(data):
     c = letter(cols, "Score")
     r = f"{c}{e1}:{c}{e2}"
     step = float(f(t["m"] - 90).replace(MINUS, "-")) / float(f(t["se"], 3))
-    return {"east": pack(t, 90), "south": pack(u, 90), "west": pack(w, 90), "red": pack(red, 70),
+    # Section 5 uses the small file restaurants-two-zips.xlsx: 75 places drawn at random from each ZIP code.
+    zs = data["zips"]
+    (a1, a2, av), (b1, b2, bv) = (zip_rows(zs, z) for z in ("78702", "78704"))
+    assert (a1, a2, b1, b2) == (2, 76, 77, 151) and len(zs) == 150 and letter(data["zips_columns"], "Score") == c
+    ts, us = ztest(av, 90), ztest(bv, 90)
+    # prose: both means are below 90, the standard errors are larger than with every place, and neither test rejects at 0.05
+    assert ts["m"] < 90 and us["m"] < 90 and ts["se"] > t["se"] and us["se"] > u["se"] and ts["p"] > 0.05 and us["p"] > 0.05
+    assert 1 - N01.cdf(ts["z"]) > 0.5                      # Z.TEST returns the big side
+    assert abs(ts["m"] - t["m"]) < 0.5 and 0.8 < 90 - us["m"] < 1.3 and 0.8 < 90 - u["m"] < 1.3   # "nearly the same mean", "a gap of about a point"
+    rs = f"{c}{a1}:{c}{a2}"
+    small = {"east": pack(ts, 90), "south": pack(us, 90), "first": str(a1), "last": str(a2), "per": str(len(av)),
+             "srange": f"{c}{b1}:{c}{b2}", "upper": f(1 - N01.cdf(ts["z"]), 3),
+             "x": {"mean": f"=AVERAGE({rs})", "sd": f"=STDEV.S({rs})", "n": f"=COUNT({rs})", "ztest": f"=Z.TEST({rs},90)",
+                   "two": f"=2*MIN(Z.TEST({rs},90),1-Z.TEST({rs},90))"}}
+    return {"sm": small, "east": pack(t, 90), "south": pack(u, 90), "west": pack(w, 90), "red": pack(red, 70),
             "rounded": f(step), "col": c, "zipcol": letter(cols, "ZIP"), "first": str(e1), "last": str(e2),
             "sfirst": str(s1), "slast": str(s2), "range": r, "srange": f"{c}{s1}:{c}{s2}",
             "min": f(min(ev), 0), "max": f(max(ev), 0), "upper": f(1 - N01.cdf(t["z"]), 3),

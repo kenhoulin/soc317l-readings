@@ -173,8 +173,8 @@ So the allowance was far too generous. Taking gold out of the heavy coins makes 
 ::: {.callout-note}
 ## About the data
 
-- **Bike trips (Section 4).** **Who:** a random sample of {{< var ch09.trip.n >}} trips from the {{< var ch09.true.N >}} MetroBike trips taken between September 1, 2025, and May 24, 2026. One row is a trip, not a person. **What:** `Minutes`, the length of the trip (trips longer than 120 minutes are left out). **Source:** {{< var src.trips.cite >}} [Austin MetroBike Trips on the City of Austin Open Data Portal]({{< var src.trips.url >}}). [Download bike-trips.xlsx](../datasets/bike-trips.xlsx) or read the [bike trips codebook](../datasets.qmd#bike-trips).
-- **Restaurant inspections (Sections 2 and 3).** **Who:** all {{< var ch09.N >}} places that serve food in the Austin area, each at its latest routine inspection, December 2023 to November 2026. One row is a place, not a person. **What:** `Score`, out of 100. Follow-up inspections are left out. **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City of Austin Open Data Portal]({{< var src.food.url >}}). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurants codebook](../datasets.qmd#restaurants).
+- **Bike trips (Section 4).** **Who:** a random sample of {{< var ch09.trip.n >}} trips from the {{< var ch09.true.N >}} MetroBike trips taken between September 1, 2025, and May 24, 2026. One row is a trip, not a person. **What:** `Minutes`, the length of the trip (trips longer than 120 minutes are left out). **Source:** {{< var src.trips.cite >}} [Austin MetroBike Trips on the City of Austin Open Data Portal]({{< var src.trips.url >}}). [Download bike-trips-small.xlsx](../datasets/bike-trips-small.xlsx), {{< var src.trips_s.n >}} of these trips, drawn at random for Section 5, or read the [bike trips codebook](../datasets.qmd#bike-trips), where the full file is.
+- **Restaurant inspections (Sections 2 and 3).** **Who:** all {{< var ch09.N >}} places that serve food in the Austin area, each at its latest routine inspection, December 2023 to November 2026. One row is a place, not a person. **What:** `Score`, out of 100. Follow-up inspections are left out. **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City of Austin Open Data Portal]({{< var src.food.url >}}). [Download restaurants-campus.xlsx](../datasets/restaurants-campus.xlsx), the {{< var src.food_s.n >}} of these places near campus (ZIP code 78705), for Section 5, or read the [restaurants codebook](../datasets.qmd#restaurants), where the full file is.
 :::
 
 Back to real life, with one sample and no answer key, at least for a moment. The {{< var ch09.trip.n >}} trips lasted {{< var ch09.trip.mean >}} minutes on average, with a standard deviation of {{< var ch09.trip.s >}} minutes. How far is that average likely to be from the average for all the trips?
@@ -222,22 +222,24 @@ The Gates Foundation moved away from the strategy in 2005. A look at the bottom 
 
 ## 5. How to do it in Excel
 
-Excel has no function called "standard error." You build it from two you already know and one new one, `SQRT`. Download [`bike-trips.xlsx`](../datasets/bike-trips.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `Minutes` is in column {{< var ch09.colm >}} of the `Trips` sheet.
+Excel has no function called "standard error." You build it from two you already know and one new one, `SQRT`. Download [`bike-trips-small.xlsx`](../datasets/bike-trips-small.xlsx) and open it. It holds {{< var ch09.sm.n >}} of Section 4's {{< var ch09.trip.n >}} trips, picked at random, so that you can see the whole sheet. If Excel shows Protected View, click Enable Editing. `Minutes` is in column {{< var ch09.colm >}} of the `Trips` sheet.
 
 | You want | Type this | You get |
 |---|---|---|
-| The mean | <code>{{< var ch09.x.mean >}}</code> | {{< var ch09.trip.mean >}} |
-| The standard deviation | <code>{{< var ch09.x.sd >}}</code> | {{< var ch09.trip.s >}} |
-| The sample size | <code>{{< var ch09.x.n >}}</code> | {{< var ch09.trip.n >}} |
-| The standard error | <code>{{< var ch09.x.se >}}</code> | {{< var ch09.trip.se >}} |
+| The mean | <code>{{< var ch09.sm.x.mean >}}</code> | {{< var ch09.sm.mean >}} |
+| The standard deviation | <code>{{< var ch09.sm.x.sd >}}</code> | {{< var ch09.sm.s >}} |
+| The sample size | <code>{{< var ch09.sm.x.n >}}</code> | {{< var ch09.sm.n >}} |
+| The standard error | <code>{{< var ch09.sm.x.se >}}</code> | {{< var ch09.sm.se >}} |
 
 `SQRT` takes a square root. The last formula is the standard error exactly as Section 3 writes it: the standard deviation, a slash, and the square root of n. All of it works in Google Sheets.
+
+Compare the last line with Section 4. With {{< var ch09.trip.n >}} trips the standard error was {{< var ch09.trip.se >}} minutes. With {{< var ch09.sm.n >}} it is {{< var ch09.sm.se >}}. The standard deviation hardly moved, but n is smaller, so the mean of this file is a less steady estimate.
 
 - Use `COUNT`, not the number of rows. Blank cells do not count toward n.
 - Watch the parentheses. `=STDEV.S(...)/SQRT(COUNT(...))` divides by the square root. `=SQRT(STDEV.S(...)/COUNT(...))` is a different number and is wrong.
 - If your standard error is larger than your standard deviation, stop. That can never happen.
 
-**Play the clipboard game yourself.** Open [`restaurants.xlsx`](../datasets/restaurants.xlsx), where `Score` is in column {{< var ch09.col >}}. In an empty column, such as G, type <code>{{< var ch09.game >}}</code>. It picks four scores at random and averages them. Copy it down 200 rows, select those cells, and insert a histogram. Every time you press F9, you get 200 new samples. With only four scores each, the pile still leans left.
+**Play the clipboard game yourself.** Open [`restaurants-campus.xlsx`](../datasets/restaurants-campus.xlsx), which holds all {{< var ch09.sm.food_n >}} places in ZIP code 78705, near campus. `Score` is in column {{< var ch09.col >}}. In an empty column, such as G, type <code>{{< var ch09.sm.game >}}</code>. It picks four scores at random and averages them. Copy it down 200 rows, select those cells, and insert a histogram. Every time you press F9, you get 200 new samples. With only four scores each, the pile still leans left.
 
 ## 6. Try it yourself: interactive
 

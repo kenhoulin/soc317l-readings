@@ -305,8 +305,8 @@ To test his mathematics, he ran a simulation by hand. He wrote the height and fi
 
 ::: {.callout-note}
 ## About the data
-- **Adopted dogs.** **Who:** {{< var src.dogs.n >}} dog adoptions from the Austin Animal Center, May 2025 to December 21, 2026: every recorded adoption since the shelter changed computer systems. It is a complete record of that period, not a random sample. One row is one adoption, so a dog that came back and was adopted again appears more than once. Transfers, returns to owners, and deaths are not in the file. **What:** each dog's color, age, and days in the shelter, among other things. **Source:** {{< var src.dogs.cite >}} [Austin Animal Center Outcomes, City of Austin Open Data Portal]({{< var src.dogs.url >}}). [Download adopted-dogs.xlsx](../datasets/adopted-dogs.xlsx) or read the [adopted dogs codebook](../datasets.qmd#adopted-dogs).
-- **Music census.** **Who:** {{< var src.music.n >}} people who work in Austin music and answered the 2022 Austin Music Census ({{< var ch04.stay.n >}} answered the question used here). They volunteered, so it is not a random sample. **What:** their plans to stay in Austin, among other things. **Source:** {{< var src.music.cite >}} [2022 Music Census, City of Austin Open Data Portal]({{< var src.music.url >}}). [Download music-census.xlsx](../datasets/music-census.xlsx) or read the [music census codebook](../datasets.qmd#music-census).
+- **Adopted dogs.** **Who:** {{< var src.dogs.n >}} dog adoptions from the Austin Animal Center, May 2025 to December 21, 2026: every recorded adoption since the shelter changed computer systems. It is a complete record of that period, not a random sample. One row is one adoption, so a dog that came back and was adopted again appears more than once. Transfers, returns to owners, and deaths are not in the file. **What:** each dog's color, age, and days in the shelter, among other things. **Source:** {{< var src.dogs.cite >}} [Austin Animal Center Outcomes, City of Austin Open Data Portal]({{< var src.dogs.url >}}). [Download adopted-dogs-small.xlsx](../datasets/adopted-dogs-small.xlsx), {{< var src.dogs_s.n >}} of these adoptions, drawn at random for Section 5, or read the [adopted dogs codebook](../datasets.qmd#adopted-dogs), where the full file is.
+- **Music census.** **Who:** {{< var src.music.n >}} people who work in Austin music and answered the 2022 Austin Music Census ({{< var ch04.stay.n >}} answered the question used here). They volunteered, so it is not a random sample. **What:** their plans to stay in Austin, among other things. **Source:** {{< var src.music.cite >}} [2022 Music Census, City of Austin Open Data Portal]({{< var src.music.url >}}). [Download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), the {{< var src.music_s.n >}} of these people who gave their age as 18 to 24, a file small enough to see whole, or read the [music census codebook](../datasets.qmd#music-census), where the full file is.
 
 Blank answers are left out of each calculation, and every number below is computed from these files.
 :::
@@ -344,23 +344,25 @@ The lesson for this chapter: an average describes a group. It can describe nobod
 
 ## 5. How to do it in Excel
 
-[Download adopted-dogs.xlsx](../datasets/adopted-dogs.xlsx) and open it in Excel. If Excel shows Protected View, click **Enable Editing**. The first row holds the variable names, and the {{< var src.dogs.n >}} adoptions are in rows 2 to {{< var ch04.days.last_row >}}. `DaysInShelter` is in column {{< var ch04.days.col >}}. Type each formula into an empty cell to the right of the data and press Enter. If you use a different file, check its column letters first.
+The full file of {{< var src.dogs.n >}} adoptions is a long sheet, so for practice use a small one: [adopted-dogs-small.xlsx](../datasets/adopted-dogs-small.xlsx) holds {{< var ch04.sm.n >}} of those adoptions, picked at random. Download it and open it in Excel. If Excel shows Protected View, click **Enable Editing**. The first row holds the variable names, and the {{< var ch04.sm.n >}} adoptions are in rows 2 to {{< var ch04.sm.last_row >}}. `DaysInShelter` is in column {{< var ch04.sm.col >}}. Type each formula into an empty cell to the right of the data and press Enter. The last column shows what it returns for this file. If you use a different file, check its column letters first.
 
-| You want | Type this |
-|---|---|
-| Count of answers | <code>{{< var ch04.formula.n >}}</code> |
-| Mean | <code>{{< var ch04.formula.mean >}}</code> |
-| Median | <code>{{< var ch04.formula.median >}}</code> |
-| Mode | <code>{{< var ch04.formula.mode >}}</code> |
-| Range | <code>{{< var ch04.formula.range >}}</code> |
-| Standard deviation (sample) | <code>{{< var ch04.formula.sd >}}</code> |
-| Variance (sample) | <code>{{< var ch04.formula.var >}}</code> |
+| You want | Type this | You get |
+|---|---|---|
+| Count of answers | <code>{{< var ch04.sm.formula.n >}}</code> | {{< var ch04.sm.n >}} |
+| Mean | <code>{{< var ch04.sm.formula.mean >}}</code> | {{< var ch04.sm.mean >}} |
+| Median | <code>{{< var ch04.sm.formula.median >}}</code> | {{< var ch04.sm.median >}} |
+| Mode | <code>{{< var ch04.sm.formula.mode >}}</code> | {{< var ch04.sm.mode >}} |
+| Range | <code>{{< var ch04.sm.formula.range >}}</code> | {{< var ch04.sm.range >}} |
+| Standard deviation (sample) | <code>{{< var ch04.sm.formula.sd >}}</code> | {{< var ch04.sm.sd >}} |
+| Variance (sample) | <code>{{< var ch04.sm.formula.var >}}</code> | {{< var ch04.sm.var >}} |
+
+These are not Section 4's numbers, and they should not be. Section 4 used all {{< var src.dogs.n >}} adoptions, where the mean is {{< var ch04.days.mean >}} days and the median is {{< var ch04.days.median >}}. A random {{< var ch04.sm.n >}} of them tell the same story with slightly different numbers: the mode is below the median, the median is far below the mean, and the standard deviation is larger than the mean.
 
 A few things to know:
 
 - `MODE.SNGL` returns one mode. If several values tie, Excel returns the one that comes first in the list. If no value repeats, it shows an error (#N/A).
 - Use `STDEV.S` for a sample. The `.S` is for sample and divides by n − 1. Use `STDEV.P` (and `VAR.P`) only when your data are the whole population, such as every member of a small club you want to describe. `.P` is for population and divides by n. When a question does not say, use `STDEV.S`.
-- Compare your answers with section 4. If they differ, look for a range that starts or stops in the wrong row.
+- Compare your answers with the last column of the table. If they differ, look for a range that starts or stops in the wrong row.
 
 ### Blank cells, and check before you trust a mean
 

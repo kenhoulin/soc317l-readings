@@ -186,7 +186,7 @@ The judge's order does not say "never use a chatbot." It says there is nothing w
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. **What:** each place's most recent routine inspection, with its score out of 100, from inspections between December 2023 and November 2026. The file covers every place with a usable score from a routine inspection in the City's file for that period. It is not a random sample. **Source:** {{< var src.food.cite >}} ([Food Establishment Inspection Scores, City of Austin Open Data Portal]({{< var src.food.url >}})). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurant inspections codebook](../datasets.qmd#restaurants).
+**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. **What:** each place's most recent routine inspection, with its score out of 100, from inspections between December 2023 and November 2026. The file covers every place with a usable score from a routine inspection in the City's file for that period. It is not a random sample. **Source:** {{< var src.food.cite >}} ([Food Establishment Inspection Scores, City of Austin Open Data Portal]({{< var src.food.url >}})). [Download restaurants-campus.xlsx](../datasets/restaurants-campus.xlsx), the {{< var src.food_s.n >}} of these places near campus (ZIP code 78705), for Section 5, or read the [restaurant inspections codebook](../datasets.qmd#restaurants), where the full file is.
 :::
 
 Now the same path on real data, with a claim you might hear over dinner: "Austin restaurants are filthy." Is that true?
@@ -231,11 +231,11 @@ Excel could produce every number in this section in under a second. It could not
 
 ## 5. How to do it in Excel
 
-The inspection file is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. Download the file and open it. If Excel shows Protected View, click Enable Editing. The data are on the sheet named **Restaurants**, and a second sheet holds the codebook, which says what each column means.
+Section 4 used all {{< var ch01.food.n >}} places. That is a long sheet to scroll through, so for practice you will use a small one about places you may know: [restaurants-campus.xlsx](../datasets/restaurants-campus.xlsx) holds every place in ZIP code 78705, which covers West Campus and the blocks north of campus: {{< var ch01.sm.n >}} of them. You will find coffee shops, taco places, and the kitchens of dorms and co-ops. It is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. Download the file and open it. If Excel shows Protected View, click Enable Editing. The data are on the sheet named **Restaurants**, and a second sheet holds the codebook, which says what each column means.
 
-- **Each row is one place.** Row 1 is different: it holds the names of the columns. So the first place is in row 2, and a file of {{< var ch01.food.n >}} places ends in row {{< var ch01.food.last_row >}}.
-- **Each column is one variable,** which means one thing recorded about every place. The file has {{< var ch01.food.n_cols >}} columns. Column A is `Restaurant`, column B is `ZIP`, column C is `InspectionDate`, column {{< var ch01.food.col >}} is `Score`, and column E is `Color`, the City's color band.
-- **Each cell is one place's value for one variable.** Cell {{< var ch01.food.col >}}2 is the first place's score.
+- **Each row is one place.** Row 1 is different: it holds the names of the columns. So the first place is in row 2, and a file of {{< var ch01.sm.n >}} places ends in row {{< var ch01.sm.last_row >}}.
+- **Each column is one variable,** which means one thing recorded about every place. The file has {{< var ch01.sm.n_cols >}} columns. Column A is `Restaurant`, column B is `ZIP`, column C is `InspectionDate`, column {{< var ch01.sm.col >}} is `Score`, and column E is `Color`, the City's color band.
+- **Each cell is one place's value for one variable.** Cell {{< var ch01.sm.col >}}2 is the first place's score.
 
 The small table that follows shows how the first four columns of such a sheet are laid out. Read across a row to see one place. Read down a column to see one variable.
 
@@ -249,22 +249,22 @@ The small table that follows shows how the first four columns of such a sheet ar
 Now one formula. The question: what is the mean inspection score?
 
 1. Click an **empty** cell, on the same sheet to the right of the data or on a new sheet.
-2. Type <code>{{< var ch01.food.formula_mean >}}</code> and press Enter.
-3. Read the result. For this file it is {{< var ch01.food.mean >}}.
+2. Type <code>{{< var ch01.sm.formula_mean >}}</code> and press Enter.
+3. Read the result. For this file it is {{< var ch01.sm.mean >}}. Section 4's mean for all {{< var ch01.food.n >}} places is {{< var ch01.food.mean >}}. The two numbers describe different groups, the places near campus and every place in the Austin area, so they need not agree. Here they are close: kitchens near campus score about as well as kitchens elsewhere.
 
 Take the formula apart the way section 3 takes apart every formula.
 
 - **The equals sign** tells Excel that this is a calculation and not a word. Leave it out and Excel shows exactly what you typed.
 - **AVERAGE** is the name of a function, a calculation Excel already knows. This one finds the mean: it adds the values up and divides by how many there are.
 - **Restaurants!** means "on the sheet named Restaurants."
-- **{{< var ch01.food.col >}}2:{{< var ch01.food.col >}}{{< var ch01.food.last_row >}}** is a range: every cell from {{< var ch01.food.col >}}2 down to {{< var ch01.food.col >}}{{< var ch01.food.last_row >}}. That is every place's score, without the column name in row 1. (This is Excel's word for a block of cells. In [chapter 4](04-center-spread.qmd), "range" also names a summary.) The dollar signs in the formula keep the range from shifting if you copy the formula somewhere else.
+- **{{< var ch01.sm.col >}}2:{{< var ch01.sm.col >}}{{< var ch01.sm.last_row >}}** is a range: every cell from {{< var ch01.sm.col >}}2 down to {{< var ch01.sm.col >}}{{< var ch01.sm.last_row >}}. That is every place's score, without the column name in row 1. (This is Excel's word for a block of cells. In [chapter 4](04-center-spread.qmd), "range" also names a summary.) The dollar signs in the formula keep the range from shifting if you copy the formula somewhere else.
 
-Typed on the Restaurants sheet itself, the short form <code>=AVERAGE({{< var ch01.food.short_range >}})</code> gives the same answer. Later chapters use the short form, so type their formulas on the data sheet, to the right of the data.
+Typed on the Restaurants sheet itself, the short form <code>=AVERAGE({{< var ch01.sm.short_range >}})</code> gives the same answer. Later chapters use the short form, so type their formulas on the data sheet, to the right of the data.
 
-Excel did the summary step: it added up all {{< var ch01.food.n >}} scores ({{< var ch01.food.sum >}} points in total) and divided by {{< var ch01.food.n >}}. Everything else on the path was your work. You chose the question, you chose column {{< var ch01.food.col >}} and not another column, you told it where the data start and stop, and you are the one who has to say what {{< var ch01.food.mean >}} means. The mean is in the Green band, yet about one place in three scored below 90. Three checks are worth making every time:
+Excel did the summary step: it added up all {{< var ch01.sm.n >}} scores ({{< var ch01.sm.sum >}} points in total) and divided by {{< var ch01.sm.n >}}. Everything else on the path was your work. You chose the question, you chose column {{< var ch01.sm.col >}} and not another column, you told it where the data start and stop, and you are the one who has to say what {{< var ch01.sm.mean >}} means. The mean is in the Green band, yet {{< var ch01.sm.below_n >}} of the {{< var ch01.sm.n >}} places scored below 90. Three checks are worth making every time:
 
-- **Does the range cover all the rows and only the rows?** A range that stops at row {{< var ch01.food.short_stop >}} quietly drops the last ten places. Excel will not complain.
-- **Is the answer believable?** No score can be above 100. Here the lowest score in the file is {{< var ch01.food.min >}} and the highest is {{< var ch01.food.max >}}, so a mean of {{< var ch01.food.mean >}} sits between them. If the mean came out as 900, something would be wrong with the data or the range.
+- **Does the range cover all the rows and only the rows?** A range that stops at row {{< var ch01.sm.short_stop >}} quietly drops the last ten places. Excel will not complain.
+- **Is the answer believable?** No score can be above 100. Here the lowest score in the file is {{< var ch01.sm.min >}} and the highest is {{< var ch01.sm.max >}}, so a mean of {{< var ch01.sm.mean >}} sits between them. If the mean came out as 900, something would be wrong with the data or the range.
 - **What about blanks?** `AVERAGE` skips empty cells. A cell with 0 typed in it is not empty, and it counts.
 
 ::: {.box .funfact}

@@ -324,4 +324,25 @@ def variables(data):
         "bpm_count": f"=COUNT({b})", "bpm_rows": f"=ROWS({b})", "bpm_blank": f"=COUNTBLANK({b})",
         "bpm_mean": f"=AVERAGE({b})", "bpm_median": f"=MEDIAN({b})", "bpm_max": f"=MAX({b})",
     }
+
+    # --- Section 5 (How to do it in Excel) uses the small file adopted-dogs-small.xlsx.
+    sm = [float(r["DaysInShelter"]) for r in data["dogs_s"]]
+    k = len(sm)
+    assert k == len(data["dogs_s"]) <= 150
+    sc = col_letter(data["dogs_s_columns"].index("DaysInShelter"))
+    s = f"{sc}2:{sc}{k + 1}"
+    tally = {}
+    for v in sm:
+        tally[v] = tally.get(v, 0) + 1
+    smodes = [v for v in tally if tally[v] == max(tally.values())]
+    assert len(smodes) == 1, "MODE.SNGL returns the first of tied modes; the prose gives one mode"
+    # prose: the same picture as the full file (mode < median < mean, SD larger than the mean)
+    assert smodes[0] < st.median(sm) < st.mean(sm) < st.stdev(sm)
+    out["sm"] = {
+        "n": str(k), "col": sc, "last_row": str(k + 1),
+        "mean": f"{st.mean(sm):.2f}", "median": plain(st.median(sm)), "mode": plain(smodes[0]),
+        "range": commas(max(sm) - min(sm)), "sd": f"{st.stdev(sm):.2f}", "var": commas(st.variance(sm), 2),
+        "formula": {"n": f"=COUNT({s})", "mean": f"=AVERAGE({s})", "median": f"=MEDIAN({s})", "mode": f"=MODE.SNGL({s})",
+                    "range": f"=MAX({s})-MIN({s})", "sd": f"=STDEV.S({s})", "var": f"=VAR.S({s})"},
+    }
     return out

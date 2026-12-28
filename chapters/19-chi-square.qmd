@@ -167,7 +167,7 @@ The p-value also assumes a random sample.
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var ch19.tot.n >}} people who work in Austin music, answered an online survey in 2022, and said both that they own or rent and what they plan to do. It is called a census, but people volunteered, so it is not a random sample. **What:** `Housing` (homeowner or renter) and `StayInAustin`. We put "Definitely Yes" and "Maybe Yes" together as *stay*, and "Definitely No" and "Maybe No" as *leave*. **Source:** {{< var src.music.cite >}} [2022 Music Census on the City's data portal]({{< var src.music.url >}}). [Download music-census.xlsx](../datasets/music-census.xlsx) or read the [music-census codebook](../datasets.qmd#music-census). The bike trips in Section 3 are a random sample of {{< var src.trips.n >}} trips: [bike-trips.xlsx](../datasets/bike-trips.xlsx), [bike-trips codebook](../datasets.qmd#bike-trips).
+**Who:** {{< var ch19.tot.n >}} people who work in Austin music, answered an online survey in 2022, and said both that they own or rent and what they plan to do. It is called a census, but people volunteered, so it is not a random sample. **What:** `Housing` (homeowner or renter) and `StayInAustin`. We put "Definitely Yes" and "Maybe Yes" together as *stay*, and "Definitely No" and "Maybe No" as *leave*. **Source:** {{< var src.music.cite >}} [2022 Music Census on the City's data portal]({{< var src.music.url >}}). [Download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), the {{< var src.music_s.n >}} of these people who gave their age as 18 to 24, for Section 5, or read the [music-census codebook](../datasets.qmd#music-census), where the full file is. The bike trips in Section 3 are a random sample of {{< var src.trips.n >}} trips: [bike-trips.xlsx](../datasets/bike-trips.xlsx), [bike-trips codebook](../datasets.qmd#bike-trips).
 :::
 
 ### Who plans to stay?
@@ -250,28 +250,27 @@ Chi-square takes three steps: count, work out what was expected, and compare.
 
 ### One variable: the bike trips
 
-[Download bike-trips.xlsx](../datasets/bike-trips.xlsx), open it, and click Enable Editing if you see Protected View. `Weekday` is in column {{< var ch19.col.w >}}. Type the seven days into K2 to K8, Monday first, spelled as they are in the file.
+[Download bike-trips-small.xlsx](../datasets/bike-trips-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch19.sm.n >}} of Section 3's {{< var src.trips.n >}} trips, picked at random, so that you can see the whole sheet. `Weekday` is in column {{< var ch19.col.w >}}. Type the seven days into K2 to K8, Monday first, spelled as they are in the file.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
-| L2 | Observed | <code>{{< var ch19.x.day >}}</code>, then fill down to L8 | {{< var ch19.days.mon >}}, … |
-| M2 | Expected | `=SUM($L$2:$L$8)/7`, then fill down to M8 | {{< var ch19.q.e >}}, … |
-| L10 | p | `=CHISQ.TEST(L2:L8,M2:M8)` | {{< var ch19.q.p >}} |
-| L11 | χ² | `=SUMPRODUCT((L2:L8-M2:M8)^2/M2:M8)` | {{< var ch19.q.chi >}} |
+| L2 | Observed | <code>{{< var ch19.x.sm_day >}}</code>, then fill down to L8 | {{< var ch19.sm.days.mon >}}, … |
+| M2 | Expected | `=SUM($L$2:$L$8)/7`, then fill down to M8 | {{< var ch19.sm.q.e >}}, … |
+| L10 | p | `=CHISQ.TEST(L2:L8,M2:M8)` | {{< var ch19.sm.q.p >}} |
+| L11 | χ² | `=SUMPRODUCT((L2:L8-M2:M8)^2/M2:M8)` | {{< var ch19.sm.q.chi >}} |
 
-`CHISQ.TEST` wants the observed counts first and the expected counts second, and it returns the **p-value**, not χ². `SUMPRODUCT` runs the formula from Section 3 over all the cells at once. You need it because a report has to give χ² as well.
+`CHISQ.TEST` wants the observed counts first and the expected counts second, and it returns the **p-value**, not χ². `SUMPRODUCT` runs the formula from Section 3 over all the cells at once. You need it because a report has to give χ² as well. With all {{< var src.trips.n >}} trips, Section 3 got χ² = {{< var ch19.q.chi >}} and p = {{< var ch19.q.p >}}. Your {{< var ch19.sm.n >}} trips give other numbers and the same decision: fail to reject.
 
 ### Two variables: housing and plans
 
-[Download music-census.xlsx](../datasets/music-census.xlsx). `Housing` is in column {{< var ch19.col.h >}} and `StayInAustin` in column {{< var ch19.col.s >}}. Build the table with headings Stay, Unsure, and Leave in L1 to N1, and Homeowner and Renter in K2 and K3.
+Chi-square works from counts, so you do not need the {{< var src.music.n >}} rows of the music census. On a blank sheet, type Section 4's table of observed counts: headings Stay, Unsure, and Leave in L1 to N1, and Homeowner and Renter in K2 and K3.
 
-| Cell | Type this | You get |
-|---|-----------------|---|
-| L2 | <code>{{< var ch19.x.stay >}}</code> | {{< var ch19.own.stay >}} |
-| M2 | <code>{{< var ch19.x.unsure >}}</code> | {{< var ch19.own.unsure >}} |
-| N2 | <code>{{< var ch19.x.leave >}}</code> | {{< var ch19.own.leave >}} |
+| Row | L (Stay) | M (Unsure) | N (Leave) |
+|---|---:|---:|---:|
+| 2 (Homeowner) | {{< var ch19.own.stay >}} | {{< var ch19.own.unsure >}} | {{< var ch19.own.leave >}} |
+| 3 (Renter) | {{< var ch19.rent.stay >}} | {{< var ch19.rent.unsure >}} | {{< var ch19.rent.leave >}} |
 
-The star means "anything," so `"*Yes"` counts both "Definitely Yes" and "Maybe Yes." In row 3, use the same three formulas with "Renter" in place of "Homeowner." Then add the totals: O2 is `=SUM(L2:N2)`, filled down to O3, and L4 is `=SUM(L2:L3)`, filled right to O4.
+Then add the totals: O2 is `=SUM(L2:N2)`, filled down to O3, and L4 is `=SUM(L2:L3)`, filled right to O4.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
@@ -280,6 +279,8 @@ The star means "anything," so `"*Yes"` counts both "Definitely Yes" and "Maybe Y
 | L11 | χ² | `=SUMPRODUCT((L2:N3-L7:N8)^2/L7:N8)` | {{< var ch19.c.chi >}} |
 
 The dollar signs keep the right pieces in place while you fill: `$O2` always takes the row total, and `L$4` always takes the column total. If your expected counts do not add up to the same totals as the observed ones, a dollar sign is missing.
+
+**Counting from rows.** When you have rows and not a table, `COUNTIFS` fills each cell: it counts the rows that meet two conditions at once. To try it, [download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), which holds the {{< var ch19.sm.music_n >}} people in the census who gave their age as 18 to 24. `Housing` is in column {{< var ch19.col.h >}} and `StayInAustin` in column {{< var ch19.col.s >}}, so <code>{{< var ch19.x.sm_stay >}}</code> returns {{< var ch19.sm.rent_stay >}}, the renters who plan to stay. The star means "anything," so `"*Yes"` counts both "Definitely Yes" and "Maybe Yes." Do not run the test on that file, though. Only one of its {{< var ch19.sm.music_n >}} people owns a home, so the smallest expected count would be {{< var ch19.sm.min_exp >}}, and chi-square needs expected counts of at least 5.
 
 
 ::: {.box .watchout}

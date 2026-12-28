@@ -152,7 +152,7 @@ The slope of income ({{< var ch18.m2.i.b2 >}}) looks much larger than the slope 
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var ch18.n >}} census tracts, neighborhoods of roughly 4,000 people. The rows are neighborhoods, not people. **What:** life expectancy at birth in years (`LifeExpectancy`), highest surface temperature in summer 2024 (`SurfaceTempF`), median household income in units of \$10,000 (`Income10K`), and the percent of adults without a high school diploma (`NoDiplomaPct`). Surface temperature comes from satellite images, and pavement gets much hotter than the air. Income and education are survey estimates. Tracts with a missing value are left out. These are nearly all the tracts in the city, so read each p as asking whether chance could produce such a pattern among this many places ([Chapter 16](16-correlation-inference.qmd)). **Source:** {{< var src.health.cite >}} [Levers of Economic Mobility Index on the City's data portal]({{< var src.health.url >}}). [Download neighborhood-health.xlsx](../datasets/neighborhood-health.xlsx) or read the [neighborhood-health codebook](../datasets.qmd#neighborhood-health).
+**Who:** {{< var ch18.n >}} census tracts, neighborhoods of roughly 4,000 people. The rows are neighborhoods, not people. **What:** life expectancy at birth in years (`LifeExpectancy`), highest surface temperature in summer 2024 (`SurfaceTempF`), median household income in units of \$10,000 (`Income10K`), and the percent of adults without a high school diploma (`NoDiplomaPct`). Surface temperature comes from satellite images, and pavement gets much hotter than the air. Income and education are survey estimates. Tracts with a missing value are left out. These are nearly all the tracts in the city, so read each p as asking whether chance could produce such a pattern among this many places ([Chapter 16](16-correlation-inference.qmd)). **Source:** {{< var src.health.cite >}} [Levers of Economic Mobility Index on the City's data portal]({{< var src.health.url >}}). [Download neighborhood-health-small.xlsx](../datasets/neighborhood-health-small.xlsx), {{< var src.health_s.n >}} of these neighborhoods, drawn at random for Section 5, or read the [neighborhood-health codebook](../datasets.qmd#neighborhood-health), where the full file is.
 :::
 
 Life expectancy in these neighborhoods averages {{< var ch18.lmean >}} years, but it runs from {{< var ch18.lmin >}} to {{< var ch18.lmax >}}. That is a gap of twenty years inside one city. Surface temperatures run from {{< var ch18.tmin >}} to {{< var ch18.tmax >}} degrees.
@@ -231,15 +231,15 @@ Think about what that does to our regression. Income and heat are not two separa
 
 ## 5. How to do it in Excel
 
-Multiple regression uses the **Analysis ToolPak**, which you switched on in [Chapter 15](15-anova.qmd). [Download neighborhood-health.xlsx](../datasets/neighborhood-health.xlsx), open it, and click Enable Editing if you see Protected View. `LifeExpectancy` is in column B, `SurfaceTempF` in C, `Income10K` in D, and `NoDiplomaPct` in E.
+Multiple regression uses the **Analysis ToolPak**, which you switched on in [Chapter 15](15-anova.qmd). [Download neighborhood-health-small.xlsx](../datasets/neighborhood-health-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch18.sm.n >}} of Section 4's {{< var ch18.n >}} neighborhoods, picked at random, so that you can see the whole sheet. `LifeExpectancy` is in column B, `SurfaceTempF` in C, `Income10K` in D, and `NoDiplomaPct` in E.
 
 1. On the Data tab, click **Data Analysis**, choose **Regression**, and click OK.
-2. **Input Y Range:** <code>{{< var ch18.x.y >}}</code>. Y first, again.
-3. **Input X Range:** <code>{{< var ch18.x.x >}}</code>. Select *both* X columns at once. They must be next to each other.
+2. **Input Y Range:** <code>{{< var ch18.sm.x.y >}}</code>. Y first, again.
+3. **Input X Range:** <code>{{< var ch18.sm.x.x >}}</code>. Select *both* X columns at once. They must be next to each other.
 4. Check **Labels**, because row 1 holds names.
 5. **Output Range:** click the circle, then the box, then cell H1. Click OK.
 
-For heat alone, use <code>{{< var ch18.x.x1 >}}</code> as the X range. For all three predictors, use <code>{{< var ch18.x.x3 >}}</code>.
+For heat alone, use <code>{{< var ch18.sm.x.x1 >}}</code> as the X range. For all three predictors, use <code>{{< var ch18.sm.x.x3 >}}</code>.
 
 Excel prints three tables. Read them in this order.
 
@@ -247,22 +247,24 @@ Excel prints three tables. Read them in this order.
 
 | Row | Coefficients | Standard Error | t Stat | P-value |
 |:---|---:|---:|---:|---:|
-| Intercept | {{< var ch18.m2.a.b >}} | {{< var ch18.m2.a.se >}} | {{< var ch18.m2.a.t >}} | {{< var ch18.m2.a.p >}} |
-| SurfaceTempF | {{< var ch18.m2.t.b >}} | {{< var ch18.m2.t.se >}} | {{< var ch18.m2.t.t >}} | {{< var ch18.m2.t.p >}} |
-| Income10K | {{< var ch18.m2.i.b >}} | {{< var ch18.m2.i.se >}} | {{< var ch18.m2.i.t >}} | {{< var ch18.m2.i.p >}} |
+| Intercept | {{< var ch18.sm.m2.a.b >}} | {{< var ch18.sm.m2.a.se >}} | {{< var ch18.sm.m2.a.t >}} | {{< var ch18.sm.m2.a.p >}} |
+| SurfaceTempF | {{< var ch18.sm.m2.t.b >}} | {{< var ch18.sm.m2.t.se >}} | {{< var ch18.sm.m2.t.t >}} | {{< var ch18.sm.m2.t.p >}} |
+| Income10K | {{< var ch18.sm.m2.i.b >}} | {{< var ch18.sm.m2.i.se >}} | {{< var ch18.sm.m2.i.t >}} | {{< var ch18.sm.m2.i.p >}} |
+
+These coefficients are close to Section 4's, which came from all {{< var ch18.n >}} neighborhoods (heat {{< var ch18.m2.t.b >}}, income {{< var ch18.m2.i.b >}}), and they tell the same story: with income held constant, heat's slope could be chance, and income's could not.
 
 The P-values are two-tailed already. To the right, Lower 95% and Upper 95% give a confidence interval for each slope. An interval that includes 0 goes with a p above 0.05. (Excel prints them twice, in case you asked for a second confidence level.) The intercept's p-value is rarely interesting.
 
-Excel prints tiny p-values in scientific notation, as in [Chapter 15](15-anova.qmd). For income it shows {{< var ch18.m2.i.pexcel >}}, which is {{< var ch18.m2.i.pplain >}}, so p < 0.001. For the intercept it shows {{< var ch18.m2.a.pexcel >}}.
+Excel prints tiny p-values in scientific notation, as in [Chapter 15](15-anova.qmd). For income it shows {{< var ch18.sm.m2.i.pexcel >}}, which is {{< var ch18.sm.m2.i.pplain >}}, so p < 0.001. For the intercept it shows {{< var ch18.sm.m2.a.pexcel >}}.
 
-**The top table** gives R Square ({{< var ch18.m2.r2 >}}), Adjusted R Square ({{< var ch18.m2.adj >}}), Standard Error (the typical miss, in years), and Observations. Check that Observations is {{< var ch18.n >}}. If it is not, you selected the wrong rows.
+**The top table** gives R Square ({{< var ch18.sm.m2.r2 >}}), Adjusted R Square ({{< var ch18.sm.m2.adj >}}), Standard Error (the typical miss, in years), and Observations. Check that Observations is {{< var ch18.sm.n >}}. If it is not, you selected the wrong rows.
 
-**The middle table** is an ANOVA. Its F ({{< var ch18.m2.F >}}) and "Significance F" test the whole equation at once: are *all* the slopes zero? A small number there does not tell you which one matters.
+**The middle table** is an ANOVA. Its F ({{< var ch18.sm.m2.F >}}) and "Significance F" test the whole equation at once: are *all* the slopes zero? A small number there does not tell you which one matters.
 
 <details>
 <summary>In Google Sheets, or without the ToolPak: LINEST</summary>
 
-Type <code>{{< var ch18.x.linest >}}</code> into an empty cell with free space around it. It fills five rows and three columns. (In older versions of Excel, you have to select that space first and press Ctrl+Shift+Enter.)
+Type <code>{{< var ch18.sm.x.linest >}}</code> into an empty cell with free space around it. It fills five rows and three columns. (In older versions of Excel, you have to select that space first and press Ctrl+Shift+Enter.)
 
 - Row 1 has the coefficients, **in reverse order**: income, then heat, then the intercept.
 - Row 2 has their standard errors, in the same reverse order.

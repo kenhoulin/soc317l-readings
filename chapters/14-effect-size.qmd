@@ -190,10 +190,10 @@ Study A finds p = 0.04 and Study B finds p < 0.001. It is tempting to say that B
 ## About the data
 Data from earlier chapters, now measured for size. The rows are animals, days, and kitchens, not people.
 
-- **Adopted animals:** days in the shelter for {{< var src.pets.n >}} adoptions from the Austin Animal Center, 500 dogs and 500 cats drawn at random. {{< var src.pets.cite >}} [Austin Animal Center Outcomes on the City's data portal]({{< var src.pets.url >}}). [Download pets-sample.xlsx](../datasets/pets-sample.xlsx) or read the [pets sample codebook](../datasets.qmd#pets-sample).
+- **Adopted animals:** days in the shelter for {{< var src.pets.n >}} adoptions from the Austin Animal Center, 500 dogs and 500 cats drawn at random. {{< var src.pets.cite >}} [Austin Animal Center Outcomes on the City's data portal]({{< var src.pets.url >}}). [Download pets-small.xlsx](../datasets/pets-small.xlsx), 75 of these dogs and 75 of these cats, drawn at random for Section 5, or read the [pets sample codebook](../datasets.qmd#pets-sample), where the full file is.
 - **Bike days:** average trip length and number of MetroBike trips on {{< var src.daysample.n >}} days drawn at random. See [Chapter 13, the t test](13-t-test.qmd). {{< var src.daysample.cite >}} [Austin MetroBike Trips on the City's data portal]({{< var src.daysample.url >}}). [Download bike-day-sample.xlsx](../datasets/bike-day-sample.xlsx) or read the [bike day sample codebook](../datasets.qmd#bike-day-sample).
-- **South Austin inspections:** the latest routine inspection score of {{< var ch14.so.n >}} places that serve food in ZIP code 78704. See [Chapter 11, the Z test](11-z-test.qmd). {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurants codebook](../datasets.qmd#restaurants).
-- **Latest and previous scores:** the two latest routine inspection scores of {{< var src.pairs.n >}} places that serve food in the Austin area. {{< var src.pairs.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.pairs.url >}}). [Download inspection-pairs.xlsx](../datasets/inspection-pairs.xlsx) or read the [inspection pairs codebook](../datasets.qmd#inspection-pairs).
+- **South Austin inspections:** the latest routine inspection score of {{< var ch14.so.n >}} places that serve food in ZIP code 78704. See [Chapter 11, the Z test](11-z-test.qmd). {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants-two-zips.xlsx](../datasets/restaurants-two-zips.xlsx), 75 places drawn at random from each of ZIP codes 78702 and 78704 so that you can see the whole sheet, or read the [restaurants codebook](../datasets.qmd#restaurants), where the full file is.
+- **Latest and previous scores:** the two latest routine inspection scores of {{< var src.pairs.n >}} places that serve food in the Austin area. {{< var src.pairs.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.pairs.url >}}). [Download inspection-pairs-small.xlsx](../datasets/inspection-pairs-small.xlsx), {{< var src.pairs_s.n >}} of the places in ZIP code 78745, drawn at random so that you can see the whole sheet, or read the [inspection pairs codebook](../datasets.qmd#inspection-pairs), where the full file is.
 :::
 
 Here are five differences. You met the first four in earlier chapters, with a decision for each. The fifth uses the restaurant file from [Chapter 13](13-t-test.qmd), but all of it instead of one ZIP code. The column for size is new.
@@ -252,20 +252,20 @@ Rosenthal's point was not that aspirin is a miracle. (Medical advice about aspir
 
 ## 5. How to do it in Excel
 
-Excel has no function for Cohen's d, so you build it. [Download pets-sample.xlsx](../datasets/pets-sample.xlsx), open it, and click Enable Editing if you see Protected View. On the Pets sheet, `DaysInShelter` is in column {{< var ch14.col >}}. The file is sorted by species: cats are in rows 2 to 501, and dogs are in rows 502 to 1001. Put the results in column M, with labels in column L.
+Excel has no function for Cohen's d, so you build it. [Download pets-small.xlsx](../datasets/pets-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch14.sm.per >}} cats and {{< var ch14.sm.per >}} dogs, picked at random from Section 4's 500 and 500, so that you can see the whole sheet. On the Pets sheet, `DaysInShelter` is in column {{< var ch14.col >}}. The file is sorted by species: cats are in rows 2 to 76, and dogs are in rows 77 to 151. Put the results in column M, with labels in column L.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
-| M1 | Mean, dogs | <code>{{< var ch14.x.m1 >}}</code> | {{< var ch14.dc.m1 >}} |
-| M2 | Mean, cats | <code>{{< var ch14.x.m2 >}}</code> | {{< var ch14.dc.m2 >}} |
-| M3 | SD, dogs | <code>{{< var ch14.x.s1 >}}</code> | {{< var ch14.dc.s1 >}} |
-| M4 | SD, cats | <code>{{< var ch14.x.s2 >}}</code> | {{< var ch14.dc.s2 >}} |
-| M5 | Gap | `=M1-M2` | {{< var ch14.dc.gap >}} |
-| M6 | Pooled SD | `=SQRT((M3^2+M4^2)/2)` | {{< var ch14.dc.sp1 >}} |
-| M7 | Cohen's d | `=M5/M6` | {{< var ch14.dc.d >}} |
-| M8 | p | <code>{{< var ch14.x.t >}}</code> | 9.19E-07 |
+| M1 | Mean, dogs | <code>{{< var ch14.sm.x.m1 >}}</code> | {{< var ch14.sm.m1 >}} |
+| M2 | Mean, cats | <code>{{< var ch14.sm.x.m2 >}}</code> | {{< var ch14.sm.m2 >}} |
+| M3 | SD, dogs | <code>{{< var ch14.sm.x.s1 >}}</code> | {{< var ch14.sm.s1 >}} |
+| M4 | SD, cats | <code>{{< var ch14.sm.x.s2 >}}</code> | {{< var ch14.sm.s2 >}} |
+| M5 | Gap | `=M1-M2` | {{< var ch14.sm.gap >}} |
+| M6 | Pooled SD | `=SQRT((M3^2+M4^2)/2)` | {{< var ch14.sm.sp1 >}} |
+| M7 | Cohen's d | `=M5/M6` | {{< var ch14.sm.d >}} |
+| M8 | p | <code>{{< var ch14.sm.x.t >}}</code> | {{< var ch14.sm.p3 >}} |
 
-The last line is Excel's way of writing 0.000000919. Report it as "p < .001."
+Now compare with Section 4, which used 500 dogs and 500 cats. Cohen's d was {{< var ch14.dc.d >}} there and is {{< var ch14.sm.d >}} here: nearly the same. The p-value was below 0.001 there (Excel shows 9.19E-07, its way of writing 0.000000919) and is {{< var ch14.sm.p3 >}} here. Fewer animals changed the p-value a great deal and the effect size hardly at all, which is the point of this chapter.
 
 The parentheses in M6 matter. Square both, add, divide by 2, and only then take the square root. Without the inner parentheses, Excel would divide only the cats' variance by 2.
 

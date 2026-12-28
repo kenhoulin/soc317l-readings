@@ -136,6 +136,24 @@ def variables(data):
     out["k"] = {"chi": f(k["chi"]), "p": pval(k["p"]), "df": "2", "n": f"{k['n']:,}", **{a: pct(r[0] / sum(r), 0) for a, r in zip(("cre", "ind", "ven"), R)}}
     out["col"] = {"h": H, "s": S, "w": W}
     out["x"] = {"stay": cell("Homeowner", "*Yes"), "unsure": cell("Homeowner", "Unsure"), "leave": cell("Homeowner", "*No"), "rstay": cell("Renter", "*Yes"), "day": f'=COUNTIF({rng(W, 501)},K2)'}
+    # Section 5 uses the small file bike-trips-small.xlsx (150 trips) for the one-variable test. For the two-variable test the
+    # reader types Section 4's six counts: music-census-18to24.xlsx has one homeowner, so its expected counts are far under 5.
+    ts, ms = data["trips_s"], data["music_s"]
+    assert len(ts) <= 150 and len(ms) <= 150 and letter(data["trips_s_columns"], "Weekday") == W
+    assert [letter(data["music_s_columns"], x) for x in ("Housing", "StayInAustin")] == [H, S]
+    sobs = [sum(r["Weekday"] == d for r in ts) for d in DAYS]
+    sq = chi_fit(sobs)
+    assert sq["p"] > 0.05 and sq["exp"][0] > 5                  # prose: the same decision as Section 4
+    SC = [[sum(r["Housing"] == h and PLAN.get(r["StayInAustin"]) == p for r in ms) for p in order] for h in ("Homeowner", "Renter")]
+    sc = chi_table(SC)
+    assert min(map(min, sc["exp"])) < 5                         # prose: too few people for a chi-square test
+    sn = len(ms) + 1
+    scell = lambda h, w_: f'=COUNTIFS({rng(H, sn)},&quot;{h}&quot;,{rng(S, sn)},&quot;{w_}&quot;)'
+    out["sm"] = {"n": str(len(ts)), "music_n": str(len(ms)), "days": {d[:3].lower(): str(o) for d, o in zip(DAYS, sobs)},
+                 "q": {"chi": f(sq["chi"]), "p": pval(sq["p"]), "e": f(sq["exp"][0])},
+                 "rent_stay": str(SC[1][0]), "owners": str(sum(SC[0])), "min_exp": f(min(map(min, sc["exp"])), 1)}
+    assert sum(SC[0]) == 1 and SC[1][0] > 20
+    out["x"].update(sm_day=f'=COUNTIF({rng(W, len(ts) + 1)},K2)', sm_stay=scell("Renter", "*Yes"))
     # $ would start a formula and * would start italics when Quarto reads the value
     out["x"] = {k: v.replace("$", "&#36;").replace("*", "&#42;") for k, v in out["x"].items()}
     return out

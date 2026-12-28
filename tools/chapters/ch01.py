@@ -110,6 +110,26 @@ def inspections(food, columns):
     }
 
 
+def small_file(rows, columns, full, zip_n):
+    """Section 5 (How to do it in Excel) uses datasets/restaurants-campus.xlsx: places in ZIP code 78705, near campus."""
+    vals = [float(r["Score"]) for r in rows]
+    n, mean = len(vals), st.mean(vals)
+    assert n == len(rows) == zip_n and all(r["Score"].strip() for r in rows) and all(r["ZIP"] == "78705" for r in rows)   # every place in the ZIP code
+    col = col_letter(columns.index("Score"))
+    assert [columns.index(c) for c in ("Restaurant", "ZIP", "InspectionDate", "Score", "Color")] == [0, 1, 2, 3, 4]
+    last = n + 1
+    below = sum(1 for v in vals if v < GREEN)
+    # prose: the campus mean is close to the mean of all Austin places but not equal to it; it is in the Green band; no score above 100
+    assert mean >= GREEN
+    assert f"{mean:.2f}" != full["mean"] and abs(mean - float(full["mean"])) < 2 and max(vals) <= 100
+    return {"zip_n": str(zip_n), "n": str(n), "mean": f"{mean:.2f}", "sum": f"{sum(vals):,.0f}", "min": f"{min(vals):.0f}", "max": f"{max(vals):.0f}",
+            "below_n": str(below), "col": col, "n_cols": str(len(columns)), "last_row": str(last),
+            "formula_mean": f"=AVERAGE(Restaurants!${col}$2:${col}${last})".replace("$", "&#36;"),
+            "short_range": f"{col}2:{col}{last}", "short_stop": str(last - 10)}
+
+
 def variables(data):
-    return {"bld": building(),
-            "food": inspections(data["food"], data["food_columns"])}
+    food = inspections(data["food"], data["food_columns"])
+    return {"bld": building(), "food": food,
+            "sm": small_file(data["food_s"], data["food_s_columns"], food, sum(r["ZIP"] == "78705" for r in data["food"]))}
+    # the campus file is the one small file allowed over 150 rows (194, the complete ZIP code)

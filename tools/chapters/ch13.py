@@ -118,6 +118,16 @@ def variables(data):
     c1, c2 = letter(pc, "PreviousScore"), letter(pc, "LatestScore")
     R = lambda c, i, j: f"{c}{i}:{c}{j}"
     ra, rb, rx, ry = R(m, 2, 21), R(m, 22, 41), R(c1, first, last), R(c2, first, last)
+    # Section 5 uses the small file inspection-pairs-small.xlsx: 150 places drawn at random from ZIP code 78745.
+    ps = data["pairs_s"]
+    assert len(ps) <= 150 and all(q["ZIP"] == "78745" for q in ps) and [letter(data["pairs_s_columns"], k) for k in ("PreviousScore", "LatestScore")] == [c1, c2]
+    sx_, sy_ = [float(q["PreviousScore"]) for q in ps], [float(q["LatestScore"]) for q in ps]
+    spr, sun = t_one([v - u for u, v in zip(sx_, sy_)]), t_two(sy_, sx_)
+    # prose: scores fell, the paired test is far below 0.001, and the wrong (unpaired) test gives a much larger p
+    assert spr["m"] < 0 and spr["p"] < 0.001 and sun["p"] > 10 * spr["p"]
+    sl = len(ps) + 1
+    small = {"n": str(len(ps)), "last": str(sl), "before": f(mean(sx_)), "after": f(mean(sy_)), "p": pval(spr["p"]), "psci": sci(spr["p"], 3).replace("\u2212", "-"),
+             "up_p": f(sun["p"], 3), "paired": f"=T.TEST({R(c1, 2, sl)},{R(c2, 2, sl)},2,1)", "m1": f"=AVERAGE({R(c1, 2, sl)})", "m2": f"=AVERAGE({R(c2, 2, sl)})"}
     pk = dict(pack_1(pr), before=f(mean(x)), after=f(mean(y)), down=str(sum(v < 0 for v in d)), up=str(sum(v > 0 for v in d)), same=str(sum(v == 0 for v in d)),
               first=str(first), last=str(last), up_p=f(un["p"], 3), up_se=f(un["se"], 3), up_t=f(un["t"]), up_s1=f(un["s2"]), up_s2=f(un["s1"]))
     return {"mi": dict(pack_t(mi), psci=sci(mi["p"], 3).replace("\u2212", "-"), v1=f(mi["s1"] ** 2), v2=f(mi["s2"] ** 2), q1=f(mi["s1"] ** 2 / 20, 3), q2=f(mi["s2"] ** 2 / 20, 3)),
@@ -125,7 +135,7 @@ def variables(data):
             # figure 13-curves: percent beyond 2 on both sides, t with 3 df and the normal curve
             "curves": {"tpct": f(100 * t2(2, 3), 0), "npct": f(100 * 2 * N01.cdf(-2), 0)},
             "zips": {"n": str(len(big)), "sig": str(len(sig)), "chance": f(0.05 * len(big), 0)},
-            "col": m, "tcol": t, "c1": c1, "c2": c2, "zipcol": letter(pc, "ZIP"),
+            "sm": small, "col": m, "tcol": t, "c1": c1, "c2": c2, "zipcol": letter(pc, "ZIP"),
             "x": {"m1": f"=AVERAGE({ra})", "m2": f"=AVERAGE({rb})", "s1": f"=STDEV.S({ra})", "s2": f"=STDEV.S({rb})", "n1": f"=COUNT({ra})", "n2": f"=COUNT({rb})",
                   "ttest": f"=T.TEST({ra},{rb},2,2)", "trips": f"=T.TEST({R(t, 2, 21)},{R(t, 22, 41)},2,2)", "paired": f"=T.TEST({rx},{ry},2,1)",
                   "unpaired": f"=T.TEST({rx},{ry},2,2)", "ra": ra, "rb": rb}}

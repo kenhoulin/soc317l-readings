@@ -221,9 +221,9 @@ Sometimes we can. The registrar could count every enrolled student who is from T
 ## About the data
 Three real samples appear in this section.
 
-- **The Austin Music Census.** **Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. They volunteered, so it is not a random sample, despite the name. **What:** their role, housing, what they struggle to afford, and more. **Source:** {{< var src.music.cite >}} ([2022 Music Census Details, City of Austin Open Data Portal]({{< var src.music.url >}})). [Download music-census.xlsx](../datasets/music-census.xlsx) or read the [music census codebook](../datasets.qmd#music-census).
+- **The Austin Music Census.** **Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. They volunteered, so it is not a random sample, despite the name. **What:** their role, housing, what they struggle to afford, and more. **Source:** {{< var src.music.cite >}} ([2022 Music Census Details, City of Austin Open Data Portal]({{< var src.music.url >}})). [Download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), the {{< var src.music_s.n >}} of these people who gave their age as 18 to 24, for Section 5, or read the [music census codebook](../datasets.qmd#music-census), where the full file is.
 - **UT Healthyhorns.** **Who:** {{< var src.healthyhorns.n >}} UT students. **What:** a fall 2023 web survey, from which this section quotes only the published percentages. **Source:** {{< var src.healthyhorns.cite >}} ([Healthyhorns Mental Health brief (PDF)]({{< var src.healthyhorns.url >}})).
-- **MetroBike trips.** **Who:** a random sample of {{< var src.trips.n >}} bike-share trips (the rows are trips, not people) out of {{< var ch02.trips.pop_n >}}, taken from September 1, 2025, to May 24, 2026. **What:** when each trip began, the kind of pass, and how long it lasted. **Source:** {{< var src.trips.cite >}} ([Austin MetroBike Trips, City of Austin Open Data Portal]({{< var src.trips.url >}})). [Download bike-trips.xlsx](../datasets/bike-trips.xlsx) or read the [bike trips codebook](../datasets.qmd#bike-trips).
+- **MetroBike trips.** **Who:** a random sample of {{< var src.trips.n >}} bike-share trips (the rows are trips, not people) out of {{< var ch02.trips.pop_n >}}, taken from September 1, 2025, to May 24, 2026. **What:** when each trip began, the kind of pass, and how long it lasted. **Source:** {{< var src.trips.cite >}} ([Austin MetroBike Trips, City of Austin Open Data Portal]({{< var src.trips.url >}})). [Download bike-trips-small.xlsx](../datasets/bike-trips-small.xlsx), {{< var src.trips_s.n >}} of these trips, drawn at random for Section 5, or read the [bike trips codebook](../datasets.qmd#bike-trips), where the full file is.
 
 Blank answers are left out of each calculation.
 :::
@@ -291,22 +291,22 @@ Set that beside a national poll. Gallup says its typical poll interviews about 1
 
 ## 5. How to do it in Excel
 
-A proportion takes two counts and one division. Download the music census file and open it. If Excel shows Protected View, click Enable Editing. On the sheet named **MusicCensus**, the yes-or-no answers about struggling to afford rent (the `RentStruggle` variable) are in column {{< var ch02.rent_col >}}, one person per row, in rows 2 to {{< var ch02.last_row >}} (row 1 holds the column name). If you use a different file, change the range to match. Type each formula into an empty cell on that sheet, to the right of the data, and press Enter. The left column of the table says what you want, and the right column is what to type.
+A proportion takes two counts and one division. The full music census file has {{< var src.music.n >}} rows, so for practice use a small one about people close to your own age: [music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx) holds the {{< var ch02.sm.n >}} people who gave their age as 18 to 24, every one of them. Download it and open it. If Excel shows Protected View, click Enable Editing. On the sheet named **MusicCensus**, the yes-or-no answers about struggling to afford rent (the `RentStruggle` variable) are in column {{< var ch02.sm.rent_col >}}, one person per row, in rows 2 to {{< var ch02.sm.last_row >}} (row 1 holds the column name). If you use a different file, change the range to match. Type each formula into an empty cell on that sheet, to the right of the data, and press Enter. The left column of the table says what you want, and the right column is what to type.
 
 | You want | Type this |
 |---|---|
-| The count who said "Yes" (x) | <code>{{< var ch02.formula_html.count_yes >}}</code> |
-| The number who answered (n) | <code>{{< var ch02.formula_html.count_all >}}</code> |
-| The sample proportion (p̂) | <code>{{< var ch02.formula_html.phat >}}</code> |
+| The count who said "Yes" (x) | <code>{{< var ch02.sm.formula_html.count_yes >}}</code> |
+| The number who answered (n) | <code>{{< var ch02.sm.formula_html.count_all >}}</code> |
+| The sample proportion (p̂) | <code>{{< var ch02.sm.formula_html.phat >}}</code> |
 
-With the music census file, the three cells show {{< var ch02.struggle.x >}}, {{< var ch02.struggle.n >}}, and {{< var ch02.struggle.phat >}} (Excel shows more decimal places).
+With this file, the three cells show {{< var ch02.sm.struggle.x >}}, {{< var ch02.sm.struggle.n >}}, and {{< var ch02.sm.struggle.phat >}} (Excel shows more decimal places). Section 4 got {{< var ch02.struggle.phat >}} from all {{< var ch02.struggle.n >}} people who answered. Neither number is wrong. They describe different groups, and the youngest people in the census are far more likely to struggle with rent. A proportion always belongs to the group it was counted in.
 
 A few things to know:
 
-- `COUNTIF` counts the cells in a range that meet a condition. Text goes inside quotation marks and has to match the answer as it was typed in the sheet. Capital letters do not matter. The share of renters uses the `Housing` variable in column {{< var ch02.house_col >}}: <code>{{< var ch02.formula_html.renter >}}</code> gives {{< var ch02.renter.phat >}}.
-- `COUNTA` counts the cells that are not empty. Use it for the bottom, so that a person who skipped the question is left out of n. Dividing by the number of rows would count the blanks as if they had said "No," and would give {{< var ch02.struggle.wrong_phat >}} in place of {{< var ch02.struggle.phat >}}.
-- For a condition on numbers, put a comparison inside the quotation marks. In the bike trips file (sheet **Trips**), `Minutes` is in column {{< var ch02.trips.min_col >}}, so the proportion of trips longer than 30 minutes is <code>{{< var ch02.formula_html.long >}}</code>, which gives {{< var ch02.trips.long.phat >}}.
-- To show the answer as a percent, select the cell and choose the percent format. The cell then reads {{< var ch02.struggle.pct >}}% in place of {{< var ch02.struggle.phat >}}. The number has not changed, only how it is shown.
+- `COUNTIF` counts the cells in a range that meet a condition. Text goes inside quotation marks and has to match the answer as it was typed in the sheet. Capital letters do not matter. The share of renters uses the `Housing` variable in column {{< var ch02.sm.house_col >}}: <code>{{< var ch02.sm.formula_html.renter >}}</code> gives {{< var ch02.sm.renter.phat >}}.
+- `COUNTA` counts the cells that are not empty. Use it for the bottom, so that a person who skipped the question is left out of n. In this file everyone answered, so n is the number of rows. In the full census, {{< var ch02.struggle.blank >}} people skipped the question. Dividing by all {{< var ch02.n >}} rows would count them as if they had said "No," and would give {{< var ch02.struggle.wrong_phat >}} in place of {{< var ch02.struggle.phat >}}.
+- For a condition on numbers, put a comparison inside the quotation marks. In [bike-trips-small.xlsx](../datasets/bike-trips-small.xlsx), which holds {{< var ch02.sm.trips.n >}} of Section 4's {{< var src.trips.n >}} trips (sheet **Trips**), `Minutes` is in column {{< var ch02.sm.trips.min_col >}}, so the proportion of trips longer than 30 minutes is <code>{{< var ch02.sm.formula_html.long >}}</code>, which gives {{< var ch02.sm.trips.long.phat >}}.
+- To show the answer as a percent, select the cell and choose the percent format. The cell then reads {{< var ch02.sm.struggle.pct >}}% in place of {{< var ch02.sm.struggle.phat >}}. The number has not changed, only how it is shown.
 
 Excel will divide any count by any other count. It has no way of knowing that the rows came from a tailgate.
 

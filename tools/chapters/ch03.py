@@ -485,6 +485,8 @@ def variables(data):
         "temp": temperature(),
         "sheet": mini_sheet(),
         "file": census_column(music, data["music_columns"]),
+        # Section 5 (How to do it in Excel) uses music-census-18to24.xlsx, every respondent aged 18 to 24.
+        "sm": census_column(data["music_s"], data["music_s_columns"]),
         "chk": chk,
         "fig": sheet_info,
     }

@@ -54,7 +54,7 @@ I chose Excel for this course because this is the most common software people us
 
 ## About the numbers
 
-Most examples use public data from the City of Austin. You can download every Austin file, with a codebook, from [Data and codebooks](datasets.qmd). Unless a source is named, the data on this site are made up for learning.
+Most examples use public data from the City of Austin. You can download every Austin file, with a codebook, from [Data and codebooks](datasets.qmd). Some of those files have thousands of rows. When a chapter asks you to open a file in Excel, it is a small one, 150 rows at most (194 for the places near campus), so that you can see the whole sheet. A small file is one group from a full file, such as the people aged 18 to 24 or the places near campus, or a random sample of it. Its results differ from the chapter's worked example, which uses the full file, and the chapter says how. Unless a source is named, the data on this site are made up for learning.
 
 ## Privacy
 

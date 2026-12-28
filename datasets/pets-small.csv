@@ -1,0 +1,151 @@
+Species,Name,Sex,Breed,Color,BlackCoat,AgeYears,AdoptedMonth,DaysInShelter
+Cat,,Female,Domestic Shorthair,Seal Point,No,0.1,2026-10,70
+Cat,Peanut,Male,Domestic Shorthair,Orange Tabby,No,0.2,2026-10,5
+Cat,Maple,Female,Domestic Shorthair,Cream Ginger Tabby,No,0.1,2026-10,24
+Cat,Jubilee,Female,Domestic Shorthair,Brown Tabby,No,0.3,2026-11,23
+Cat,Phoebe,Female,Domestic Shorthair,Tortoiseshell,No,1.0,2026-11,24
+Cat,Sour Patch Kid,Male,Domestic Shorthair,Flame Point,No,4.0,2026-11,99
+Cat,Gamora,Female,Domestic Shorthair,Calico,No,0.2,2026-11,13
+Cat,Princess Abi,Female,Domestic Shorthair,Grey,No,0.2,2026-11,43
+Cat,,Male,Domestic Shorthair,Orange Tabby,No,0.3,2026-12,7
+Cat,Lawless,Male,Domestic Shorthair,Black,Yes,4.0,2026-12,14
+Cat,Sissy,Male,Domestic Shorthair,Black,Yes,0.2,2026-12,10
+Cat,Mini,Female,Domestic Shorthair,Calico,No,0.2,2025-05,7
+Cat,,Female,Domestic Shorthair,Grey Tabby,No,0.2,2025-05,7
+Cat,Bounce,Male,Domestic Shorthair,Brown Tabby,No,0.1,2025-05,37
+Cat,,Male,Domestic Shorthair,Orange Tabby,No,0.1,2025-06,46
+Cat,,Female,Domestic Shorthair,Orange Tabby,No,0.2,2025-07,11
+Cat,,Female,Domestic Medium Hair,Grey Tabby,No,0.1,2025-07,34
+Cat,,Female,Domestic Medium Hair,Brown Tabby,No,0.2,2025-07,7
+Cat,,Male,Domestic Shorthair,Brown Tabby,No,0.2,2025-07,21
+Cat,,Female,Domestic Shorthair,Black,Yes,0.1,2025-07,26
+Cat,Zachary,Male,Domestic Medium Hair,Black,Yes,4.0,2025-07,122
+Cat,,Male,Domestic Shorthair,Blue,No,0.1,2025-07,43
+Cat,,Female,Domestic Shorthair,Torbie,No,0.2,2025-07,61
+Cat,Pinkey,Male,Domestic Shorthair,Orange Tabby,No,1.0,2025-08,6
+Cat,,Female,Domestic Shorthair,Tortoiseshell,No,0.1,2025-08,44
+Cat,,Female,Domestic Long Hair,Orange Tabby,No,0.2,2025-08,30
+Cat,Butler,Male,Domestic Shorthair,Black,Yes,0.8,2025-08,198
+Cat,Annabella,Female,Domestic Shorthair,Brown Tabby,No,0.1,2025-09,45
+Cat,Milo,Male,Domestic Shorthair,Grey Tabby,No,0.3,2025-09,99
+Cat,Pirruna,Female,Domestic Shorthair,Brown Tabby,No,5.0,2025-09,4
+Cat,Scarlett,Female,Domestic Shorthair,Brown Tabby,No,1.0,2025-09,24
+Cat,Professor Pets,Male,Domestic Shorthair,Brown Tabby,No,3.0,2025-09,13
+Cat,,Male,Domestic Shorthair,Orange Tabby,No,0.2,2025-09,6
+Cat,Tommy,Male,Domestic Medium Hair,Black,Yes,3.0,2025-10,2
+Cat,,Female,Domestic Shorthair,Brown Tabby,No,0.1,2025-10,14
+Cat,Razzle,Female,Domestic Shorthair,Silver,No,0.2,2025-11,1
+Cat,Lobster,Male,Domestic Shorthair,White,No,0.1,2025-11,28
+Cat,Mungo,Male,Domestic Shorthair,Blue,No,0.1,2025-11,88
+Cat,Bliss,Female,Domestic Medium Hair,Blue,No,0.1,2025-11,28
+Cat,Tito,Male,Domestic Shorthair,Brown Tabby,No,0.1,2025-11,79
+Cat,Bumblebee,Female,Domestic Long Hair,Silver Tabby,No,0.3,2025-12,7
+Cat,Catia,Female,Domestic Shorthair,Blue Cream Tortoiseshell,No,1.0,2025-12,83
+Cat,Opie,Male,Domestic Shorthair,Black,Yes,0.3,2026-01,16
+Cat,Thomas O'Malley,Male,Domestic Shorthair,Orange Tabby,No,2.0,2026-02,7
+Cat,Deacon,Male,Domestic Shorthair,Brown Tabby,No,4.6,2026-02,5
+Cat,,Female,Domestic Shorthair,Calico,No,0.1,2026-02,148
+Cat,Raven,Female,Domestic Shorthair,Black,Yes,3.0,2026-02,12
+Cat,Puppy,Female,Domestic Shorthair,Orange Tabby,No,0.4,2026-03,5
+Cat,Ruby,Female,Domestic Shorthair,Black,Yes,0.0,2026-04,59
+Cat,Archie,Male,Domestic Shorthair,Blue,No,1.5,2026-04,13
+Cat,Yang,Male,Domestic Shorthair,Black,Yes,5.0,2026-04,12
+Cat,Moonie,Female,Domestic Shorthair,Grey Tabby,No,0.5,2026-05,15
+Cat,Roz,Female,Domestic Medium Hair,Orange Tabby,No,0.1,2026-05,21
+Cat,,Male,Domestic Shorthair,Cream Ginger Tabby,No,0.2,2026-06,4
+Cat,Toad,Male,Domestic Shorthair,Grey Tabby,No,0.1,2026-06,11
+Cat,Kitten,Male,Domestic Shorthair,Orange Tabby,No,0.3,2026-06,9
+Cat,,Female,Domestic Shorthair,Brown Tabby,No,0.1,2026-06,13
+Cat,Sparkle,Female,Domestic Shorthair,Brown Tabby,No,0.1,2026-06,66
+Cat,Toaster,Male,Domestic Medium Hair,Orange Tabby,No,0.1,2026-06,25
+Cat,Nala,Female,Domestic Shorthair,Brown Tabby,No,0.2,2026-06,4
+Cat,Chansey,Female,Domestic Shorthair,Silver Tabby,No,0.1,2026-07,36
+Cat,Thrillnerd,Female,Domestic Shorthair,Brown Tabby,No,0.3,2026-07,54
+Cat,,Male,Domestic Shorthair,White,No,0.1,2026-08,5
+Cat,Apple,Female,Domestic Shorthair,Black,Yes,0.3,2026-08,41
+Cat,Pickle Juice,Female,Domestic Shorthair,Black,Yes,0.1,2026-08,43
+Cat,Mary,Female,Domestic Shorthair,Cream Ginger Tabby,No,0.1,2026-08,89
+Cat,Nick,Male,Domestic Shorthair,Brown Tabby,No,0.2,2026-08,22
+Cat,Cassandra,Female,Domestic Shorthair,Calico,No,0.0,2026-09,94
+Cat,Naomi,Female,Domestic Shorthair,Grey Tabby,No,0.4,2026-09,9
+Cat,Mr Carson,Male,Domestic Shorthair,Orange Tabby,No,5.0,2026-09,9
+Cat,,Female,Domestic Shorthair,Brown Tabby,No,0.1,2026-09,14
+Cat,Madonna,Female,Domestic Shorthair,Brown Tabby,No,0.4,2026-09,3
+Cat,Lyle,Male,Domestic Shorthair,Brown Tabby,No,0.2,2026-09,24
+Cat,Circe,Female,Domestic Shorthair,Torbie,No,0.1,2026-09,53
+Cat,,Female,Domestic Shorthair,Brown Tabby,No,0.2,2026-09,4
+Dog,Ruby,Female,Anatolian Shepherd,Buff,No,0.3,2026-10,1
+Dog,Opal,Female,Labrador Retriever,White,No,0.5,2026-10,24
+Dog,Guero,Male,Labrador Retriever,Cream,No,4.0,2026-10,2
+Dog,Petey,Male,Mixed Breed,Black,Yes,0.2,2026-10,41
+Dog,,Male,Australian Shepherd,Liver,No,2.0,2026-10,15
+Dog,Cane,Male,Cane Corso,Buff,No,1.5,2026-11,12
+Dog,Daruk,Female,German Shepherd,Tan,No,0.2,2026-11,29
+Dog,Sunny,Male,Shepherd,Gold,No,0.7,2026-11,104
+Dog,Fat Boy,Male,Great Pyrenees,White,No,2.0,2026-11,14
+Dog,,Female,Maltese Terrier,White,No,2.0,2026-11,4
+Dog,Rocky,Male,Terrier,White,No,2.0,2026-12,12
+Dog,Red,Male,Mastiff,Red,No,1.5,2026-12,43
+Dog,Velma,Female,German Shepherd,Tan,No,0.6,2026-12,63
+Dog,Sissy,Female,German Shepherd,Brown,No,0.4,2025-05,11
+Dog,,Male,Dachshund - Smooth,Brown,No,0.2,2025-05,4
+Dog,Hazel,Female,Anatolian Shepherd,White,No,0.7,2025-05,28
+Dog,Tully,Female,Labrador Retriever,Black,Yes,0.0,2025-06,65
+Dog,Matilda,Female,Australian Cattle Dog,White,No,2.1,2025-06,1
+Dog,Tiny Tot,Female,Australian Cattle Dog,Black,Yes,0.1,2025-06,28
+Dog,Gigi,Female,French Bulldog,Blue,No,1.1,2025-07,45
+Dog,Flo Rida,Male,American Pit Bull Terrier,Blue,No,0.2,2025-07,21
+Dog,Sunita,Female,Great Pyrenees,White,No,0.7,2025-07,24
+Dog,Bailey,Female,Labrador Retriever,Buff,No,0.2,2025-07,25
+Dog,Lulu,Female,Labrador Retriever,Black,Yes,2.0,2025-07,185
+Dog,Blanca,Female,Labradoodle,White,No,1.0,2025-07,20
+Dog,Quin,Female,Labrador Retriever,Black,Yes,6.0,2025-08,37
+Dog,Scone,Male,American Pit Bull Terrier,Black Brown,No,0.0,2025-08,66
+Dog,Rosie,Female,Anatolian Shepherd,Tan,No,0.7,2025-09,127
+Dog,Winnie The Pooch,Female,Labrador Retriever,White,No,0.6,2025-09,22
+Dog,Gemma,Female,American Pit Bull Terrier,Blue,No,5.3,2025-09,38
+Dog,Ravi,Male,Pointer,White,No,2.0,2025-09,188
+Dog,Yuki,Female,Labrador Retriever,Cream,No,0.2,2025-09,19
+Dog,Emma Stone,Female,Labrador Retriever,Tan,No,0.4,2025-09,12
+Dog,Snickerdoodle,Female,American Pit Bull Terrier,White,No,1.0,2025-09,30
+Dog,Charlotte,Female,Labrador Retriever,Black,Yes,0.2,2025-09,26
+Dog,Rocky,Male,Rottweiler,Tri Color,No,2.0,2025-10,75
+Dog,Gordy,Male,Labrador Retriever,Black,Yes,0.2,2025-10,32
+Dog,Bella,Female,Anatolian Shepherd,Tan,No,0.2,2025-10,31
+Dog,Boq,Male,Labrador Retriever,Black,Yes,0.2,2025-10,50
+Dog,Little Bit,Male,Shih Tzu,White,No,2.0,2025-11,69
+Dog,Kobe,Male,German Shepherd,Brown,No,1.0,2025-11,64
+Dog,Joe Jonas,Male,Beagle,Brown,No,0.2,2025-11,118
+Dog,Malcolm,Male,Labrador Retriever,Black,Yes,0.2,2025-12,69
+Dog,Artemis,Female,Great Pyrenees,Brown,No,3.0,2025-12,13
+Dog,Lucie,Female,Labrador Retriever,Blonde,No,0.2,2026-02,22
+Dog,Eevee,Female,American Pit Bull Terrier,Tan,No,2.0,2026-02,14
+Dog,,Male,Dachshund,Gold,No,0.6,2026-02,7
+Dog,Sienna,Female,BLUE LACY,Blue,No,0.7,2026-02,16
+Dog,Tai,Male,Carolina Dog,Brown,No,0.2,2026-02,12
+Dog,Handsome,Male,Dachshund,Tan,No,7.1,2026-04,404
+Dog,Shrimp,Male,American Pit Bull Terrier,White,No,2.0,2026-04,62
+Dog,Maisie,Female,American Pit Bull Terrier,Tan,No,1.5,2026-04,93
+Dog,Myer,Female,American Staffordshire Terrier,Brown,No,6.8,2026-05,71
+Dog,Rosie,Female,Chihuahua - Smooth,Brown,No,0.8,2026-05,8
+Dog,Gemma,Female,American Pit Bull Terrier,Black,Yes,2.0,2026-05,148
+Dog,Tippy Toes,Male,German Shepherd,White,No,2.0,2026-05,53
+Dog,Trixie,Female,Rat Terrier,Black,Yes,9.0,2026-06,16
+Dog,Bubbles (Freya),Female,German Shepherd,Black,Yes,0.7,2026-06,3
+Dog,Smokie,Male,Australian Kelpie,Black,Yes,2.0,2026-06,276
+Dog,Mabel (Now Grace),Female,Great Dane,Black,Yes,3.0,2026-06,32
+Dog,Alex,Male,Labrador Retriever,White,No,0.3,2026-07,20
+Dog,Blue Moon,Male,Australian Cattle Dog,Blue,No,5.0,2026-07,60
+Dog,Boomer,Male,Labrador Retriever,Blue,No,0.1,2026-08,35
+Dog,Lady,Female,Boxer,Red,No,0.8,2026-08,290
+Dog,Velma,Female,Labrador Retriever,Black,Yes,2.8,2026-08,43
+Dog,Rupert,Male,Mastiff,Brown,No,0.2,2026-08,16
+Dog,Dogi,Male,Jack Russell Terrier - Wire-haired,White,No,,2026-09,2
+Dog,King Loki,Male,Boerboel,Black,Yes,0.3,2026-09,12
+Dog,Precious,Female,American Pit Bull Terrier,Brown,No,3.2,2026-09,110
+Dog,Cleopatra,Female,American Pit Bull Terrier,Fawn,No,1.0,2026-09,6
+Dog,Ribeye,Male,Siberian Husky,Red,No,8.5,2026-09,16
+Dog,Zoink,Male,American Pit Bull Terrier,Brown,No,2.0,2026-09,91
+Dog,,Male,Catahoula Leopard Dog,Grey,No,0.2,2026-09,5
+Dog,Gunther,Male,Great Pyrenees,White,No,3.0,2026-09,38
+Dog,Zeus,Male,Mixed Breed,Sable,No,0.2,2026-10,17

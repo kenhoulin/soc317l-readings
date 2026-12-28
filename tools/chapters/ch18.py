@@ -121,6 +121,20 @@ def variables(data):
             "shrink": f(100 * (1 - m2["b"][1] / m1["b"][1]), 0),
             "x": {"y": Y, "x": X, "x1": f"{q['SurfaceTempF']}1:{q['SurfaceTempF']}215", "x3": f"{q['SurfaceTempF']}1:{q['NoDiplomaPct']}215",
                   "linest": f"=LINEST({Y.replace('1:', '2:', 1)},{X.replace('1:', '2:', 1)},TRUE,TRUE)", "dy": f"{letter(dc, 'MeanMinutes')}1:{letter(dc, 'MeanMinutes')}41", "dx": f"{letter(dc, 'Weekend')}1:{letter(dc, 'Weekend')}41"}}
+    # Section 5 uses the small file neighborhood-health-small.xlsx (150 rows at most), a random sample of the tracts.
+    hs = data["health_s"]
+    assert len(hs) <= 150 and data["health_s_columns"] == c
+    sL, sT, sI, sN = (col(hs, k) for k in ("LifeExpectancy", "SurfaceTempF", "Income10K", "NoDiplomaPct"))
+    s1, s2 = ols(sL, sT), ols(sL, sT, sI)
+    # prose: the same story as Section 4: heat matters alone, and not once income is held constant
+    assert s1["p"][1] < 0.05 and s2["p"][1] > 0.05 and s2["p"][2] < 0.001 and s2["p"][0] < 0.001
+    last = len(hs) + 1
+    sY, sX = f"{q['LifeExpectancy']}1:{q['LifeExpectancy']}{last}", f"{q['SurfaceTempF']}1:{q['Income10K']}{last}"
+    sm = {"n": str(len(hs)), "m2": model(s2, ["t", "i"]), "m1p": pval(s1["p"][1]),
+          "x": {"y": sY, "x": sX, "x1": f"{q['SurfaceTempF']}1:{q['SurfaceTempF']}{last}", "x3": f"{q['SurfaceTempF']}1:{q['NoDiplomaPct']}{last}",
+                "linest": f"=LINEST({sY.replace('1:', '2:', 1)},{sX.replace('1:', '2:', 1)},TRUE,TRUE)"}}
+    sm["m2"]["a"]["pexcel"], sm["m2"]["i"]["pexcel"], sm["m2"]["i"]["pplain"] = sci(s2["p"][0], 3), sci(s2["p"][2], 3), f(s2["p"][2], 9)
+    res["sm"] = sm
     res["m2"]["t"]["prep"] = f"{m2['p'][1]:.3f}".lstrip("0")          # quoted report sentence
     res["m2"]["a"]["pexcel"] = sci(m2["p"][0], 3)
     res["m2"]["i"]["pexcel"] = sci(m2["p"][2], 3)

@@ -143,7 +143,7 @@ r is computed only from cases that have *both* values. A row with a poverty rate
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.hoods.n >}} census tracts that lie wholly or partly in Austin. A tract is a neighborhood of roughly 4,000 people. The rows are **places, not people**. **What:** eviction cases filed in 2024 for every 100 rented homes (`EvictionRate`), the percent of residents below the poverty line (`PovertyPct`), median household income, and the percent of adults without a high school diploma. A case filed is not always a family removed; some tenants pay, win, or leave first. {{< var ch16.blank >}} tracts, mostly outside Travis County, have no eviction rate. These are nearly all the tracts in the city, not a random sample. The test asks a narrower question: if eviction rates had nothing to do with poverty, how often would chance alone produce a correlation this far from 0? Take the p-value as a rough guide. **Source:** {{< var src.hoods.cite >}} [Levers of Economic Mobility Index on the City's data portal]({{< var src.hoods.url >}}). [Download neighborhoods.xlsx](../datasets/neighborhoods.xlsx) or read the [neighborhoods codebook](../datasets.qmd#neighborhoods).
+**Who:** {{< var src.hoods.n >}} census tracts that lie wholly or partly in Austin. A tract is a neighborhood of roughly 4,000 people. The rows are **places, not people**. **What:** eviction cases filed in 2024 for every 100 rented homes (`EvictionRate`), the percent of residents below the poverty line (`PovertyPct`), median household income, and the percent of adults without a high school diploma. A case filed is not always a family removed; some tenants pay, win, or leave first. {{< var ch16.blank >}} tracts, mostly outside Travis County, have no eviction rate. These are nearly all the tracts in the city, not a random sample. The test asks a narrower question: if eviction rates had nothing to do with poverty, how often would chance alone produce a correlation this far from 0? Take the p-value as a rough guide. **Source:** {{< var src.hoods.cite >}} [Levers of Economic Mobility Index on the City's data portal]({{< var src.hoods.url >}}). [Download neighborhoods-small.xlsx](../datasets/neighborhoods-small.xlsx), {{< var src.hoods_s.n >}} of these neighborhoods, drawn at random for Section 5, or read the [neighborhoods codebook](../datasets.qmd#neighborhoods), where the full file is.
 :::
 
 ### Step zero: look
@@ -214,19 +214,21 @@ It takes both. The stories tell you what an eviction is. The numbers tell you th
 
 ## 5. How to do it in Excel
 
-Excel gives you r, and you build the test. [Download neighborhoods.xlsx](../datasets/neighborhoods.xlsx), open it, and click Enable Editing if you see Protected View. On the Neighborhoods sheet, `PovertyPct` is in column {{< var ch16.col.povertypct >}} and `EvictionRate` in column {{< var ch16.col.evictionrate >}}. First select the two columns and insert a scatterplot, as in Section 5 of [Chapter 6](06-correlation-describing.qmd). (Hold Ctrl, or Command on a Mac, to select columns that are not next to each other.) Then put the results in column O, with labels in column N.
+Excel gives you r, and you build the test. [Download neighborhoods-small.xlsx](../datasets/neighborhoods-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch16.sm.rows >}} of Section 4's {{< var ch16.rows >}} neighborhoods, picked at random, so that you can see the whole sheet. On the Neighborhoods sheet, `PovertyPct` is in column {{< var ch16.col.povertypct >}} and `EvictionRate` in column {{< var ch16.col.evictionrate >}}. First select the two columns and insert a scatterplot, as in Section 5 of [Chapter 6](06-correlation-describing.qmd). (Hold Ctrl, or Command on a Mac, to select columns that are not next to each other.) Then put the results in column O, with labels in column N.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
-| O1 | r | <code>{{< var ch16.x.r >}}</code> | {{< var ch16.pov.r3 >}} |
-| O2 | n, complete pairs | <code>{{< var ch16.x.n >}}</code> | {{< var ch16.pov.n >}} |
-| O3 | SE of r | `=SQRT((1-O1^2)/(O2-2))` | {{< var ch16.pov.se >}} |
-| O4 | t | `=O1/O3` | {{< var ch16.pov.t >}} |
-| O5 | p, two-tailed | `=T.DIST.2T(ABS(O4),O2-2)` | {{< var ch16.pov.p >}} |
+| O1 | r | <code>{{< var ch16.sm.x.r >}}</code> | {{< var ch16.sm.pov.r3 >}} |
+| O2 | n, complete pairs | <code>{{< var ch16.sm.x.n >}}</code> | {{< var ch16.sm.pov.n >}} |
+| O3 | SE of r | `=SQRT((1-O1^2)/(O2-2))` | {{< var ch16.sm.pov.se >}} |
+| O4 | t | `=O1/O3` | {{< var ch16.sm.pov.t >}} |
+| O5 | p, two-tailed | `=T.DIST.2T(ABS(O4),O2-2)` | {{< var ch16.sm.pov.p >}} |
+
+Section 4, with all {{< var ch16.pov.n >}} complete pairs, got r = {{< var ch16.pov.r3 >}} and p = {{< var ch16.pov.p >}}. Your sample gives a slightly different r and the same decision: fail to reject.
 
 The formula for n needs a word. `ISNUMBER` checks each cell in a column: does it hold a number? Multiplying the two checks gives 1 only when both do, and `SUMPRODUCT` adds up the 1s. If your columns have no blanks, `=COUNT` of either one will do.
 
-**Leaving out the student neighborhoods.** Sort the sheet by `Age18to24Pct` (column {{< var ch16.col.age18to24pct >}}), largest to smallest, with "My data has headers" checked. The five student tracts move to rows 2 to 6. Then start both ranges at row 7: <code>{{< var ch16.x.r2 >}}</code>. Change n in the same way. You should get r = {{< var ch16.res.r3 >}}, n = {{< var ch16.res.n >}}, and p = {{< var ch16.res.p >}}.
+**Leaving out the student neighborhoods.** Sort the sheet by `Age18to24Pct` (column {{< var ch16.col.age18to24pct >}}), largest to smallest, with "My data has headers" checked. This file has {{< var ch16.sm.k >}} of the five student tracts, and they move to rows 2 to {{< var ch16.sm.klast >}}. Then start both ranges at row {{< var ch16.sm.kstart >}}: <code>{{< var ch16.sm.x.r2 >}}</code>. Change n in the same way. You should get r = {{< var ch16.sm.res.r3 >}}, n = {{< var ch16.sm.res.n >}}, and p = {{< var ch16.sm.res.p >}}. As in Section 4 (r = {{< var ch16.res.r3 >}}, p = {{< var ch16.res.p >}}), the correlation is significant once the student tracts are out, though with fewer neighborhoods the p-value is not as small.
 
 `CORREL` skips a pair when either value is blank, but it does **not** skip a zero. If somebody typed 0 for "no information," Excel will take them at their word.
 

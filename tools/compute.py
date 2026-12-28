@@ -79,6 +79,16 @@ AUSTIN = {
     "health": ("neighborhood-health", "Austin Equity and Inclusion", "Levers of Economic Mobility Index (LEMI), 2026 release data", "q7j6-qjnj", "the City of Austin's neighborhood data"),
     "crash": ("crash-victims", "Austin Transportation and Public Works, Vision Zero", "Austin Crash Report Data: Crash Victim Demographic Records", "xecs-rpy9", "the City of Austin's records of serious crash victims"),
     "years": ("crashes-by-year", "Austin Transportation and Public Works, Vision Zero", "Austin Crash Report Data: Crash Level Records", "y2wy-tgr5", "Austin crash records, added up by year"),
+    # Small files (150 rows at most) for the "How to do it in Excel" sections. Section 4 uses the full files above.
+    "food_s": ("restaurants-campus", "Austin Public Health", "Food Establishment Inspection Scores", "ecmv-9xxi", "the City of Austin's restaurant inspections in ZIP code 78705, near campus"),
+    "zips": ("restaurants-two-zips", "Austin Public Health", "Food Establishment Inspection Scores", "ecmv-9xxi", "a small random sample of restaurant inspections in ZIP codes 78702 and 78704"),
+    "dogs_s": ("adopted-dogs-small", "Austin Animal Services", "Austin Animal Center Outcomes", "gsvs-ypi7", "a small random sample of the Austin Animal Center's dog adoptions"),
+    "pets_s": ("pets-small", "Austin Animal Services", "Austin Animal Center Outcomes", "gsvs-ypi7", "a small random sample of the Austin Animal Center's adoptions"),
+    "hoods_s": ("neighborhoods-small", "Austin Equity and Inclusion", "Levers of Economic Mobility Index (LEMI), 2026 release data", "q7j6-qjnj", "a small random sample of Austin neighborhoods"),
+    "music_s": ("music-census-18to24", "Austin Arts, Culture, Music, and Entertainment", "2022 Music Census Details", "an3p-3yqx", "the people aged 18 to 24 in the 2022 Austin Music Census"),
+    "trips_s": ("bike-trips-small", "Austin Transportation and Public Works", "Austin MetroBike Trips", "tyfh-5r8s", "a small random sample of Austin MetroBike trips"),
+    "pairs_s": ("inspection-pairs-small", "Austin Public Health", "Food Establishment Inspection Scores", "ecmv-9xxi", "a small random sample of restaurant inspections in ZIP code 78745, two per place"),
+    "health_s": ("neighborhood-health-small", "Austin Equity and Inclusion", "Levers of Economic Mobility Index (LEMI), 2026 release data", "q7j6-qjnj", "a small random sample of Austin neighborhoods"),
 }
 for _k, (_f, _dept, _title, _id, _short) in AUSTIN.items():
     SOURCES[_k] = {"cite": f"{_dept}. (n.d.). {_title} [Data set]. City of Austin, Texas Open Data Portal. Retrieved December 21, 2026.",

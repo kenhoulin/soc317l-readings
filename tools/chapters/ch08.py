@@ -124,7 +124,22 @@ def variables(data):
     save("08-real.svg", fig_real(v, ev))
     c = letter(data["hoods_columns"], "SurfaceTempF")
     r = f"{c}2:{c}{len(s) + 1}"
+    # Section 5 uses the small file neighborhoods-small.xlsx (150 rows at most), a random sample of the tracts.
+    hs = data["hoods_s"]
+    sv = col(hs, "SurfaceTempF")
+    sm_, sd_ = mean(sv), sd(sv)
+    assert len(sv) == len(hs) <= 150 and letter(data["hoods_s_columns"], "SurfaceTempF") == c
+    sr = f"{c}2:{c}{len(hs) + 1}"
+    s_typed = 1 - NormalDist(float(f"{sm_:.2f}"), float(f"{sd_:.2f}")).cdf(123)
+    s_real = sum(x > 123 for x in sv) / len(sv)
+    assert f(s_typed, 3) == f(1 - NormalDist(sm_, sd_).cdf(123), 3)       # typing rounded numbers changes nothing at three decimals
+    assert abs(s_typed - s_real) < 0.05 and s_real > 0                     # prose: the curve and the count roughly agree
+    small = {"n": str(len(hs)), "mean": f(sm_), "sd": f(sd_), "typed_above": pct(s_typed), "typed_above_p": f(s_typed, 3),
+             "real_above": pct(s_real), "real_above_p": f(s_real, 3), "count_above": str(sum(x > 123 for x in sv)),
+             "x": {"mean": f"=AVERAGE({sr})", "sd": f"=STDEV.S({sr})", "above": f"=1-NORM.DIST(123,{sm_:.2f},{sd_:.2f},TRUE)",
+                   "count": f"=COUNTIF({sr},&quot;&gt;123&quot;)/COUNT({sr})"}}
     return {
+        "sm": small,
         "temp": {"n": str(n), "mean": f(m), "sd": f(d), "median": f(med, 1), "z": f((123 - m) / d),
                  "lo1": f(m - d, 1), "hi1": f(m + d, 1), "lo2": f(m - 2 * d, 1), "hi2": f(m + 2 * d, 1),
                  "lo3": f(m - 3 * d, 1), "hi3": f(m + 3 * d, 1),

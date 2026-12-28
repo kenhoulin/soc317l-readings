@@ -111,9 +111,21 @@ def variables(data):
     c = letter(cols, "Minutes")
     r = f"{c}2:{c}{len(trips) + 1}"
     fc = letter(data["food_columns"], "Score")
+    # Section 5 uses the small files bike-trips-small.xlsx and restaurants-two-zips.xlsx (150 rows at most).
+    ts, zs = col(data["trips_s"], "Minutes"), data["zips"]
+    assert len(ts) == len(data["trips_s"]) <= 150 and letter(data["trips_s_columns"], "Minutes") == c
+    zi = {z: [i for i, q in enumerate(zs) if q["ZIP"] == z] for z in ("78702", "78704")}
+    assert zi["78702"] == list(range(75)) and zi["78704"] == list(range(75, 150)) and letter(data["zips_columns"], "Score") == fc
+    st_, sa, sb = ci(ts), ci([float(zs[i]["Score"]) for i in zi["78702"]]), ci([float(zs[i]["Score"]) for i in zi["78704"]])
+    # prose: fewer trips, wider interval; it still holds the true mean; both ZIP code intervals now include 90
+    assert st_["moe"] > t["moe"] and st_["lo"] < pop["mean"] < st_["hi"]
+    assert sa["lo"] < 90 < sa["hi"] and sb["lo"] < 90 < sb["hi"] and sb["moe"] > b["moe"]
+    sr = f"{c}2:{c}{len(ts) + 1}"
+    small = {"trips": pack(st_), "east": pack(sa), "south": pack(sb), "erange": f"{fc}2:{fc}76", "srange": f"{fc}77:{fc}151",
+             "x": {"mean": f"=AVERAGE({sr})", "sd": f"=STDEV.S({sr})", "n": f"=COUNT({sr})", "hand": f"=1.96*STDEV.S({sr})/SQRT(COUNT({sr}))"}}
     east = dict(pack(a), p=pval(two_p(a, 90)))
     south = dict(pack(b), p=pval(two_p(b, 90)), near=f(90 - b["hi"]), far=f(90 - b["lo"]), gap=f(90 - b["m"]))
-    return {"acs": acs, "trips": dict(pack(t), min=f(min(trips), 1), max=f(max(trips), 1)),
+    return {"sm": small, "acs": acs, "trips": dict(pack(t), min=f(min(trips), 1), max=f(max(trips), 1)),
             "pop": {"n": f"{pop['n']:,}", "mean": f(pop["mean"])},
             "east": east, "east90": pack(ci(ev, "90")), "east99": pack(ci(ev, "99")), "south": south,
             "cover": {"miss": str(miss), "hit": str(20 - miss), "pct": pct(cover), "mu": f(mu)},

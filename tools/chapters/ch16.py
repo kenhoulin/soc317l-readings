@@ -113,8 +113,22 @@ def variables(data):
     R = lambda k: f"{L[k]}2:{L[k]}{N}"
     blank = sum(not r["EvictionRate"].strip() for r in H)
     n = len(H)
+    # Section 5 uses the small file neighborhoods-small.xlsx (150 rows at most), a random sample of the tracts.
+    HS = data["hoods_s"]
+    assert len(HS) <= 150 and [letter(data["hoods_s_columns"], k) for k in L] == list(L.values())
+    sq = lambda w: list(zip(*[(float(r["PovertyPct"]), float(r["EvictionRate"])) for r in HS if r["EvictionRate"].strip() and w(r)]))
+    spov, sres = corr(*sq(lambda r: True)), corr(*sq(lambda r: not student(r)))
+    k = sum(student(r) for r in HS)
+    # prose: a few student tracts, all with an eviction rate; as in Section 4, r is not significant with them and is without them
+    assert 2 <= k <= 5 and all(r["EvictionRate"].strip() for r in HS if student(r)) and sres["n"] == spov["n"] - k
+    assert sres["r"] > spov["r"] > 0 and spov["p"] > 0.05 > sres["p"] and pov["p"] > 0.05 > res["p"] and spov["n"] < len(HS)
+    SN, P, E = len(HS) + 1, L["PovertyPct"], L["EvictionRate"]
+    small = {"pov": pack_r(spov), "res": pack_r(sres), "rows": str(len(HS)), "blank": str(len(HS) - spov["n"]),
+             "k": ["two", "three", "four", "five"][k - 2], "klast": str(k + 1), "kstart": str(k + 2),
+             "x": {"r": f"=CORREL({P}2:{P}{SN},{E}2:{E}{SN})", "n": f"=SUMPRODUCT(ISNUMBER({P}2:{P}{SN})*ISNUMBER({E}2:{E}{SN}))",
+                   "r2": f"=CORREL({P}{k + 2}:{P}{SN},{E}{k + 2}:{E}{SN})"}}
     assert n - blank == pov["n"] and 7 == 2 + 5
-    return {"pov": pack_r(pov), "res": pack_r(res), "inc": pack_r(inc), "dip": pack_r(dip), "noout": pack_r(noout), "dipno": pack_r(dipno), "friends": pack_r(friends),
+    return {"sm": small, "pov": pack_r(pov), "res": pack_r(res), "inc": pack_r(inc), "dip": pack_r(dip), "noout": pack_r(noout), "dipno": pack_r(dipno), "friends": pack_r(friends),
             "luck": {"p10": pct(share[10], 0), "k": f"{K:,}"}, "blank": str(blank), "rows": str(n), "ymean": f(mean(y), 1), "ymed": f(sorted(y)[len(y) // 2], 1),
             "top1": f(tops[1], 1), "top2": f(tops[0], 1), "stupov": f"{min(sx):.0f} to {max(sx):.0f}", "stuev": f"{min(sy):.1f} to {max(sy):.1f}",
             "col": {k.lower(): v for k, v in L.items()},

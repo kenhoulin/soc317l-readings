@@ -220,7 +220,7 @@ On the kelvin scale, 0 is absolute zero, and 0 degrees Celsius is {{< var ch03.t
 ## About the data
 Two files appear in this chapter.
 
-- **The Austin Music Census.** **Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. It is called a census, but people volunteered, so it is not a count of everyone and not a random sample. **What:** their role, housing, plans, and how far out they live, in {{< var ch03.survey.n_cols >}} columns. **Source:** {{< var src.music.cite >}} ([2022 Music Census Details, City of Austin Open Data Portal]({{< var src.music.url >}})). [Download music-census.xlsx](../datasets/music-census.xlsx) or read the [music census codebook](../datasets.qmd#music-census).
+- **The Austin Music Census.** **Who:** {{< var src.music.n >}} people who work in Austin music and chose to answer an online survey in 2022. It is called a census, but people volunteered, so it is not a count of everyone and not a random sample. **What:** their role, housing, plans, and how far out they live, in {{< var ch03.survey.n_cols >}} columns. **Source:** {{< var src.music.cite >}} ([2022 Music Census Details, City of Austin Open Data Portal]({{< var src.music.url >}})). [Download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), the {{< var src.music_s.n >}} of these people who gave their age as 18 to 24, for Section 5, or read the [music census codebook](../datasets.qmd#music-census), where the full file is.
 - **The Music & Mental Health survey.** **Who:** {{< var src.mxmh.n >}} people who answered an online survey. It is a **self-selected** sample, so it does not represent UT students or any defined population, and respondents span all ages. **Source:** {{< var src.mxmh.cite >}} ([Music & Mental Health Survey Results, Kaggle]({{< var src.mxmh.url >}})). The file is not hosted on this site.
 
 Blank answers are left out of each calculation, and every number below is computed from the music census file.
@@ -315,7 +315,7 @@ Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:
 - **Make a full table and check the total.** List every category in a column, put a `COUNTIF` next to each one, and add the counts up. The total should equal the `COUNTA` result. If it is smaller, an answer is misspelled or a category is missing from your list. For this sheet, Renter ({{< var ch03.sheet.renter >}}), Homeowner ({{< var ch03.sheet.owner >}}), and Other ({{< var ch03.sheet.other >}}) add up to {{< var ch03.sheet.n >}}.
 - **Watch for numbers stored as text.** A number that Excel has stored as text sits at the left of its cell instead of the right, and may show a small green triangle in the corner. Such cells can cause problems in calculations. `=ISNUMBER(D2)` tells you for certain: it returns TRUE for a real number and FALSE for text.
 
-**On the real file.** [Download music-census.xlsx](../datasets/music-census.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `HealthInsurance` is in column {{< var ch03.file.col >}}, rows 2 to {{< var ch03.file.last_row >}}, so <code>{{< var ch03.file.formula >}}</code>, typed into an empty cell on that sheet to the right of the data, returns {{< var ch03.file.yes >}}.
+**On real data.** The full music census file has {{< var src.music.n >}} rows, so use a small one: [download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), which holds the {{< var src.music_s.n >}} people who gave their age as 18 to 24, and open it. If Excel shows Protected View, click Enable Editing. `HealthInsurance` is in column {{< var ch03.sm.col >}}, rows 2 to {{< var ch03.sm.last_row >}}, so <code>{{< var ch03.sm.formula >}}</code>, typed into an empty cell on that sheet to the right of the data, returns {{< var ch03.sm.yes >}}.
 
 ## 6. Try it yourself: interactive
 
@@ -561,12 +561,12 @@ False. Conversion goes down the levels, never up. The distances were never colle
 :::
 
 ::: {.check type="mc" answer="1"}
-In the music census file, cells {{< var ch03.file.stay_col >}}2 to {{< var ch03.file.stay_col >}}{{< var ch03.file.last_row >}} hold each person's plans to stay in Austin as text. Which formula counts the people who answered "Definitely Yes"?
+In music-census-18to24.xlsx, cells {{< var ch03.sm.stay_col >}}2 to {{< var ch03.sm.stay_col >}}{{< var ch03.sm.last_row >}} hold each person's plans to stay in Austin as text. Which formula counts the people who answered "Definitely Yes"?
 
-- `=COUNTIF(F2:F2060,"Definitely Yes")`
-- `=AVERAGE(F2:F2060)`
-- `=COUNTA(F2:F2060)`
-- `=COUNTIF("Definitely Yes",F2:F2060)`
+- `=COUNTIF(F2:F94,"Definitely Yes")`
+- `=AVERAGE(F2:F94)`
+- `=COUNTA(F2:F94)`
+- `=COUNTIF("Definitely Yes",F2:F94)`
 
 ::: {.explain}
 `COUNTIF` takes the range first and then what to count, with text in quotation marks. `COUNTA` counts every cell that is not empty, whatever it says. `AVERAGE` needs numbers, and these cells hold text.

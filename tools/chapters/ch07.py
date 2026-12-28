@@ -93,6 +93,17 @@ def variables(data):
     assert max(abs(a - b) for a, b in zip(sb + [ob], so + [oo])) < 4   # the histograms overlap closely
     assert mean(black) > 1.5 * st.median(black) and mean(other) > 1.5 * st.median(other)  # skewed
     assert age_b < age_o and mean(dog) > mean(cat) and len(dog) == len(cat) == 500
+    # Section 5 uses the small file adopted-dogs-small.xlsx (150 rows at most).
+    ss, sc = data["dogs_s"], data["dogs_s_columns"]
+    sb, so = (col(ss, "DaysInShelter", lambda r, k=k: r["BlackCoat"] == k) for k in ("Yes", "No"))
+    q = lambda c: f"{letter(sc, c)}2:{letter(sc, c)}{len(ss) + 1}"
+    assert len(sb) + len(so) == len(ss) <= 150 and (letter(sc, "BlackCoat"), letter(sc, "DaysInShelter")) == (c1, c2)
+    assert mean(sb) < mean(so)   # prose: in the small file too, black dogs waited less
+    small = {"n": str(len(ss)), "last": str(len(ss) + 1), "black_mean": f(mean(sb), 1), "other_mean": f(mean(so), 1),
+             "black_n": str(len(sb)), "other_n": str(len(so)), "diff_abs": f(abs(mean(sb) - mean(so)), 1),
+             "x": {"avg1": f'=AVERAGEIF({q("BlackCoat")},&quot;Yes&quot;,{q("DaysInShelter")})',
+                   "avg0": f'=AVERAGEIF({q("BlackCoat")},&quot;No&quot;,{q("DaysInShelter")})',
+                   "n1": f'=COUNTIF({q("BlackCoat")},&quot;Yes&quot;)', "n0": f'=COUNTIF({q("BlackCoat")},&quot;No&quot;)'}}
     g = lambda v: {"n": f"{len(v):,}", "mean": f(mean(v), 1), "median": f(st.median(v), 0), "sd": f(sd(v), 1),
                    "within30": f(within(v, 30), 0), "over": f(shares(v)[2], 0)}
     return {
@@ -102,6 +113,7 @@ def variables(data):
         "cut": str(CUT), "width": str(WIDTH),
         "dog": g(dog), "cat": g(cat), "pet_gap": f(mean(dog) - mean(cat), 1),
         "col": {"black": c1, "days": c2},
+        "sm": small,
         "x": {"avg1": f'=AVERAGEIF({r(c1)},&quot;Yes&quot;,{r(c2)})', "avg0": f'=AVERAGEIF({r(c1)},&quot;No&quot;,{r(c2)})',
               "n1": f'=COUNTIF({r(c1)},&quot;Yes&quot;)', "n0": f'=COUNTIF({r(c1)},&quot;No&quot;)'},
     }

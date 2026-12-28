@@ -1,0 +1,151 @@
+Name,Sex,Breed,Color,BlackCoat,AgeYears,AdoptedMonth,DaysInShelter
+Cheech,Male,Mixed Breed,Brown Brindle,No,3.6,2026-10,120
+Daisy,Female,American Pit Bull Terrier,White,No,2.0,2026-10,10
+Alvida,Female,Chihuahua - Smooth,Brown,No,0.5,2026-10,6
+Rue,Female,Rat Terrier,Tri Color,No,8.0,2026-10,60
+Twinkles,Male,Great Pyrenees,White,No,2.0,2026-10,67
+Silkie,Female,Labrador Retriever,Black,Yes,0.4,2026-10,4
+Pancha,Female,Chihuahua - Smooth,Tan,No,3.0,2026-10,1
+Ble,Male,American Pit Bull Terrier,Buff,No,1.0,2026-11,25
+,Female,Chihuahua - Smooth,White,No,0.2,2026-11,7
+Barb,Female,Siberian Husky,Black,Yes,0.1,2026-11,19
+Hazel,Female,Mixed Breed,White,No,9.0,2026-11,176
+Seqouia,Female,Siberian Husky,Black,Yes,0.7,2026-11,7
+Rookidee,Male,Coonhound,Black,Yes,0.7,2026-11,13
+,Male,Great Pyrenees,White,No,0.1,2026-11,14
+Goody,Male,Mixed Breed,White,No,2.0,2026-11,127
+Papucho,Male,Mixed Breed,Blonde,No,4.0,2026-11,112
+Warhammer Titan,Female,Labrador Retriever,Tan,No,0.2,2026-12,27
+Diesel,Male,Siberian Husky,Black,Yes,0.1,2026-12,53
+Belle,Female,Chihuahua - Smooth,Tan,No,2.0,2026-12,6
+Sarge,Male,Boxer,Red,No,1.5,2026-12,134
+,Female,Rat Terrier,White,No,0.2,2026-12,4
+Asparagus,Female,Siberian Husky,Black,Yes,0.1,2025-05,40
+Birdie,Female,Siberian Husky,Brown,No,2.0,2025-05,65
+Kevin,Male,American Pit Bull Terrier,Blue,No,4.0,2025-05,59
+Lyra,Female,Labrador Retriever,Cream,No,0.1,2025-05,24
+Ashley,Female,German Shepherd,Red Brown,No,0.1,2025-05,28
+Elvis,Male,American Pit Bull Terrier,White,No,8.0,2025-05,67
+Toffee,Male,Australian Cattle Dog,White,No,4.0,2025-05,43
+Blu,Male,American Pit Bull Terrier,White,No,4.0,2025-05,169
+Gizmo,Male,Basset Hound,Black Brown,No,2.0,2025-06,16
+Sasha,Female,Labrador Retriever,White,No,1.8,2025-06,203
+Snow,Male,Siberian Husky,Black,Yes,2.0,2025-06,56
+Lily,Female,Labrador Retriever,Black,Yes,6.0,2025-06,315
+Ralphie,Male,Doberman Pinscher,Black,Yes,3.0,2025-06,114
+,Female,Great Dane,Fawn,No,0.3,2025-06,4
+Lava,Female,American Staffordshire Terrier,Black,Yes,0.7,2025-07,39
+Venus,Female,Labrador Retriever,Black,Yes,0.1,2025-07,24
+Creme Brulee,Female,Black Mouth Cur,Brown,No,1.7,2025-07,9
+Squeaky,Male,German Shepherd,Black,Yes,0.9,2025-07,13
+Sherman,Male,Anatolian Shepherd,Tan,No,2.0,2025-07,32
+Biscuit,Female,Labrador Retriever,Black,Yes,0.3,2025-07,23
+Winnie,Female,Boxer,White,No,0.1,2025-07,36
+Telly,Female,Australian Cattle Dog,White,No,1.0,2025-07,478
+Pepper,Female,American Bulldog,Black,Yes,2.0,2025-07,336
+,Male,Schnauzer - Miniature,Black,Yes,1.0,2025-07,8
+Leelee,Female,Rat Terrier,Black,Yes,3.5,2025-07,113
+Bear,Male,American Pit Bull Terrier,Brown,No,1.0,2025-08,199
+Emma Stone,Female,Labrador Retriever,Tan,No,0.3,2025-08,18
+Sylvie,Female,Australian Cattle Dog,Red Merle,No,2.0,2025-08,12
+Lucky,Male,Siberian Husky,Black,Yes,4.0,2025-08,16
+Fifi,Female,German Shepherd,Chestnut,No,3.0,2025-09,115
+Amy,Female,American Pit Bull Terrier,White,No,0.3,2025-09,42
+,Female,Beagle,Brown,No,0.2,2025-09,43
+Waylon,Male,Siberian Husky,Black,Yes,2.0,2025-09,25
+Freddy,Male,Labrador Retriever,White,No,0.1,2025-09,68
+Sam,Male,Yorkshire Terrier,Black,Yes,12.0,2025-09,115
+Neko,Male,American Pit Bull Terrier,Brown,No,1.9,2025-09,53
+Daphne,Female,Labrador Retriever,Black,Yes,0.2,2025-10,9
+Rex,Male,Black Mouth Cur,Red,No,0.8,2025-10,16
+Nova,Female,German Shepherd,Black,Yes,0.2,2025-10,35
+,Male,Great Dane,White,No,1.0,2025-10,7
+Elvira,Female,Australian Cattle Dog,Brown,No,0.1,2025-10,26
+Ricardo,Male,Australian Cattle Dog,White,No,1.0,2025-10,171
+Mushu,Male,Australian Kelpie,Black,Yes,4.0,2025-11,1
+Prince,Male,Corgi,Red,No,2.0,2025-11,7
+Riley,Female,Australian Cattle Dog,White,No,0.3,2025-11,35
+Pancake,Male,Labrador Retriever,Brown,No,0.7,2025-11,86
+Hamish,Male,Yorkshire Terrier,Buff,No,6.1,2025-11,14
+Oliver,Male,Labrador Retriever,Black,Yes,0.4,2025-11,9
+Cinnamon,Female,American Pit Bull Terrier,Brown,No,1.0,2025-11,52
+Barclay,Male,Labrador Retriever,Black,Yes,2.0,2025-11,62
+Sugar Doggie,Female,Labrador Retriever,Tan,No,3.0,2025-11,130
+,Male,Black Mouth Cur,Tan,No,0.4,2025-11,21
+Bugsy,Male,Greyhound,White,No,4.0,2025-12,31
+Diamond,Female,American Pit Bull Terrier,Blue,No,6.5,2025-12,295
+Horchata,Male,Basset Hound,Red,No,4.0,2025-12,126
+Jangles,Female,Chihuahua - Smooth,Chocolate,No,0.5,2025-12,26
+Rune,Male,Australian Kelpie,Chocolate,No,2.0,2026-01,76
+Bolt,Male,German Shepherd,Red,No,0.7,2026-01,24
+Amos,Male,Siberian Husky,Red,No,3.0,2026-01,32
+Shiro,Male,Alaskan Malamute,Gold,No,8.0,2026-01,2
+Dynamite,Male,Shar Pei,Tan,No,4.0,2026-01,11
+Oatmeal Raisin,Female,Catahoula Leopard Dog,Sable,No,0.1,2026-01,30
+Olive,Female,Border Terrier,Tan,No,0.1,2026-01,15
+Benji,Male,Border Terrier,White,No,0.1,2026-01,15
+Shirley,Female,Carolina Dog,Brown,No,0.8,2026-01,107
+Hot Dog,Male,American Pit Bull Terrier,Brown,No,7.0,2026-02,47
+Kangaroo,Female,Miniature Pinscher,Red,No,0.5,2026-02,78
+Meep,Female,Maltese Terrier,White,No,1.0,2026-02,8
+Angelica Pickles,Female,Labrador Retriever,Tan,No,0.4,2026-02,12
+Perdita,Female,Coonhound - Bluetick,White,No,1.5,2026-02,10
+Cool Ranch,Female,German Shepherd,Tan,No,0.2,2026-02,12
+Dale,Male,American Pit Bull Terrier,Tan,No,0.2,2026-02,26
+Penny,Female,Anatolian Shepherd,Tan,No,1.0,2026-02,133
+Panchi,Female,Siberian Husky,Tan,No,0.2,2026-03,7
+Henrietta,Female,English Staffordshire Bull Terrier,Tan,No,2.0,2026-03,183
+,Female,American Pit Bull Terrier,Blue,No,0.3,2026-03,5
+Sawyer,Male,Labrador Retriever,Tan,No,16.0,2026-03,21
+,Male,Terrier,Black,Yes,6.0,2026-03,4
+Antonelli,Male,American Pit Bull Terrier,Tan,No,2.1,2026-04,75
+Pluto,Male,Siberian Husky,Black,Yes,2.0,2026-04,16
+Sebastian,Male,Chihuahua - Smooth,Brown,No,0.2,2026-04,5
+Jax,Male,Yorkshire Terrier,Brown,No,9.0,2026-04,11
+Wile,Male,Siberian Husky,Black,Yes,2.0,2026-04,39
+Samson,Male,German Shepherd,Brown,No,1.0,2026-04,114
+Lucy,Female,Labrador Retriever,Tan,No,0.2,2026-04,8
+Molly,Female,Hound,White,No,0.2,2026-04,11
+Gus,Male,American Staffordshire Terrier,Brown,No,2.5,2026-04,32
+Ronny,Male,German Shepherd,Black,Yes,0.2,2026-04,236
+Maisie,Female,American Pit Bull Terrier,Tan,No,1.5,2026-04,93
+Abby,Female,BLUE LACY,Blue,No,0.8,2026-05,41
+Jonah Bear,Male,Labrador Retriever,Tan,No,0.2,2026-05,99
+Chuck,Male,Labrador Retriever,Tan,No,1.0,2026-05,15
+Lola,Female,Chihuahua - Smooth,Black,Yes,3.0,2026-05,13
+,Female,Bull Terrier,Black,Yes,0.2,2026-05,7
+Alice,Female,Shepherd,Cream,No,3.0,2026-05,33
+Pequitas,Female,Cairn Terrier,Tri Color,No,0.4,2026-05,2
+Basil,,Labrador Retriever,Brown,No,0.2,2026-05,28
+Baby Girl,Female,American Pit Bull Terrier,Brown,No,2.0,2026-05,5
+Viper,Male,Labrador Retriever,Chocolate,No,0.5,2026-05,16
+Khaleesi,Female,Siberian Husky,White,No,1.0,2026-05,7
+Rudolph,Male,American Pit Bull Terrier,Brown,No,1.5,2026-05,207
+Rocco,Male,Great Pyrenees,White,No,2.0,2026-05,36
+Potato,Male,Jack Russell Terrier - Wire-haired,Chocolate,No,0.2,2026-06,7
+Coco,Male,Labrador Retriever,Black,Yes,1.2,2026-06,8
+Sparrow,Female,German Shepherd,Black,Yes,0.2,2026-06,12
+Kano,Male,American Bulldog,White,No,7.2,2026-06,97
+Kyle,Male,Labrador Retriever,Tan,No,0.2,2026-06,136
+Toast,Male,Australian Shepherd,Sable,No,0.1,2026-06,43
+Rumi,Female,Siberian Husky,Sable,No,0.5,2026-06,8
+Cookie,Male,American Foxhound,Red,No,3.0,2026-06,105
+Maria,Female,German Shepherd,Brown,No,0.2,2026-07,41
+Lucky,Male,American Pit Bull Terrier,Black,Yes,0.6,2026-07,48
+Clover,Female,German Shepherd,Black,Yes,0.1,2026-07,35
+Tux,Male,Chihuahua - Smooth,Black,Yes,3.0,2026-07,31
+Thalia,Female,Australian Cattle Dog,White,No,2.0,2026-08,357
+Ivy,Female,German Shepherd,Black,Yes,2.0,2026-08,22
+,Female,Mastiff,Brown,No,0.2,2026-08,4
+Rumi,Male,Great Pyrenees,White,No,3.0,2026-08,108
+Pepita,Female,Mountain Cur,Black,Yes,1.0,2026-08,41
+Reggie,Male,Chihuahua - Long-hair,Chocolate,No,2.0,2026-08,2
+Lemmy,Male,Mastiff,Fawn Brindle,No,0.1,2026-08,12
+Kurtco,Male,Boxer,Red,No,0.5,2026-08,14
+Gus,Male,American Pit Bull Terrier,White,No,3.0,2026-08,11
+,Male,German Shepherd,Tan,No,0.2,2026-08,6
+Odin,Male,Labrador Retriever,Black,Yes,2.0,2026-09,43
+Boots,Female,Australian Cattle Dog,Red,No,2.5,2026-09,46
+Spence,Male,Mixed Breed,Brown Brindle,No,2.0,2026-09,42
+,Female,Jack Russell Terrier,Tan,No,0.4,2026-10,14
+Kona,Female,Chihuahua - Smooth,Buff,No,4.3,2026-10,7

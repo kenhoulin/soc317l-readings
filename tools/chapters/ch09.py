@@ -129,6 +129,18 @@ def variables(data):
         "x": {"mean": f"=AVERAGE({R})", "sd": f"=STDEV.S({R})", "n": f"=COUNT({R})",
               "se": f"=STDEV.S({R})/SQRT(COUNT({R}))"},
     }
+    # Section 5 uses the small files bike-trips-small.xlsx and restaurants-campus.xlsx (every place in ZIP code 78705).
+    ts, fs = col(data["trips_s"], "Minutes"), data["food_s"]
+    assert len(ts) == len(data["trips_s"]) <= 150 and len(fs) <= 194 and all(r["ZIP"] == "78705" for r in fs)
+    assert letter(data["trips_s_columns"], "Minutes") == ct and letter(data["food_s_columns"], "Score") == c
+    ts_full = sd(t)
+    sR = f"{ct}2:{ct}{len(ts) + 1}"
+    s_se = sd(ts) / math.sqrt(len(ts))
+    assert s_se > se and abs(sd(ts) - ts_full) < 1                              # prose: fewer trips, larger standard error; the SD hardly moved
+    spick = f"INDEX({c}:{c},RANDBETWEEN(2,{len(fs) + 1}))"
+    out["sm"] = {"n": str(len(ts)), "mean": f(mean(ts)), "s": f(sd(ts)), "se": f(s_se), "food_n": str(len(fs)),
+                 "game": "=AVERAGE(" + ",".join([spick] * 4) + ")",
+                 "x": {"mean": f"=AVERAGE({sR})", "sd": f"=STDEV.S({sR})", "n": f"=COUNT({sR})", "se": f"=STDEV.S({sR})/SQRT(COUNT({sR}))"}}
     for n in (4, 25, 100):
         out[f"n{n}"] = {"mean": f(mean(allm[n])), "se": f(sd(allm[n], True)), "formula": f(sig / math.sqrt(n)),
                         "root": f(math.sqrt(n), 0)}

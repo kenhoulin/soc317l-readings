@@ -1,0 +1,94 @@
+Role,YearsExperience,Housing,RentStruggle,HealthInsurance,StayInAustin,LivesInAustin,DistanceMiles,AgeGroup
+Creative,3 to 5,Other,No,Yes,Unsure,No,35.0,18 to 24
+Creative,3 to 5,Renter,Yes,No,Maybe Yes,No,15.0,18 to 24
+Creative,3 to 5,Renter,Yes,No,Maybe Yes,No,25.0,18 to 24
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,No,25.0,18 to 24
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,No,35.0,18 to 24
+Creative,3 to 5,Other,Yes,Yes,Definitely Yes,No,30.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Definitely Yes,No,20.0,18 to 24
+Creative,3 to 5,Other,Yes,Yes,Definitely Yes,No,20.0,18 to 24
+Industry,Less than 3,Renter,Yes,No,Unsure,No,35.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,10.0,18 to 24
+Creative,3 to 5,Renter,Yes,No,Maybe No,No,15.0,18 to 24
+Creative,Less than 3,Renter,Yes,No,Maybe Yes,No,10.0,18 to 24
+Creative,3 to 5,Renter,Yes,No,Definitely Yes,No,10.0,18 to 24
+Creative,Less than 3,Other,No,,Unsure,No,15.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Unsure,No,28.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Unsure,No,20.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Unsure,No,22.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Maybe No,No,22.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Unsure,No,22.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Maybe Yes,No,17.0,18 to 24
+Creative,Less than 3,Renter,Yes,Yes,Definitely Yes,Yes,0.0,18 to 24
+Creative,Less than 3,Other,No,Yes,Maybe Yes,Yes,3.0,18 to 24
+Creative,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,3.0,18 to 24
+Creative,3 to 5,Renter,No,No,Definitely Yes,Yes,4.0,18 to 24
+Creative,Less than 3,Other,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Unsure,Yes,2.0,18 to 24
+Creative,3 to 5,Renter,Yes,Yes,Maybe Yes,Yes,2.0,18 to 24
+Creative,Less than 3,Renter,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Creative,Less than 3,Renter,No,Yes,Maybe Yes,Yes,1.0,18 to 24
+Creative,Less than 3,Renter,Yes,Yes,Unsure,Yes,2.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,2.0,18 to 24
+Creative,Less than 3,Other,Yes,Yes,Unsure,Yes,4.0,18 to 24
+Creative,6 to 10,Other,No,Yes,Unsure,Yes,16.0,18 to 24
+Creative,Less than 3,Other,No,Yes,Definitely Yes,Yes,14.0,18 to 24
+Creative,6 to 10,Renter,Yes,Yes,Unsure,Yes,15.0,18 to 24
+Creative,More than 10,Renter,Yes,,Definitely Yes,Yes,4.0,18 to 24
+Creative,More than 10,Renter,Yes,Yes,Definitely Yes,Yes,4.0,18 to 24
+Creative,Less than 3,Other,Yes,No,Maybe Yes,Yes,10.0,18 to 24
+Creative,6 to 10,Renter,No,Yes,Unsure,Yes,3.0,18 to 24
+Creative,3 to 5,Renter,Yes,No,Maybe No,No,12.0,18 to 24
+Creative,6 to 10,Renter,Yes,Yes,Maybe Yes,Yes,6.0,18 to 24
+Creative,Less than 3,Renter,No,Yes,Maybe No,Yes,7.0,18 to 24
+Creative,3 to 5,Homeowner,No,Yes,Definitely Yes,Yes,12.0,18 to 24
+Creative,Less than 3,Other,Yes,Yes,Definitely Yes,Yes,10.0,18 to 24
+Creative,More than 10,Other,Yes,Yes,Maybe Yes,Yes,11.0,18 to 24
+Creative,3 to 5,Other,Yes,Yes,Definitely Yes,Yes,5.0,18 to 24
+Creative,Less than 3,Renter,No,Yes,Definitely Yes,Yes,3.0,18 to 24
+Creative,6 to 10,Other,Yes,Yes,Unsure,Yes,2.0,18 to 24
+Creative,Less than 3,Other,Yes,No,Maybe Yes,Yes,5.0,18 to 24
+Creative,3 to 5,Renter,Yes,No,Unsure,Yes,6.0,18 to 24
+Creative,3 to 5,Other,Yes,Yes,Unsure,Yes,4.0,18 to 24
+Creative,More than 10,Renter,No,Yes,Definitely Yes,Yes,8.0,18 to 24
+Creative,6 to 10,Other,Yes,Yes,Maybe Yes,Yes,5.0,18 to 24
+Creative,6 to 10,Renter,Yes,Yes,Maybe No,Yes,8.0,18 to 24
+Industry,6 to 10,Renter,Yes,No,Maybe Yes,No,20.0,18 to 24
+Industry,3 to 5,Other,Yes,No,Definitely Yes,Yes,20.0,18 to 24
+Industry,3 to 5,Renter,Yes,Yes,Maybe No,No,20.0,18 to 24
+Industry,Less than 3,Other,No,Yes,Unsure,Yes,4.0,18 to 24
+Industry,3 to 5,Renter,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,Less than 3,Other,No,Yes,Definitely Yes,Yes,3.0,18 to 24
+Industry,Less than 3,Renter,Yes,No,Unsure,Yes,2.0,18 to 24
+Industry,Less than 3,Renter,Yes,Yes,Definitely Yes,Yes,1.0,18 to 24
+Industry,Less than 3,Other,No,Yes,Unsure,Yes,1.0,18 to 24
+Industry,Less than 3,Other,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,3 to 5,Renter,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,Less than 3,Renter,Yes,No,Unsure,Yes,2.0,18 to 24
+Industry,Less than 3,Other,Yes,Yes,Definitely Yes,Yes,11.0,18 to 24
+Industry,Less than 3,Renter,Yes,No,Unsure,Yes,10.0,18 to 24
+Industry,3 to 5,Other,Yes,Yes,Maybe Yes,Yes,11.0,18 to 24
+Industry,6 to 10,Other,No,Yes,Definitely Yes,Yes,5.0,18 to 24
+Industry,Less than 3,Other,No,Yes,Definitely Yes,Yes,16.0,18 to 24
+Industry,3 to 5,Other,Yes,Yes,Unsure,Yes,1.0,18 to 24
+Industry,Less than 3,Renter,Yes,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,3 to 5,Renter,Yes,No,Unsure,Yes,3.0,18 to 24
+Industry,3 to 5,Renter,No,Yes,Maybe Yes,Yes,2.0,18 to 24
+Industry,Less than 3,Renter,No,No,Maybe Yes,Yes,5.0,18 to 24
+Industry,3 to 5,Renter,Yes,Yes,Definitely Yes,Yes,5.0,18 to 24
+Industry,Less than 3,Renter,Yes,Yes,Unsure,Yes,4.0,18 to 24
+Venue,Less than 3,Other,No,,Unsure,Yes,3.0,18 to 24
+Venue,3 to 5,Other,Yes,No,Definitely Yes,Yes,5.0,18 to 24
+Venue,Less than 3,Renter,Yes,Yes,Unsure,Yes,10.0,18 to 24
+Creative,3 to 5,Other,Yes,Yes,Maybe Yes,No,17.0,18 to 24
+Creative,Less than 3,Other,No,Yes,Maybe Yes,No,20.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Maybe Yes,No,25.0,18 to 24
+Creative,6 to 10,Other,No,Yes,Maybe Yes,No,36.0,18 to 24
+Creative,Less than 3,Other,No,Yes,Definitely Yes,No,19.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Unsure,No,27.0,18 to 24
+Creative,6 to 10,Renter,Yes,No,Unsure,No,25.0,18 to 24
+Creative,3 to 5,Renter,Yes,Yes,Unsure,No,25.0,18 to 24
+Creative,3 to 5,Other,No,Yes,Unsure,Yes,27.0,18 to 24
+Creative,3 to 5,Renter,No,Yes,Definitely Yes,Yes,10.0,18 to 24
+Industry,3 to 5,Other,Yes,Yes,Maybe Yes,Yes,18.0,18 to 24
+Venue,Less than 3,Other,No,Yes,Definitely No,No,45.0,18 to 24

@@ -113,6 +113,12 @@ Insert values with a shortcode:
 The mean is {{< var sleep.mean >}} hours (n = {{< var n >}}).
 ```
 
+Section 5 (How to do it in Excel) uses small files of 150 rows at most (194 for the campus ZIP code), each a subset or a random sample of a full file
+(`datasets/NAME-small.xlsx`; see `SMALL_N` in `tools/prepare_austin.py`). Their numbers are under `chNN.sm.*`, and
+Section 4 keeps the full-file numbers. `check_site.py` fails if an Excel section or a practice set links a longer file
+(`MAX_STUDENT_ROWS`, `ROW_CAP_EXCEPTIONS`), or if an Excel file in `datasets/` lacks its `.csv` or its codebook.
+`prepare_austin.py` leaves an Excel file untouched when its cells have not changed, so a rebuild shows only real changes in git.
+
 To add a number, compute it in `tools/compute.py`, add it to the `out`
 dictionary, render, and use `{{< var name >}}`. Shortcodes do not work inside
 backtick code; for a formula in a table write `<code>{{< var formula.mean >}}</code>`.

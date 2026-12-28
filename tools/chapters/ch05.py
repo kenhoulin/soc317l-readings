@@ -796,6 +796,21 @@ def variables(data):
                  "table": f"A1 to B{len(STAY_ORDER) + 1}", "last_cat": f"A{len(STAY_ORDER) + 1}",
                  "last_b": f"B{len(STAY_ORDER) + 1}"}
 
+    # Section 5 uses music-census-18to24.xlsx (every respondent aged 18 to 24) and bike-trips-small.xlsx (a random sample).
+    ms, ts = data["music_s"], data["trips_s"]
+    assert len(ms) <= 150 and len(ts) <= 150
+    es = col_letter(data["music_s_columns"].index("StayInAustin"))
+    gs = col_letter(data["trips_s_columns"].index("Minutes"))
+    stay_s = [r["StayInAustin"] for r in ms if r["StayInAustin"].strip()]
+    assert set(stay_s) == set(STAY_ORDER), "every answer on the scale appears in the small file"
+    top_s = max(STAY_ORDER, key=stay_s.count)
+    assert top_s == "Unsure" != out["stay"]["top"] and len(stay_s) == len(ms), "prose: among the youngest the tallest bar is Unsure, and everyone answered"
+    assert all(r["Minutes"].strip() for r in ts)
+    out["sm"] = {"countif": f"=COUNTIF(MusicCensus!&#36;{es}&#36;2:&#36;{es}&#36;{len(ms) + 1},A2)",
+                 "stay_col": es, "min_col": gs, "min_range": f"{gs}1:{gs}{len(ts) + 1}",
+                 "music_n": str(len(ms)), "trips_n": str(len(ts)), "music_last": str(len(ms) + 1), "trips_last": str(len(ts) + 1),
+                 "stay_n": str(len(stay_s)), "top": top_s, "top_n": str(stay_s.count(top_s)), "counts": ", ".join(str(stay_s.count(c)) for c in STAY_ORDER[:-1]) + ", and " + str(stay_s.count(STAY_ORDER[-1]))}
+
     # ================================================================ practice set (made up)
     fcats, fvals = EX_FOOD
     assert sum(fvals) == 40 and fvals[1] == 12 and 100 * fvals[0] / 40 == 35

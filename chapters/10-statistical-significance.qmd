@@ -191,8 +191,8 @@ What makes a result surprising is not that it is rare in itself, but that it is 
 ## About the data
 **Who:** two files from the Austin Animal Center, May 2025 to December 21, 2026.
 
-- **Adopted dogs.** Every dog adoption in those months, {{< var src.dogs.n >}} of them, a complete record and not a random sample. We treat those months as standing in for the shelter's longer run. [Download adopted-dogs.xlsx](../datasets/adopted-dogs.xlsx) or read the [adopted-dogs codebook](../datasets.qmd#adopted-dogs).
-- **Dogs and cats.** A random sample of {{< var src.pets.n >}} adoptions, half dogs and half cats. [Download pets-sample.xlsx](../datasets/pets-sample.xlsx) or read the [pets-sample codebook](../datasets.qmd#pets-sample).
+- **Adopted dogs.** Every dog adoption in those months, {{< var src.dogs.n >}} of them, a complete record and not a random sample. We treat those months as standing in for the shelter's longer run. [Download adopted-dogs-small.xlsx](../datasets/adopted-dogs-small.xlsx), {{< var src.dogs_s.n >}} of these adoptions, drawn at random so that you can see the whole sheet, or read the [adopted-dogs codebook](../datasets.qmd#adopted-dogs), where the full file is.
+- **Dogs and cats.** A random sample of {{< var src.pets.n >}} adoptions, half dogs and half cats. [Download pets-small.xlsx](../datasets/pets-small.xlsx), 75 of these dogs and 75 of these cats, drawn at random so that you can see the whole sheet, or read the [pets-sample codebook](../datasets.qmd#pets-sample), where the full file is.
 
 **What:** days from arrival to adoption (`DaysInShelter`), whether a dog's primary coat color is exactly black (`BlackCoat`), and whether the animal is a dog or a cat (`Species`). **Source:** {{< var src.dogs.cite >}} [Austin Animal Center Outcomes on the City's data portal]({{< var src.dogs.url >}}).
 :::

@@ -105,10 +105,20 @@ def variables(data):
     dd = pack_t(dc, 1)
     dd.update(gap2=f(dc["gap"]), per100=f"{round(dc['gap']) * 100:,}", v1=f"{float(f(dc['s1'], 1)) ** 2:,.1f}", v2=f"{float(f(dc['s2'], 1)) ** 2:,.1f}", sp1=f(dc["sp"], 1),
               sup=f(100 * mean([(a > b) + 0.5 * (a == b) for a in dog for b in cat]), 0))
+    # Section 5 uses the small file pets-small.xlsx: 75 cats (rows 2 to 76), then 75 dogs (rows 77 to 151).
+    ps = data["pets_s"]
+    assert [r["Species"] for r in ps] == ["Cat"] * 75 + ["Dog"] * 75 and letter(data["pets_s_columns"], "DaysInShelter") == c
+    sdog, scat = (col(ps, "DaysInShelter", lambda r, s=s: r["Species"] == s) for s in ("Dog", "Cat"))
+    sdc = t_two(sdog, scat)
+    # prose: nearly the same d as with 500 and 500, and a p-value that is no longer below 0.001
+    assert abs(sdc["d"] - dc["d"]) < 0.1 and 0.001 < sdc["p"] < 0.05 and sdc["gap"] > 0
+    sca, sdo = f"{c}2:{c}76", f"{c}77:{c}151"
+    small = dict(pack_t(sdc, 1), sp1=f(sdc["sp"], 1), p3=f(sdc["p"], 3), per=str(len(sdog)),
+                 x={"m1": f"=AVERAGE({sdo})", "m2": f"=AVERAGE({sca})", "s1": f"=STDEV.S({sdo})", "s2": f"=STDEV.S({sca})", "t": f"=T.TEST({sdo},{sca},2,2)"})
     # the paired change measured against the spread of the scores themselves
     dsc = al["m"] / math.sqrt((sd(prev) ** 2 + sd(late) ** 2) / 2)
     assert f"{abs(dsc):.2f}" == "0.04"
-    return {"dc": dd, "mi": pack_t(mi, 1), "tr": pack_t(tr, 0), "so": dict(pack_1(so), mabs2=f(90 - so["m"])),
+    return {"sm": small, "dc": dd, "mi": pack_t(mi, 1), "tr": pack_t(tr, 0), "so": dict(pack_1(so), mabs2=f(90 - so["m"])),
             "al": dict(pack_1(al), before=f(mean(prev)), after=f(mean(late)), absdsc=f(abs(dsc)), up=f"{up:,}", down=f"{down:,}"),
             "col": c, "speccol": letter(pc, "Species"),
             "x": {"m1": f"=AVERAGE({do})", "m2": f"=AVERAGE({ca})", "s1": f"=STDEV.S({do})", "s2": f"=STDEV.S({ca})", "t": f"=T.TEST({do},{ca},2,2)"}}

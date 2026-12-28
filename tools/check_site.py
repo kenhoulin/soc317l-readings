@@ -18,6 +18,7 @@ is not a whole number, has a tolerance of 0.01 or less and does not say how to r
 For questions specifying one to three decimals, flag tolerances over half the last decimal place.
 Standard library only. Usage: python tools/check_site.py [site_dir]
 """
+import csv
 import os
 import re
 import sys
@@ -299,6 +300,46 @@ def accessibility_problems(f, rel, p):
     return found
 
 
+# The most data rows a file may have if a chapter's "How to do it in Excel" section, or a practice set, asks students to
+# open it. Longer files are for Section 4 only and get a small file beside them (tools/prepare_austin.py, SMALL_N).
+MAX_STUDENT_ROWS = 150
+ROW_CAP_EXCEPTIONS = {"restaurants-campus": 194}   # every place in the campus ZIP code, kept complete
+
+
+def student_file_problems():
+    """Checks made on the sources, not on _site: no long spreadsheet in an Excel section or a practice set, and every
+    Excel file in datasets/ has its .csv twin and its codebook."""
+    out = []
+    data = ROOT / "datasets"
+    rows = {}
+    for x in sorted(data.glob("*.xlsx")):
+        twin, book = x.with_suffix(".csv"), data / "codebooks" / (x.stem + ".md")
+        if not twin.exists() or not book.exists():
+            out.append(f"datasets/{x.name}: missing {twin.name} or codebooks/{book.name} (run tools/prepare_austin.py)")
+            continue
+        with open(twin, newline="", encoding="utf-8") as fh:
+            rows[x.stem] = sum(1 for _ in csv.reader(fh)) - 1
+    link = re.compile(r"\]\((?:\.\./)?datasets/([\w-]+)\.xlsx\)")
+    for page in sorted((ROOT / "chapters").glob("[0-9][0-9]-*.qmd")) + sorted((ROOT / "exercises").glob("[0-9][0-9]-*.qmd")):
+        text = page.read_text(encoding="utf-8")
+        if page.parent.name == "chapters":
+            m = re.search(r"^## 5\. .*?(?=^## 6\. )", text, re.S | re.M)
+            if not m:
+                continue
+            if "How to do it in Excel" not in m.group(0).splitlines()[0]:
+                out.append(f"chapters/{page.name}: section 5 is not 'How to do it in Excel', so its files were not checked")
+            text = m.group(0)
+        for name in sorted(set(link.findall(text))):
+            cap = ROW_CAP_EXCEPTIONS.get(name, MAX_STUDENT_ROWS)
+            if name not in rows:
+                out.append(f"{page.parent.name}/{page.name}: links datasets/{name}.xlsx, which does not exist")
+            elif rows[name] > cap:
+                where = "its Excel section" if page.parent.name == "chapters" else "the practice set"
+                out.append(f"{page.parent.name}/{page.name}: {where} asks students to open {name}.xlsx, which has {rows[name]:,} rows "
+                           f"(the limit is {cap}). Use a small file: see SMALL_N in tools/prepare_austin.py")
+    return out
+
+
 def main():
     # messages quote page text, which the Windows console encoding cannot always show
     sys.stdout.reconfigure(errors="replace")
@@ -307,7 +348,7 @@ def main():
         return 1
     files = sorted(SITE.rglob("*.html"))
     pages = {f: parse(f) for f in files}
-    problems = []
+    problems = student_file_problems()
 
     for f in sorted(SITE.rglob("*")):
         if f.is_file() and f.suffix.lower() in DATA_SUFFIXES:

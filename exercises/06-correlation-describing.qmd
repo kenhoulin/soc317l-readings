@@ -148,4 +148,4 @@ With x in A2:A8 and y in B2:B8, `=CORREL(A2:A8,B2:B8)` returns −0.92. That is 
 
 ## Next
 
-When you finish, open [neighborhoods.xlsx](../datasets/neighborhoods.xlsx) and repeat section 5 of the chapter: draw the scatterplot first, then use `CORREL`. Then go on to lab 4, and read [chapter 7](../chapters/07-hypothesis.qmd), on hypotheses.
+When you finish, open [neighborhoods-small.xlsx](../datasets/neighborhoods-small.xlsx) and repeat section 5 of the chapter: draw the scatterplot first, then use `CORREL`. Then go on to lab 4, and read [chapter 7](../chapters/07-hypothesis.qmd), on hypotheses.

@@ -173,8 +173,8 @@ The confidence interval is about where the *mean* is. A quick test: would the ra
 ## About the data
 **Who:** two files from the City of Austin.
 
-- **MetroBike trips.** {{< var src.trips.n >}} bike-share trips, drawn at random from the {{< var ch12.pop.n >}} trips taken between September 1, 2025, and May 24, 2026 (the City's file leaves out trips under 2 minutes and staff trips; this site also left out trips over 120 minutes). **What:** trip length in minutes (`Minutes`). **Source:** {{< var src.trips.cite >}} [Austin MetroBike Trips on the City's data portal]({{< var src.trips.url >}}). [Download bike-trips.xlsx](../datasets/bike-trips.xlsx) or read the [bike-trips codebook](../datasets.qmd#bike-trips).
-- **Restaurant inspections.** The latest routine inspection of {{< var src.food.n >}} places that serve food, December 2023 to November 2026, of which this section uses ZIP codes 78702 (East Austin) and 78704 (South Austin). **What:** the inspection score out of 100 (`Score`). **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurants codebook](../datasets.qmd#restaurants).
+- **MetroBike trips.** {{< var src.trips.n >}} bike-share trips, drawn at random from the {{< var ch12.pop.n >}} trips taken between September 1, 2025, and May 24, 2026 (the City's file leaves out trips under 2 minutes and staff trips; this site also left out trips over 120 minutes). **What:** trip length in minutes (`Minutes`). **Source:** {{< var src.trips.cite >}} [Austin MetroBike Trips on the City's data portal]({{< var src.trips.url >}}). [Download bike-trips-small.xlsx](../datasets/bike-trips-small.xlsx), {{< var src.trips_s.n >}} of these trips, drawn at random for Section 5, or read the [bike-trips codebook](../datasets.qmd#bike-trips), where the full file is.
+- **Restaurant inspections.** The latest routine inspection of {{< var src.food.n >}} places that serve food, December 2023 to November 2026, of which this section uses ZIP codes 78702 (East Austin) and 78704 (South Austin). **What:** the inspection score out of 100 (`Score`). **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants-two-zips.xlsx](../datasets/restaurants-two-zips.xlsx), 75 places drawn at random from each of ZIP codes 78702 and 78704 for Section 5, or read the [restaurants codebook](../datasets.qmd#restaurants), where the full file is.
 
 The household income figures below come from the U.S. Census Bureau.
 :::
@@ -240,20 +240,22 @@ Compare the two files here. The trips were drawn at random. The restaurant score
 
 ## 5. How to do it in Excel
 
-`CONFIDENCE.NORM` gives the margin of error, not the interval. It takes three things: 1 minus the confidence level (so **0.05 for 95 percent**), the standard deviation, and the sample size. Excel calls the first input alpha. It is the significance level α from the [chapter on statistical significance](10-statistical-significance.qmd). [Download bike-trips.xlsx](../datasets/bike-trips.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the Trips sheet, `Minutes` is in column {{< var ch12.col >}}. Put the results in column I, with labels in column H.
+`CONFIDENCE.NORM` gives the margin of error, not the interval. It takes three things: 1 minus the confidence level (so **0.05 for 95 percent**), the standard deviation, and the sample size. Excel calls the first input alpha. It is the significance level α from the [chapter on statistical significance](10-statistical-significance.qmd). [Download bike-trips-small.xlsx](../datasets/bike-trips-small.xlsx) and open it. It holds {{< var ch12.sm.trips.n >}} of Section 4's {{< var ch12.trips.n >}} trips, picked at random, so that you can see the whole sheet. If Excel shows Protected View, click Enable Editing. On the Trips sheet, `Minutes` is in column {{< var ch12.col >}}. Put the results in column I, with labels in column H.
 
 | Cell | Label | Type this | You get |
 |---|---|---|---|
-| I1 | Mean | <code>{{< var ch12.x.mean >}}</code> | {{< var ch12.trips.mean >}} |
-| I2 | Standard deviation | <code>{{< var ch12.x.sd >}}</code> | {{< var ch12.trips.s >}} |
-| I3 | Sample size | <code>{{< var ch12.x.n >}}</code> | {{< var ch12.trips.n >}} |
-| I4 | Margin of error | `=CONFIDENCE.NORM(0.05,I2,I3)` | {{< var ch12.trips.moe >}} |
-| I5 | Lower limit | `=I1-I4` | {{< var ch12.trips.lo >}} |
-| I6 | Upper limit | `=I1+I4` | {{< var ch12.trips.hi >}} |
+| I1 | Mean | <code>{{< var ch12.sm.x.mean >}}</code> | {{< var ch12.sm.trips.mean >}} |
+| I2 | Standard deviation | <code>{{< var ch12.sm.x.sd >}}</code> | {{< var ch12.sm.trips.s >}} |
+| I3 | Sample size | <code>{{< var ch12.sm.x.n >}}</code> | {{< var ch12.sm.trips.n >}} |
+| I4 | Margin of error | `=CONFIDENCE.NORM(0.05,I2,I3)` | {{< var ch12.sm.trips.moe >}} |
+| I5 | Lower limit | `=I1-I4` | {{< var ch12.sm.trips.lo >}} |
+| I6 | Upper limit | `=I1+I4` | {{< var ch12.sm.trips.hi >}} |
 
-For a ZIP code interval, open [restaurants.xlsx](../datasets/restaurants.xlsx) and use the same formulas on {{< var ch12.erange >}} (78702) or {{< var ch12.srange >}} (78704).
+Section 4's interval, from {{< var ch12.trips.n >}} trips, ran from {{< var ch12.trips.lo >}} to {{< var ch12.trips.hi >}} minutes. Yours is wider, because a smaller n means a larger margin of error ({{< var ch12.sm.trips.moe >}} against {{< var ch12.trips.moe >}}). Both intervals contain the true mean of all {{< var ch12.pop.n >}} trips, {{< var ch12.pop.mean >}}.
 
-- **By hand.** <code>{{< var ch12.x.hand >}}</code> gives the same margin of error. It is the formula from Section 3.
+For a ZIP code interval, open [restaurants-two-zips.xlsx](../datasets/restaurants-two-zips.xlsx), which holds {{< var ch12.sm.east.n >}} places picked at random from each of the two ZIP codes, and use the same formulas on {{< var ch12.sm.erange >}} (78702) or {{< var ch12.sm.srange >}} (78704). You should get {{< var ch12.sm.east.lo >}} to {{< var ch12.sm.east.hi >}} and {{< var ch12.sm.south.lo >}} to {{< var ch12.sm.south.hi >}}. With {{< var ch12.sm.east.n >}} places each, both intervals include 90. In Section 4, with every place, the interval for 78704 was narrower and stopped short of 90.
+
+- **By hand.** <code>{{< var ch12.sm.x.hand >}}</code> gives the same margin of error. It is the formula from Section 3.
 - **Other levels.** Change 0.05 to 0.10 for 90 percent or 0.01 for 99 percent.
 - **A common slip.** Typing 0.95 in place of 0.05. Excel will not complain. It returns a tiny margin, because it thinks you want *5* percent confidence. If your interval is suspiciously narrow, check this first.
 - **Any multiplier.** `=NORM.S.INV(0.975)` returns 1.959964, which rounds to 1.96. For 90 percent use `=NORM.S.INV(0.95)`, and for 99 percent `=NORM.S.INV(0.995)`. It is 0.975 and not 0.95 because the 5 percent outside is split between two tails, with 2.5 percent in each.
@@ -261,7 +263,7 @@ For a ZIP code interval, open [restaurants.xlsx](../datasets/restaurants.xlsx) a
 
 All of these work in Google Sheets.
 
-`CONFIDENCE.T` uses the t curve from the [chapter on the t test](13-t-test.qmd). With hundreds of cases it gives almost the same margin, so this site uses `CONFIDENCE.NORM`.
+`CONFIDENCE.T` uses the t curve from the [chapter on the t test](13-t-test.qmd). With a hundred cases or more it gives almost the same margin, so this site uses `CONFIDENCE.NORM`.
 
 ## 6. Try it yourself: interactive
 

@@ -178,7 +178,7 @@ The test also needs a sample that can reasonably be treated as random. No formul
 
 ::: {.callout-note}
 ## About the data
-**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. This chapter uses the {{< var ch11.east.n >}} in ZIP code 78702 (East Austin), the {{< var ch11.south.n >}} in 78704 (South Austin, around South Congress and Zilker), and the {{< var ch11.west.n >}} in 78705 (West Campus and north of campus). **What:** the inspection score out of 100 (`Score`) at each place's latest routine inspection, December 2023 to November 2026. These are all the places in the file, not a random draw. **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants.xlsx](../datasets/restaurants.xlsx) or read the [restaurants codebook](../datasets.qmd#restaurants).
+**Who:** {{< var src.food.n >}} places that serve food in the Austin area, mostly restaurants, but also school kitchens, clubs, and stores. This chapter uses the {{< var ch11.east.n >}} in ZIP code 78702 (East Austin), the {{< var ch11.south.n >}} in 78704 (South Austin, around South Congress and Zilker), and the {{< var ch11.west.n >}} in 78705 (West Campus and north of campus). **What:** the inspection score out of 100 (`Score`) at each place's latest routine inspection, December 2023 to November 2026. These are all the places in the file, not a random draw. **Source:** {{< var src.food.cite >}} [Food Establishment Inspection Scores on the City's data portal]({{< var src.food.url >}}). [Download restaurants-two-zips.xlsx](../datasets/restaurants-two-zips.xlsx), 75 places drawn at random from each of ZIP codes 78702 and 78704 for Section 5, or read the [restaurants codebook](../datasets.qmd#restaurants), where the full file is.
 :::
 
 In Chapter 9, the latest scores were themselves the whole population. Here the question is about the longer run behind them: another day could have scored differently, and kitchens open and close. So we treat each ZIP code's scores as a sample from that longer run. (Across the whole file the average is {{< var ch11.allmean >}} points. The question here is about one neighborhood at a time.)
@@ -228,33 +228,35 @@ It is this chapter in one story: a benchmark that everybody repeats, a sample, a
 
 ## 5. How to do it in Excel
 
-You can build the whole test from functions you know. [Download restaurants.xlsx](../datasets/restaurants.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the Restaurants sheet, `Score` is in column {{< var ch11.col >}}. The file is sorted by ZIP code, so ZIP code 78702 is one block, rows {{< var ch11.first >}} to {{< var ch11.last >}}; check column {{< var ch11.zipcol >}} at both ends. Put the results in column H, with labels in column G.
+You can build the whole test from functions you know. The full file has {{< var src.food.n >}} rows, so use a small one: [download restaurants-two-zips.xlsx](../datasets/restaurants-two-zips.xlsx) and open it. It holds {{< var ch11.sm.per >}} places picked at random from ZIP code 78702 and {{< var ch11.sm.per >}} from 78704. If Excel shows Protected View, click Enable Editing. On the Restaurants sheet, `Score` is in column {{< var ch11.col >}}. The file is sorted by ZIP code, so ZIP code 78702 is one block, rows {{< var ch11.sm.first >}} to {{< var ch11.sm.last >}}; check column {{< var ch11.zipcol >}} at both ends. Put the results in column H, with labels in column G.
 
 | Cell | Label | Type this | You get |
 |---|---|---|---|
 | H1 | Benchmark | `90` | 90 |
-| H2 | Mean | <code>{{< var ch11.x.mean >}}</code> | {{< var ch11.east.mean >}} |
-| H3 | SD | <code>{{< var ch11.x.sd >}}</code> | {{< var ch11.east.s >}} |
-| H4 | n | <code>{{< var ch11.x.n >}}</code> | {{< var ch11.east.n >}} |
-| H5 | SE | `=H3/SQRT(H4)` | {{< var ch11.east.se3 >}} |
-| H6 | z | `=(H2-H1)/H5` | {{< var ch11.east.z >}} |
-| H7 | p, two-tailed | `=2*(1-NORM.S.DIST(ABS(H6),TRUE))` | {{< var ch11.east.p >}} |
+| H2 | Mean | <code>{{< var ch11.sm.x.mean >}}</code> | {{< var ch11.sm.east.mean >}} |
+| H3 | SD | <code>{{< var ch11.sm.x.sd >}}</code> | {{< var ch11.sm.east.s >}} |
+| H4 | n | <code>{{< var ch11.sm.x.n >}}</code> | {{< var ch11.sm.east.n >}} |
+| H5 | SE | `=H3/SQRT(H4)` | {{< var ch11.sm.east.se3 >}} |
+| H6 | z | `=(H2-H1)/H5` | {{< var ch11.sm.east.z >}} |
+| H7 | p, two-tailed | `=2*(1-NORM.S.DIST(ABS(H6),TRUE))` | {{< var ch11.sm.east.p >}} |
 
-Two details in the last two lines. The parentheses in the z formula make Excel subtract before it divides. And `ABS` drops the minus sign, so that the formula works for a z on either side: it finds the area beyond z in the right-hand tail and doubles it. For a one-tailed test, type `=NORM.S.DIST(H6,TRUE)` in H7 for "less than," or `=1-NORM.S.DIST(H6,TRUE)` for "greater than."
+These are not Section 4's numbers, and the reason is worth a minute. With all {{< var ch11.east.n >}} places in 78702, Section 4 got z = {{< var ch11.east.z >}} and p = {{< var ch11.east.p >}}. Your {{< var ch11.sm.east.n >}} places have nearly the same mean, but with fewer of them the standard error is larger ({{< var ch11.sm.east.se3 >}} against {{< var ch11.east.se3 >}}), so the mean sits fewer standard errors from 90. The decision at α = 0.05 is the same: fail to reject.
 
-To test South Austin, change the range in H2, H3, and H4 to <code>{{< var ch11.srange >}}</code>. Everything below updates.
+Two details in the last two lines of the table. The parentheses in the z formula make Excel subtract before it divides. And `ABS` drops the minus sign, so that the formula works for a z on either side: it finds the area beyond z in the right-hand tail and doubles it. For a one-tailed test, type `=NORM.S.DIST(H6,TRUE)` in H7 for "less than," or `=1-NORM.S.DIST(H6,TRUE)` for "greater than."
+
+To test South Austin, change the range in H2, H3, and H4 to <code>{{< var ch11.sm.srange >}}</code>. Everything below updates: z = {{< var ch11.sm.south.z >}} and p = {{< var ch11.sm.south.p >}}. Section 4, with all {{< var ch11.south.n >}} places, got z = {{< var ch11.south.z >}} and p = {{< var ch11.south.p >}}, and rejected the null. A gap of about a point is enough to reject with {{< var ch11.south.n >}} places and not with {{< var ch11.sm.south.n >}}.
 
 ### The Z.TEST function, and its trap
 
-Excel has a shortcut: <code>{{< var ch11.x.ztest >}}</code>, the data and then the benchmark. Type it, and you get {{< var ch11.upper >}}. That is not the p-value.
+Excel has a shortcut: <code>{{< var ch11.sm.x.ztest >}}</code>, the data and then the benchmark. Type it, and you get {{< var ch11.sm.upper >}}. That is not the p-value.
 
 `Z.TEST` always returns the area to the **right** of z. When the sample mean is below the benchmark, as it is here, that is the big side. For a two-tailed test, Microsoft's own help page gives this:
 
-<code>{{< var ch11.x.two >}}</code>
+<code>{{< var ch11.sm.x.two >}}</code>
 
-`MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.east.p >}}, the same as your table. For a one-tailed test, `Z.TEST` itself is the p-value for "greater than," and 1 minus `Z.TEST` is the p-value for "less than."
+`MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.sm.east.p >}}, the same as your table. For a one-tailed test, `Z.TEST` itself is the p-value for "greater than," and 1 minus `Z.TEST` is the p-value for "less than."
 
-All of this works in Google Sheets too. Build the table the first few times, even though the shortcut is faster. The table shows you the mean, the standard error, and z. A p-value of {{< var ch11.upper >}} with no z next to it is an easy mistake to miss.
+All of this works in Google Sheets too. Build the table the first few times, even though the shortcut is faster. The table shows you the mean, the standard error, and z. A p-value of {{< var ch11.sm.upper >}} with no z next to it is an easy mistake to miss.
 
 ## 6. Try it yourself: interactive
 

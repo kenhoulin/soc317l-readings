@@ -202,13 +202,19 @@ def temperature():
 
 
 
+# The small eight-row sheet of section 5: written for the chapter, not rows of any file. ONE definition: the table in the
+# chapter, the formula results below, and the workbook datasets/chapter-3-practice.xlsx (tools/prepare_austin.py) all use it.
+MINI_SHEET = {
+    "Housing": ["Renter", "Homeowner", "Renter", "Other", "Renter", "Homeowner", "Renter", "Other"],
+    "StayInAustin": ["Definitely Yes", "Maybe Yes", "Unsure", "Definitely Yes", "Maybe No", "Maybe Yes", "Definitely Yes", "Unsure"],
+    "Anxiety": [7, 8, 2, 7, 5, 1, 7, 5],
+    "DistanceMiles": [3, 0, 8, 25, 5, 12, 10, 1],
+}
+
+
 def mini_sheet():
     """The small eight-row sheet of section 5 and the result of every formula shown there."""
-    house = ["Renter", "Homeowner", "Renter", "Other", "Renter", "Homeowner", "Renter", "Other"]
-    plan = ["Definitely Yes", "Maybe Yes", "Unsure", "Definitely Yes", "Maybe No", "Maybe Yes",
-            "Definitely Yes", "Unsure"]
-    anx = [7, 8, 2, 7, 5, 1, 7, 5]
-    miles = [3, 0, 8, 25, 5, 12, 10, 1]
+    house, plan, anx, miles = (MINI_SHEET[k] for k in ("Housing", "StayInAustin", "Anxiety", "DistanceMiles"))
     n = len(house)
     assert len(plan) == len(anx) == len(miles) == n == 8
     out = {"n": str(n), "first_row": "2", "last_row": str(n + 1)}

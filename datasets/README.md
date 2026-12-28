@@ -30,4 +30,6 @@ The City keeps updating its own copies. Each Excel file has a second sheet named
 
 **Terms.** The City offers these data free and without restriction ([terms of use](https://data.austintexas.gov/stories/s/ranj-cccq)) and asks for credit to the City and the department. Do not try to identify any person in the data. The City makes no warranty about the data, and it does not endorse this site.
 
+One file is not City data: [Chapter 3 practice sheet](chapter-3-practice.xlsx) ([csv](chapter-3-practice.csv), [codebook](codebooks/chapter-3-practice.md)), an eight-row example written for Chapter 3.
+
 Made by `tools/prepare_austin.py`. Do not edit these files by hand.

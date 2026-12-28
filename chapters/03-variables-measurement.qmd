@@ -287,7 +287,7 @@ The table below is a small sheet with columns like the ones in this chapter's tw
 | 8 | {{< var ch03.sheet.r8.house >}} | {{< var ch03.sheet.r8.plan >}} | {{< var ch03.sheet.r8.anx >}} | {{< var ch03.sheet.r8.miles >}} |
 | 9 | {{< var ch03.sheet.r9.house >}} | {{< var ch03.sheet.r9.plan >}} | {{< var ch03.sheet.r9.anx >}} | {{< var ch03.sheet.r9.miles >}} |
 
-To follow along in Excel, open a blank workbook and type this table into cells A1 to D9: the four names in row 1 and the eight people in rows 2 to 9. Leave out the Row column and the letters A to D, which are Excel's own labels. The formulas in this part are for this small sheet. They will not work on the downloaded file, where the columns are different.
+To follow along in Excel, [download chapter-3-practice.xlsx](../datasets/chapter-3-practice.xlsx) and open it. If Excel shows Protected View, click Enable Editing. The sheet named Practice holds exactly this table: the four names in row 1 and the eight people in rows 2 to 9. Type the formulas of this part in empty cells to the right of it, from column F on. They are written for this small sheet. They will not work on the music census file, where the columns are different.
 
 **How each kind of variable looks.**
 

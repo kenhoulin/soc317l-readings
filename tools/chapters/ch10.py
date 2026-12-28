@@ -104,18 +104,18 @@ def variables(data):
     assert sum(c) == 1024 and c[9] + c[10] == 11 and f"{22 / 1024:.3f}" == "0.021" and f"{11/1024:.3f}" == "0.011"
     assert (c[8], c[9], c[10]) == (45, 10, 1) and 2 * (c[8] + c[9] + c[10]) == 2 * 56 == 112 and f"{112 / 1024:.3f}" == "0.109"
     assert f"{100 * (1 - 0.95 ** 20):.0f}" == "64" and f"{2/1024:.3f}" == "0.002"
-    # the error explorer (widgets/10-error-explorer.js): benchmark 90, assumed SD 8, default difference 2 points, n = 100
+    # the error explorer (widgets/10-error-explorer.js): null 90, assumed SD 8, true average 88, n = 100, sample average 88.2
     def beta(alpha, d=2, n=100):
         z, shift = N01.inv_cdf(1 - alpha / 2), d / (8 / math.sqrt(n))
         return N01.cdf(z - shift) - N01.cdf(-z - shift)
-    assert 0.28 < beta(0.05) < 0.31 and f"{100 * beta(0.001):.0f}" == "79"
-    assert f"{100 * (1 - beta(0.05, d=1)):.0f}" == "24"   # prompt 3: a 1-point difference with n = 100
+    js = (ROOT / "widgets" / "10-error-explorer.js").read_text(encoding="utf-8")
+    assert f"var MISS = {[round(100 * beta(i / 100)) for i in range(1, 11)]};" in js   # the widget's misses in 100 studies
+    assert f"var P = {2 * N01.cdf((88.2 - 90) / (8 / math.sqrt(100))):.3f};" in js      # typed in the chapter: p = 0.024
     # typed percents for the coin, and the percents quoted in the chapter
     assert f"{100 * 11 / 1024:.0f}" == "1" and f"{100 * 22 / 1024:.0f}" == "2"
     assert f(mean(a), 1) == f(mean(a2), 1)               # typed: "by coincidence, the same figure as the black dogs"
     ex = {"half": f(100 * math.comb(1000, 500) / 2 ** 1000, 1), "twenty": f(100 * (1 - 0.95 ** 20), 0),
-          "beta05": f(100 * beta(0.05), 0), "beta001": f(100 * beta(0.001), 0),
-          "power1": f(100 * (1 - beta(0.05, d=1)), 0)}
+          "beta05": f(100 * beta(0.05), 0), "beta01": f(100 * beta(0.01), 0)}
     g = lambda x, y: {"n1": f"{len(x):,}", "n0": f"{len(y):,}", "m1": f(mean(x), 1), "m0": f(mean(y), 1)}
     return {"reps": f"{REPS:,}", "ex": ex,
             "dogs": dict(g(a, b), gap=f(abs(obs), 1), hits=f"{hits:,}", p=f(p, 3), pct=pct(p, 0)),

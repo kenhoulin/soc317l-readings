@@ -1,28 +1,44 @@
-/* Error explorer: Type I and Type II errors. Vanilla JS, no dependencies, no network, nothing stored. Colors come from the site's custom properties, with light fallbacks. */
-.error-explorer { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
-.error-explorer [hidden] { display: none !important; }
+/* Error explorer: the significance level, the conclusion, and the two errors. Colors come from the site's custom properties, with light fallbacks.
+   --term-a goes with rejecting and Type I errors, --term-b with failing to reject and Type II errors. Every color also has a label. */
+.error-explorer { position: relative; border: 2px solid var(--c-border, #5b6770); border-radius: var(--radius, 8px); padding: 1rem 1.25rem 1.25rem; margin: 1.5rem 0; background: var(--c-surface, #f7f7f5); color: var(--c-text, #1f2933); }
 /* Shown until the script has built the widget: JavaScript is off, or the script did not load. */
-.error-explorer:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D  gives its main results."; display: block; }
+.error-explorer:not(.is-ready)::before { content: "This interactive needs JavaScript, which is off or did not load. The paragraph after it, \201CWhat you should have noticed,\201D gives its main results."; display: block; }
 /* Announcements for screen readers. Not shown. */
 .error-explorer .ee-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.error-explorer .ee-controls { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: flex-end; margin-bottom: .75rem; }
-.error-explorer .ee-field { min-width: 0; max-width: 100%; }
-.error-explorer .ee-field label { display: block; font-weight: 600; }
-.error-explorer .ee-field input[type=range] { width: 15rem; max-width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
-.error-explorer select { max-width: 100%; padding: .25rem; background: var(--c-bg, #ffffff); color: var(--c-text, #1f2933); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
-.error-explorer .ee-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
-.error-explorer .ee-reset { margin-bottom: .75rem; }
-.error-explorer .ee-svg { display: block; width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
-.error-explorer .ee-table { width: 100%; margin-top: 1rem; font-size: .95rem; }
-.error-explorer .ee-table th { text-align: left; font-weight: 400; padding-right: 1rem; }
-.error-explorer .ee-table td { font-weight: 700; overflow-wrap: anywhere; }
-.error-explorer .ee-table code { white-space: normal; }
-.error-explorer .ee-table caption { caption-side: top; font-weight: 600; color: var(--c-text, #1f2933); }
-.error-explorer .ee-desc { margin: .75rem 0 0; }
-.error-explorer .btn-outline-secondary { color: var(--c-text, #1f2933); border-color: var(--c-text, #1f2933); }
-.error-explorer .btn-outline-secondary:hover, .error-explorer .btn-outline-secondary:focus-visible { background: var(--c-text, #1f2933); color: var(--c-bg, #ffffff); }
-.error-explorer select:focus-visible, .error-explorer input:focus-visible, .error-explorer button:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 2px; }
-@media (max-width: 480px) { .error-explorer { padding: .75rem .5rem; } }
+.error-explorer .ee-intro, .error-explorer .ee-head, .error-explorer .ee-decision, .error-explorer .ee-name { line-height: 1.45; }
+.error-explorer .ee-intro { margin: 0 0 .75rem; }
+.error-explorer .ee-label { display: block; font-weight: 700; }
+.error-explorer .ee-slider { display: block; width: 100%; margin: .35rem 0 0; box-sizing: border-box; accent-color: var(--c-text, #1f2933); }
+.error-explorer .ee-slider:focus-visible { outline: 3px solid var(--c-focus, #0b4f8a); outline-offset: 4px; }
+.error-explorer .ee-ends { display: flex; justify-content: space-between; margin-top: .35rem; font-size: .85rem; color: var(--c-muted, #4a5560); }
+.error-explorer .ee-head { margin: .9rem 0 .3rem; padding-top: .75rem; border-top: 1px solid var(--c-border-soft, #d5dbe1); font-weight: 700; }
+
+/* The strip of p-values */
+.error-explorer .ee-strip { position: relative; padding: 1.7rem 0; font-size: .9rem; line-height: 1.5; }
+.error-explorer .ee-alpha, .error-explorer .ee-p { position: absolute; transform: translateX(-50%); white-space: nowrap; font-weight: 700; }
+.error-explorer .ee-alpha { top: 0; }
+.error-explorer .ee-p { bottom: 0; }
+.error-explorer .ee-band { position: relative; display: flex; height: 2.1rem; }
+.error-explorer .ee-zone { display: flex; align-items: center; justify-content: flex-end; box-sizing: border-box; overflow: hidden; white-space: nowrap; }
+.error-explorer .ee-zone span { padding: 0 .4rem; }
+.error-explorer .ee-reject { flex: none; background: color-mix(in srgb, var(--term-a, #8b3a00) 22%, transparent); border-right: 3px solid var(--c-text, #1f2933); }
+.error-explorer .ee-fail { flex: 1; min-width: 0; background: color-mix(in srgb, var(--term-b, #15568f) 22%, transparent); }
+.error-explorer .ee-mark { position: absolute; top: 50%; width: .9rem; height: .9rem; border-radius: 50%; transform: translate(-50%, -50%); background: var(--c-text, #1f2933); border: 2px solid var(--c-surface, #f7f7f5); box-sizing: border-box; }
+.error-explorer .ee-mark::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: .85rem; margin-left: -1px; background: var(--c-text, #1f2933); }
+.error-explorer .ee-decision { margin: .4rem 0 0; padding: .25rem .75rem; border-left: 5px solid currentColor; }
+.error-explorer .ee-decision span { color: var(--c-text, #1f2933); }
+
+/* The two bars */
+.error-explorer .ee-one { color: var(--term-a, #8b3a00); }
+.error-explorer .ee-two { color: var(--term-b, #15568f); }
+.error-explorer .ee-row + .ee-row { margin-top: .6rem; }
+.error-explorer .ee-name { margin: 0 0 .2rem; }
+.error-explorer .ee-name span, .error-explorer .ee-num { color: var(--c-text, #1f2933); }
+.error-explorer .ee-track { display: flex; align-items: center; gap: .6rem; }
+.error-explorer .ee-fill { flex: none; height: 1.6rem; background: currentColor; border-radius: 0 4px 4px 0; transition: width .2s; }
+.error-explorer .ee-num { font-weight: 700; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .error-explorer .ee-fill { transition: none; } }
+@media (max-width: 480px) { .error-explorer { padding: .75rem .75rem 1rem; } }
 
 /* PDF: tools/print-prepare.js puts a note with the page address before the widget. */
 @media print { .error-explorer { display: none !important; } }

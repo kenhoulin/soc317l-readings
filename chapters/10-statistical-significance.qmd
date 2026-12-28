@@ -268,24 +268,23 @@ It gives the same 0.021 as counting by hand.
 
 ## 6. Try it yourself: interactive
 
-Turn the significance dial and watch one kind of error shrink while the other grows.
+Move the significance level and watch two things change: the conclusion of a study, and the chance of each kind of mistake.
 
-**What this shows.** The null hypothesis is that restaurants across Austin average an inspection score of 90 (with a population standard deviation of 8 points). The top panel shows sample means when the null is true, and the bottom panel shows sample means when the true average is lower. Vertical lines mark the rejection cutoffs: a sample mean beyond either one has p below α, so the null is rejected. The shading marks Type I errors on top and Type II errors underneath (the widget labels their chance β, "beta").
+**What this shows.** Suppose a study of 100 restaurants tests the null hypothesis that the average inspection score in Austin is 90, and it gets p = 0.024. The top part compares that p-value with the α you choose. The bottom part shows how often studies like this one go wrong: a false alarm (Type I error) if the true average is 90, and a miss (Type II error) if it is really 88. The chance of a miss is written with the Greek letter β (beta). It assumes a population standard deviation of 8 points.
 
 **What to try.**
 
-1. Leave the difference at 2 points and n at 100. Change the significance level from 0.05 to 0.01, and then to 0.001. What happens to the chance of a Type II error?
-2. Go back to 0.05 and raise the sample size to 400. Which error shrinks? Which stays exactly where it was?
-3. Set n back to 100 and the true difference to 1 point. How often would the study catch it?
-4. Set the true difference to 0. Which kind of error is still possible?
+1. Start at α = 0.05. Is the study statistically significant?
+2. Move α down to 0.01. What happens to the conclusion? What happens to the p-value?
+3. Move α slowly from 0.10 to 0.01 and watch the two bars. Which one shrinks, and which one grows?
 
 <link rel="stylesheet" href="../widgets/10-error-explorer.css">
 <div class="error-explorer"></div>
 <script src="../widgets/10-error-explorer.js" defer></script>
 
-*Keyboard: Tab moves between the controls, and the arrow keys change a slider or a menu.*
+*Keyboard: press Tab to reach the slider, then use the arrow keys.*
 
-**What you should have noticed.** A stricter α moves the cutoffs outward: fewer false alarms, many more misses. At 0.05, about {{< var ch10.ex.beta05 >}} percent of studies like this miss a real 2-point difference; at 0.001, about {{< var ch10.ex.beta001 >}} percent do. A larger sample cuts the misses without touching the false alarms, because you set α yourself. With 100 restaurants, a 1-point difference is caught only about {{< var ch10.ex.power1 >}} percent of the time. And when there is truly no difference, there is nothing to miss, so only a Type I error is possible.
+**What you should have noticed.** The p-value never moved. Only the line did: at 0.05 you reject the null, and at 0.01 you fail to reject it. The same evidence leads to a different conclusion, which is why you choose α before you see the data. Meanwhile, one mistake was traded for the other. Going from 0.05 to 0.01 cuts the false alarms from 5 in 100 studies to 1, but it raises the misses from {{< var ch10.ex.beta05 >}} in 100 to {{< var ch10.ex.beta01 >}}. No setting makes both of them small.
 
 ## 7. Key ideas in review
 

@@ -586,10 +586,10 @@ def variables(data):
     # ---- scatterplot preview (made up)
     assert len(NIGHTS) == len(SPEND) == 12
     fig["scatter"] = svg(520, 330, scatter(0, 0, 520, 330, NIGHTS, SPEND,
-                                           "Nights out and weekend spending: 12 friends",
-                                           "Nights out in a typical week", "Weekend spending", 5.5, 250, 1, 50, True),
+                                           "Nights out and spending: 12 friends",
+                                           "Nights out in a typical week", "Spending in a typical week", 5.5, 250, 1, 50, True),
                          "Scatterplot of 12 friends. Horizontal axis: nights out per week, 0 to 5. Vertical "
-                         "axis: weekend spending, $0 to $250. The dots rise from lower left to upper right: friends "
+                         "axis: spending in a typical week, $0 to $250. The dots rise from lower left to upper right: friends "
                          "who go out more nights tend to spend more.")
 
     # ---- cherry-picked range (made up)

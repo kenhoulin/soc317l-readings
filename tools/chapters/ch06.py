@@ -86,7 +86,7 @@ def near(a, b, tol=0.005):
 # ---------------------------------------------------------------- teaching lists (made up)
 
 FRIENDS_X = [0, 1, 2, 3, 4]            # nights out last week
-FRIENDS_Y = [30, 40, 80, 60, 140]      # dollars spent over the weekend
+FRIENDS_Y = [30, 40, 80, 60, 140]      # dollars spent last week
 SIXTH_OUTLIER = (1, 400)               # one night out, one very expensive night
 SIXTH_ON_TREND = (5, 150)
 
@@ -408,12 +408,12 @@ def dollars(t):
 
 def fig_friends():
     p = Panel(0, 0, 640, 330, (-0.5, 4.5), (0, 160), left=78, bottom=58, top=40)
-    p.frame("Nights out last week", "Dollars spent over the weekend", "Five friends, one dot each",
+    p.frame("Nights out last week", "Dollars spent last week", "Five friends, one dot each",
             xticks=[0, 1, 2, 3, 4], yticks=[0, 40, 80, 120, 160], yfmt=dollars)
     p.dots(FRIENDS_X, FRIENDS_Y, r=8)
     for a, b in zip(FRIENDS_X, FRIENDS_Y):
         p.out.append(text(p.sx(a) + 13, p.sy(b) + 5, f"${b}", 14, "start"))
-    return svg_doc(640, 330, p.svg(), "Scatterplot of five friends: nights out and weekend spending")
+    return svg_doc(640, 330, p.svg(), "Scatterplot of five friends: nights out and dollars spent last week")
 
 
 def fig_strength():
@@ -444,7 +444,7 @@ def fig_quadrants():
     rect(-0.5, mx, 0, my, "#e3f3e8")
     rect(-0.5, mx, my, 160, "#fdf1e6")
     rect(mx, 4.5, 0, my, "#fdf1e6")
-    p.frame("Nights out last week", "Dollars spent over the weekend",
+    p.frame("Nights out last week", "Dollars spent last week",
             "Which side of each mean is every friend on?",
             xticks=[0, 1, 2, 3, 4], yticks=[0, 40, 80, 120, 160], yfmt=dollars)
     o.append(f'<line x1="{p.sx(mx):.1f}" y1="{p.y0:.1f}" x2="{p.sx(mx):.1f}" y2="{p.y1:.1f}" stroke="{INK}" stroke-width="2" stroke-dasharray="6 4"/>')

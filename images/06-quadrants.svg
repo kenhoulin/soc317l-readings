@@ -28,7 +28,7 @@
 <line x1="73.0" y1="40.0" x2="78.0" y2="40.0" stroke="#1f2933"/>
 <text x="70.0" y="44.5" font-size="13" text-anchor="end" font-weight="400" fill="#1f2933">$160</text>
 <text x="352.0" y="340.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933">Nights out last week</text>
-<text x="34.0" y="171.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933" transform="rotate(-90 34.0 171.0)">Dollars spent over the weekend</text>
+<text x="34.0" y="171.0" font-size="14" text-anchor="middle" font-weight="400" fill="#1f2933" transform="rotate(-90 34.0 171.0)">Dollars spent last week</text>
 <text x="352.0" y="20.0" font-size="15" text-anchor="middle" font-weight="700" fill="#1f2933">Which side of each mean is every friend on?</text>
 <line x1="352.0" y1="302.0" x2="352.0" y2="40.0" stroke="#1f2933" stroke-width="2" stroke-dasharray="6 4"/>
 <line x1="78.0" y1="187.4" x2="626.0" y2="187.4" stroke="#1f2933" stroke-width="2" stroke-dasharray="6 4"/>

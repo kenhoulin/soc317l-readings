@@ -5,7 +5,7 @@
   "use strict";
 
   var SVGNS = "http://www.w3.org/2000/svg";
-  // Five friends (made up): nights out last week, dollars spent over the weekend.
+  // Five friends (made up): nights out last week, dollars spent last week.
   var FIXED = [[0, 30], [1, 40], [2, 80], [3, 60], [4, 140]];
   var START = [5, 150];
   var XMIN = 0, XMAX = 7, XSTEP = 1;
@@ -109,7 +109,7 @@
       return s;
     }
     var sNights = slider("Sixth friend, nights out last week", uid + "-x", XMIN, XMAX, XSTEP, pos[0]);
-    var sMoney = slider("Sixth friend, dollars spent over the weekend", uid + "-y", YMIN, YMAX, YSTEP, pos[1]);
+    var sMoney = slider("Sixth friend, dollars spent last week", uid + "-y", YMIN, YMAX, YSTEP, pos[1]);
 
     var buttons = el("div", { "class": "cx-buttons" });
     var bTrend = el("button", { type: "button", "class": "btn btn-outline-secondary" }, "On the pattern: 5 nights, $150");
@@ -179,7 +179,7 @@
       }
       svg.appendChild(svgEl("text", { x: (X0 + X1) / 2, y: H - 14, "text-anchor": "middle", "font-size": fsTitle, fill: "#1f2933" }, "Nights out last week"));
       var yl = svgEl("text", { x: 16, y: (Y0 + Y1) / 2, "text-anchor": "middle", "font-size": fsTitle, fill: "#1f2933",
-                               transform: "rotate(-90 16 " + ((Y0 + Y1) / 2) + ")" }, "Dollars spent over the weekend");
+                               transform: "rotate(-90 16 " + ((Y0 + Y1) / 2) + ")" }, "Dollars spent last week");
       svg.appendChild(yl);
 
       // the two means of the points that are counted (dashed lines)
@@ -230,7 +230,7 @@
         "For the five friends alone, r is " + fmt(base.r) + ". With the sixth friend counted, r is " + fmt(withSixth.r) +
         " (" + reading(withSixth.r) + ")." + (counted ? "" : " The sixth friend is not counted right now, so the chart shows r = " + fmt(base.r) + ".");
       desc.textContent = text;
-      svg.setAttribute("aria-label", "Scatterplot of nights out, from 0 to 7, against dollars spent over the weekend, from 0 to 400. " +
+      svg.setAttribute("aria-label", "Scatterplot of nights out last week, from 0 to 7, against dollars spent last week, from 0 to 400. " +
         "Five fixed dots at 0 nights and 30 dollars, 1 and 40, 2 and 80, 3 and 60, 4 and 140. " +
         "A movable diamond at " + pos[0] + " nights and " + pos[1] + " dollars. r shown on the chart is " + fmt(res.r) + ".");
       if (announce) status.textContent = text;

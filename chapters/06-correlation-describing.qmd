@@ -6,7 +6,7 @@ description: "Read a scatterplot, compute and interpret the correlation coeffici
 ## 1. Monday morning outside Jester, when the Venmo requests arrive
 
 ::: {.story}
-It is Monday morning at an outdoor table outside Jester. Three of you are sitting with coffee, phones, and an open laptop while the Venmo requests from the weekend land one after another, and two more friends chime in over the group chat. Five friends start comparing the damage. One stayed in all of last week and spent \$30 over the weekend, mostly on tacos. One went out four nights and is looking at \$140. The other three are somewhere in between.
+It is Monday morning at an outdoor table outside Jester. Three of you are sitting with coffee, phones, and an open laptop while the Venmo requests from the past week land one after another, and two more friends chime in over the group chat. Five friends start comparing the damage. One stayed in all of last week and still spent \$30, mostly on tacos. One went out four nights and is looking at \$140. The other three are somewhere in between.
 
 Somebody says the obvious thing: "The more you go out, the more you spend." Everybody nods. But is it true for this group? How closely does spending follow nights out? And could one number say how closely? That number exists. It is called the correlation, and this chapter builds it from those five friends.
 :::
@@ -31,9 +31,9 @@ This chapter only describes the relationship in the data you have. Two later cha
 
 Before any number, draw the picture. A **scatterplot** shows two numeric variables for the same people, places, or things. Each one is a dot. For people, the dot's position left to right is the person's value on the first variable (x), and its height is the value on the second (y). You met the scatterplot in the [chapter on charts](05-charts.qmd).
 
-Figure 1 is the scatterplot of the five friends from the Jester table. "Nights out last week" runs along the bottom, and "dollars spent over the weekend" runs up the side. Each dot is one friend, labeled with what that friend spent. Look for the overall drift of the dots as you move from left to right, and for the one friend who breaks the pattern.
+Figure 1 is the scatterplot of the five friends from the Jester table. "Nights out last week" runs along the bottom, and "dollars spent last week" runs up the side. Each dot is one friend, labeled with what that friend spent. Look for the overall drift of the dots as you move from left to right, and for the one friend who breaks the pattern.
 
-![Figure 1. The five friends.](../images/06-friends-scatter.svg){fig-alt="Scatterplot with nights out last week on the horizontal axis, from 0 to 4, and dollars spent over the weekend on the vertical axis, from 0 to 160. Five dots: 0 nights and 30 dollars, 1 night and 40 dollars, 2 nights and 80 dollars, 3 nights and 60 dollars, 4 nights and 140 dollars. The dots rise from lower left to upper right, except that the friend with 3 nights spent less than the friend with 2."}
+![Figure 1. The five friends.](../images/06-friends-scatter.svg){fig-alt="Scatterplot with nights out last week on the horizontal axis, from 0 to 4, and dollars spent last week on the vertical axis, from 0 to 160. Five dots: 0 nights and 30 dollars, 1 night and 40 dollars, 2 nights and 80 dollars, 3 nights and 60 dollars, 4 nights and 140 dollars. The dots rise from lower left to upper right, except that the friend with 3 nights spent less than the friend with 2."}
 
 The dots climb from lower left to upper right. The friend with three nights out spent less than the friend with two, so the pattern is not perfect. A scatterplot lets you judge two things about a relationship, its direction and its strength.
 
@@ -455,12 +455,12 @@ r measures straight-line relationships only. Here focus rises up to two cups and
 ::: {.spot}
 **Mistake 4. Sixty percent**
 
-Nights out and weekend spending have r = 0.60. A student writes: "So 60 percent of students who go out more also spend more." **Can you spot the mistake?**
+Nights out and weekly spending have r = 0.60. A student writes: "So 60 percent of students who go out more also spend more." **Can you spot the mistake?**
 
 <details>
 <summary>Show the mistake</summary>
 
-r is not a percent of anything. It is a position on a scale from −1 to 1 that describes how tightly the dots follow a line. The right reading is: "There is a moderate positive relationship between nights out and weekend spending (r = 0.60)." (Section 3)
+r is not a percent of anything. It is a position on a scale from −1 to 1 that describes how tightly the dots follow a line. The right reading is: "There is a moderate positive relationship between nights out and weekly spending (r = 0.60)." (Section 3)
 
 </details>
 :::
@@ -544,7 +544,7 @@ Both means are 2. The distances are −1, 0, 1 for x and −1, 1, 0 for y. The p
 :::
 
 ::: {.check type="tf" answer="false"}
-True or false: if weekend spending is recorded in cents and not in dollars, its correlation with nights out becomes 100 times larger.
+True or false: if weekly spending is recorded in cents and not in dollars, its correlation with nights out becomes 100 times larger.
 
 ::: {.explain}
 False. r has no units. In cents, the sum of products is 100 times larger, but so is the standard deviation of spending on the bottom, and the two cancel. r stays the same.

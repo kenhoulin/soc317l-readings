@@ -74,7 +74,7 @@ The kind of chart is not a matter of taste. It follows from the level of measure
 | One ordinal variable (categories with an order) | Plans to stay in Austin, from Definitely No to Definitely Yes | **Bar chart**, bars kept in the order of the scale |
 | One numeric variable (interval or ratio), a handful of values | Shows attended by seven friends | **Dot plot** |
 | One numeric variable, many values | Summer surface temperature of {{< var ch05.temp.n >}} neighborhoods (census tracts) | **Histogram** |
-| Two numeric variables at once | Nights out and weekend spending | **Scatterplot** (next chapter) |
+| Two numeric variables at once | Nights out and spending in a typical week | **Scatterplot** (next chapter) |
 | One numeric variable over time | People killed in traffic crashes each year | **Line chart** (section 4) |
 
 A word about names. Statisticians call it a bar chart whether the bars stand up or lie on their side. Excel calls the standing kind a **column chart** and keeps "bar chart" for the kind with horizontal bars. They are the same chart turned a quarter turn. Horizontal bars are handy when the category names are long.
@@ -171,7 +171,7 @@ The answer is {{< var ch05.tacos.a >}}, {{< var ch05.tacos.a_n >}} orders to {{<
 
 Every chart so far shows one variable. A **scatterplot** shows two numeric variables for the same cases, such as people or neighborhoods. Each case is one dot. How far the dot is to the right is that case's value on the first variable, and its height is its value on the second.
 
-Figure 7 is a scatterplot of 12 friends. The horizontal axis is how many nights they go out in a typical week. The vertical axis is how much they spend on a typical weekend. Look at the cloud of dots as a whole: does it rise, fall, or do neither?
+Figure 7 is a scatterplot of 12 friends. The horizontal axis is how many nights they go out in a typical week. The vertical axis is how much they spend in a typical week. Look at the cloud of dots as a whole: does it rise, fall, or do neither?
 
 :::: {.ch05-fig}
 {{< var ch05.fig.scatter >}}

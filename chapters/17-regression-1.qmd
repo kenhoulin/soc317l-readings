@@ -308,7 +308,7 @@ From the five friends' line, Ŷ = 22 + 24X, a student predicts that somebody who
 <details>
 <summary>Show the mistake</summary>
 
-The data cover 0 to 4 nights in *one week* and spending over one weekend. X = 30 is far outside that range, and it is a different kind of number. That is extrapolation. (Section 4)
+The data cover 0 to 4 nights in *one week* and spending in that same week. X = 30 is far outside that range, and it is a different kind of number. That is extrapolation. (Section 4)
 
 </details>
 :::

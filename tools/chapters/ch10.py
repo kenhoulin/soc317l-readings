@@ -39,6 +39,33 @@ def fig_coin():
     return doc(W, H, p.out, "Bar chart of the 1,024 equally likely results of ten coin flips, with 0, 1, 9 and 10 heads highlighted")
 
 
+def fig_coin_eight():
+    """Step 3: the same bars as Figure 1, with the count for eight heads added up on each side."""
+    W, H = 720, 410
+    ways = [math.comb(10, k) for k in range(11)]
+    p = Panel(70, 700, 75, 310, -0.5, 10.5, 275)
+    for k, w in enumerate(ways):
+        hot = k <= 2 or k >= 8
+        x = p.sx(k)
+        p.out.append(rect(x - 22, p.sy(w), 44, p.yb - p.sy(w), ORANGE if hot else BLUE, 0.85))
+        p.out.append(text(x, p.sy(w) - 7, str(w), 14, weight=700))
+    p.axis(range(11))
+    p.out += [text(8, p.yb + 19, "Heads", 13, "start", 700), text(8, p.yb + 39, "Tails", 13, "start", 700)]
+    p.out += [text(p.sx(k), p.yb + 39, str(10 - k), 13) for k in range(11)]
+    p.out += [f'<rect x="{p.sx(8) - 16:.1f}" y="{p.yb + 6:.1f}" width="32" height="40" rx="6" fill="none" stroke="{ORANGE}" stroke-width="2"/>',
+              text(p.sx(8), p.yb + 62, "your result", 14, weight=700, fill=ORANGE),
+              text((p.x0 + p.x1) / 2, p.yb + 86, "Number of heads and tails in 10 flips of a fair coin", 13)]
+    y = p.sy(ways[8]) - 32
+    for ks, label in (((0, 1, 2), "8 or more tails"), ((8, 9, 10), "8 or more heads")):
+        a, b = p.sx(ks[0]) - 22, p.sx(ks[-1]) + 22
+        p.out += [line(a, y, b, y, ORANGE), line(a, y, a, y + 8, ORANGE), line(b, y, b, y + 8, ORANGE),
+                  text((a + b) / 2, y - 30, label, 14, weight=700, fill=ORANGE),
+                  text((a + b) / 2, y - 11, " + ".join(str(ways[k]) for k in ks) + f" = {sum(ways[k] for k in ks)} ways", 14, weight=700, fill=ORANGE)]
+    side = sum(ways[8:])
+    p.out.append(text(W / 2, 28, f"This extreme or more: {side} + {side} = {2 * side} of the {sum(ways):,} ways", 16, weight=700))
+    return doc(W, H, p.out, "Bar chart of the 1,024 results of ten coin flips, with 8 or more heads and 8 or more tails highlighted and added up")
+
+
 def fig_shuffle(diffs, obs, hits):
     W, H = 720, 340
     o = abs(obs)
@@ -62,6 +89,7 @@ def fig_shuffle(diffs, obs, hits):
 def variables(data):
     a, b, obs, diffs, hits = shuffle_test(data["dogs"], "BlackCoat", "DaysInShelter", "Yes", "No")
     save("10-coin.svg", fig_coin())
+    save("10-coin-eight.svg", fig_coin_eight())
     save("10-shuffle.svg", fig_shuffle(diffs, obs, hits))
     a2, b2, obs2, diffs2, hits2 = shuffle_test(data["pets"], "Species", "DaysInShelter", "Dog", "Cat")
     p, p2 = hits / REPS, hits2 / REPS
@@ -74,7 +102,7 @@ def variables(data):
     # coin arithmetic typed in the chapter and practice set
     c = [math.comb(10, k) for k in range(11)]
     assert sum(c) == 1024 and c[9] + c[10] == 11 and f"{22 / 1024:.3f}" == "0.021" and f"{11/1024:.3f}" == "0.011"
-    assert 2 * (c[8] + c[9] + c[10]) == 112 and f"{112 / 1024:.3f}" == "0.109"
+    assert (c[8], c[9], c[10]) == (45, 10, 1) and 2 * (c[8] + c[9] + c[10]) == 2 * 56 == 112 and f"{112 / 1024:.3f}" == "0.109"
     assert f"{100 * (1 - 0.95 ** 20):.0f}" == "64" and f"{2/1024:.3f}" == "0.002"
     # the error explorer (widgets/10-error-explorer.js): benchmark 90, assumed SD 8, default difference 2 points, n = 100
     def beta(alpha, d=2, n=100):

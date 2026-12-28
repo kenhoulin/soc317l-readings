@@ -153,7 +153,11 @@ $$\term{a}{p} = \frac{\term{b}{\text{this extreme or more}}}{\term{c}{\text{all 
 3. **Count from there outward.** Include your own result and everything more extreme, on both sides if the research hypothesis is non-directional. That is the top.
 4. **Divide.**
 
-Change one piece and watch. With **eight** heads and not nine, more results are at least as extreme: 45 + 10 + 1 = 56 ways on each side, 112 in all. Then p = 112 ÷ 1,024 = 0.109. Not significant at 0.05. One fewer head, and the case against Marcus falls apart. With **ten** heads, only 2 of the 1,024 results are as extreme, and p = 0.002.
+Change one piece and watch. Suppose you had seen **eight** heads and not nine. Figure 2 uses the same bars as Figure 1 and marks every result at least that extreme. The number on a bar is how many ways that result can happen: 45 ways to get eight heads, 10 to get nine, and 1 to get ten. Add them up: 45 + 10 + 1 = 56 ways. Eight or more *tails* can happen in another 56 ways, so the top of the fraction is 56 + 56 = 112.
+
+![Figure 2. The count for eight heads, added up on each side.](../images/10-coin-eight.svg){fig-alt="The bar chart from Figure 1 with six bars highlighted. On the right, 8, 9, and 10 heads are bracketed as 8 or more heads: 45 + 10 + 1 = 56 ways. On the left, 0, 1, and 2 heads are bracketed as 8 or more tails: 1 + 10 + 45 = 56 ways. The 8 heads bar is labeled your result. The title adds the two sides: 56 + 56 = 112 of the 1,024 ways."}
+
+Then p = 112 ÷ 1,024 = 0.109. Not significant at 0.05. One fewer head, and the case against Marcus falls apart. With **ten** heads, only 2 of the 1,024 results are as extreme, and p = 0.002.
 
 **Step 4. Put in the numbers.** Nine heads in ten flips:
 
@@ -199,9 +203,9 @@ In the [chapter on hypotheses](07-hypothesis.qmd) we left your housemate's claim
 
 **Build the null world.** Suppose the null is true, and coat color has nothing to do with the wait. Then the label "black" is just a sticker on each dog's record. We could peel off all {{< var ch10.dogs.n1 >}} "black" stickers, mix up the records, and hand the stickers out again at random. The two new groups would still have different averages, but *only* because of chance. So have a computer do that {{< var ch10.reps >}} times and write down the gap each time.
 
-Figure 2 shows those {{< var ch10.reps >}} gaps, in days. This is what luck alone looks like with these dogs. The dashed line on the left is the real gap, and the one on the right is the same distance on the other side. Look at how many shuffles reached either line or went beyond it.
+Figure 3 shows those {{< var ch10.reps >}} gaps, in days. This is what luck alone looks like with these dogs. The dashed line on the left is the real gap, and the one on the right is the same distance on the other side. Look at how many shuffles reached either line or went beyond it.
 
-![Figure 2. Gaps produced by chance alone, from shuffling the labels.](../images/10-shuffle.svg){fig-alt="Histogram of {{< var ch10.reps >}} shuffled gaps in average days until adoption. It is a bell centered at zero, mostly between minus 10 and plus 10 days. Dashed lines mark the real gap, minus {{< var ch10.dogs.gap >}} days, and the same distance on the other side. Sizable parts of the bell lie beyond the lines: {{< var ch10.dogs.hits >}} of {{< var ch10.reps >}} shuffles."}
+![Figure 3. Gaps produced by chance alone, from shuffling the labels.](../images/10-shuffle.svg){fig-alt="Histogram of {{< var ch10.reps >}} shuffled gaps in average days until adoption. It is a bell centered at zero, mostly between minus 10 and plus 10 days. Dashed lines mark the real gap, minus {{< var ch10.dogs.gap >}} days, and the same distance on the other side. Sizable parts of the bell lie beyond the lines: {{< var ch10.dogs.hits >}} of {{< var ch10.reps >}} shuffles."}
 
 **Find the p-value.** {{< var ch10.dogs.hits >}} of the {{< var ch10.reps >}} shuffles gave a gap at least that large, in either direction. So
 

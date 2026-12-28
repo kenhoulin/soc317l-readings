@@ -252,22 +252,22 @@ Rosenthal's point was not that aspirin is a miracle. (Medical advice about aspir
 
 ## 5. How to do it in Excel
 
-Excel has no function for Cohen's d, so you build it. [Download pets-small.xlsx](../datasets/pets-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch14.sm.per >}} cats and {{< var ch14.sm.per >}} dogs, picked at random from Section 4's 500 and 500, so that you can see the whole sheet. On the Pets sheet, `DaysInShelter` is in column {{< var ch14.col >}}. The file is sorted by species: cats are in rows 2 to 76, and dogs are in rows 77 to 151. Put the results in column M, with labels in column L.
+Excel has no function for Cohen's d, so you build it. [Download pets-small.xlsx](../datasets/pets-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch14.sm.per >}} cats and {{< var ch14.sm.per >}} dogs, picked at random from Section 4's 500 and 500, so that you can see the whole sheet. On the Pets sheet, `DaysInShelter` is in column {{< var ch14.col >}}. The file is sorted by species: cats are in rows 2 to 76, and dogs are in rows 77 to 151. Put the results in column M, with labels in column L. Start in row 2. Row 1 of the sheet is frozen in place, so anything typed there stays at the top of the screen when you scroll.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
-| M1 | Mean, dogs | <code>{{< var ch14.sm.x.m1 >}}</code> | {{< var ch14.sm.m1 >}} |
-| M2 | Mean, cats | <code>{{< var ch14.sm.x.m2 >}}</code> | {{< var ch14.sm.m2 >}} |
-| M3 | SD, dogs | <code>{{< var ch14.sm.x.s1 >}}</code> | {{< var ch14.sm.s1 >}} |
-| M4 | SD, cats | <code>{{< var ch14.sm.x.s2 >}}</code> | {{< var ch14.sm.s2 >}} |
-| M5 | Gap | `=M1-M2` | {{< var ch14.sm.gap >}} |
-| M6 | Pooled SD | `=SQRT((M3^2+M4^2)/2)` | {{< var ch14.sm.sp1 >}} |
-| M7 | Cohen's d | `=M5/M6` | {{< var ch14.sm.d >}} |
-| M8 | p | <code>{{< var ch14.sm.x.t >}}</code> | {{< var ch14.sm.p3 >}} |
+| M2 | Mean, dogs | <code>{{< var ch14.sm.x.m1 >}}</code> | {{< var ch14.sm.m1 >}} |
+| M3 | Mean, cats | <code>{{< var ch14.sm.x.m2 >}}</code> | {{< var ch14.sm.m2 >}} |
+| M4 | SD, dogs | <code>{{< var ch14.sm.x.s1 >}}</code> | {{< var ch14.sm.s1 >}} |
+| M5 | SD, cats | <code>{{< var ch14.sm.x.s2 >}}</code> | {{< var ch14.sm.s2 >}} |
+| M6 | Gap, dogs minus cats | `=M2-M3` | {{< var ch14.sm.gap >}} |
+| M7 | Pooled SD | `=SQRT((M4^2+M5^2)/2)` | {{< var ch14.sm.sp1 >}} |
+| M8 | Cohen's d | `=M6/M7` | {{< var ch14.sm.d >}} |
+| M9 | p | <code>{{< var ch14.sm.x.t >}}</code> | {{< var ch14.sm.p3 >}} |
 
 Now compare with Section 4, which used 500 dogs and 500 cats. Cohen's d was {{< var ch14.dc.d >}} there and is {{< var ch14.sm.d >}} here: nearly the same. The p-value was below 0.001 there (Excel shows 9.19E-07, its way of writing 0.000000919) and is {{< var ch14.sm.p3 >}} here. Fewer animals changed the p-value a great deal and the effect size hardly at all, which is the point of this chapter.
 
-The parentheses in M6 matter. Square both, add, divide by 2, and only then take the square root. Without the inner parentheses, Excel would divide only the cats' variance by 2.
+The parentheses in M7 matter. Square both, add, divide by 2, and only then take the square root. Without the inner parentheses, Excel would divide only the cats' variance by 2. This formula for the pooled SD is for two groups of the same size, as here ({{< var ch14.sm.per >}} and {{< var ch14.sm.per >}}). If you subtract the other way, cats minus dogs, d changes its sign and p stays the same: a two-tailed test does not care which group comes first.
 
 The same formulas work in Google Sheets.
 

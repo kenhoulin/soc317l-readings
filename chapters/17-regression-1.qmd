@@ -212,21 +212,21 @@ It is called **regression to the mean**, and it gave this chapter its name. In t
 
 ## 5. How to do it in Excel
 
-[Download crashes-by-year.xlsx](../datasets/crashes-by-year.xlsx), open it, and click Enable Editing if you see Protected View. On the Years sheet, `Year` is in column {{< var ch17.ycol >}} and `Deaths` in column {{< var ch17.dcol >}}. First make X: in {{< var ch17.new >}}1 type `YearsSince2010`, in {{< var ch17.new >}}2 type <code>{{< var ch17.x.since >}}</code>, and fill down to row 17. Put the results in column H, with labels in column G.
+[Download crashes-by-year.xlsx](../datasets/crashes-by-year.xlsx), open it, and click Enable Editing if you see Protected View. On the Years sheet, `Year` is in column {{< var ch17.ycol >}} and `Deaths` in column {{< var ch17.dcol >}}. First make X: in {{< var ch17.new >}}1 type `YearsSince2010`, in {{< var ch17.new >}}2 type <code>{{< var ch17.x.since >}}</code>, and fill down to row 17. Check the ends: {{< var ch17.new >}}2 should be 0 and {{< var ch17.new >}}17 should be 15. Put the results in column I, with labels in column H, which leaves columns F and G free. Start in row 2. Row 1 of the sheet is frozen in place, so anything typed there stays at the top of the screen when you scroll.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
-| H1 | Slope, b | <code>{{< var ch17.x.slope >}}</code> | {{< var ch17.b3 >}} |
-| H2 | Intercept, a | <code>{{< var ch17.x.int >}}</code> | {{< var ch17.a3 >}} |
-| H3 | R² | <code>{{< var ch17.x.rsq >}}</code> | {{< var ch17.r2 >}} |
-| H4 | Prediction for 2026 | `=H2+H1*16` | {{< var ch17.next >}} |
-| H5 | r | <code>{{< var ch17.x.corr >}}</code> | {{< var ch17.r3 >}} |
-| H6 | t | `=H5/SQRT((1-H5^2)/14)` | {{< var ch17.t >}} |
-| H7 | p, two-tailed | `=T.DIST.2T(ABS(H6),14)` | {{< var ch17.p >}} |
+| I2 | Slope, b | <code>{{< var ch17.x.slope >}}</code> | {{< var ch17.b3 >}} |
+| I3 | Intercept, a | <code>{{< var ch17.x.int >}}</code> | {{< var ch17.a3 >}} |
+| I4 | R² | <code>{{< var ch17.x.rsq >}}</code> | {{< var ch17.r2 >}} |
+| I5 | Prediction for 2026 | `=I3+I2*16` | {{< var ch17.next >}} |
+| I6 | r | <code>{{< var ch17.x.corr >}}</code> | {{< var ch17.r3 >}} |
+| I7 | t | `=I6/SQRT((1-I6^2)/14)` | {{< var ch17.t >}} |
+| I8 | p, two-tailed | `=T.DIST.2T(ABS(I7),14)` | {{< var ch17.p >}} |
 
-The last three lines are the test from Chapter 16, and they test the slope as well. For the prediction, <code>{{< var ch17.x.fc >}}</code> gives the same answer in one step, where 16 is the X you want a prediction for.
+The last three lines are the test from Chapter 16, and they test the slope as well. The 14 in them is the degrees of freedom, n − 2, for these 16 years. For the prediction, <code>{{< var ch17.x.fc >}}</code> gives the same answer in one step, where 16 is the X you want a prediction for.
 
-**To draw the line,** select columns {{< var ch17.dcol >}} and {{< var ch17.new >}} (hold Ctrl, or Command on a Mac, to select both), insert a scatterplot, click on a dot, and add a **Trendline**. In its options, check "Display Equation on chart" and "Display R-squared value on chart." Excel puts whichever column is farther to the left on the horizontal axis. Here that is `Deaths`, so the chart starts out backward. Swap the axes: on the Chart Design tab, click Select Data, then Edit, and exchange the ranges in "Series X values" and "Series Y values." The equation on the chart should now have a slope of about {{< var ch17.b >}} and an intercept of about {{< var ch17.a >}}.
+**To draw the line,** first put Y beside X. In F1 type `Deaths`, in F2 type `={{< var ch17.dcol >}}2`, and fill down to row 17, so that column F is a copy of the deaths. Select {{< var ch17.new >}}1 to F17 in one drag and insert a scatterplot. Excel puts the left-hand column on the horizontal axis, so the years since 2010 run along the bottom, from 0 to 15, and the deaths go up the side. Right-click any dot and choose **Add Trendline**. In the pane that opens, scroll down and check "Display Equation on chart" and "Display R-squared value on chart." The equation on the chart should have a slope of about {{< var ch17.b >}} and an intercept of about {{< var ch17.a >}}.
 
 `SLOPE`, `INTERCEPT`, `RSQ`, and `FORECAST.LINEAR` work the same way in Google Sheets.
 

@@ -237,6 +237,8 @@ def census_column(rows, columns):
     last = len(rows) + 1
     return {"col": col, "last_row": str(last), "formula": f'=COUNTIF({col}2:{col}{last},&quot;Yes&quot;)',
             "yes": f'{answered(rows, "HealthInsurance").count("Yes"):,}',
+            "no": f'{answered(rows, "HealthInsurance").count("No"):,}', "blank": f'{len(rows) - len(answered(rows, "HealthInsurance")):,}',
+            "f_no": f'=COUNTIF({col}2:{col}{last},&quot;No&quot;)', "f_blank": f'=COUNTBLANK({col}2:{col}{last})',
             "stay_col": col_letter(columns.index("StayInAustin"))}
 
 

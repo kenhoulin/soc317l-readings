@@ -136,6 +136,7 @@ def small_files(data):
     n_yes, n_rent = rent.count("Yes"), house.count("Renter")
     long_ = sum(1 for r in trips if float(r["Minutes"]) > 30)
     assert all(r["Minutes"] for r in trips) and long_ > 0
+    assert 0 < sum(1 for r in music if r["HealthInsurance"] == "") < 10   # prose: a few people skipped the insurance question
     # prose: everyone in this age group answered both questions; most struggle with rent and most rent, unlike the whole census
     assert len(rent) == len(house) == n_all and all(r["AgeGroup"] == "18 to 24" for r in music)
     full_rent = [r["RentStruggle"] for r in data["music"] if r["RentStruggle"] != ""]
@@ -145,9 +146,13 @@ def small_files(data):
         "n": str(n_all), "last_row": str(last), "rent_col": rc, "house_col": hc,
         "struggle": dict(_prop(n_yes, len(rent)), n=str(len(rent))),
         "renter": _prop(n_rent, len(house)),
+        # a column of this file that does have blanks, to show ROWS against COUNTA
+        "ins": (lambda ic, k: {"col": ic, "rows": str(n_all), "answered": str(k), "blank": str(n_all - k),
+                               "f_rows": f"=ROWS({ic}2:{ic}{last})", "f_counta": f"=COUNTA({ic}2:{ic}{last})"})(
+            col_letter(data["music_s_columns"].index("HealthInsurance")), sum(1 for r in music if r["HealthInsurance"] != "")),
         "trips": {"n": str(n_t), "min_col": mc, "last_row": str(tlast), "long": _prop(long_, n_t)},
         "formula_html": {
             "count_yes": f"=COUNTIF({b},{q}Yes{q})", "count_all": f"=COUNTA({b})",
             "phat": f"=COUNTIF({b},{q}Yes{q})/COUNTA({b})", "renter": f"=COUNTIF({h},{q}Renter{q})/COUNTA({h})",
-            "long": f"=COUNTIF({c},{q}&gt;30{q})/COUNTA({c})"},
+            "long": f"=COUNTIF({c},{q}&gt;30{q})/COUNT({c})"},   # COUNT, because Minutes holds numbers
     }

@@ -287,6 +287,8 @@ The table below is a small sheet with columns like the ones in this chapter's tw
 | 8 | {{< var ch03.sheet.r8.house >}} | {{< var ch03.sheet.r8.plan >}} | {{< var ch03.sheet.r8.anx >}} | {{< var ch03.sheet.r8.miles >}} |
 | 9 | {{< var ch03.sheet.r9.house >}} | {{< var ch03.sheet.r9.plan >}} | {{< var ch03.sheet.r9.anx >}} | {{< var ch03.sheet.r9.miles >}} |
 
+To follow along in Excel, open a blank workbook and type this table into cells A1 to D9: the four names in row 1 and the eight people in rows 2 to 9. Leave out the Row column and the letters A to D, which are Excel's own labels. The formulas in this part are for this small sheet. They will not work on the downloaded file, where the columns are different.
+
 **How each kind of variable looks.**
 
 - **Column A is nominal and column B is ordinal. Both are text.** Excel cannot tell them apart. Nothing in the sheet says that "Definitely Yes" is a stronger plan than "Maybe Yes." You know it, and Excel does not.
@@ -315,7 +317,7 @@ Columns C and D look the same to Excel, and that is the trap. Type `=AVERAGE(C2:
 - **Make a full table and check the total.** List every category in a column, put a `COUNTIF` next to each one, and add the counts up. The total should equal the `COUNTA` result. If it is smaller, an answer is misspelled or a category is missing from your list. For this sheet, Renter ({{< var ch03.sheet.renter >}}), Homeowner ({{< var ch03.sheet.owner >}}), and Other ({{< var ch03.sheet.other >}}) add up to {{< var ch03.sheet.n >}}.
 - **Watch for numbers stored as text.** A number that Excel has stored as text sits at the left of its cell instead of the right, and may show a small green triangle in the corner. Such cells can cause problems in calculations. `=ISNUMBER(D2)` tells you for certain: it returns TRUE for a real number and FALSE for text.
 
-**On real data.** The full music census file has {{< var src.music.n >}} rows, so use a small one: [download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), which holds the {{< var src.music_s.n >}} people who gave their age as 18 to 24, and open it. If Excel shows Protected View, click Enable Editing. `HealthInsurance` is in column {{< var ch03.sm.col >}}, rows 2 to {{< var ch03.sm.last_row >}}, so <code>{{< var ch03.sm.formula >}}</code>, typed into an empty cell on that sheet to the right of the data, returns {{< var ch03.sm.yes >}}.
+**On real data.** The full music census file has {{< var src.music.n >}} rows, so use a small one: [download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), which holds the {{< var src.music_s.n >}} people who gave their age as 18 to 24, and open it. If Excel shows Protected View, click Enable Editing. `HealthInsurance` is in column {{< var ch03.sm.col >}}, rows 2 to {{< var ch03.sm.last_row >}}, so <code>{{< var ch03.sm.formula >}}</code>, typed into an empty cell on that sheet to the right of the data, returns {{< var ch03.sm.yes >}}. Make sure you counted the right column. Cell {{< var ch03.sm.col >}}1 should read `HealthInsurance`, <code>{{< var ch03.sm.f_no >}}</code> should return {{< var ch03.sm.no >}}, and <code>{{< var ch03.sm.f_blank >}}</code>, which counts the empty cells, should return {{< var ch03.sm.blank >}}. The column beside it also holds {{< var ch03.sm.yes >}} "Yes" answers, so that count alone cannot tell you which column you are in.
 
 ## 6. Try it yourself: interactive
 

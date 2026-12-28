@@ -123,9 +123,15 @@ def variables(data):
     assert 2 <= k <= 5 and all(r["EvictionRate"].strip() for r in HS if student(r)) and sres["n"] == spov["n"] - k
     assert sres["r"] > spov["r"] > 0 and spov["p"] > 0.05 > sres["p"] and pov["p"] > 0.05 > res["p"] and spov["n"] < len(HS)
     SN, P, E = len(HS) + 1, L["PovertyPct"], L["EvictionRate"]
-    small = {"pov": pack_r(spov), "res": pack_r(sres), "rows": str(len(HS)), "blank": str(len(HS) - spov["n"]),
+    order = sorted(HS, key=lambda r: -float(r["Age18to24Pct"]))        # Excel's sort, largest to smallest
+    assert all(student(r) for r in order[:k]) and not student(order[k]) and float(order[k - 1]["Age18to24Pct"]) > float(order[k]["Age18to24Pct"])
+    lastcol = letter(data["hoods_s_columns"], data["hoods_s_columns"][-1])
+    A = L["Age18to24Pct"]
+    small = {"rect": f"A1:{lastcol}{len(HS) + 1}", "tract1": order[0]["Tract"], "age1": order[0]["Age18to24Pct"], "agek": order[k - 1]["Age18to24Pct"], "agenext": order[k]["Age18to24Pct"],
+             "agecol": A, "n2": f"=COUNTIFS({P}{k + 2}:{P}{SN},&quot;&lt;&gt;&quot;,{E}{k + 2}:{E}{SN},&quot;&lt;&gt;&quot;)",
+             "pov": pack_r(spov), "res": pack_r(sres), "rows": str(len(HS)), "blank": str(len(HS) - spov["n"]),
              "k": ["two", "three", "four", "five"][k - 2], "klast": str(k + 1), "kstart": str(k + 2),
-             "x": {"r": f"=CORREL({P}2:{P}{SN},{E}2:{E}{SN})", "n": f"=SUMPRODUCT(ISNUMBER({P}2:{P}{SN})*ISNUMBER({E}2:{E}{SN}))",
+             "x": {"r": f"=CORREL({P}2:{P}{SN},{E}2:{E}{SN})", "n": f"=COUNTIFS({P}2:{P}{SN},&quot;&lt;&gt;&quot;,{E}2:{E}{SN},&quot;&lt;&gt;&quot;)",
                    "r2": f"=CORREL({P}{k + 2}:{P}{SN},{E}{k + 2}:{E}{SN})"}}
     assert n - blank == pov["n"] and 7 == 2 + 5
     return {"sm": small, "pov": pack_r(pov), "res": pack_r(res), "inc": pack_r(inc), "dip": pack_r(dip), "noout": pack_r(noout), "dipno": pack_r(dipno), "friends": pack_r(friends),

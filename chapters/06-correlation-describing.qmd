@@ -326,10 +326,11 @@ In the **Neighborhoods** sheet, `MedianIncome` is in column {{< var ch06.col_x >
 | You want | Type this |
 |---|---|
 | The correlation coefficient r | <code>{{< var ch06.sm.formula_html.correl >}}</code> |
-| A check on how many neighborhoods have an income | <code>{{< var ch06.sm.formula_html.count >}}</code> |
-| The standard deviation of each variable | <code>{{< var ch06.sm.formula_html.sd_x >}}</code> and <code>{{< var ch06.sm.formula_html.sd_y >}}</code> |
+| A check on how many neighborhoods have an income on record | <code>{{< var ch06.sm.formula_html.count >}}</code> |
+| The standard deviation of income | <code>{{< var ch06.sm.formula_html.sd_x >}}</code> |
+| The standard deviation of surface temperature | <code>{{< var ch06.sm.formula_html.sd_y >}}</code> |
 
-The first formula returns {{< var ch06.sm.r >}}. Section 4 found {{< var ch06.main.r >}} for all the neighborhoods: a random {{< var ch06.sm.n >}} of them give an r with the same sign and the same reading, moderate and negative, but not the same number. An r from a sample can sit a tenth or so from the r of the full file. The second formula returns {{< var ch06.sm.n_pairs >}}, because {{< var ch06.sm.n_blank >}} of the {{< var ch06.sm.n >}} neighborhoods have no income. `CORREL` skips a neighborhood when either of its two cells is blank. The temperature formula does not: it uses all {{< var ch06.sm.n >}} neighborhoods and returns {{< var ch06.sm.sd_y_all >}}, where the {{< var ch06.sm.n_pairs >}} with an income would give {{< var ch06.sm.sd_y >}}. Google Sheets also has a `CORREL` function.
+The first formula returns {{< var ch06.sm.r >}}. Section 4 found {{< var ch06.main.r >}} for all the neighborhoods: a random {{< var ch06.sm.n >}} of them give an r with the same sign and the same reading, moderate and negative, but not the same number. An r from a sample can sit a tenth or so from the r of the full file. The second formula returns {{< var ch06.sm.n_pairs >}}, because the income cell is blank for {{< var ch06.sm.n_blank >}} of the {{< var ch06.sm.n >}} neighborhoods (cells {{< var ch06.sm.blank_cells >}}). No figure was published for them. Blank does not mean zero, so leave those cells empty. `CORREL` skips a neighborhood when either of its two cells is blank. The income formula returns {{< var ch06.sm.sd_x >}} dollars. The temperature formula skips nothing: it uses all {{< var ch06.sm.n >}} neighborhoods and returns {{< var ch06.sm.sd_y_all >}}, where the {{< var ch06.sm.n_pairs >}} with an income would give {{< var ch06.sm.sd_y >}}. Google Sheets also has a `CORREL` function.
 
 A few things to know:
 
@@ -340,12 +341,12 @@ A few things to know:
 
 **Draw the scatterplot.** Do this before you trust the number.
 
-1. Select the two columns of data, including the names in row 1. Here, select <code>{{< var ch06.sm.formula_html.range_x >}}</code>, then hold Ctrl (Command on a Mac) and select <code>{{< var ch06.sm.formula_html.range_y >}}</code>.
+1. Select the two columns of data, including the names in row 1. The two columns are not next to each other, so use the Name Box, the small box at the left end of the formula bar: click in it, type <code>{{< var ch06.sm.formula_html.both >}}</code>, and press Enter. Both ranges are now selected. (You can also select <code>{{< var ch06.sm.formula_html.range_x >}}</code>, hold Ctrl, or Command on a Mac, and select <code>{{< var ch06.sm.formula_html.range_y >}}</code>.)
 2. On the **Insert** tab, select **Insert Scatter (X, Y) or Bubble Chart**, and choose the plain type under **Scatter**, the one with dots and no connecting lines. Hover over a type to see its name.
 3. Excel puts the left-hand column on the horizontal axis as x and the right-hand column on the vertical axis as y.
-4. Add axis titles: on the **Chart Design** tab, select **Add Chart Element**, then **Axis Titles**. A scatterplot without axis titles cannot be read by anyone but you.
+4. Add axis titles, as in [Chapter 5](05-charts.qmd): click the **Chart Elements** button (the plus sign beside the chart), then **Axis Titles**. On a Mac, use **Chart Design**, then **Add Chart Element**. Replace the title Excel made up with one that names both variables. A scatterplot without axis titles cannot be read by anyone but you.
 
-Then look. Do the dots drift up, down, or neither? Do they follow a line or a curve? Is any dot far from the rest? Only after that, report r.
+Then look. Check the axes first: income should run along the bottom and temperature up the side. Do the dots drift up, down, or neither? Do they follow a line or a curve? Is any dot far from the rest? Only after that, report r.
 
 ## 6. Try it yourself: interactive
 

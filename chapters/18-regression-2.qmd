@@ -231,15 +231,13 @@ Think about what that does to our regression. Income and heat are not two separa
 
 ## 5. How to do it in Excel
 
-Multiple regression uses the **Analysis ToolPak**, which you switched on in [Chapter 15](15-anova.qmd). [Download neighborhood-health-small.xlsx](../datasets/neighborhood-health-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch18.sm.n >}} of Section 4's {{< var ch18.n >}} neighborhoods, picked at random, so that you can see the whole sheet. `LifeExpectancy` is in column B, `SurfaceTempF` in C, `Income10K` in D, and `NoDiplomaPct` in E.
+Multiple regression uses the **Analysis ToolPak**, which you switched on in [Chapter 15](15-anova.qmd). It needs the Excel desktop app: Excel in a web browser does not have it. [Download neighborhood-health-small.xlsx](../datasets/neighborhood-health-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch18.sm.n >}} of Section 4's {{< var ch18.n >}} neighborhoods, picked at random, so that you can see the whole sheet. On the Health sheet, `LifeExpectancy` is in column B, `SurfaceTempF` in C, `Income10K` in D, and `NoDiplomaPct` in E.
 
 1. On the Data tab, click **Data Analysis**, choose **Regression**, and click OK.
 2. **Input Y Range:** <code>{{< var ch18.sm.x.y >}}</code>. Y first, again.
 3. **Input X Range:** <code>{{< var ch18.sm.x.x >}}</code>. Select *both* X columns at once. They must be next to each other.
 4. Check **Labels**, because row 1 holds names.
-5. **Output Range:** click the circle, then the box, then cell H1. Click OK.
-
-For heat alone, use <code>{{< var ch18.sm.x.x1 >}}</code> as the X range. For all three predictors, use <code>{{< var ch18.sm.x.x3 >}}</code>.
+5. **Output Range:** click the circle, then the box, then cell H2. Click OK. (Row 1 is frozen in place, so start below it.)
 
 Excel prints three tables. Read them in this order.
 
@@ -251,7 +249,7 @@ Excel prints three tables. Read them in this order.
 | SurfaceTempF | {{< var ch18.sm.m2.t.b >}} | {{< var ch18.sm.m2.t.se >}} | {{< var ch18.sm.m2.t.t >}} | {{< var ch18.sm.m2.t.p >}} |
 | Income10K | {{< var ch18.sm.m2.i.b >}} | {{< var ch18.sm.m2.i.se >}} | {{< var ch18.sm.m2.i.t >}} | {{< var ch18.sm.m2.i.p >}} |
 
-These coefficients are close to Section 4's, which came from all {{< var ch18.n >}} neighborhoods (heat {{< var ch18.m2.t.b >}}, income {{< var ch18.m2.i.b >}}), and they tell the same story: with income held constant, heat's slope could be chance, and income's could not.
+These coefficients are close to Section 4's, which came from all {{< var ch18.n >}} neighborhoods (heat {{< var ch18.m2.t.b >}}, income {{< var ch18.m2.i.b >}}), and they tell the same story. Holding heat constant, another \$10,000 of median income goes with about {{< var ch18.sm.m2.i.b2 >}} more years of life expectancy (p < 0.001). Holding income constant, the data give little evidence that heat is related to life expectancy (p = {{< var ch18.sm.m2.t.p >}}).
 
 The P-values are two-tailed already. To the right, Lower 95% and Upper 95% give a confidence interval for each slope. An interval that includes 0 goes with a p above 0.05. (Excel prints them twice, in case you asked for a second confidence level.) The intercept's p-value is rarely interesting.
 
@@ -261,23 +259,30 @@ Excel prints tiny p-values in scientific notation, as in [Chapter 15](15-anova.q
 
 **The middle table** is an ANOVA. Its F ({{< var ch18.sm.m2.F >}}) and "Significance F" test the whole equation at once: are *all* the slopes zero? A small number there does not tell you which one matters.
 
+**Two more models.** Run the tool again for heat alone (X range <code>{{< var ch18.sm.x.x1 >}}</code>) and for all three predictors (<code>{{< var ch18.sm.x.x3 >}}</code>). Give each run its own place, or it will write over the tables you just read: under Output options, choose **New Worksheet Ply**. R Square tells the three outputs apart: {{< var ch18.sm.r2_1 >}} for heat alone, {{< var ch18.sm.m2.r2 >}} for heat and income, and {{< var ch18.sm.r2_3 >}} for all three.
+
 <details>
 <summary>In Google Sheets, or without the ToolPak: LINEST</summary>
 
-Type <code>{{< var ch18.sm.x.linest >}}</code> into an empty cell with free space around it. It fills five rows and three columns. (In older versions of Excel, you have to select that space first and press Ctrl+Shift+Enter.)
+On a fresh copy of the file, type <code>{{< var ch18.sm.x.linest >}}</code> into cell H2. It fills five rows and three columns, H2 to J6, so those cells must be empty. (In older versions of Excel, you have to select that space first and press Ctrl+Shift+Enter.)
 
-- Row 1 has the coefficients, **in reverse order**: income, then heat, then the intercept.
-- Row 2 has their standard errors, in the same reverse order.
-- Row 3 starts with R², and row 4 starts with F, followed by the residual degrees of freedom.
+- Its first row has the coefficients, **in reverse order**: income, then heat, then the intercept.
+- Its second row has their standard errors, in the same reverse order.
+- Its third row starts with R², and its fourth row starts with F, followed by the residual degrees of freedom.
 
-There are no p-values, so divide row 1 by row 2 to get t, and use `=T.DIST.2T(ABS(t),df)`.
+Cells J4 to J6 show #N/A. That is expected. There are no p-values, so build them. A coefficient divided by its standard error is t, and the degrees of freedom are in I5 ({{< var ch18.sm.m2.df >}} here).
+
+| Cell | What | Type this | You get |
+|---|---|---|---|
+| H8 | p for income | `=T.DIST.2T(ABS(H2/H3),$I$5)` | {{< var ch18.sm.m2.i.pexcel >}} |
+| I8 | p for heat | `=T.DIST.2T(ABS(I2/I3),$I$5)` | {{< var ch18.sm.m2.t.p >}} |
 
 </details>
 
 ::: {.box .watchout}
 ### Watch out: when the tool complains, and when it does not
 
-- **It says the input range contains non-numeric data.** There is text or a blank cell in one of the columns, or you selected the labels without checking Labels. The tool does not skip blanks. Delete those rows first, and report how many you lost.
+- **It says the input range contains non-numeric data.** There is text or a blank cell in one of the columns, or you selected the labels without checking Labels. The tool does not skip blanks. Check the range and the Labels box first. If a column really has blanks, make a copy of the sheet, delete those rows in the copy, and report how many you lost.
 - **It says the ranges do not have the same number of rows.** One of them starts or ends a row off.
 - **It says nothing, and should.** Put a column of ID numbers in as an X, and Excel will happily give you the slope of an ID number. Choosing the variables is your job.
 :::

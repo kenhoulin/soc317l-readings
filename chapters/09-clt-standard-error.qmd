@@ -239,7 +239,15 @@ Compare the last line with Section 4. With {{< var ch09.trip.n >}} trips the sta
 - Watch the parentheses. `=STDEV.S(...)/SQRT(COUNT(...))` divides by the square root. `=SQRT(STDEV.S(...)/COUNT(...))` is a different number and is wrong.
 - If your standard error is larger than your standard deviation, stop. That can never happen.
 
-**Play the clipboard game yourself.** Open [`restaurants-campus.xlsx`](../datasets/restaurants-campus.xlsx), which holds all {{< var ch09.sm.food_n >}} places in ZIP code 78705, near campus. `Score` is in column {{< var ch09.col >}}. In an empty column, such as G, type <code>{{< var ch09.sm.game >}}</code>. It picks four scores at random and averages them. Copy it down 200 rows, select those cells, and insert a histogram. Every time you press F9, you get 200 new samples. With only four scores each, the pile still leans left.
+**Play the clipboard game yourself.** Open [`restaurants-campus.xlsx`](../datasets/restaurants-campus.xlsx), which holds all {{< var ch09.sm.food_n >}} places in ZIP code 78705, near campus. `Score` is in column {{< var ch09.col >}}. You will build one sample of four scores in each row.
+
+1. In G2, type <code>{{< var ch09.sm.draw >}}</code>. `RANDBETWEEN` picks a whole number from 1 to {{< var ch09.sm.food_n >}} at random, and `INDEX` returns the score in that position of the list.
+2. Fill G2 to the right as far as J2, by dragging the small square at the corner of the cell. You now have four scores drawn at random. The same place can come up twice, and that is allowed.
+3. In K2, type `=AVERAGE(G2:J2)`. That is the mean of this sample.
+4. Select G2 to K2 and fill down to row 201. You now have 200 samples and 200 means.
+5. Select K2 to K201 and insert a histogram.
+
+To draw again, click **Calculate Now** on the Formulas tab (on Windows, the F9 key does the same). Each time, Excel draws 200 new samples. The 200 means should pile up around {{< var ch09.sm.food_mean >}}, the mean of the file, with a standard deviation near {{< var ch09.sm.food_se4 >}} (try `=STDEV.S(K2:K201)`). That is half the spread of single scores, as σ ÷ √4 says. Your histogram will differ a little each time. With only four scores each, the pile still leans left.
 
 ## 6. Try it yourself: interactive
 

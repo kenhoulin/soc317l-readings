@@ -239,18 +239,20 @@ Bowman was not against data. He was tired of having to prove every small choice,
 
 ## 5. How to do it in Excel
 
-[Download bike-day-sample.xlsx](../datasets/bike-day-sample.xlsx) and open it. If Excel shows Protected View, click Enable Editing. `MeanMinutes` is in column {{< var ch13.col >}}. The file is sorted, so weekdays are in rows 2 to 21 and weekend days in rows 22 to 41. Put the results in column I, with labels in column H.
+[Download bike-day-sample.xlsx](../datasets/bike-day-sample.xlsx) and open it. If Excel shows Protected View, click Enable Editing. On the DaySample sheet, `MeanMinutes` is in column {{< var ch13.col >}}. The file is sorted, so weekdays are in rows 2 to 21 and weekend days in rows 22 to 41. Put the results in column I, with labels in column H. Start in row 2. Row 1 of the sheet is frozen in place, so anything typed there stays at the top of the screen when you scroll.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
-| I1 | Mean, weekdays | <code>{{< var ch13.x.m1 >}}</code> | {{< var ch13.mi.m1 >}} |
-| I2 | Mean, weekends | <code>{{< var ch13.x.m2 >}}</code> | {{< var ch13.mi.m2 >}} |
-| I3 | SD, weekdays | <code>{{< var ch13.x.s1 >}}</code> | {{< var ch13.mi.s1 >}} |
-| I4 | SD, weekends | <code>{{< var ch13.x.s2 >}}</code> | {{< var ch13.mi.s2 >}} |
-| I5 | SE of the gap | `=SQRT(I3^2/20+I4^2/20)` | {{< var ch13.mi.se >}} |
-| I6 | t | `=(I1-I2)/I5` | {{< var ch13.mi.t >}} |
-| I7 | df | `=20+20-2` | {{< var ch13.mi.df >}} |
-| I8 | p, two-tailed | `=T.DIST.2T(ABS(I6),I7)` | {{< var ch13.mi.p >}} |
+| I2 | Mean, weekdays | <code>{{< var ch13.x.m1 >}}</code> | {{< var ch13.mi.m1 >}} |
+| I3 | Mean, weekends | <code>{{< var ch13.x.m2 >}}</code> | {{< var ch13.mi.m2 >}} |
+| I4 | SD, weekdays | <code>{{< var ch13.x.s1 >}}</code> | {{< var ch13.mi.s1 >}} |
+| I5 | SD, weekends | <code>{{< var ch13.x.s2 >}}</code> | {{< var ch13.mi.s2 >}} |
+| I6 | SE of the gap | `=SQRT(I4^2/20+I5^2/20)` | {{< var ch13.mi.se >}} |
+| I7 | t | `=(I2-I3)/I6` | {{< var ch13.mi.t >}} |
+| I8 | df | `=20+20-2` | {{< var ch13.mi.df >}} |
+| I9 | p, two-tailed | `=T.DIST.2T(ABS(I7),I8)` | {{< var ch13.mi.p >}} |
+
+The 20s in I6 and I8 are the sizes of the two groups in this file. With other data, count each group with `COUNT`. The short formula for the standard error is the one from Section 3, and it matches `T.TEST` type 2 only when the two groups are the same size, as they are here.
 
 `T.DIST.2T` counts both tails for you, so do **not** double its answer. It refuses negative numbers, which is why `ABS` is there. Excel may show the result as {{< var ch13.mi.psci >}}. That is scientific notation: move the decimal point five places to the left.
 
@@ -270,7 +272,7 @@ It has four inputs: the first group, the second group, the number of **tails**, 
 
 It returns the same p-value as your table. For the number of trips, change the column: <code>{{< var ch13.x.trips >}}</code> returns {{< var ch13.tr.p >}}.
 
-For the paired test, the full file has {{< var src.pairs.n >}} rows, so use a small one: [download inspection-pairs-small.xlsx](../datasets/inspection-pairs-small.xlsx). It holds {{< var ch13.sm.n >}} of the {{< var ch13.pair.n >}} places in ZIP code 78745, picked at random. `PreviousScore` is in column {{< var ch13.c1 >}} and `LatestScore` in column {{< var ch13.c2 >}}, in rows 2 to {{< var ch13.sm.last >}}. Type <code>{{< var ch13.sm.paired >}}</code>, with 1 at the end for "paired." Excel shows {{< var ch13.sm.psci >}}, a p-value {{< var ch13.sm.p >}}, as in Section 4. Change the 1 to a 2 and you get the wrong test and {{< var ch13.sm.up_p >}}. The two means, <code>{{< var ch13.sm.m1 >}}</code> and <code>{{< var ch13.sm.m2 >}}</code>, are {{< var ch13.sm.before >}} and {{< var ch13.sm.after >}}, close to Section 4's {{< var ch13.pair.before >}} and {{< var ch13.pair.after >}} for all {{< var ch13.pair.n >}} places.
+For the paired test, the full file has {{< var src.pairs.n >}} rows, so use a small one: [download inspection-pairs-small.xlsx](../datasets/inspection-pairs-small.xlsx). It holds {{< var ch13.sm.n >}} of the {{< var ch13.pair.n >}} places in ZIP code 78745, picked at random. `PreviousScore` is in column {{< var ch13.c1 >}} and `LatestScore` in column {{< var ch13.c2 >}}, in rows 2 to {{< var ch13.sm.last >}}. Type <code>{{< var ch13.sm.paired >}}</code>, with 1 at the end for "paired." Excel shows {{< var ch13.sm.psci >}}, a p-value {{< var ch13.sm.p >}}, as in Section 4. For comparison, type the formula again in another cell with 2 at the end. That is the wrong test for pairs, and it returns {{< var ch13.sm.up_p >}}, on the other side of 0.05. Label that cell "wrong: not paired" or delete it, so that nobody takes it for the result. The two means, <code>{{< var ch13.sm.m1 >}}</code> and <code>{{< var ch13.sm.m2 >}}</code>, are {{< var ch13.sm.before >}} and {{< var ch13.sm.after >}}, close to Section 4's {{< var ch13.pair.before >}} and {{< var ch13.pair.after >}} for all {{< var ch13.pair.n >}} places.
 
 `T.TEST` gives you a p-value and nothing else: no means, no gap, no t. Always put `AVERAGE` beside it, or you will know that two groups differ without knowing which one is higher. `T.TEST` works the same way in Google Sheets.
 

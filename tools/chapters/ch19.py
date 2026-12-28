@@ -149,7 +149,7 @@ def variables(data):
     assert min(map(min, sc["exp"])) < 5                         # prose: too few people for a chi-square test
     sn = len(ms) + 1
     scell = lambda h, w_: f'=COUNTIFS({rng(H, sn)},&quot;{h}&quot;,{rng(S, sn)},&quot;{w_}&quot;)'
-    out["sm"] = {"n": str(len(ts)), "music_n": str(len(ms)), "days": {d[:3].lower(): str(o) for d, o in zip(DAYS, sobs)},
+    out["sm"] = {"daylist": ", ".join(str(o) for o in sobs[:-1]) + ", and " + str(sobs[-1]), "n": str(len(ts)), "music_n": str(len(ms)), "days": {d[:3].lower(): str(o) for d, o in zip(DAYS, sobs)},
                  "q": {"chi": f(sq["chi"]), "p": pval(sq["p"]), "e": f(sq["exp"][0])},
                  "rent_stay": str(SC[1][0]), "owners": str(sum(SC[0])), "min_exp": f(min(map(min, sc["exp"])), 1)}
     assert sum(SC[0]) == 1 and SC[1][0] > 20

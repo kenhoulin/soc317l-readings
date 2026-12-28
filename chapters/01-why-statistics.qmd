@@ -231,7 +231,7 @@ Excel could produce every number in this section in under a second. It could not
 
 ## 5. How to do it in Excel
 
-Section 4 used all {{< var ch01.food.n >}} places. That is a long sheet to scroll through, so for practice you will use a small one about places you may know: [restaurants-campus.xlsx](../datasets/restaurants-campus.xlsx) holds every place in ZIP code 78705, which covers West Campus and the blocks north of campus: {{< var ch01.sm.n >}} of them. You will find coffee shops, taco places, and the kitchens of dorms and co-ops. It is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. Download the file and open it. If Excel shows Protected View, click Enable Editing. The data are on the sheet named **Restaurants**, and a second sheet holds the codebook, which says what each column means.
+Section 4 used all {{< var ch01.food.n >}} places. That is a long sheet to scroll through, so for practice you will use a small one about places you may know: [restaurants-campus.xlsx](../datasets/restaurants-campus.xlsx) holds every place in ZIP code 78705, which covers West Campus and the blocks north of campus: {{< var ch01.sm.n >}} of them. You will find coffee shops, taco places, and the kitchens of dorms and co-ops. It is a plain data sheet, and every data sheet in this course is laid out the same way. Before you type anything, learn to read it. Download the file and open it in the Excel desktop app, on Windows or a Mac. Excel in a web browser will do for this chapter, but it lacks tools that later chapters use, so start with the app. If Excel shows Protected View, click Enable Editing. The data are on the sheet named **Restaurants**, and a second sheet holds the codebook, which says what each column means.
 
 - **Each row is one place.** Row 1 is different: it holds the names of the columns. So the first place is in row 2, and a file of {{< var ch01.sm.n >}} places ends in row {{< var ch01.sm.last_row >}}.
 - **Each column is one variable,** which means one thing recorded about every place. The file has {{< var ch01.sm.n_cols >}} columns. Column A is `Restaurant`, column B is `ZIP`, column C is `InspectionDate`, column {{< var ch01.sm.col >}} is `Score`, and column E is `Color`, the City's color band.
@@ -248,9 +248,9 @@ The small table that follows shows how the first four columns of such a sheet ar
 
 Now one formula. The question: what is the mean inspection score?
 
-1. Click an **empty** cell, on the same sheet to the right of the data or on a new sheet.
+1. On the Restaurants sheet, click an **empty** cell to the right of the data, such as G2.
 2. Type <code>{{< var ch01.sm.formula_mean >}}</code> and press Enter.
-3. Read the result. For this file it is {{< var ch01.sm.mean >}}. Section 4's mean for all {{< var ch01.food.n >}} places is {{< var ch01.food.mean >}}. The two numbers describe different groups, the places near campus and every place in the Austin area, so they need not agree. Here they are close: kitchens near campus score about as well as kitchens elsewhere.
+3. Read the result. Excel shows {{< var ch01.sm.mean5 >}}, which rounds to {{< var ch01.sm.mean >}}. The long tail of digits is normal and does not mean you typed something wrong. To show two decimals, select the cell and click **Decrease Decimal** on the Home tab. Only the display changes; Excel keeps the full number. Section 4's mean for all {{< var ch01.food.n >}} places is {{< var ch01.food.mean >}}. The two numbers describe different groups, the places near campus and every place in the Austin area, so they need not agree. Here they are close: kitchens near campus score about as well as kitchens elsewhere.
 
 Take the formula apart the way section 3 takes apart every formula.
 
@@ -263,9 +263,11 @@ Typed on the Restaurants sheet itself, the short form <code>=AVERAGE({{< var ch0
 
 Excel did the summary step: it added up all {{< var ch01.sm.n >}} scores ({{< var ch01.sm.sum >}} points in total) and divided by {{< var ch01.sm.n >}}. Everything else on the path was your work. You chose the question, you chose column {{< var ch01.sm.col >}} and not another column, you told it where the data start and stop, and you are the one who has to say what {{< var ch01.sm.mean >}} means. The mean is in the Green band, yet {{< var ch01.sm.below_n >}} of the {{< var ch01.sm.n >}} places scored below 90. Three checks are worth making every time:
 
-- **Does the range cover all the rows and only the rows?** A range that stops at row {{< var ch01.sm.short_stop >}} quietly drops the last ten places. Excel will not complain.
+- **Does the range cover all the rows and only the rows?** A range that stops at row {{< var ch01.sm.short_stop >}} quietly drops the last ten places. Excel will not complain. It returns {{< var ch01.sm.short_mean >}}, a number as believable as the right one, so looking at the answer will not catch it. Count instead: in G3, <code>{{< var ch01.sm.count_formula >}}</code> should return {{< var ch01.sm.n >}}.
 - **Is the answer believable?** No score can be above 100. Here the lowest score in the file is {{< var ch01.sm.min >}} and the highest is {{< var ch01.sm.max >}}, so a mean of {{< var ch01.sm.mean >}} sits between them. If the mean came out as 900, something would be wrong with the data or the range.
 - **What about blanks?** `AVERAGE` skips empty cells. A cell with 0 typed in it is not empty, and it counts.
+
+`AVERAGE` and `COUNT` work the same way in Google Sheets.
 
 ::: {.box .funfact}
 ### Fun fact: when Excel decided genes were dates

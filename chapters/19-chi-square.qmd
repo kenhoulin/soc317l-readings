@@ -259,28 +259,30 @@ Chi-square takes three steps: count, work out what was expected, and compare.
 | L10 | p | `=CHISQ.TEST(L2:L8,M2:M8)` | {{< var ch19.sm.q.p >}} |
 | L11 | χ² | `=SUMPRODUCT((L2:L8-M2:M8)^2/M2:M8)` | {{< var ch19.sm.q.chi >}} |
 
-`CHISQ.TEST` wants the observed counts first and the expected counts second, and it returns the **p-value**, not χ². `SUMPRODUCT` runs the formula from Section 3 over all the cells at once. You need it because a report has to give χ² as well. With all {{< var src.trips.n >}} trips, Section 3 got χ² = {{< var ch19.q.chi >}} and p = {{< var ch19.q.p >}}. Your {{< var ch19.sm.n >}} trips give other numbers and the same decision: fail to reject.
+`CHISQ.TEST` wants the observed counts first and the expected counts second, and it returns the **p-value**, not χ². `SUMPRODUCT` runs the formula from Section 3 over all the cells at once. You need it because a report has to give χ² as well. Before you read either result, check the counts: column L should hold {{< var ch19.sm.daylist >}}, and both columns should add up to {{< var ch19.sm.n >}}. With all {{< var src.trips.n >}} trips, Section 3 got χ² = {{< var ch19.q.chi >}} and p = {{< var ch19.q.p >}}. Your {{< var ch19.sm.n >}} trips give other numbers and the same decision: fail to reject.
 
 ### Two variables: housing and plans
 
-Chi-square works from counts, so you do not need the {{< var src.music.n >}} rows of the music census. On a blank sheet, type Section 4's table of observed counts: headings Stay, Unsure, and Leave in L1 to N1, and Homeowner and Renter in K2 and K3.
+Chi-square works from counts, so you do not need the {{< var src.music.n >}} rows of the music census. On a new blank sheet (not the Trips sheet, where these cells are in use), type Section 4's table of observed counts: headings Stay, Unsure, and Leave in L1 to N1, and Homeowner and Renter in K2 and K3. (The table goes in the same columns as before, K to O, so that the formulas look like the ones you just typed.)
 
 | Row | L (Stay) | M (Unsure) | N (Leave) |
 |---|---:|---:|---:|
 | 2 (Homeowner) | {{< var ch19.own.stay >}} | {{< var ch19.own.unsure >}} | {{< var ch19.own.leave >}} |
 | 3 (Renter) | {{< var ch19.rent.stay >}} | {{< var ch19.rent.unsure >}} | {{< var ch19.rent.leave >}} |
 
-Then add the totals: O2 is `=SUM(L2:N2)`, filled down to O3, and L4 is `=SUM(L2:L3)`, filled right to O4.
+Then add the totals: O2 is `=SUM(L2:N2)`, filled down to O3, and L4 is `=SUM(L2:L3)`, filled right to O4. Check the totals: O2 is {{< var ch19.own.n >}}, O3 is {{< var ch19.rent.n >}}, and O4 is {{< var ch19.tot.n >}}.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
-| L7 | Expected | `=$O2*L$4/$O$4`, then fill right to N7 and down to row 8 | {{< var ch19.own.staye >}}, … |
+| L7 | Expected | `=$O2*L$4/$O$4`, then fill right to N7, select L7 to N7, and fill down to row 8 | {{< var ch19.own.staye >}}, … |
 | L10 | p | `=CHISQ.TEST(L2:N3,L7:N8)` | {{< var ch19.c.excel >}} |
 | L11 | χ² | `=SUMPRODUCT((L2:N3-L7:N8)^2/L7:N8)` | {{< var ch19.c.chi >}} |
 
-The dollar signs keep the right pieces in place while you fill: `$O2` always takes the row total, and `L$4` always takes the column total. If your expected counts do not add up to the same totals as the observed ones, a dollar sign is missing.
+The dollar signs keep the right pieces in place while you fill: `$O2` always takes the row total, and `L$4` always takes the column total. After filling, L8 should read `=$O3*L$4/$O$4` and show {{< var ch19.rent.staye >}}. If your expected counts do not add up to the same totals as the observed ones, a dollar sign is missing.
 
-**Counting from rows.** When you have rows and not a table, `COUNTIFS` fills each cell: it counts the rows that meet two conditions at once. To try it, [download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), which holds the {{< var ch19.sm.music_n >}} people in the census who gave their age as 18 to 24. `Housing` is in column {{< var ch19.col.h >}} and `StayInAustin` in column {{< var ch19.col.s >}}, so <code>{{< var ch19.x.sm_stay >}}</code> returns {{< var ch19.sm.rent_stay >}}, the renters who plan to stay. The star means "anything," so `"*Yes"` counts both "Definitely Yes" and "Maybe Yes." Do not run the test on that file, though. Only one of its {{< var ch19.sm.music_n >}} people owns a home, so the smallest expected count would be {{< var ch19.sm.min_exp >}}, and chi-square needs expected counts of at least 5.
+**Counting from rows.** This last part is practice with one function, not a test. When you have rows and not a table, `COUNTIFS` fills each cell: it counts the rows that meet two conditions at once. To try it, [download music-census-18to24.xlsx](../datasets/music-census-18to24.xlsx), which holds the {{< var ch19.sm.music_n >}} people in the census who gave their age as 18 to 24. `Housing` is in column {{< var ch19.col.h >}} and `StayInAustin` in column {{< var ch19.col.s >}}, so <code>{{< var ch19.x.sm_stay >}}</code> returns {{< var ch19.sm.rent_stay >}}, the renters who plan to stay. The star means "anything," so `"*Yes"` counts both "Definitely Yes" and "Maybe Yes." Do not run the test on that file, though. Only one of its {{< var ch19.sm.music_n >}} people owns a home, so the smallest expected count would be {{< var ch19.sm.min_exp >}}, and chi-square needs expected counts of at least 5.
+
+`CHISQ.TEST`, `SUMPRODUCT`, `COUNTIF`, and `COUNTIFS` are also in Google Sheets.
 
 
 ::: {.box .watchout}
@@ -288,7 +290,7 @@ The dollar signs keep the right pieces in place while you fill: `$O2` always tak
 
 Two mistakes give a wrong p, and Excel says nothing.
 
-- **Percentages instead of counts.** Excel cannot tell 60 percent from 60 people. It will treat your 757 homeowners as 100.
+- **Percentages instead of counts.** A row of percentages has lost its sample size. Typed as 60, 30, and 10, the row looks to Excel like 100 people. Typed as 60%, Excel stores 0.6, and the row looks like one person. Neither is your {{< var ch19.own.n >}} homeowners.
 - **Totals in both ranges.** Excel counts them as cells, and the degrees of freedom are wrong. (With totals in only one of the ranges, you get #N/A, because the ranges have different shapes.)
 :::
 

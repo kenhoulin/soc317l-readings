@@ -225,7 +225,11 @@ The answer matters beyond one kitchen table. The shelter is a city service, and 
 
 Excel cannot write a hypothesis for you. What it can do is give you the sample numbers that go with one. The function you need is `AVERAGEIF`, which averages one column for only the rows where another column has a certain value.
 
-[Download adopted-dogs-small.xlsx](../datasets/adopted-dogs-small.xlsx) and open it. It holds {{< var ch07.sm.n >}} of Section 4's {{< var src.dogs.n >}} adoptions, picked at random, so that you can see the whole sheet. If Excel shows Protected View, click Enable Editing. On the `Dogs` sheet, `BlackCoat` is in column {{< var ch07.col.black >}} and `DaysInShelter` is in column {{< var ch07.col.days >}}. Row 1 holds the names, and the dogs are in rows 2 to {{< var ch07.sm.last >}}. Type each formula in an empty cell to the right of the data.
+[Download adopted-dogs-small.xlsx](../datasets/adopted-dogs-small.xlsx) and open it. It holds {{< var ch07.sm.n >}} of Section 4's {{< var src.dogs.n >}} adoptions, picked at random, so that you can see the whole sheet. If Excel shows Protected View, click Enable Editing. On the `Dogs` sheet, `BlackCoat` is in column {{< var ch07.col.black >}} and `DaysInShelter` is in column {{< var ch07.col.days >}}. Row 1 holds the names, and the dogs are in rows 2 to {{< var ch07.sm.last >}}.
+
+**Hypotheses first.** Before the first formula, type the null and the research hypothesis in full sentences, in cells J1 and J2, to the right of the data. (Do not insert new rows above the names in row 1: that would move every range.) It takes one minute. It keeps you honest about which came first, and in a team report it tells your teammates what the numbers underneath are for. Make it a habit on any sheet where you plan to run a test.
+
+Then type each formula in an empty cell below your two sentences, from J4 down.
 
 | You want | Type this |
 |---|---|
@@ -234,11 +238,9 @@ Excel cannot write a hypothesis for you. What it can do is give you the sample n
 | How many adoptions are of black dogs | <code>{{< var ch07.sm.x.n1 >}}</code> |
 | How many are not | <code>{{< var ch07.sm.x.n0 >}}</code> |
 
-`AVERAGEIF` has three parts: the column to check, the value to look for, and the column to average. Text such as `"Yes"` goes in quotation marks. The first two formulas return {{< var ch07.sm.black_mean >}} and {{< var ch07.sm.other_mean >}} when rounded. The last two return {{< var ch07.sm.black_n >}} and {{< var ch07.sm.other_n >}}. All four work in Google Sheets.
+`AVERAGEIF` has three parts: the column to check, the value to look for, and the column to average. Text such as `"Yes"` goes in quotation marks. The first two formulas return {{< var ch07.sm.black_mean >}} and {{< var ch07.sm.other_mean >}} when rounded. The last two return {{< var ch07.sm.black_n >}} and {{< var ch07.sm.other_n >}}, which should add up to all {{< var ch07.sm.n >}} dogs. All four work in Google Sheets. Now look back at J2: did the gap come out in the direction you wrote down?
 
 Section 4's means, from all {{< var src.dogs.n >}} adoptions, are {{< var ch07.black.mean >}} and {{< var ch07.other.mean >}}. Your {{< var ch07.sm.n >}} dogs point the same way, with a gap of {{< var ch07.sm.diff_abs >}} days where the full file has {{< var ch07.diff_abs >}}. Another {{< var ch07.sm.n >}} dogs would give yet another gap. That is why a hypothesis is a sentence about the population, and why the chapters ahead ask how far a sample's gap can be trusted.
-
-**A habit worth starting now.** At the top of any sheet where you plan to run a test, type the null and the research hypothesis in full sentences, before the first formula. It takes one minute. It keeps you honest about which came first, and in a team report it tells your teammates what the numbers underneath are for.
 
 **If you use an AI assistant.** Ask one for "hypotheses about black dogs and adoption" and you will get tidy sentences in seconds. Then do your three jobs. *Choose:* is it the question you have? *Check:* is each sentence about a population, are both about the same variable and groups, and is there a "no difference" in the null? *Explain:* can you say why it is directional or not? AI tools often hand you a directional hypothesis because it sounds more interesting.
 

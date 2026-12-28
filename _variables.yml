@@ -351,6 +351,9 @@ ch01:
     short_range: "D2:D6418"
     short_stop: "6408"
   sm:
+    mean5: "90.56701"
+    short_mean: "90.42"
+    count_formula: "=COUNT(D2:D195)"
     zip_n: "194"
     n: "194"
     mean: "90.57"
@@ -438,6 +441,13 @@ ch02:
       n: "93"
       phat: "0.60"
       pct: "60"
+    ins:
+      col: "E"
+      rows: "93"
+      answered: "90"
+      blank: "3"
+      f_rows: "=ROWS(E2:E94)"
+      f_counta: "=COUNTA(E2:E94)"
     trips:
       n: "150"
       min_col: "G"
@@ -452,7 +462,7 @@ ch02:
       count_all: "=COUNTA(D2:D94)"
       phat: "=COUNTIF(D2:D94,&quot;Yes&quot;)/COUNTA(D2:D94)"
       renter: "=COUNTIF(C2:C94,&quot;Renter&quot;)/COUNTA(C2:C94)"
-      long: "=COUNTIF(G2:G151,&quot;&gt;30&quot;)/COUNTA(G2:G151)"
+      long: "=COUNTIF(G2:G151,&quot;&gt;30&quot;)/COUNT(G2:G151)"
 ch03:
   survey:
     n_sorted: "12"
@@ -613,12 +623,20 @@ ch03:
     last_row: "2060"
     formula: "=COUNTIF(E2:E2060,&quot;Yes&quot;)"
     yes: "1,389"
+    no: "254"
+    blank: "416"
+    f_no: "=COUNTIF(E2:E2060,&quot;No&quot;)"
+    f_blank: "=COUNTBLANK(E2:E2060)"
     stay_col: "F"
   sm:
     col: "E"
     last_row: "94"
     formula: "=COUNTIF(E2:E94,&quot;Yes&quot;)"
     yes: "60"
+    no: "30"
+    blank: "3"
+    f_no: "=COUNTIF(E2:E94,&quot;No&quot;)"
+    f_blank: "=COUNTBLANK(E2:E94)"
     stay_col: "F"
   chk:
     ord_mean_a: "3.86"
@@ -1010,6 +1028,8 @@ ch06:
     range_x: "D1:D250"
     range_y: "J1:J250"
   sm:
+    blank_cells: "D15 and D62"
+    sd_x: "45,708.48"
     n: "150"
     last_row: "151"
     r: "−0.56"
@@ -1018,12 +1038,13 @@ ch06:
     sd_y: "3.72"
     sd_y_all: "3.70"
     formula_html:
-      correl: "=CORREL(&#36;D&#36;2:&#36;D&#36;151,&#36;J&#36;2:&#36;J&#36;151)"
-      count: "=COUNT(&#36;D&#36;2:&#36;D&#36;151)"
-      sd_x: "=STDEV.S(&#36;D&#36;2:&#36;D&#36;151)"
-      sd_y: "=STDEV.S(&#36;J&#36;2:&#36;J&#36;151)"
+      correl: "=CORREL(D2:D151,J2:J151)"
+      count: "=COUNT(D2:D151)"
+      sd_x: "=STDEV.S(D2:D151)"
+      sd_y: "=STDEV.S(J2:J151)"
       range_x: "D1:D151"
       range_y: "J1:J151"
+      both: "D1:D151,J1:J151"
 ch07:
   black:
     n: "1,080"
@@ -1083,6 +1104,8 @@ ch07:
     n0: "=COUNTIF(E2:E4247,&quot;No&quot;)"
 ch08:
   sm:
+    typed_above_p4: "0.1130"
+    real_above_p4: "0.1133"
     n: "150"
     mean: "118.52"
     sd: "3.70"
@@ -1182,6 +1205,9 @@ ch09:
     n: "=COUNT(G2:G501)"
     se: "=STDEV.S(G2:G501)/SQRT(COUNT(G2:G501))"
   sm:
+    draw: "=INDEX(&#36;D&#36;2:&#36;D&#36;195,RANDBETWEEN(1,194))"
+    food_mean: "90.57"
+    food_se4: "3.7"
     n: "150"
     mean: "10.83"
     s: "10.99"
@@ -1957,6 +1983,13 @@ ch15:
     r4: "D2:D51"
 ch16:
   sm:
+    rect: "A1:L151"
+    tract1: "6.08"
+    age1: "86.9"
+    agek: "81.4"
+    agenext: "36.5"
+    agecol: "H"
+    n2: "=COUNTIFS(E6:E151,&quot;&lt;&gt;&quot;,K6:K151,&quot;&lt;&gt;&quot;)"
     pov:
       r: "0.07"
       absr: "0.07"
@@ -1996,7 +2029,7 @@ ch16:
     kstart: "6"
     x:
       r: "=CORREL(E2:E151,K2:K151)"
-      n: "=SUMPRODUCT(ISNUMBER(E2:E151)*ISNUMBER(K2:K151))"
+      n: "=COUNTIFS(E2:E151,&quot;&lt;&gt;&quot;,K2:K151,&quot;&lt;&gt;&quot;)"
       r2: "=CORREL(E6:E151,K6:K151)"
   pov:
     r: "0.09"
@@ -2461,6 +2494,8 @@ ch18:
     dy: "F1:F41"
     dx: "D1:D41"
   sm:
+    r2_1: "0.092"
+    r2_3: "0.269"
     n: "150"
     m2:
       a:
@@ -2644,6 +2679,7 @@ ch19:
     sm_day: "=COUNTIF(&#36;B&#36;2:&#36;B&#36;151,K2)"
     sm_stay: "=COUNTIFS(&#36;C&#36;2:&#36;C&#36;94,&quot;Renter&quot;,&#36;F&#36;2:&#36;F&#36;94,&quot;&#42;Yes&quot;)"
   sm:
+    daylist: "18, 25, 26, 24, 20, 19, and 18"
     n: "150"
     music_n: "93"
     days:

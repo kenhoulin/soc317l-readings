@@ -250,7 +250,7 @@ The lesson fits on a sticky note: twenty independent tests of nothing, each at t
 
 Excel can shuffle, but there are quicker ways to get a p-value for averages, and you will learn them in the next few chapters. What you can do now is check the coin and practice reading a p-value.
 
-`BINOM.DIST` counts coin flips for you. It takes the number of heads, the number of flips, the chance of heads, and `TRUE` for "this many or fewer."
+Try these in a blank workbook. `BINOM.DIST` counts coin flips for you. It takes the number of heads, the number of flips, the chance of heads, and `TRUE` for "this many or fewer."
 
 | You want | Type this | You get |
 |---|---|---|
@@ -258,9 +258,9 @@ Excel can shuffle, but there are quicker ways to get a p-value for averages, and
 | The chance of 9 or more | `=1-BINOM.DIST(8,10,0.5,TRUE)` | 0.011 |
 | The two-tailed p-value for 9 heads | `=2*(1-BINOM.DIST(8,10,0.5,TRUE))` | 0.021 |
 
-It gives the same 0.021 as counting by hand.
+It gives the same 0.021 as counting by hand. (Twice 0.011 looks like 0.022. The second line is 0.0107 before rounding, and twice that is 0.021.) `BINOM.DIST` and `IF` work the same way in Google Sheets.
 
-**Let Excel state the decision.** Put your p-value in cell B1 and your significance level in B2, and type `=IF(B1<B2,"Reject the null","Fail to reject the null")`. Now change B2 from 0.05 to 0.01 and watch the answer change while the p-value stays put.
+**Let Excel state the decision.** Start on a blank sheet, so that nothing you built earlier is overwritten. In B1, type the two-tailed formula from the table. In B2, type `0.05`, the significance level. In B3, type `=IF(B1<B2,"Reject the null","Fail to reject the null")`. Before you go on, predict what B3 will say if the level is 0.01. Then change B2 to 0.01. B3 changes from "Reject the null" to "Fail to reject the null," and the p-value in B1 stays put.
 
 **Reading p-values in output.** Excel often shows very small numbers like `3.2E-05`. That is scientific notation: move the decimal point 5 places to the left, which gives 0.000032. It is *not* 3.2. A p-value can never be larger than 1, so if you think you have found one that is, look for the E. In a report, write "p < 0.001."
 

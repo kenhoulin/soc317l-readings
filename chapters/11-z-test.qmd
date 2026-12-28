@@ -228,33 +228,33 @@ It is this chapter in one story: a benchmark that everybody repeats, a sample, a
 
 ## 5. How to do it in Excel
 
-You can build the whole test from functions you know. The full file has {{< var src.food.n >}} rows, so use a small one: [download restaurants-two-zips.xlsx](../datasets/restaurants-two-zips.xlsx) and open it. It holds {{< var ch11.sm.per >}} places picked at random from ZIP code 78702 and {{< var ch11.sm.per >}} from 78704. If Excel shows Protected View, click Enable Editing. On the Restaurants sheet, `Score` is in column {{< var ch11.col >}}. The file is sorted by ZIP code, so ZIP code 78702 is one block, rows {{< var ch11.sm.first >}} to {{< var ch11.sm.last >}}; check column {{< var ch11.zipcol >}} at both ends. Put the results in column H, with labels in column G.
+You can build the whole test from functions you know. The full file has {{< var src.food.n >}} rows, so use a small one: [download restaurants-two-zips.xlsx](../datasets/restaurants-two-zips.xlsx) and open it. It holds {{< var ch11.sm.per >}} places picked at random from ZIP code 78702 and {{< var ch11.sm.per >}} from 78704. If Excel shows Protected View, click Enable Editing. On the Restaurants sheet, `Score` is in column {{< var ch11.col >}}. The file is sorted by ZIP code, so ZIP code 78702 is one block, rows {{< var ch11.sm.first >}} to {{< var ch11.sm.last >}}; check column {{< var ch11.zipcol >}} at both ends. Put the results in column H, with labels in column G. Start in row 2. Row 1 of the sheet is frozen in place, so anything typed there stays at the top of the screen when you scroll.
 
 | Cell | Label | Type this | You get |
 |---|---|---|---|
-| H1 | Benchmark | `90` | 90 |
-| H2 | Mean | <code>{{< var ch11.sm.x.mean >}}</code> | {{< var ch11.sm.east.mean >}} |
-| H3 | SD | <code>{{< var ch11.sm.x.sd >}}</code> | {{< var ch11.sm.east.s >}} |
-| H4 | n | <code>{{< var ch11.sm.x.n >}}</code> | {{< var ch11.sm.east.n >}} |
-| H5 | SE | `=H3/SQRT(H4)` | {{< var ch11.sm.east.se3 >}} |
-| H6 | z | `=(H2-H1)/H5` | {{< var ch11.sm.east.z >}} |
-| H7 | p, two-tailed | `=2*(1-NORM.S.DIST(ABS(H6),TRUE))` | {{< var ch11.sm.east.p >}} |
+| H2 | Benchmark | `90` | 90 |
+| H3 | Mean | <code>{{< var ch11.sm.x.mean >}}</code> | {{< var ch11.sm.east.mean >}} |
+| H4 | SD | <code>{{< var ch11.sm.x.sd >}}</code> | {{< var ch11.sm.east.s >}} |
+| H5 | n | <code>{{< var ch11.sm.x.n >}}</code> | {{< var ch11.sm.east.n >}} |
+| H6 | SE | `=H4/SQRT(H5)` | {{< var ch11.sm.east.se3 >}} |
+| H7 | z | `=(H3-H2)/H6` | {{< var ch11.sm.east.z >}} |
+| H8 | p, two-tailed | `=2*(1-NORM.S.DIST(ABS(H7),TRUE))` | {{< var ch11.sm.east.p >}} |
 
 These are not Section 4's numbers, and the reason is worth a minute. With all {{< var ch11.east.n >}} places in 78702, Section 4 got z = {{< var ch11.east.z >}} and p = {{< var ch11.east.p >}}. Your {{< var ch11.sm.east.n >}} places have nearly the same mean, but with fewer of them the standard error is larger ({{< var ch11.sm.east.se3 >}} against {{< var ch11.east.se3 >}}), so the mean sits fewer standard errors from 90. The decision at α = 0.05 is the same: fail to reject.
 
-Two details in the last two lines of the table. The parentheses in the z formula make Excel subtract before it divides. And `ABS` drops the minus sign, so that the formula works for a z on either side: it finds the area beyond z in the right-hand tail and doubles it. For a one-tailed test, type `=NORM.S.DIST(H6,TRUE)` in H7 for "less than," or `=1-NORM.S.DIST(H6,TRUE)` for "greater than."
-
-To test South Austin, change the range in H2, H3, and H4 to <code>{{< var ch11.sm.srange >}}</code>. Everything below updates: z = {{< var ch11.sm.south.z >}} and p = {{< var ch11.sm.south.p >}}. Section 4, with all {{< var ch11.south.n >}} places, got z = {{< var ch11.south.z >}} and p = {{< var ch11.south.p >}}, and rejected the null. A gap of about a point is enough to reject with {{< var ch11.south.n >}} places and not with {{< var ch11.sm.south.n >}}.
+Two details in the last two lines of the table. The parentheses in the z formula make Excel subtract before it divides. And `ABS` drops the minus sign, so that the formula works for a z on either side: it finds the area beyond z in the right-hand tail and doubles it. For a one-tailed test, leave H8 as it is and use two new cells: `=NORM.S.DIST(H7,TRUE)` in H9 for "less than," or `=1-NORM.S.DIST(H7,TRUE)` in H10 for "greater than."
 
 ### The Z.TEST function, and its trap
 
-Excel has a shortcut: <code>{{< var ch11.sm.x.ztest >}}</code>, the data and then the benchmark. Type it, and you get {{< var ch11.sm.upper >}}. That is not the p-value.
+Excel has a shortcut: <code>{{< var ch11.sm.x.ztest >}}</code>, the data and then the benchmark. Type it in an empty cell, such as H12, and you get {{< var ch11.sm.upper >}}. That is not the p-value.
 
 `Z.TEST` always returns the area to the **right** of z. When the sample mean is below the benchmark, as it is here, that is the big side. For a two-tailed test, Microsoft's own help page gives this:
 
 <code>{{< var ch11.sm.x.two >}}</code>
 
 `MIN` picks the smaller of the two sides, and the 2 doubles it. It returns {{< var ch11.sm.east.p >}}, the same as your table. For a one-tailed test, `Z.TEST` itself is the p-value for "greater than," and 1 minus `Z.TEST` is the p-value for "less than."
+
+**Now South Austin.** Change the range in H3, H4, and H5 to <code>{{< var ch11.sm.srange >}}</code>, and leave the other cells alone. Everything below H5 updates: z = {{< var ch11.sm.south.z >}} and p = {{< var ch11.sm.south.p >}}. Section 4, with all {{< var ch11.south.n >}} places, got z = {{< var ch11.south.z >}} and p = {{< var ch11.south.p >}}, and rejected the null. A gap of about a point is enough to reject with {{< var ch11.south.n >}} places and not with {{< var ch11.sm.south.n >}}. If you kept the `Z.TEST` formulas, change their ranges too, or they will go on reporting 78702.
 
 All of this works in Google Sheets too. Build the table the first few times, even though the shortcut is faster. The table shows you the mean, the standard error, and z. A p-value of {{< var ch11.sm.upper >}} with no z next to it is an easy mistake to miss.
 

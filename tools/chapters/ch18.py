@@ -130,7 +130,9 @@ def variables(data):
     assert s1["p"][1] < 0.05 and s2["p"][1] > 0.05 and s2["p"][2] < 0.001 and s2["p"][0] < 0.001
     last = len(hs) + 1
     sY, sX = f"{q['LifeExpectancy']}1:{q['LifeExpectancy']}{last}", f"{q['SurfaceTempF']}1:{q['Income10K']}{last}"
-    sm = {"n": str(len(hs)), "m2": model(s2, ["t", "i"]), "m1p": pval(s1["p"][1]),
+    s3 = ols(sL, sT, sI, sN)
+    assert s1["r2"] < s2["r2"] < s3["r2"]
+    sm = {"r2_1": f(s1["r2"], 3), "r2_3": f(s3["r2"], 3), "n": str(len(hs)), "m2": model(s2, ["t", "i"]), "m1p": pval(s1["p"][1]),
           "x": {"y": sY, "x": sX, "x1": f"{q['SurfaceTempF']}1:{q['SurfaceTempF']}{last}", "x3": f"{q['SurfaceTempF']}1:{q['NoDiplomaPct']}{last}",
                 "linest": f"=LINEST({sY.replace('1:', '2:', 1)},{sX.replace('1:', '2:', 1)},TRUE,TRUE)"}}
     sm["m2"]["a"]["pexcel"], sm["m2"]["i"]["pexcel"], sm["m2"]["i"]["pplain"] = sci(s2["p"][0], 3), sci(s2["p"][2], 3), f(s2["p"][2], 9)

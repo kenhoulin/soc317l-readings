@@ -134,7 +134,8 @@ def variables(data):
     s_real = sum(x > 123 for x in sv) / len(sv)
     assert f(s_typed, 3) == f(1 - NormalDist(sm_, sd_).cdf(123), 3)       # typing rounded numbers changes nothing at three decimals
     assert abs(s_typed - s_real) < 0.05 and s_real > 0                     # prose: the curve and the count roughly agree
-    small = {"n": str(len(hs)), "mean": f(sm_), "sd": f(sd_), "typed_above": pct(s_typed), "typed_above_p": f(s_typed, 3),
+    assert f(s_typed, 3) == f(s_real, 3) and f(s_typed, 4) != f(s_real, 4)   # prose: the same to three decimals, not to four
+    small = {"typed_above_p4": f(s_typed, 4), "real_above_p4": f(s_real, 4), "n": str(len(hs)), "mean": f(sm_), "sd": f(sd_), "typed_above": pct(s_typed), "typed_above_p": f(s_typed, 3),
              "real_above": pct(s_real), "real_above_p": f(s_real, 3), "count_above": str(sum(x > 123 for x in sv)),
              "x": {"mean": f"=AVERAGE({sr})", "sd": f"=STDEV.S({sr})", "above": f"=1-NORM.DIST(123,{sm_:.2f},{sd_:.2f},TRUE)",
                    "count": f"=COUNTIF({sr},&quot;&gt;123&quot;)/COUNT({sr})"}}

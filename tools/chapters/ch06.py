@@ -308,7 +308,7 @@ def real_numbers(data):
     hs, hd = data["hoods_s"], data["hoods_s_columns"]
     assert len(hs) <= 150 and (col_letter(hd.index(MAIN_X)), col_letter(hd.index(MAIN_Y))) == (lx, ly)
     sl = len(hs) + 1
-    sb, sc = f"${lx}$2:${lx}${sl}", f"${ly}$2:${ly}${sl}"
+    sb, sc = f"{lx}2:{lx}{sl}", f"{ly}2:{ly}{sl}"     # no dollar signs: these formulas are typed once and never filled
     sp = parts(*pairs(hs, MAIN_X, MAIN_Y))
     main_r = p["r"]
     st_all = [float(r[MAIN_Y]) for r in hs]
@@ -316,11 +316,14 @@ def real_numbers(data):
     # prose: some neighborhoods have no income, r has the sign and rough size of Section 4's, and the two SDs differ
     assert sp["n"] < len(hs) and sp["r"] * main_r > 0 and abs(sp["r"] - main_r) < 0.15 and sd_s_all != f"{sp['sy']:.2f}"
     assert strength(sp["r"]) == strength(main_r) == "moderate" and sp["r"] < 0   # prose: the same reading, moderate and negative
-    out["sm"] = {"n": str(len(hs)), "last_row": str(sl), "r": r2(sp["r"]), "n_pairs": str(sp["n"]), "n_blank": str(len(hs) - sp["n"]),
+    blanks = [i + 2 for i, r in enumerate(hs) if not r[MAIN_X].strip()]
+    assert len(blanks) == 2 and all(r[MAIN_Y].strip() for r in hs)
+    out["sm"] = {"blank_cells": f"{lx}{blanks[0]} and {lx}{blanks[1]}", "sd_x": f"{sp['sx']:,.2f}",
+                 "n": str(len(hs)), "last_row": str(sl), "r": r2(sp["r"]), "n_pairs": str(sp["n"]), "n_blank": str(len(hs) - sp["n"]),
                  "sd_y": f"{sp['sy']:.2f}", "sd_y_all": sd_s_all,
                  "formula_html": {k: v.replace("$", "&#36;") for k, v in {
                      "correl": f"=CORREL({sb},{sc})", "count": f"=COUNT({sb})", "sd_x": f"=STDEV.S({sb})", "sd_y": f"=STDEV.S({sc})",
-                     "range_x": f"{lx}1:{lx}{sl}", "range_y": f"{ly}1:{ly}{sl}"}.items()}}
+                     "range_x": f"{lx}1:{lx}{sl}", "range_y": f"{ly}1:{ly}{sl}", "both": f"{lx}1:{lx}{sl},{ly}1:{ly}{sl}"}.items()}}
     return out
 
 

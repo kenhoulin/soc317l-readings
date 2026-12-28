@@ -122,7 +122,10 @@ def small_file(rows, columns, full, zip_n):
     # prose: the campus mean is close to the mean of all Austin places but not equal to it; it is in the Green band; no score above 100
     assert mean >= GREEN
     assert f"{mean:.2f}" != full["mean"] and abs(mean - float(full["mean"])) < 2 and max(vals) <= 100
-    return {"zip_n": str(zip_n), "n": str(n), "mean": f"{mean:.2f}", "sum": f"{sum(vals):,.0f}", "min": f"{min(vals):.0f}", "max": f"{max(vals):.0f}",
+    short = st.mean(vals[:-10])              # the mean a range that stops ten rows early would give
+    assert f"{short:.2f}" != f"{mean:.2f}" and abs(short - mean) < 1   # prose: wrong, and still believable
+    return {"mean5": f"{mean:.5f}", "short_mean": f"{short:.2f}", "count_formula": f"=COUNT({col}2:{col}{last})",
+            "zip_n": str(zip_n), "n": str(n), "mean": f"{mean:.2f}", "sum": f"{sum(vals):,.0f}", "min": f"{min(vals):.0f}", "max": f"{max(vals):.0f}",
             "below_n": str(below), "col": col, "n_cols": str(len(columns)), "last_row": str(last),
             "formula_mean": f"=AVERAGE(Restaurants!${col}$2:${col}${last})".replace("$", "&#36;"),
             "short_range": f"{col}2:{col}{last}", "short_stop": str(last - 10)}

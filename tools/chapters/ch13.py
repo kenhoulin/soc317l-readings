@@ -124,7 +124,7 @@ def variables(data):
     sx_, sy_ = [float(q["PreviousScore"]) for q in ps], [float(q["LatestScore"]) for q in ps]
     spr, sun = t_one([v - u for u, v in zip(sx_, sy_)]), t_two(sy_, sx_)
     # prose: scores fell, the paired test is far below 0.001, and the wrong (unpaired) test gives a much larger p
-    assert spr["m"] < 0 and spr["p"] < 0.001 and sun["p"] > 10 * spr["p"]
+    assert spr["m"] < 0 and spr["p"] < 0.001 and sun["p"] > 0.05   # the wrong test lands on the other side of 0.05
     sl = len(ps) + 1
     small = {"n": str(len(ps)), "last": str(sl), "before": f(mean(sx_)), "after": f(mean(sy_)), "p": pval(spr["p"]), "psci": sci(spr["p"], 3).replace("\u2212", "-"),
              "up_p": f(sun["p"], 3), "paired": f"=T.TEST({R(c1, 2, sl)},{R(c2, 2, sl)},2,1)", "m1": f"=AVERAGE({R(c1, 2, sl)})", "m2": f"=AVERAGE({R(c2, 2, sl)})"}

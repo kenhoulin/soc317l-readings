@@ -214,21 +214,30 @@ It takes both. The stories tell you what an eviction is. The numbers tell you th
 
 ## 5. How to do it in Excel
 
-Excel gives you r, and you build the test. [Download neighborhoods-small.xlsx](../datasets/neighborhoods-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch16.sm.rows >}} of Section 4's {{< var ch16.rows >}} neighborhoods, picked at random, so that you can see the whole sheet. On the Neighborhoods sheet, `PovertyPct` is in column {{< var ch16.col.povertypct >}} and `EvictionRate` in column {{< var ch16.col.evictionrate >}}. First select the two columns and insert a scatterplot, as in Section 5 of [Chapter 6](06-correlation-describing.qmd). (Hold Ctrl, or Command on a Mac, to select columns that are not next to each other.) Then put the results in column O, with labels in column N.
+Excel gives you r, and you build the test. [Download neighborhoods-small.xlsx](../datasets/neighborhoods-small.xlsx), open it, and click Enable Editing if you see Protected View. It holds {{< var ch16.sm.rows >}} of Section 4's {{< var ch16.rows >}} neighborhoods, picked at random, so that you can see the whole sheet. On the Neighborhoods sheet, `PovertyPct` is in column {{< var ch16.col.povertypct >}} and `EvictionRate` in column {{< var ch16.col.evictionrate >}}. First select the two columns and insert a scatterplot, as in Section 5 of [Chapter 6](06-correlation-describing.qmd). (To select two columns that are not next to each other, use the Name Box, as in Chapter 6.) Then put the results in column O, with labels in column N. Start in row 2. Row 1 of the sheet is frozen in place, so anything typed there stays at the top of the screen when you scroll.
 
 | Cell | Label | Type this | You get |
 |----|---------|----------------|-------|
-| O1 | r | <code>{{< var ch16.sm.x.r >}}</code> | {{< var ch16.sm.pov.r3 >}} |
-| O2 | n, complete pairs | <code>{{< var ch16.sm.x.n >}}</code> | {{< var ch16.sm.pov.n >}} |
-| O3 | SE of r | `=SQRT((1-O1^2)/(O2-2))` | {{< var ch16.sm.pov.se >}} |
-| O4 | t | `=O1/O3` | {{< var ch16.sm.pov.t >}} |
-| O5 | p, two-tailed | `=T.DIST.2T(ABS(O4),O2-2)` | {{< var ch16.sm.pov.p >}} |
+| O2 | r | <code>{{< var ch16.sm.x.r >}}</code> | {{< var ch16.sm.pov.r3 >}} |
+| O3 | n, complete pairs | <code>{{< var ch16.sm.x.n >}}</code> | {{< var ch16.sm.pov.n >}} |
+| O4 | SE of r | `=SQRT((1-O2^2)/(O3-2))` | {{< var ch16.sm.pov.se >}} |
+| O5 | t | `=O2/O4` | {{< var ch16.sm.pov.t >}} |
+| O6 | p, two-tailed | `=T.DIST.2T(ABS(O5),O3-2)` | {{< var ch16.sm.pov.p >}} |
 
 Section 4, with all {{< var ch16.pov.n >}} complete pairs, got r = {{< var ch16.pov.r3 >}} and p = {{< var ch16.pov.p >}}. Your sample gives a slightly different r and the same decision: fail to reject.
 
-The formula for n needs a word. `ISNUMBER` checks each cell in a column: does it hold a number? Multiplying the two checks gives 1 only when both do, and `SUMPRODUCT` adds up the 1s. If your columns have no blanks, `=COUNT` of either one will do.
+The formula for n needs a word. `COUNTIFS` counts the rows that meet two conditions at once, and `"<>"` means "not empty." So it counts the neighborhoods that have both a poverty rate and an eviction rate. If your columns have no blanks, `=COUNT` of either one will do.
 
-**Leaving out the student neighborhoods.** Sort the sheet by `Age18to24Pct` (column {{< var ch16.col.age18to24pct >}}), largest to smallest, with "My data has headers" checked. This file has {{< var ch16.sm.k >}} of the five student tracts, and they move to rows 2 to {{< var ch16.sm.klast >}}. Then start both ranges at row {{< var ch16.sm.kstart >}}: <code>{{< var ch16.sm.x.r2 >}}</code>. Change n in the same way. You should get r = {{< var ch16.sm.res.r3 >}}, n = {{< var ch16.sm.res.n >}}, and p = {{< var ch16.sm.res.p >}}. As in Section 4 (r = {{< var ch16.res.r3 >}}, p = {{< var ch16.res.p >}}), the correlation is significant once the student tracts are out, though with fewer neighborhoods the p-value is not as small.
+**Leaving out the student neighborhoods.** This is a sensitivity check: you run the test again without a few unusual cases, to see whether the answer depends on them. Save a copy of the file first.
+
+1. Select the whole block of data, {{< var ch16.sm.rect >}}, so that every row moves as one piece. Your results in columns N and O stay outside the selection.
+2. On the Data tab, choose **Sort**. Check "My data has headers," and sort by `Age18to24Pct` from largest to smallest.
+3. Check that whole rows moved. Cell A2 should be tract {{< var ch16.sm.tract1 >}}, and {{< var ch16.sm.agecol >}}2 should be {{< var ch16.sm.age1 >}}. If A2 is anything else, one column was sorted by itself and the rows are broken: undo, and select the full block again.
+4. This file has {{< var ch16.sm.k >}} of the five student tracts, now in rows 2 to {{< var ch16.sm.klast >}}: {{< var ch16.sm.agecol >}}{{< var ch16.sm.klast >}} is {{< var ch16.sm.agek >}}, and {{< var ch16.sm.agecol >}}{{< var ch16.sm.kstart >}} drops to {{< var ch16.sm.agenext >}}. Start both ranges at row {{< var ch16.sm.kstart >}}. O2 becomes <code>{{< var ch16.sm.x.r2 >}}</code>, and O3 becomes <code>{{< var ch16.sm.n2 >}}</code>.
+
+Look at n first: it should be {{< var ch16.sm.res.n >}}. Then r = {{< var ch16.sm.res.r3 >}} and p = {{< var ch16.sm.res.p >}}. As in Section 4 (r = {{< var ch16.res.r3 >}}, p = {{< var ch16.res.p >}}), the correlation is significant once the student tracts are out, though with fewer neighborhoods the p-value is not as small. In a report, give both results, and give a reason for leaving the tracts out that you would have given before you saw either p-value.
+
+`CORREL`, `COUNTIFS`, and `T.DIST.2T` are also in Google Sheets.
 
 `CORREL` skips a pair when either value is blank, but it does **not** skip a zero. If somebody typed 0 for "no information," Excel will take them at their word.
 

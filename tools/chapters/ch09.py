@@ -138,7 +138,9 @@ def variables(data):
     s_se = sd(ts) / math.sqrt(len(ts))
     assert s_se > se and abs(sd(ts) - ts_full) < 1                              # prose: fewer trips, larger standard error; the SD hardly moved
     spick = f"INDEX({c}:{c},RANDBETWEEN(2,{len(fs) + 1}))"
-    out["sm"] = {"n": str(len(ts)), "mean": f(mean(ts)), "s": f(sd(ts)), "se": f(s_se), "food_n": str(len(fs)),
+    fv = col(fs, "Score")
+    out["sm"] = {"draw": f"=INDEX(&#36;{c}&#36;2:&#36;{c}&#36;{len(fs) + 1},RANDBETWEEN(1,{len(fs)}))", "food_mean": f(mean(fv)), "food_se4": f(sd(fv, True) / 2, 1),
+                 "n": str(len(ts)), "mean": f(mean(ts)), "s": f(sd(ts)), "se": f(s_se), "food_n": str(len(fs)),
                  "game": "=AVERAGE(" + ",".join([spick] * 4) + ")",
                  "x": {"mean": f"=AVERAGE({sR})", "sd": f"=STDEV.S({sR})", "n": f"=COUNT({sR})", "se": f"=STDEV.S({sR})/SQRT(COUNT({sR}))"}}
     for n in (4, 25, 100):

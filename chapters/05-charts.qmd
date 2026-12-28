@@ -461,26 +461,26 @@ These steps use two small files. For the column chart, [music-census-18to24.xlsx
 
 Excel cannot chart a column of words directly. It needs a small table of counts first.
 
-1. **Make the count table.** In the music census workbook, on a new sheet, type `Plan to stay` in cell A1 and `Number of people` in B1. In A2 to {{< var ch05.xl.last_cat >}}, type the five answers exactly as they are spelled in the data, in the order of the scale: Definitely No, Maybe No, Unsure, Maybe Yes, Definitely Yes.
-2. **Count each category.** In B2, type <code>{{< var ch05.sm.countif >}}</code> and press Enter. `COUNTIF` counts the cells in a range that match one condition. Here the range is the column of answers and the condition is the category named in A2. Copy the formula down to {{< var ch05.xl.last_b >}}.
+1. **Make the count table.** In the music census workbook, add a new sheet: click the plus sign beside the sheet tabs at the bottom of the window. On it, type `Plan to stay` in cell A1 and `Number of people` in B1. In A2 to {{< var ch05.xl.last_cat >}}, type the five answers exactly as they are spelled in the data, in the order of the scale: Definitely No, Maybe No, Unsure, Maybe Yes, Definitely Yes.
+2. **Count each category.** In B2, type <code>{{< var ch05.sm.countif >}}</code> and press Enter. `COUNTIF` counts the cells in a range that match one condition. Here the range is the column of answers and the condition is the category named in A2. Then fill it down: click B2 again, and drag the small square at its lower-right corner down to {{< var ch05.xl.last_b >}}. Click B3 to check your work. Its formula should end in `A3)`, and the range in it should not have moved, which is what the dollar signs are for.
 3. **Check the total.** The five counts should be {{< var ch05.sm.counts >}}. In an empty cell, type <code>{{< var ch05.xl.sum >}}</code>. It should give {{< var ch05.sm.stay_n >}}, the number of people in this file who answered. If it gives less, a category is misspelled.
-4. **Insert the chart.** Select {{< var ch05.xl.table >}}. On the **Insert** tab, choose **Recommended Charts**, pick **Clustered Column**, and select **OK**. On a Mac, choose the column chart from the **Insert** tab.
+4. **Insert the chart.** Select {{< var ch05.xl.table >}}. On the **Insert** tab, choose **Recommended Charts**, pick **Clustered Column**, and select **OK**. If it is not among the recommendations, choose **Insert Column or Bar Chart** on the same tab, then **Clustered Column**. On a Mac, choose the column chart from the **Insert** tab.
 5. **Give it a title.** Click the chart title and type one that says what was counted and for whom, such as "Plans to stay in Austin, music census volunteers aged 18 to 24." Never leave it as "Chart Title."
 6. **Add axis titles.** Click the chart, then click the **Chart Elements** button (the plus sign beside the chart) and select **Axis Titles**. Type "Number of people" for the vertical axis and "Plan to stay" for the horizontal axis. On a Mac, use **Chart Design**, then **Add Chart Element**.
 7. **Check the scale.** Look at the bottom number on the vertical axis. It should be 0. If it is not, select the vertical axis, open **Format Axis**, and under **Axis Options** type 0 in the **Minimum** box.
 
 Your chart will not look like Section 4's chart of the whole census, and it should not. There the tallest bar is "{{< var ch05.stay.top >}}." Among the youngest people it is "{{< var ch05.sm.top >}}," with {{< var ch05.sm.top_n >}} of {{< var ch05.sm.stay_n >}}. The chart shows the group you counted.
 
-For a nominal variable, put the largest bar first by sorting the count table from largest to smallest count. For an ordinal variable, type the categories in A2 downward in the order of the scale and do not sort.
+For a nominal variable, put the largest bar first by sorting the count table from largest to smallest count. Select both columns of the table before you sort, so that each name stays with its count. For an ordinal variable, type the categories in A2 downward in the order of the scale and do not sort.
 
 ### A histogram of a numeric variable
 
 Excel builds the bins and counts for you.
 
-1. **Select the data.** In the bike file, on the **Trips** sheet, select the minutes column, cells {{< var ch05.sm.min_range >}}.
+1. **Select the data.** In the bike file, on the **Trips** sheet, select the minutes column, cells {{< var ch05.sm.min_range >}}. Dragging over {{< var ch05.sm.trips_n >}} rows is awkward, so use the Name Box, the small box at the left end of the formula bar: click in it, type the range, and press Enter.
 2. **Insert the chart.** On the **Insert** tab, choose **Insert Statistic Chart**, then **Histogram**.
 3. **Set the bin width.** Excel chooses a width on its own, with a formula called Scott's rule. To choose it yourself, right-click the horizontal axis, select **Format Axis**, then **Axis Options**, and type a number in **Bin width**. For trip length, type {{< var ch05.ride.width >}}, the width from section 4.
-4. **Add a title and axis titles**, as in steps 5 and 6 for the column chart. The vertical axis is "Number of trips."
+4. **Add a title and axis titles**, as in steps 5 and 6 for the column chart. The vertical axis is "Number of trips," and the horizontal axis is "Trip length (minutes)."
 
 Your histogram shows {{< var ch05.sm.trips_n >}} of the {{< var ch05.ride.n >}} trips in Figure 16, so its bars are shorter, but it should have the same shape: tall at the left, with a long tail to the right. One more thing to know when you compare the two: **read the labels Excel prints under the bars.** Each label names a bin with two numbers and two brackets, such as (7, 12]. A square bracket means the edge value is in the bin, and a parenthesis means it is not, so (7, 12] holds values above 7 up to and including 12. Excel builds its bins by its own rule, so they may not match the hand rule of section 3, where a bin includes its lower edge. If Excel's first bin starts at another number, or a value on an edge lands in the other bin, some bars will differ from Figure 16 for that reason too. Neither chart is wrong. Say which bins you used, and read the brackets before you read the bars.
 

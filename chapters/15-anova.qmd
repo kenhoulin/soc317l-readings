@@ -235,7 +235,7 @@ Think about what that means for our ANOVA. The variable is not *breed*. It is *w
 
 Excel does ANOVA with an add-in called the **Analysis ToolPak**. It comes with Excel but is switched off until you ask for it. You will need it again in Chapter 18.
 
-**Turn it on (once).** On Windows, go to File, then Options, then Add-ins. At the bottom, next to Manage, choose Excel Add-ins and click Go. Check Analysis ToolPak and click OK. On a Mac, go to Tools, then Excel Add-ins, and check Analysis ToolPak. A Data Analysis button appears on the Data tab.
+**Turn it on (once).** On Windows, go to File, then Options, then Add-ins. At the bottom, next to Manage, choose Excel Add-ins and click Go. Check Analysis ToolPak and click OK. On a Mac, go to Tools, then Excel Add-ins, and check Analysis ToolPak. (Tools is in the menu bar at the very top of the screen, not in the ribbon.) The ToolPak is part of the desktop app only. Excel in a web browser does not have it. A Data Analysis button appears on the Data tab. If you cannot turn it on, or you use Google Sheets, go to "Without the ToolPak" at the end of this section.
 
 **Run it.** [Download dog-breeds.xlsx](../datasets/dog-breeds.xlsx), open it, and click Enable Editing if you see Protected View.
 
@@ -244,7 +244,7 @@ Excel does ANOVA with an add-in called the **Analysis ToolPak**. It comes with E
 3. **Grouped By:** Columns.
 4. Check **Labels in First Row**, because row 1 holds names and not numbers.
 5. **Alpha:** leave 0.05.
-6. **Output Range:** click the circle, then the box, then cell F1. Click OK.
+6. **Output Range:** click the circle, then the box, then cell F2. Click OK. (Row 1 is frozen in place, so start below it.)
 
 Notice how the file is laid out: **one column per group**. The tool insists on it. If your data have one column of breeds and one of days, you must first copy each breed's days into its own column. The rows mean nothing here. The dogs in row 2 have never met.
 
@@ -267,18 +267,20 @@ Read it from right to left.
 <details>
 <summary>Without the ToolPak, or in Google Sheets</summary>
 
-Google Sheets has no built-in ToolPak, but when the groups are the same size you can build F from the formula in Section 3. In a fresh copy of the file, put these in columns F and G, with labels in column E.
+Google Sheets has no built-in ToolPak, but when the groups are the same size you can build F from the formula in Section 3. In a fresh copy of the file, put these in columns G to J, with labels in column F, starting in row 2.
 
 | Cell | What | Type this |
 |---|---|---|
-| F1 to F4 | the four means | <code>{{< var ch15.x.mean >}}</code>, and the same for columns B, C, and D |
-| G1 to G4 | the four variances | <code>{{< var ch15.x.var >}}</code>, and the same for columns B, C, and D |
-| F6 | MS between | `=50*VAR.S(F1:F4)` |
-| F7 | MS within | `=AVERAGE(G1:G4)` |
-| F8 | F | `=F6/F7` |
-| F9 | p | `=F.DIST.RT(F8,3,196)` |
+| G2 | the four means | <code>{{< var ch15.x.mean >}}</code>, then fill **right** to J2 |
+| G3 | the four variances | <code>{{< var ch15.x.var >}}</code>, then fill **right** to J3 |
+| G5 | MS between | `=50*VAR.S(G2:J2)` |
+| G6 | MS within | `=AVERAGE(G3:J3)` |
+| G7 | F | `=G5/G6` |
+| G8 | p | `=F.DIST.RT(G7,3,196)` |
 
-It gives the same F and the same p. It is also a good way to check that you understand where the ToolPak's numbers come from.
+Fill to the right, not down. Filling right moves the range from column A to B, C, and D, one breed each. Filling down would keep column A and slide it one row lower, and Excel would give you an answer anyway. Check row 2 before you go on: the four means should be {{< var ch15.pitbull.mean >}}, {{< var ch15.chihuahua.mean >}}, {{< var ch15.germanshepherd.mean >}}, and {{< var ch15.labrador.mean >}}.
+
+It gives the same F and the same p, {{< var ch15.f.F >}} and {{< var ch15.f.pexcel >}}. It is also a good way to check that you understand where the ToolPak's numbers come from.
 
 </details>
 

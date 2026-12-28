@@ -230,7 +230,7 @@ Why this matters in Austin: a few neighborhoods have filing rates many times the
 
 ## 5. How to do it in Excel
 
-Four functions do everything in this chapter. In the two whose names contain `DIST`, `TRUE` tells Excel you want the area to the left of the value (the share below it), not the height of the curve. In this chapter it is always `TRUE`. The other two do not take it.
+Four functions do everything in this chapter. Try them in a blank workbook. In the two whose names contain `DIST`, `TRUE` tells Excel you want the area to the left of the value (the share below it), not the height of the curve. In this chapter it is always `TRUE`. The other two do not take it.
 
 | You want | Type this | You get |
 |---|---|---|
@@ -254,7 +254,7 @@ For the other two kinds of questions, do the subtraction yourself:
 
 1. Find the mean and the standard deviation: <code>{{< var ch08.sm.x.mean >}}</code> and <code>{{< var ch08.sm.x.sd >}}</code>. They return {{< var ch08.sm.mean >}} and {{< var ch08.sm.sd >}}, close to Section 4's {{< var ch08.temp.mean >}} and {{< var ch08.temp.sd >}} for all the neighborhoods. (This file is a sample of the neighborhoods, so `STDEV.S` is the one to use.)
 2. Find the share the normal curve expects above 123 degrees: <code>{{< var ch08.sm.x.above >}}</code>. Excel returns {{< var ch08.sm.typed_above_p >}}, or {{< var ch08.sm.typed_above >}} percent. Section 4 got {{< var ch08.temp.model_above >}} percent from all the neighborhoods. If you point at the two cells from step 1 instead of typing rounded numbers, the answer is the same to three decimals.
-3. Count the real share: <code>{{< var ch08.sm.x.count >}}</code>. It returns {{< var ch08.sm.real_above_p >}}, or {{< var ch08.sm.real_above >}} percent: {{< var ch08.sm.count_above >}} of the {{< var ch08.sm.n >}} neighborhoods. In the full file the real share is {{< var ch08.temp.real_above >}} percent.
+3. Count the real share: <code>{{< var ch08.sm.x.count >}}</code>. It returns {{< var ch08.sm.real_above_p >}}, or {{< var ch08.sm.real_above >}} percent: {{< var ch08.sm.count_above >}} of the {{< var ch08.sm.n >}} neighborhoods. In the full file the real share is {{< var ch08.temp.real_above >}} percent. In this file steps 2 and 3 agree to three decimals, which is luck: to four they are {{< var ch08.sm.typed_above_p4 >}} and {{< var ch08.sm.real_above_p4 >}}. They are different kinds of answer. Step 2 is what a normal curve predicts from a mean and a standard deviation. Step 3 is a count, and it assumes nothing about the shape.
 
 These functions also work in Google Sheets, typed the same way.
 

@@ -9,8 +9,8 @@
 .sampling-sim .ss-field input[type=range] { width: 15rem; max-width: 100%; box-sizing: border-box; margin-left: 0; margin-right: 0; }
 /* The number box beside the slider: type the exact sample size. */
 .sampling-sim .ss-num { width: 5.5rem; padding: .2rem .3rem; font: inherit; }
-.sampling-sim .ss-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-.sampling-sim .ss-title { font-weight: 600; margin: .75rem 0 .25rem; }
+.sampling-sim .ss-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+.sampling-sim .ss-title { font-weight: 600; margin: .5rem 0 .15rem; line-height: 1.4; }
 .sampling-sim .ss-svg { display: block; width: 100%; height: auto; background: var(--c-paper, #ffffff); border: 1px solid var(--c-border, #5b6770); border-radius: 4px; }
 /* The table keeps its table layout on phones (custom-components.scss leaves .ss-table alone), so its cells must wrap. */
 .sampling-sim .ss-table { width: 100%; margin-top: 1rem; font-size: .95rem; }

@@ -6,7 +6,17 @@
   var SVGNS = "http://www.w3.org/2000/svg";
   var POP_SIZE = 100000;
   var BINS = 40;
-  var LO = 0, HI = 100;             // both charts run from 0 to 100; the few values beyond go in the end bars
+  var LO = 0, HI = 100;             // all three charts run from 0 to 100; the few values beyond go at the ends
+
+  // Each new sample takes the next color. Neighbors in this order, last to first included, stay distinct for
+  // color-blind readers, and all of them stand out from the gray bars.
+  var COLORS = ["#e0561a", "#6a4ce2", "#1a9e4b", "#b5179e"], GRAY = "#8593a0", INK = "#1f2933";
+
+  // How long a draw takes, in seconds: 5 for one sample and 10 for 100 samples when n = 10, growing with log(n).
+  function seconds(count, n) { return (count === 1 ? 5 : 10) * (1 + Math.log(n) / Math.LN10) / 2; }
+
+  // One sample's timeline, as shares of its time: the values fall in, the mean appears, the mean drops to the bottom chart.
+  var DOTS = 0.62, FALL = 0.06, MEAN = 0.7, DROP = 0.82, LAND = 0.92;
 
   function mulberry32(a) {
     return function () {
@@ -45,49 +55,94 @@
 
   function fmt(x) { return x.toFixed(2); }
 
-  // One histogram on the axis from 0 to 100, with a labeled dashed line at the population mean.
-  // slim: the narrow layout for phones, with larger text.
-  // extra: height kept free under the axis title (the population chart shows the latest single sample there).
-  function histogram(svg, counts, mean, color, title, slim, extra) {
-    var W = slim ? 360 : 520, fs = slim ? 15 : 13, H = 192, padL = 12, padB = 44, padT = 10;
-    svg.setAttribute("viewBox", "0 0 " + W + " " + (H + (extra || 0)));
+  // An empty chart on the axis from 0 to 100. slim: the narrow layout for phones, with larger text. foot: room under the axis.
+  // The heights are small so that the buttons and all three charts fit on a laptop screen together.
+  function panel(svg, H, foot, slim) {
+    var W = slim ? 360 : 520, pad = 12;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var plot = W - padL * 2, base = H - padB;
-    function sx(v) { return padL + ((v - LO) / (HI - LO)) * plot; }
-    var max = 1;
-    for (var i = 0; i < counts.length; i++) if (counts[i] > max) max = counts[i];
-    var bw = plot / counts.length;
-    for (var j = 0; j < counts.length; j++) {
-      var h = (counts[j] / max) * (base - padT);
-      svg.appendChild(svgEl("rect", { x: padL + j * bw + 0.5, y: base - h, width: Math.max(bw - 1, 1), height: h, fill: color }));
-    }
-    svg.appendChild(svgEl("line", { x1: padL, x2: W - padL, y1: base, y2: base, stroke: "#1f2933", "stroke-width": 1.5 }));
-    [0, 25, 50, 75, 100].forEach(function (t) {
-      svg.appendChild(svgEl("line", { x1: sx(t), x2: sx(t), y1: base, y2: base + 5, stroke: "#1f2933", "stroke-width": 1 }));
-      svg.appendChild(svgEl("text", { x: sx(t), y: base + 19, "text-anchor": t === 0 ? "start" : t === 100 ? "end" : "middle",
-        "font-size": fs, fill: "#1f2933" }, String(t)));
-    });
-    svg.appendChild(svgEl("text", { x: W / 2, y: H - 6, "text-anchor": "middle", "font-size": fs, fill: "#1f2933" }, title));
-    var mx = sx(mean), right = mx < W * 0.55;
-    svg.appendChild(svgEl("line", { x1: mx, x2: mx, y1: padT, y2: base, stroke: "#8a1c4f", "stroke-width": 2, "stroke-dasharray": "5 3" }));
-    // The label has a white outline, so it stays readable where it crosses the bars.
-    svg.appendChild(svgEl("text", { x: mx + (right ? 6 : -6), y: padT + fs, "text-anchor": right ? "start" : "end", "font-size": fs,
-      "font-weight": 700, fill: "#8a1c4f", stroke: "#ffffff", "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke" },
-      "population mean " + fmt(mean)));
+    var g = { W: W, H: H, fs: slim ? 15 : 13, pad: pad, top: 8, base: H - foot, plot: W - pad * 2 };
+    g.sx = function (v) { return pad + ((Math.min(HI, Math.max(LO, v)) - LO) / (HI - LO)) * g.plot; };
+    g.add = function (tag, attrs, text) { return svg.appendChild(svgEl(tag, attrs, text)); };
+    return g;
   }
 
-  // The values of one sample as ticks on the 0-to-100 axis below the population chart, with a triangle at their mean.
-  function sampleTicks(svg, values, slim) {
-    var W = slim ? 360 : 520, fs = slim ? 15 : 13, padL = 12, plot = W - padL * 2, tot = 0;
-    function sx(v) { return padL + ((Math.min(HI, Math.max(LO, v)) - LO) / (HI - LO)) * plot; }
-    for (var i = 0; i < values.length; i++) {
-      tot += values[i];
-      svg.appendChild(svgEl("line", { x1: sx(values[i]), x2: sx(values[i]), y1: 214, y2: 228, stroke: "#1f2933", "stroke-width": 1.5 }));
+  // The axis, its title (if any), and a dashed line at the population mean. label: also name that line.
+  function axis(g, title, mean, label) {
+    g.add("line", { x1: g.pad, x2: g.W - g.pad, y1: g.base, y2: g.base, stroke: INK, "stroke-width": 1.5 });
+    [0, 25, 50, 75, 100].forEach(function (t) {
+      g.add("line", { x1: g.sx(t), x2: g.sx(t), y1: g.base, y2: g.base + 5, stroke: INK, "stroke-width": 1 });
+      g.add("text", { x: g.sx(t), y: g.base + 19, "text-anchor": t === 0 ? "start" : t === 100 ? "end" : "middle",
+        "font-size": g.fs, fill: INK }, String(t));
+    });
+    if (title) g.add("text", { x: g.W / 2, y: g.H - 6, "text-anchor": "middle", "font-size": g.fs, fill: INK }, title);
+    var x = g.sx(mean);
+    g.add("line", { x1: x, x2: x, y1: g.top, y2: g.base, stroke: "#8a1c4f", "stroke-width": 2, "stroke-dasharray": "5 3" });
+    if (label) tag(g, x, "population mean " + fmt(mean), "#8a1c4f");
+  }
+
+  // Words beside a vertical line. The white outline keeps them readable where they cross the bars.
+  function tag(g, x, words, color) {
+    var right = x < g.W * 0.55;
+    g.add("text", { x: x + (right ? 6 : -6), y: g.top + g.fs, "text-anchor": right ? "start" : "end", "font-size": g.fs,
+      "font-weight": 700, fill: color, stroke: "#ffffff", "stroke-width": 4, "stroke-linejoin": "round", "paint-order": "stroke" }, words);
+  }
+
+  function bars(g, counts, max, color) {
+    var bw = g.plot / counts.length;
+    counts.forEach(function (c, i) {
+      var h = (c / max) * (g.base - g.top);
+      g.add("rect", { x: g.pad + i * bw + 0.5, y: g.base - h, width: Math.max(bw - 1, 1), height: h, fill: color });
+    });
+  }
+
+  // Stack dots that would touch: each one goes to the lowest free row.
+  function stack(xs, size) {
+    var rows = [];
+    return xs.map(function (x) {
+      var r = 0;
+      while (rows[r] && rows[r].some(function (o) { return Math.abs(o - x) < size; })) r++;
+      (rows[r] = rows[r] || []).push(x);
+      return r;
+    });
+  }
+
+  // Middle chart: the values of sample s as dots, then a line at their mean. p: how far along its timeline s is, 0 to 1.
+  function drawSample(svg, s, p, popMean, slim) {
+    var g = panel(svg, 122, 26, slim), r = 5;
+    axis(g, "", popMean, false);
+    if (!s) {
+      g.add("text", { x: g.W / 2, y: g.base / 2 + 8, "text-anchor": "middle", "font-size": g.fs, fill: INK, stroke: "#ffffff",
+        "stroke-width": 6, "paint-order": "stroke" }, "The values in your sample will appear here.");
+      return;
     }
-    var m = tot / values.length, mx = sx(m);
-    svg.appendChild(svgEl("path", { d: "M" + mx + " 229 l7 11 h-14 z", fill: "#8a3d00" }));
-    svg.appendChild(svgEl("text", { x: W / 2, y: 208, "text-anchor": "middle", "font-size": fs, fill: "#1f2933" },
-      "This sample (" + values.length + " values), \u25B2 mean " + fmt(m)));
+    var xs = s.values.map(g.sx), rows = stack(xs, 2 * r), high = Math.max.apply(null, rows), n = xs.length;
+    var room = g.base - g.top - g.fs - 8 - 2 * r, step = high ? Math.min(2 * r, room / high) : 0;
+    if (p >= MEAN) {                                      // behind the dots, so that it hides none of them
+      var x = g.sx(s.mean);
+      g.add("line", { x1: x, x2: x, y1: g.top, y2: g.base, stroke: s.color, "stroke-width": 4 });
+      tag(g, x, "sample mean " + fmt(s.mean), INK);
+    }
+    for (var i = 0; i < n; i++) {
+      var t = (p - DOTS * i / n) / FALL;                  // 0 when this value starts to fall, 1 when it lands
+      if (t <= 0) break;
+      var y = g.base - r - rows[i] * step;
+      if (t < 1) y = r + (y - r) * t * t;
+      g.add("circle", { cx: xs[i], cy: y, r: r, fill: s.color, stroke: "#ffffff", "stroke-width": 1 });
+    }
+  }
+
+  // Bottom chart: one block per sample mean. The newest block keeps its sample's color. counts leaves that block out.
+  function drawMeans(svg, counts, s, p, popMean, slim) {
+    var g = panel(svg, 146, 44, slim), falling = s && p >= DROP, b = falling ? bin(s.mean) : -1;
+    var max = Math.max.apply(null, [8].concat(counts, falling ? counts[b] + 1 : 0));
+    bars(g, counts, max, GRAY);
+    if (falling) {
+      var unit = (g.base - g.top) / max, bw = g.plot / BINS, t = Math.min(1, (p - DROP) / (LAND - DROP));
+      var end = g.base - (counts[b] + 1) * unit, h = Math.max(unit, 3);
+      g.add("rect", { x: g.pad + b * bw + 0.5, y: end * t * t, width: bw - 1, height: h, fill: s.color });
+    }
+    axis(g, "Value (the same scale in all three charts)", popMean, true);
   }
 
   function bin(x) {
@@ -101,7 +156,9 @@
     var uid = "ss" + Math.floor(Math.random() * 1e6);
     var NMIN = 2, NMAX = 100;
     var state = { shape: "normal", n: 10, pop: null, lo: 0, hi: 100, popMean: 0, popSd: 0,
-                  popCounts: null, meanCounts: null, k: 0, sum: 0, sumsq: 0, last: null, sample: null };
+                  popCounts: null, meanCounts: null, k: 0, sum: 0, sumsq: 0, sample: null };
+    var run = null;                                               // the draw in progress, if any
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
     // True on a phone-width page: the charts are then drawn narrower, with larger text.
     function narrow() { var w = root.clientWidth; return w > 0 && w < 480; }
 
@@ -134,9 +191,11 @@
 
     // Charts
     var popTitle = el("p", { "class": "ss-title" }, "The population (every value in it)");
-    var popSvg = svgEl("svg", { viewBox: "0 0 520 192", role: "img", "class": "ss-svg", id: uid + "-pop" });
-    var meanTitle = el("p", { "class": "ss-title" }, "Distribution of the sample means so far");
-    var meanSvg = svgEl("svg", { viewBox: "0 0 520 192", role: "img", "class": "ss-svg", id: uid + "-means" });
+    var popSvg = svgEl("svg", { viewBox: "0 0 520 106", role: "img", "class": "ss-svg", id: uid + "-pop" });
+    var sampleTitle = el("p", { "class": "ss-title" });
+    var sampleSvg = svgEl("svg", { viewBox: "0 0 520 122", role: "img", "class": "ss-svg", id: uid + "-sample" });
+    var meanTitle = el("p", { "class": "ss-title" });
+    var meanSvg = svgEl("svg", { viewBox: "0 0 520 146", role: "img", "class": "ss-svg", id: uid + "-means" });
 
     // Stats
     var table = el("table", { "class": "ss-table" });
@@ -159,6 +218,8 @@
     root.appendChild(buttons);
     root.appendChild(popTitle);
     root.appendChild(popSvg);
+    root.appendChild(sampleTitle);
+    root.appendChild(sampleSvg);
     root.appendChild(meanTitle);
     root.appendChild(meanSvg);
     root.appendChild(table);
@@ -188,51 +249,109 @@
     }
 
     function resetMeans() {
+      if (run) cancelAnimationFrame(run.frame);
+      run = null;
       state.meanCounts = new Array(BINS).fill(0);
-      state.k = 0; state.sum = 0; state.sumsq = 0; state.last = null; state.sample = null;
+      state.k = 0; state.sum = 0; state.sumsq = 0; state.sample = null;
+    }
+
+    function pick() {
+      var values = [], tot = 0;
+      for (var i = 0; i < state.n; i++) {
+        var v = state.pop[Math.floor(Math.random() * POP_SIZE)];
+        values.push(v); tot += v;
+      }
+      return { values: values, mean: tot / state.n, id: state.k + 1, color: COLORS[state.k % COLORS.length] };
+    }
+
+    // Count a finished sample.
+    function keep(s) {
+      state.meanCounts[bin(s.mean)]++;
+      state.k++; state.sum += s.mean; state.sumsq += s.mean * s.mean; state.sample = s;
+    }
+
+    // Finish the draw in progress at once.
+    function finish() {
+      if (!run) return;
+      cancelAnimationFrame(run.frame);
+      for (; run.done < run.count; run.done++) { keep(run.now); run.now = pick(); }
+      run = null;
+      numbers();
     }
 
     function draw(count) {
-      for (var c = 0; c < count; c++) {
-        var tot = 0, values = [];
-        for (var i = 0; i < state.n; i++) {
-          var v = state.pop[Math.floor(Math.random() * POP_SIZE)];
-          values.push(v); tot += v;
-        }
-        var m = tot / state.n;
-        state.sample = count === 1 ? values : null;
-        state.meanCounts[bin(m)]++;
-        state.k++; state.sum += m; state.sumsq += m * m; state.last = m;
-      }
+      finish();
+      var size = "sample" + (count === 1 ? "" : "s") + " of size " + state.n + ".";
+      run = { count: count, done: 0, now: pick(), t0: performance.now(), ms: 1000 * seconds(count, state.n), frame: 0,
+              message: "Drew " + count + " " + size };
+      if (still.matches) { var m = run.message; finish(); render(summary(m), true); return; }
+      desc.textContent = status.textContent = "Drawing " + count + " " + size;
+      run.frame = requestAnimationFrame(tick);
     }
 
-    // message: the sentence to show. announce: also say it to screen readers.
-    function render(message, announce) {
-      var slim = narrow();
-      histogram(popSvg, state.popCounts, state.popMean, "#1f6f8b", "Value", slim, 52);
-      if (state.sample) sampleTicks(popSvg, state.sample, slim);
-      histogram(meanSvg, state.meanCounts, state.popMean, "#8a3d00", "Sample mean", slim);
+    // When sample i of the draw ends. In a draw of 100 the first few are slow enough to follow, and then they speed up.
+    function endOf(i) { return run.ms * Math.sqrt((i + 1) / run.count); }
+
+    function tick(now) {
+      var t = now - run.t0, kept = false;
+      while (run.done < run.count && t >= endOf(run.done)) {
+        keep(run.now); run.done++; kept = true;
+        if (run.done < run.count) run.now = pick();
+      }
+      if (run.done === run.count) { var m = run.message; run = null; render(summary(m), true); return; }
+      var from = run.done ? endOf(run.done - 1) : 0, length = endOf(run.done) - from;
+      var p = length < 300 ? 1 : Math.max(0, (t - from) / length);     // too quick to follow: show the whole sample
+      charts(run.now, p, false);
+      if (kept) numbers();
+      run.frame = requestAnimationFrame(tick);
+    }
+
+    // The three charts. s: the sample to show, p: how far along it is, counted: s is already in the counts.
+    function charts(s, p, counted) {
+      var slim = narrow(), counts = state.meanCounts.slice();
+      if (s && counted) counts[bin(s.mean)]--;
+      var g = panel(popSvg, 106, 26, slim), max = Math.max.apply(null, state.popCounts);
+      bars(g, state.popCounts, max, "#1f6f8b");
+      // While one sample is drawn slowly, light up the bar that each value comes from.
+      var i = s ? Math.floor(p / DOTS * s.values.length) : 0;
+      if (s && run && run.count === 1 && p < DOTS && run.ms * DOTS / s.values.length > 110) {
+        var b = bin(s.values[i]), bw = g.plot / BINS, h = Math.max(4, state.popCounts[b] / max * (g.base - g.top));
+        g.add("rect", { x: g.pad + b * bw - 1, y: g.base - h, width: bw + 2, height: h, fill: s.color });
+      }
+      axis(g, "", state.popMean, true);
+      drawSample(sampleSvg, s, p, state.popMean, slim);
+      drawMeans(meanSvg, counts, s, p, state.popMean, slim);
+      sampleTitle.textContent = s ? "Sample " + s.id + " (" + s.values.length + " values)" : "One sample (none drawn yet)";
+      meanTitle.textContent = "The sample means so far (" + state.k + " sample" + (state.k === 1 ? ")" : "s)");
+    }
+
+    function numbers() {
       var mm = state.k ? state.sum / state.k : null;
       var se = state.k > 1 ? Math.sqrt(Math.max(0, (state.sumsq - state.k * mm * mm) / (state.k - 1))) : null;
-      var sef = state.popSd / Math.sqrt(state.n);
       cell("pm").textContent = fmt(state.popMean);
       cell("ps").textContent = fmt(state.popSd);
       cell("k").textContent = String(state.k);
       cell("mm").textContent = mm === null ? "none yet" : fmt(mm);
       cell("se").textContent = se === null ? "needs at least 2 samples" : fmt(se);
-      cell("sef").textContent = fmt(sef);
-      cell("last").textContent = state.last === null ? "none yet" : fmt(state.last);
+      cell("sef").textContent = fmt(state.popSd / Math.sqrt(state.n));
+      cell("last").textContent = state.sample ? fmt(state.sample.mean) : "none yet";
+      return { mm: mm, se: se };
+    }
 
-      var beyond = state.lo < LO || state.hi > HI ? " A few values lie beyond the chart and are counted in its end bars." : "";
+    // Everything at rest. message: the sentence to show. announce: also say it to screen readers.
+    function render(message, announce) {
+      charts(state.sample, 1, true);
+      var v = numbers(), beyond = state.lo < LO || state.hi > HI ? " A few values lie beyond the chart and are counted in its end bars." : "";
       popSvg.setAttribute("aria-label",
         "Histogram of the population on an axis from 0 to 100. Shape: " + describeShape() + ". Mean " + fmt(state.popMean) +
-        ", marked by a dashed line, and standard deviation " + fmt(state.popSd) + "." + beyond +
-        (state.sample ? " Below the axis, ticks mark the " + state.sample.length + " values of the sample just drawn, and a triangle marks their mean, " +
-          fmt(state.last) + "." : ""));
+        ", marked by a dashed line, and standard deviation " + fmt(state.popSd) + "." + beyond);
+      sampleSvg.setAttribute("aria-label", state.sample
+        ? "Dot plot of the " + state.n + " values in sample " + state.sample.id + ", on the same axis, with a line at their mean, " + fmt(state.sample.mean) + "."
+        : "Dot plot for one sample, on the same axis. No sample drawn yet.");
       meanSvg.setAttribute("aria-label", state.k === 0
         ? "Histogram of sample means on an axis from 0 to 100, with a dashed line at the population mean. No samples drawn yet."
         : "Histogram of " + state.k + " sample means on an axis from 0 to 100, each from a sample of " + state.n + ". Their average is " +
-          fmt(mm) + (se === null ? "." : " and their standard deviation, the standard error, is " + fmt(se) + ".") +
+          fmt(v.mm) + (v.se === null ? "." : " and their standard deviation, the standard error, is " + fmt(v.se) + ".") +
           " A dashed line marks the population mean, " + fmt(state.popMean) + ".");
       desc.textContent = message;
       if (announce) status.textContent = message;
@@ -270,14 +389,14 @@
       num.value = String(n);                          // shows the value actually used
       if (n !== state.n) setN(n, true);               // the same size keeps the samples
     });
-    b1.addEventListener("click", function () { draw(1); render(summary("Drew 1 sample of size " + state.n + "."), true); });
-    b100.addEventListener("click", function () { draw(100); render(summary("Drew 100 samples of size " + state.n + "."), true); });
+    b1.addEventListener("click", function () { draw(1); });
+    b100.addEventListener("click", function () { draw(100); });
     bReset.addEventListener("click", function () { resetMeans(); render("Samples cleared.", true); });
 
     var wasNarrow = narrow();
     window.addEventListener("resize", function () {
       var now = narrow();
-      if (now !== wasNarrow) { wasNarrow = now; render(desc.textContent, false); }
+      if (now !== wasNarrow) { wasNarrow = now; if (!run) render(desc.textContent, false); }
     });
 
     build(); resetMeans(); render(start(), false);

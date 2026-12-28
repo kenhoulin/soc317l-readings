@@ -241,9 +241,9 @@ Excel has no function called "standard error." You build it from two you already
 
 ## 6. Try it yourself: interactive
 
-Draw hundreds of samples in a few seconds and watch the bell appear, whatever the population looks like.
+Draw one sample slowly, then a hundred, and watch the bell appear, whatever the population looks like.
 
-**What this shows.** The top chart is a population whose shape you choose. The bottom chart collects the averages of the samples you draw. After you draw 1 sample, ticks under the top chart show its values, and a triangle marks their mean. The table compares the standard error seen in the simulation with the one from the formula.
+**What this shows.** The top chart is a population whose shape you choose. The middle chart shows one sample being drawn from it: a dot for each value, and then a line at the sample's mean. That mean drops into the bottom chart, which collects the means of all your samples. Each new sample gets a different color. The table compares the standard error seen in the simulation with the one from the formula.
 
 **What to try.**
 
@@ -256,7 +256,7 @@ Draw hundreds of samples in a few seconds and watch the bell appear, whatever th
 <div class="sampling-sim"></div>
 <script src="../widgets/sampling-sim.js" defer></script>
 
-*Keyboard: Tab moves between the controls, the arrow keys change the shape and the sample size, Enter or Space presses a button, and you can type the sample size in the box.*
+*Keyboard: Tab moves between the controls, the arrow keys change the shape and the sample size, Enter or Space presses a button, and you can type the sample size in the box. Larger samples take a little longer to draw. To skip ahead, press a draw button again: the current draw finishes at once and the next one starts.*
 
 **What you should have noticed.** With a two-peaked population, the averages collect in the gap *between* the peaks, where almost nobody in the population is. With a skewed population and samples of 2, the averages are still skewed, and by 50 they form a bell. Halving the standard error took four times the sample, from 25 to 100. And after a few hundred samples, the simulation and the formula agree closely.
 
